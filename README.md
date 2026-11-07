@@ -4,7 +4,7 @@ Relics is a local-first, single-player browser game. The browser owns gameplay a
 
 ## System reference documents
 
-For deeper ownership and update guidance, start at [`docs/systems/README.md`](docs/systems/README.md). It links to focused guides for architecture, run flow, combat, spells, relics, progression/persistence, worlds/rooms/bosses, authoring/assets, and AI maintenance. `AGENTS.md` points coding agents to this guide set.
+For deeper ownership and update guidance, start at [`docs/systems/README.md`](docs/systems/README.md) and the comprehensive [`docs/technical/README.md`](docs/technical/README.md). It links to focused guides for architecture, run flow, combat, spells, relics, progression/persistence, worlds/rooms/bosses, authoring/assets, and AI maintenance. `AGENTS.md` points coding agents to this guide set.
 
 ## Architecture
 

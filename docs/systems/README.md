@@ -21,6 +21,17 @@ The archive held 328 entries: 111 system-topic documents, 133 chronological upda
 - [Styles and UI layout](styles-and-ui.md) — CSS entry point, feature ownership, cascade order, and safe UI styling changes.
 - [Development and AI update workflow](development-and-ai-workflow.md) — how to trace, change, validate, and document future work.
 
+## Deep Technical Reference for AI Models
+
+For exhaustive, code-level technical breakdowns, sequence diagrams, and modification recipes, refer to the [Technical Reference Suite](../technical/README.md):
+- [Combat and Damage Engine](../technical/combat-and-damage-engine.md)
+- [Spells and Ailments](../technical/spells-and-ailments.md)
+- [Relic System and Authoring](../technical/relic-system-and-authoring.md)
+- [Gameplay Flow and World Generation](../technical/gameplay-flow-and-world-generation.md)
+- [Persistence and Progression](../technical/persistence-and-progression.md)
+- [UI and Client Architecture](../technical/ui-and-client-architecture.md)
+- [Extension and Modification Guide](../technical/extension-and-modification-guide.md)
+
 ## Reading rule
 
 Treat current TypeScript, current JSON, and executable tests as authoritative. These guides explain ownership and contracts to make source inspection faster; they are not a substitute for checking call sites when changing behavior. The historical material is intentionally not an active specification.

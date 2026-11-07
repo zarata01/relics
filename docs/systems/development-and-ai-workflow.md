@@ -30,7 +30,25 @@ pnpm start
 4. Make the smallest change in the owner layer. Preserve event ownership, state boundaries, deterministic content order, IDs, and storage keys.
 5. Add/update tests. For a content change validate IDs and references. For a relic change run the synchronization script and inspect all generated output.
 6. Run the most relevant focused tests, then TypeScript checking and build where possible. Do not claim runtime or balance acceptance from a source build alone.
-7. Update the relevant system guide when current ownership or behavior changed. Keep documentation organized by system; do not append a chronology of releases.
+7. Update the relevant system guide when current ownership or behavior changed. Keep documentation organized by system; do not append a chronology of releases. Follow the mandatory Documentation Maintenance Rule below.
+
+## Documentation Maintenance Rule
+
+The technical documentation must always stay synchronized with the actual codebase.
+
+Whenever you make changes to the project that affect its architecture, core systems, data flow, file structure, conventions, or implementation details, you MUST update the relevant technical Markdown files accordingly.
+
+This applies to all future changes, not just the initial documentation task.
+
+### Rules:
+- Never leave documentation outdated after implementing a change.
+- Update existing documentation instead of creating duplicate or conflicting explanations.
+- If you introduce a new system, document its purpose, structure, dependencies, and integration points.
+- If you remove or replace a system, update or remove its outdated documentation.
+- Keep the main documentation index updated whenever files are added, renamed, or removed.
+- Ensure all documented file paths, functions, variables, and references match the actual codebase.
+
+Treat maintaining technical documentation as a mandatory part of every relevant development task, not an optional extra.
 
 ## AI-agent entry points
 
