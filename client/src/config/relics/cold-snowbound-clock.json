@@ -1,0 +1,56 @@
+{
+  "id": "cold-snowbound-clock",
+  "name": "Snowbound Clock",
+  "description": "For every 10 nonnegative Haste, add [0.10, 0.125, 0.15, 0.175, 0.20] seconds to base Freeze duration. This duration bonus is maintained while equipped and snapshotted on application; it does not make active Freezes rescale.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/cold-snowbound-clock.svg",
+  "tags": [
+    "cold",
+    "speed",
+    "control"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "maintainStatFormula",
+        "stat": "elements.cold.freezeDurationSeconds",
+        "amount": {
+          "calc": "multiply",
+          "values": [
+            {
+              "calc": "max",
+              "values": [
+                0,
+                {
+                  "scope": "caster",
+                  "path": "haste"
+                }
+              ]
+            },
+            {
+              "levels": [
+                0.01,
+                0.0125,
+                0.015,
+                0.0175,
+                0.02
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

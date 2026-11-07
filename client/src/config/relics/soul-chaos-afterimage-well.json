@@ -1,0 +1,50 @@
+{
+  "id": "soul-chaos-afterimage-well",
+  "name": "Afterimage Well",
+  "description": "A successful dodge leaves behind a thread of recovered mana.",
+  "tags": [
+    "soul",
+    "chaos",
+    "mirror"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-afterimage-well.svg",
+  "effects": [
+    {
+      "trigger": "onDodge",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        3,
+        2.75,
+        2.5,
+        2.25,
+        2
+      ],
+      "mechanic": {
+        "kind": "gainResource",
+        "resource": "mana",
+        "amount": [
+          3,
+          6,
+          9,
+          12,
+          18
+        ],
+        "cooldown": [
+          3,
+          2.75,
+          2.5,
+          2.25,
+          2
+        ]
+      }
+    }
+  ]
+}

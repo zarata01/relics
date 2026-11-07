@@ -1,0 +1,39 @@
+{
+  "id": "soul-evergreen-heart",
+  "name": "Evergreen Heart",
+  "description": "The two branches unite into a lasting core of life, adding greater maximum health.",
+  "tags": [
+    "soul",
+    "health",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-evergreen-heart.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxHp"
+      },
+      "values": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300
+      ]
+    }
+  ]
+}

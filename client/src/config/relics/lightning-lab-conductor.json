@@ -1,0 +1,44 @@
+{
+  "id": "lightning-lab-conductor",
+  "name": "Lightning Lab — Conductor",
+  "description": "Your increased attack speed also contributes to Lightning-spell cooldown recovery, while still speeding attacks. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-conductor.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.light.attackSpeedCooldownConversion"
+      },
+      "values": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "increasedAttackSpeed"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    }
+  ]
+}

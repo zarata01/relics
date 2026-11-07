@@ -1,0 +1,41 @@
+{
+  "id": "slipstream-veil",
+  "name": "Slipstream Veil",
+  "description": "A feather-light veil that bends incoming spell trajectories around its wearer. Faster movement and higher relic levels allow it to evade faster spell projectiles, without changing ordinary dodge chance.",
+  "tags": [
+    "speed",
+    "defense",
+    "trigger"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/slipstream-veil.svg",
+  "effects": [
+    {
+      "trigger": "onIncomingHit",
+      "act": "dodgeHit",
+      "condition": {
+        "type": "spellProjectileSpeedBelowMoveSpeedFormula",
+        "parameters": {
+          "speedScale": 100,
+          "moveSpeedPower": 2,
+          "percentages": [
+            80,
+            120,
+            160,
+            200,
+            300
+          ]
+        }
+      },
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "soul-lightning-faraday-refuge",
+  "name": "Faraday Refuge",
+  "description": "After surviving HP damage below 35% health, spend 40 Light power to cleanse Shock, gain a Lightning barrier and heal. Live HP condition is rechecked; this is not death prevention.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "defense",
+    "shock",
+    "cleanse",
+    "conditional",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-lightning-faraday-refuge.svg",
+  "effects": [
+    {
+      "trigger": "onHpDamageTaken",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        18,
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9
+      ],
+      "spell": {
+        "id": "faraday-refuge",
+        "name": "Faraday Refuge",
+        "type": "instant",
+        "cooldown": [
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "light",
+        "rules": {
+          "left": {
+            "scope": "caster",
+            "path": "currentHp"
+          },
+          "op": "lt",
+          "right": {
+            "calc": "multiply",
+            "values": [
+              {
+                "scope": "caster",
+                "path": "maxHp"
+              },
+              0.35
+            ]
+          }
+        },
+        "costs": [
+          {
+            "resource": "absorbedPower:light",
+            "amount": 40
+          }
+        ],
+        "effects": [
+          {
+            "act": "removeDamageStatus",
+            "values": [
+              1
+            ],
+            "parameters": {
+              "ailmentId": "shock"
+            }
+          },
+          {
+            "act": "gainElementShield",
+            "values": [
+              60,
+              80,
+              100,
+              120,
+              140,
+              160,
+              180,
+              200,
+              220,
+              240
+            ],
+            "parameters": {
+              "element": "light",
+              "durationSeconds": 5
+            }
+          },
+          {
+            "act": "gainHealth",
+            "values": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              40,
+              45,
+              50
+            ]
+          }
+        ],
+        "radius": 0.85,
+        "distanceUnit": "meters",
+        "animation": {
+          "id": "faraday-ward"
+        }
+      },
+      "rules": {
+        "left": {
+          "scope": "caster",
+          "path": "currentHp"
+        },
+        "op": "lt",
+        "right": {
+          "calc": "multiply",
+          "values": [
+            {
+              "scope": "caster",
+              "path": "maxHp"
+            },
+            0.35
+          ]
+        }
+      }
+    }
+  ]
+}

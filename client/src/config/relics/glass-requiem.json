@@ -1,0 +1,193 @@
+{
+  "id": "glass-requiem",
+  "name": "Glass Requiem",
+  "description": "A shattered defense becomes a brief counteroffensive.",
+  "tier": "legendary",
+  "type": "normal",
+  "image": "/relics/glass-requiem.svg",
+  "tags": [
+    "light",
+    "defense",
+    "speed",
+    "trigger"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onShieldBroken",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantTimedBuff",
+        "id": "fracture-tempo",
+        "name": "Fracture Tempo",
+        "durationSeconds": [
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "maxLevels": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "levelsPerApplication": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stats": [
+          {
+            "stat": "haste",
+            "values": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "stat": "dodgeChance",
+            "values": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "shieldEndReason"
+            },
+            "op": "eq",
+            "right": "damage"
+          },
+          {
+            "left": {
+              "resource": {
+                "scope": "caster",
+                "pool": "hp",
+                "measure": "percent"
+              }
+            },
+            "op": "lt",
+            "right": 50
+          }
+        ]
+      }
+    },
+    {
+      "trigger": "onShieldBroken",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "castFormulaSpell",
+        "amount": {
+          "calc": "add",
+          "values": [
+            {
+              "levels": [
+                5,
+                8,
+                11,
+                14,
+                18
+              ]
+            },
+            {
+              "calc": "multiply",
+              "values": [
+                {
+                  "scope": "event",
+                  "path": "shieldAmount"
+                },
+                0.5
+              ]
+            }
+          ]
+        },
+        "spell": {
+          "id": "glass-requiem-burst",
+          "name": "Glass Requiem",
+          "type": "aoe",
+          "cooldown": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "targeting": {
+            "mode": "self"
+          },
+          "element": "light",
+          "damage": 0,
+          "radius": 3,
+          "distanceUnit": "meters",
+          "center": "caster",
+          "animation": {
+            "id": "light-burst",
+            "durationMs": 400
+          }
+        },
+        "cooldown": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "shieldEndReason"
+            },
+            "op": "eq",
+            "right": "damage"
+          },
+          {
+            "left": {
+              "resource": {
+                "scope": "caster",
+                "pool": "hp",
+                "measure": "percent"
+              }
+            },
+            "op": "lt",
+            "right": 50
+          }
+        ]
+      }
+    }
+  ]
+}

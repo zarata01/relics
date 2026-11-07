@@ -1,0 +1,66 @@
+{
+  "id": "hunters-legacy",
+  "name": "Hunter’s Legacy",
+  "description": "Earn Hunter’s Legacy stacks by completing this relic’s objective. While equipped, its bonus follows your completed stack count. Incomplete progress may reset; owned stacks persist for this run and leave with the relic.",
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/vital-core.svg",
+  "tags": [
+    "health",
+    "offense",
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "statGiven": "maxHp",
+        "stackId": "hunters-legacy-owned",
+        "operation": "multiply"
+      },
+      "values": [
+        4,
+        6,
+        8,
+        10,
+        14
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "hunt-count",
+      "name": "Hunt Count",
+      "stacksNeedForObjectiv": 20,
+      "maxStacks": 20,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "run",
+      "stackResetCondition": "run_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "stackConsumeMode": "threshold",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 100,
+      "generators": [
+        {
+          "event": "onKill"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "hunters-legacy-owned",
+        "name": "Hunter’s Legacy stacks",
+        "maxStacks": 100,
+        "stacksPerObjective": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "format": "readable-relic/v1",
+  "id": "shock-lab-secondary-discharge",
+  "name": "Shock Lab — Secondary Discharge",
+  "description": "Refreshing an existing Shock triggers a 2 m secondary Lightning burst at that enemy: [2, 4, 6, 8, 10] + 1% of target maximum HP. Base internal cooldown 1 second. Ordinary outgoing spell/element/Control scaling is not applied again; live target defenses and Shock amplification still apply. The secondary burst cannot Shock again. Needs a Shock source. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/shock-lab-secondary-discharge.svg",
+  "tags": [
+    "light",
+    "trigger",
+    "developer",
+    "test"
+  ],
+  "spells": {
+    "discharge": {
+      "id": "shock-lab-secondary-burst",
+      "name": "Secondary Discharge",
+      "shape": "aoe",
+      "damageClass": "secondary",
+      "element": "lightning",
+      "damage": 0,
+      "cooldownSeconds": 0,
+      "target": "eventTarget",
+      "area": {
+        "radiusMeters": 2,
+        "center": "target"
+      },
+      "animation": {
+        "id": "light-burst",
+        "durationMs": 650
+      }
+    }
+  },
+  "behaviors": [
+    {
+      "id": "trigger-spell",
+      "on": "ailment.applied",
+      "when": {
+        "event.ailmentId": "shock",
+        "event.newApplication": 0
+      },
+      "cooldownSeconds": 1,
+      "action": {
+        "type": "castSpell",
+        "spell": "discharge",
+        "damageFormula": {
+          "sum": [
+            {
+              "perRank": [2, 4, 6, 8, 10]
+            },
+            {
+              "product": [
+                {
+                  "resource": "target.hp.maximum"
+                },
+                0.01
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

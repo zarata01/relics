@@ -1,0 +1,120 @@
+{
+  "id": "soul-lightning-storm-cascade",
+  "name": "Storm Cascade",
+  "description": "Consume 50 Light power to detonate around the nearest effectively Shocked enemy, hitting only effectively Shocked enemies in range. Damage snapshots your Control before payment. If no eligible target or cost is available, remain ready.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "offense",
+    "shock",
+    "conditional",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-lightning-storm-cascade.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "spell": {
+        "id": "storm-cascade",
+        "name": "Storm Cascade",
+        "type": "aoe",
+        "cooldown": [
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "targeting": {
+          "mode": "nearestEnemy",
+          "rules": {
+            "left": {
+              "scope": "event",
+              "path": "targetStatuses.shock.effectPercent"
+            },
+            "op": "gt",
+            "right": 0
+          }
+        },
+        "center": "target",
+        "element": "light",
+        "damage": {
+          "stat": "elements.light.control",
+          "percentages": [
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            55,
+            60,
+            70
+          ],
+          "flat": [
+            30,
+            40,
+            50,
+            60,
+            70,
+            80,
+            90,
+            100,
+            110,
+            130
+          ]
+        },
+        "radius": [
+          2,
+          2.5,
+          3,
+          3.5,
+          4,
+          4.5,
+          5,
+          5.5,
+          6,
+          6.5
+        ],
+        "distanceUnit": "meters",
+        "costs": [
+          {
+            "resource": "absorbedPower:light",
+            "amount": 50
+          }
+        ],
+        "animation": {
+          "id": "thunder-nova"
+        }
+      }
+    }
+  ]
+}

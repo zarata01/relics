@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Last-Breath Edge</title>
+  <desc id="desc">A fractured silver blade with a blood-red core, brass guard, and spectral echo. Below a quarter of maximum health, it doubles other bonus flat physical damage.</desc>
+  <defs>
+    <radialGradient id="background" cx="50%" cy="40%" r="65%"><stop stop-color="#67303b"/><stop offset=".6" stop-color="#241c24"/><stop offset="1" stop-color="#101216"/></radialGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4df"/><stop offset=".38" stop-color="#b9c8cd"/><stop offset=".7" stop-color="#5a6970"/><stop offset="1" stop-color="#252b35"/></linearGradient>
+    <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c8"/><stop offset=".5" stop-color="#c6a364"/><stop offset="1" stop-color="#605039"/></linearGradient>
+    <linearGradient id="blood" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#ffbec1"/><stop offset=".45" stop-color="#ff445c"/><stop offset="1" stop-color="#761c3f"/></linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="1.5" result="light"/><feMerge><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <circle cx="64" cy="64" r="59" fill="url(#background)" stroke="#775f49" stroke-width="2"/>
+  <circle cx="64" cy="64" r="52" fill="none" stroke="#d2a676" opacity=".38" stroke-dasharray="18 5 3 5"/>
+  <path d="M23 37 31 35 28 42M101 80l6-4-1 8M40 108l8 2-3-7M89 18l-7 3 4 5" stroke="#d2a676" opacity=".6" fill="none" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M38 25 49 41 42 49 45 55 34 75 24 70 26 51 21 44Z" fill="#d19e85" fill-opacity=".16" stroke="#ff8093" stroke-opacity=".32" stroke-width="1.5"/>
+  <path d="M91 25 104 44 97 51 98 61 88 76 79 71 83 53 77 44Z" fill="#d19e85" fill-opacity=".16" stroke="#ff8093" stroke-opacity=".32" stroke-width="1.5"/>
+  <path d="M64 15 79 43 70 48 78 55 69 75 59 70 48 76 50 56 42 48 54 36 51 30Z" fill="url(#steel)" stroke="#e5d7bc" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M64 20 60 38 63 45 58 51 63 58 59 69" stroke="#f6eee2" stroke-opacity=".8" stroke-width="1.6" fill="none"/>
+  <path d="M56 40 67 45 60 50 70 55 65 69" stroke="url(#blood)" stroke-width="3" fill="none" stroke-linecap="round" filter="url(#glow)"/>
+  <path d="M58 82h12v20l-6 9-6-9Z" fill="url(#brass)" stroke="#d7be8d" stroke-width="2"/>
+  <path d="M58 91h12M58 98h12" stroke="#4c3540" stroke-width="2"/>
+  <path d="M36 72 48 76 57 75 64 80 72 75 81 76 92 72 87 82 75 85 64 88 52 85 41 82Z" fill="url(#brass)" stroke="#ffe2a2" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M64 71 72 79 64 91 56 79Z" fill="url(#blood)" stroke="#ffb4ac" stroke-width="1.5" filter="url(#glow)"/>
+  <path d="M61 77 64 75 67 78" stroke="#ffe7d7" stroke-width="1.3" fill="none"/>
+  <g fill="none" stroke="#ffe8c8" stroke-width="1.5" stroke-linecap="round"><path d="M28 23v8M24 27h8M101 95v8M97 99h8"/></g>
+  <circle cx="96" cy="39" r="1.5" fill="#ff7c91"/><circle cx="23" cy="89" r="1.5" fill="#d6b178"/>
+</svg>

@@ -1,0 +1,77 @@
+{
+  "id": "ember-fox",
+  "name": "Ember Fox",
+  "description": "Small, light-bodied hunter; quick reactions but fragile in a direct fight. Warm fissures glow through the fur; bites and claws carry fire.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 95,
+    "hpRegen": 0.4,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1.25,
+    "moveSpeed": 6.3,
+    "attackDamage": 5,
+    "dodgeChance": 10,
+    "blockChance": 0,
+    "durability": 1
+  },
+  "elements": {
+    "physical": {
+      "resistance": 0
+    },
+    "fire": {
+      "resistance": 35,
+      "flatDamage": 2,
+      "igniteChance": 8
+    },
+    "cold": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "ember-fang",
+      "cinder-ward",
+      "velocity-edge"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "ember-fang",
+        "cinder-ward",
+        "velocity-edge"
+      ]
+    },
+    "maxHeld": 1,
+    "allowedRelicTags": [
+      "fire",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Ember Vault"
+  ],
+  "picture": "/creatures/ember-fox.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

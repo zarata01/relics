@@ -1,0 +1,32 @@
+{
+  "id": "hollow-chalice",
+  "name": "Hollow Chalice",
+  "description": "A leaking chalice leaves less room for arcane reserves. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "mana",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/hollow-chalice.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxMana"
+      },
+      "values": [
+        -15,
+        -30,
+        -45,
+        -60,
+        -90
+      ]
+    }
+  ]
+}

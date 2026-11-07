@@ -1,0 +1,8 @@
+{
+  "id": "glacial-ward",
+  "name": "Glacial Ward",
+  "type": "pulse",
+  "asset": "/effects/glacial-ward.svg",
+  "durationMs": 750,
+  "color": "#a3e4ff"
+}

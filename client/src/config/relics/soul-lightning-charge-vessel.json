@@ -1,0 +1,35 @@
+{
+  "id": "soul-lightning-charge-vessel",
+  "name": "Charge Vessel",
+  "description": "Absorb flat Lightning damage after percentage absorption, filling stored Light power.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "stat"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-lightning-charge-vessel.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.absorbFlat"
+      },
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        18
+      ]
+    }
+  ]
+}

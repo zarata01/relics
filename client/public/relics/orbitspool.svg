@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">Orbitspool</title><desc id="desc">An engraved gold spindle with a violet core and crystal satellites distributed along concentric orbital rings.</desc>
+<defs>
+<radialGradient id="field" cx="50%" cy="40%" r="70%"><stop stop-color="#424068"/><stop offset=".6" stop-color="#25293d"/><stop offset="1" stop-color="#121923"/></radialGradient>
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0bf"/><stop offset=".35" stop-color="#d5b674"/><stop offset=".68" stop-color="#947448"/><stop offset="1" stop-color="#e6cd94"/></linearGradient>
+<linearGradient id="crystal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5edff"/><stop offset=".45" stop-color="#bdb7ff"/><stop offset="1" stop-color="#7865b9"/></linearGradient>
+<radialGradient id="core"><stop stop-color="#f5e7ff"/><stop offset=".4" stop-color="#b4a5ec"/><stop offset="1" stop-color="#5d5189"/></radialGradient>
+</defs>
+<circle cx="64" cy="64" r="59" fill="url(#field)" stroke="#9a977d" stroke-width="2"/>
+<circle cx="64" cy="64" r="53" fill="none" stroke="#d1c19a" stroke-opacity=".35" stroke-dasharray="15 4 2 4"/>
+<circle cx="64" cy="64" r="41" fill="none" stroke="url(#brass)" stroke-width="3"/>
+<circle cx="64" cy="64" r="33" fill="none" stroke="#d3c6f2" stroke-width="1" stroke-dasharray="6 4" stroke-opacity=".55"/>
+<ellipse cx="64" cy="64" rx="44" ry="17" transform="rotate(-28 64 64)" fill="none" stroke="#a1bdde" stroke-width="1.4" stroke-opacity=".75"/>
+<path d="M51 36h26l-5 11v34l5 11H51l5-11V47Z" fill="url(#brass)" stroke="#f4dfb0" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M56 48h16v32H56Z" fill="#302a44" stroke="#9b8b6e"/>
+<path d="m64 47 10 17-10 17-10-17Z" fill="url(#core)" stroke="#e1d2ff" stroke-width="1.5"/>
+<path d="m64 49-3 15 3 14 3-14Z" fill="#efe3ff" opacity=".7"/>
+<path d="M52 40h24M52 88h24" stroke="#fff0c4" stroke-width="2"/>
+<g fill="url(#crystal)" stroke="#f0e7ff" stroke-width="1.3" stroke-linejoin="round">
+<path d="m64 16 7 7-7 8-7-8Z"/><path d="m105 57 7 7-7 8-7-8Z"/><path d="m64 98 7 7-7 8-7-8Z"/><path d="m23 57 7 7-7 8-7-8Z"/>
+</g>
+<g stroke="#fff0cd" stroke-width="1.2" stroke-linecap="round"><path d="M25 26h8m-4-4v8M96 100h8m-4-4v8"/><path d="M95 29h5m-2.5-2.5v5M28 98h5m-2.5-2.5v5"/></g>
+<g fill="#e7d8b8"><circle cx="14" cy="64" r="1.3"/><circle cx="114" cy="64" r="1.3"/><circle cx="64" cy="14" r="1.3"/><circle cx="64" cy="114" r="1.3"/></g>
+</svg>

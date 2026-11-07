@@ -1,0 +1,80 @@
+{
+  "id": "green-earthly-golem",
+  "name": "Green Earthly Golem",
+  "description": "A moss-covered Earth elite: very slow, sturdy and regenerative. Throws heavy rocks and rebuilds durable shield points. Broken shields fuel reprisal; finalized death wards nearby allies. Eligible after stage 14 in the Earth elite pool.",
+  "kind": "monster",
+  "level": 0,
+  "rarityRole": "Elite",
+  "worlds": [
+    "The Stonehollow Reliquary"
+  ],
+  "picture": "/creatures/green-earthly-golem.svg",
+  "baseStats": {
+    "maxHp": 1200,
+    "hpRegen": 5,
+    "maxMana": 160,
+    "manaRegen": 3,
+    "attackSpeed": 0.35,
+    "haste": 0,
+    "moveSpeed": 0.8,
+    "attackDamage": 20,
+    "durability": 8
+  },
+  "elements": {
+    "physical": {
+      "resistance": 25
+    },
+    "cold": {
+      "resistance": 10
+    },
+    "fire": {
+      "resistance": -10
+    }
+  },
+  "autoAttack": {
+    "projectileSpeed": 360,
+    "visual": "/projectiles/moss-stone.svg"
+  },
+  "spells": {
+    "offensive": [],
+    "defensive": [
+      "earthen-self-shield"
+    ]
+  },
+  "relics": {
+    "allowed": [
+      "verdant-last-ward",
+      "broken-bastion",
+      "mossheart-core",
+      "iron-ward",
+      "vital-pulse",
+      "mana-weave"
+    ],
+    "starting": [
+      "verdant-last-ward",
+      "broken-bastion",
+      "mossheart-core"
+    ],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "iron-ward",
+        "vital-pulse",
+        "mana-weave"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "physical",
+      "hp",
+      "mana",
+      "defense",
+      "regen",
+      "shield",
+      "stacking",
+      "allies",
+      "offense"
+    ]
+  }
+}

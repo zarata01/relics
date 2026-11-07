@@ -1,0 +1,41 @@
+{
+  "id": "cold-desperate-winter",
+  "name": "Desperate Winter",
+  "description": "While below 50% HP, gain [5, 10, 15, 20, 25] additional percentage points of Freeze chance. The conditional bonus is removed when HP recovers; it does not bypass avoidance or immunity.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/cold-desperate-winter.svg",
+  "tags": [
+    "cold",
+    "health",
+    "control"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.freezeChance"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ],
+      "rules": {
+        "left": {
+          "resource": {
+            "scope": "caster",
+            "pool": "hp",
+            "measure": "percent"
+          }
+        },
+        "op": "lt",
+        "right": 50
+      }
+    }
+  ]
+}

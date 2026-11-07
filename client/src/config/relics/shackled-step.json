@@ -1,0 +1,32 @@
+{
+  "id": "shackled-step",
+  "name": "Shackled Step",
+  "description": "Iron links weigh on every step through the battlefield. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "speed",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/shackled-step.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedMoveSpeed"
+      },
+      "values": [
+        -5,
+        -10,
+        -15,
+        -20,
+        -30
+      ]
+    }
+  ]
+}

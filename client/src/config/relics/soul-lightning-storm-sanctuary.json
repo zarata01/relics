@@ -1,0 +1,107 @@
+{
+  "id": "soul-lightning-storm-sanctuary",
+  "name": "Storm Sanctuary",
+  "description": "Consume 40 stored Light power for a caster-following support aura. Each second restore mana and refresh a short Lightning barrier. Recasting refreshes without stacking or accelerating pulses.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "utility",
+    "aura",
+    "mana",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-lightning-storm-sanctuary.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        14,
+        12,
+        10,
+        9,
+        8
+      ],
+      "spell": {
+        "id": "storm-sanctuary",
+        "name": "Storm Sanctuary",
+        "type": "aura",
+        "cooldown": [
+          14,
+          12,
+          10,
+          9,
+          8
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "center": "caster",
+        "element": "light",
+        "radius": [
+          2,
+          2.5,
+          3,
+          3.5,
+          4
+        ],
+        "distanceUnit": "meters",
+        "costs": [
+          {
+            "resource": "absorbedPower:light",
+            "amount": 40
+          }
+        ],
+        "aura": {
+          "durationSeconds": [
+            4,
+            4,
+            5,
+            5,
+            6
+          ],
+          "tickIntervalSeconds": 1,
+          "stacking": "refresh",
+          "pulseEffects": [
+            {
+              "act": "gainMana",
+              "values": [
+                3,
+                5,
+                7,
+                9,
+                12
+              ]
+            },
+            {
+              "act": "gainElementShield",
+              "values": [
+                8,
+                12,
+                16,
+                20,
+                28
+              ],
+              "parameters": {
+                "element": "light",
+                "durationSeconds": 1.25
+              }
+            }
+          ],
+          "pulseAnimation": {
+            "id": "storm-halo"
+          }
+        }
+      }
+    }
+  ]
+}

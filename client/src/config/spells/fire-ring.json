@@ -1,0 +1,95 @@
+{
+  "id": "fire-ring",
+  "name": "Fire Ring",
+  "description": "Activate one rotating Fire Ring with no upfront cost. It lasts until a scheduled mana payment fails. Costs 2/3/3/4/5 base mana each fixed second. A momentary empty mana pool does not stop it before the next payment. Levels train through active seconds, not casts.",
+  "type": "aura",
+  "element": "fire",
+  "damageClass": "primary",
+  "maxRank": 5,
+  "targeting": {
+    "mode": "self"
+  },
+  "center": "caster",
+  "radius": [
+    2,
+    2.5,
+    3,
+    3.5,
+    4
+  ],
+  "distanceUnit": "meters",
+  "costs": [],
+  "cooldown": 2,
+  "rankProgression": {
+    "activeSecondsRequiredPerRank": [
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "legacyCastsRequiredPerRank": [
+      100,
+      200,
+      300,
+      400
+    ]
+  },
+  "aura": {
+    "tickIntervalSeconds": 0.1,
+    "stacking": "refresh",
+    "periodicDamage": {
+      "element": "fire",
+      "amountPerSecond": {
+        "stat": "maxHp",
+        "percentages": [
+          3,
+          4,
+          5,
+          7,
+          10
+        ],
+        "flat": [
+          8,
+          12,
+          18,
+          24,
+          30
+        ]
+      }
+    },
+    "visual": {
+      "asset": "/effects/fire-ring-aura.svg",
+      "rotationSeconds": 5,
+      "breathing": {
+        "outerDegreesPerSecond": [
+          72,
+          90
+        ],
+        "innerDegreesPerSecond": [
+          90,
+          108
+        ],
+        "periodSeconds": 6,
+        "innerScale": 0.64,
+        "sizePulsePercent": 10,
+        "glowOpacity": [
+          0.08,
+          0.2
+        ]
+      }
+    },
+    "durationMode": "indefinite",
+    "uniqueGroup": "fire-ring",
+    "upkeep": {
+      "resource": "mana",
+      "amount": [
+        2,
+        3,
+        3,
+        4,
+        5
+      ],
+      "intervalSeconds": 1
+    }
+  }
+}

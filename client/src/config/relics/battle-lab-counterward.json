@@ -1,0 +1,82 @@
+{
+  "id": "battle-lab-counterward",
+  "name": "Battle Lab — Counterward",
+  "description": "Dodging restores universal shield based on the attacking creature’s maximum HP, within your shield capacity. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-counterward.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "resource",
+    "formula"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "maxShield"
+      },
+      "values": [
+        25,
+        30,
+        35,
+        40,
+        50
+      ]
+    },
+    {
+      "trigger": "onDodge",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResourceByFormula",
+        "resource": "shield",
+        "amount": {
+          "calc": "multiply",
+          "values": [
+            {
+              "resource": {
+                "scope": "target",
+                "pool": "hp",
+                "measure": "maximum"
+              }
+            },
+            {
+              "calc": "divide",
+              "values": [
+                {
+                  "levels": [
+                    0.5,
+                    1,
+                    1.5,
+                    2,
+                    2.5
+                  ]
+                },
+                100
+              ]
+            }
+          ]
+        },
+        "cooldown": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ]
+}

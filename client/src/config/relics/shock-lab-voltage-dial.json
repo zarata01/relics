@@ -1,0 +1,21 @@
+{
+  "format": "readable-relic/v1",
+  "id": "shock-lab-voltage-dial",
+  "name": "Shock Lab — Voltage Dial",
+  "description": "Self-contained Shock source: add [1, 2, 3, 4, 5] Lightning damage to auto-attacks, 100 percentage points of Shock chance, and [0, 5, 10, 20, 30] Shock Effectiveness. Base 10% Shock therefore offers [10, 15, 20, 30, 40]% increased hit damage taken before target ailment-effect reduction. Application snapshots its source values; weaker refreshes keep the stronger debuff. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/shock-lab-voltage-dial.svg",
+  "tags": [
+    "light",
+    "control",
+    "developer",
+    "test"
+  ],
+  "stats": {
+    "lightning.flatDamage": [1, 2, 3, 4, 5],
+    "shock.chance": 100,
+    "shock.effectiveness": [0, 5, 10, 20, 30]
+  }
+}

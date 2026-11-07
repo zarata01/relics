@@ -1,0 +1,137 @@
+{
+  "id": "soul-chaos-endless-pursuit",
+  "name": "Endless Pursuit",
+  "description": "Each kill calls a free Physical shockwave; movement and universal life-draining reach their strongest branch.",
+  "tags": [
+    "soul",
+    "chaos",
+    "sun"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-chaos-endless-pursuit.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedMoveSpeed"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "omnivamp"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "trigger": "onKill",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "spell": {
+        "id": "chaos-pursuit-nova",
+        "name": "Pursuit Nova",
+        "type": "aoe",
+        "cooldown": [
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "physical",
+        "costs": [],
+        "damage": {
+          "stat": "maxHp",
+          "percentages": [
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            15
+          ]
+        },
+        "center": "caster",
+        "radius": [
+          2,
+          2.2,
+          2.4,
+          2.6,
+          2.8,
+          3,
+          3.2,
+          3.4,
+          3.6,
+          4
+        ],
+        "distanceUnit": "meters",
+        "animation": {
+          "id": "chaos-fracture"
+        }
+      }
+    }
+  ]
+}

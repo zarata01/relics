@@ -1,0 +1,33 @@
+{
+  "id": "mom100",
+  "name": "MOM100",
+  "tier": "common",
+  "type": "test",
+  "description": "A testing prism granting 200% mana-before-life redirection. The damage system clamps effective routing to 100%, so it never increases incoming damage.",
+  "tags": [
+    "mana",
+    "defense",
+    "percent"
+  ],
+  "image": "/relics/mom100.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "damage_taken_from_mana_before_life"
+      },
+      "values": [
+        200,
+        200,
+        200,
+        200,
+        200
+      ]
+    }
+  ]
+}

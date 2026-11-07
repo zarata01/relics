@@ -1,0 +1,28 @@
+{
+  "format": "readable-relic/v1",
+  "id": "example-cast-momentum",
+  "name": "Example — Cast Momentum",
+  "description": "Casting a spell grants 1% movement speed per stack for 3 seconds; cap 5 stacks. Example only, not registered.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 1,
+  "image": "/relics/shock-lab-voltage-dial.svg",
+  "tags": ["light", "test"],
+  "behaviors": [
+    {
+      "id": "cast-momentum",
+      "on": "spell.cast",
+      "action": {
+        "type": "grantBuff",
+        "buff": {
+          "id": "example-cast-momentum-buff",
+          "name": "Cast Momentum",
+          "durationSeconds": 3,
+          "maxStacks": 5,
+          "stacksPerApplication": 1,
+          "stats": { "increasedMoveSpeed": 1 }
+        }
+      }
+    }
+  ]
+}

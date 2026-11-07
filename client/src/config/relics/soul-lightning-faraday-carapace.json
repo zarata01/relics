@@ -1,0 +1,72 @@
+{
+  "id": "soul-lightning-faraday-carapace",
+  "name": "Faraday Carapace",
+  "description": "Periodically raise a sourced 8-second Lightning-only barrier. Recasts refresh their own remaining barrier.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "defense",
+    "shield",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-lightning-faraday-carapace.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "spell": {
+        "id": "faraday-carapace",
+        "name": "Faraday Barrier",
+        "type": "instant",
+        "cooldown": [
+          10,
+          9,
+          8,
+          7,
+          6
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "light",
+        "effects": [
+          {
+            "act": "gainElementShield",
+            "values": [
+              20,
+              40,
+              60,
+              80,
+              120
+            ],
+            "parameters": {
+              "element": "light",
+              "durationSeconds": 8
+            }
+          }
+        ],
+        "radius": 0.7,
+        "distanceUnit": "meters",
+        "animation": {
+          "id": "faraday-ward"
+        }
+      }
+    }
+  ]
+}

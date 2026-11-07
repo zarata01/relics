@@ -1,0 +1,35 @@
+{
+  "id": "soul-support-bulwark-script",
+  "name": "Bulwark Script",
+  "description": "Written protection strengthens ordinary, temporary and elemental shields.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "support",
+    "spell"
+  ],
+  "image": "/relics/soul-support-bulwark-script.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedShieldingSpellEffect"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

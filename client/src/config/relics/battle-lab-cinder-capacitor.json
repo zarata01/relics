@@ -1,0 +1,99 @@
+{
+  "id": "battle-lab-cinder-capacitor",
+  "name": "Battle Lab — Cinder Capacitor",
+  "description": "When flat or percentage Fire reduction prevents damage, store a portion as Fire power. This storage is not another mitigation event. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-cinder-capacitor.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "resource",
+    "formula"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.fire.reduceFlatDamage"
+      },
+      "values": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.fire.bonusMaxAbsorbedPower"
+      },
+      "values": [
+        50,
+        50,
+        50,
+        50,
+        50
+      ]
+    },
+    {
+      "trigger": "onDamageReduced",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResourceByFormula",
+        "resource": "absorbedPower",
+        "amount": {
+          "calc": "multiply",
+          "values": [
+            {
+              "damageAmount": {
+                "metric": "reducedDamage",
+                "selection": {
+                  "element": "fire",
+                  "nature": "normal"
+                }
+              }
+            },
+            {
+              "calc": "divide",
+              "values": [
+                {
+                  "levels": [
+                    10,
+                    20,
+                    30,
+                    40,
+                    50
+                  ]
+                },
+                100
+              ]
+            }
+          ]
+        },
+        "cooldown": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "element": "fire"
+      }
+    }
+  ]
+}

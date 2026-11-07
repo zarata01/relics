@@ -1,0 +1,526 @@
+{
+  "id": "light",
+  "name": "Tree of Lightning",
+  "description": "Defense left, utility center, offense right. Six layers build around timed Shock, charge recovery, triggered spells and shocked-target detonations.",
+  "x": -3000,
+  "y": 3000,
+  "width": 2000,
+  "height": 2000,
+  "background": "/images/progressiontree/light_ele.png",
+  "backgroundOpacity": 0.32,
+  "crest": {
+    "x": 1000,
+    "y": 1930
+  },
+  "nodes": [
+    {
+      "relicId": "soul-lightning-copper-root",
+      "x": 460,
+      "y": 1770,
+      "size": 70,
+      "requires": [],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-lightning-storm-command",
+      "x": 1000,
+      "y": 1770,
+      "size": 70,
+      "requires": [],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-lightning-spark-fang",
+      "x": 1540,
+      "y": 1770,
+      "size": 70,
+      "requires": [],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-lightning-copper-lamella",
+      "x": 280,
+      "y": 1500,
+      "size": 80,
+      "requires": [
+        {
+          "relicId": "soul-lightning-copper-root",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-lightning-storm-mantle",
+      "x": 640,
+      "y": 1500,
+      "size": 80,
+      "requires": [
+        {
+          "relicId": "soul-lightning-copper-root",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-lightning-charge-vessel",
+      "x": 850,
+      "y": 1500,
+      "size": 80,
+      "requires": [
+        {
+          "relicId": "soul-lightning-storm-command",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-lightning-arc-sieve",
+      "x": 1150,
+      "y": 1500,
+      "size": 80,
+      "requires": [
+        {
+          "relicId": "soul-lightning-storm-command",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-lightning-static-contact",
+      "x": 1360,
+      "y": 1500,
+      "size": 80,
+      "requires": [
+        {
+          "relicId": "soul-lightning-spark-fang",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-lightning-volt-script",
+      "x": 1720,
+      "y": 1500,
+      "size": 80,
+      "requires": [
+        {
+          "relicId": "soul-lightning-spark-fang",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-lightning-faraday-carapace",
+      "x": 460,
+      "y": 1210,
+      "size": 92,
+      "requires": [
+        {
+          "relicId": "soul-lightning-copper-lamella",
+          "level": 1
+        },
+        {
+          "relicId": "soul-lightning-storm-mantle",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-lightning-storm-reservoir",
+      "x": 1000,
+      "y": 1210,
+      "size": 92,
+      "requires": [
+        {
+          "relicId": "soul-lightning-charge-vessel",
+          "level": 1
+        },
+        {
+          "relicId": "soul-lightning-arc-sieve",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-lightning-stormneedle",
+      "x": 1540,
+      "y": 1210,
+      "size": 92,
+      "requires": [
+        {
+          "relicId": "soul-lightning-static-contact",
+          "level": 1
+        },
+        {
+          "relicId": "soul-lightning-volt-script",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-lightning-grounding-reprisal",
+      "x": 460,
+      "y": 930,
+      "size": 102,
+      "requires": [
+        {
+          "relicId": "soul-lightning-faraday-carapace",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-lightning-current-relay",
+      "x": 1000,
+      "y": 930,
+      "size": 102,
+      "requires": [
+        {
+          "relicId": "soul-lightning-storm-reservoir",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-lightning-arc-verdict",
+      "x": 1540,
+      "y": 930,
+      "size": 102,
+      "requires": [
+        {
+          "relicId": "soul-lightning-stormneedle",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-lightning-grounded-soul",
+      "x": 460,
+      "y": 660,
+      "size": 110,
+      "requires": [
+        {
+          "relicId": "soul-lightning-grounding-reprisal",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200
+      ]
+    },
+    {
+      "relicId": "soul-lightning-storm-sanctuary",
+      "x": 1000,
+      "y": 660,
+      "size": 110,
+      "requires": [
+        {
+          "relicId": "soul-lightning-current-relay",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200
+      ]
+    },
+    {
+      "relicId": "soul-lightning-conductive-brand",
+      "x": 1540,
+      "y": 660,
+      "size": 110,
+      "requires": [
+        {
+          "relicId": "soul-lightning-arc-verdict",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200
+      ]
+    },
+    {
+      "relicId": "soul-lightning-faraday-refuge",
+      "x": 460,
+      "y": 350,
+      "size": 120,
+      "requires": [
+        {
+          "relicId": "soul-lightning-grounded-soul",
+          "level": 1
+        }
+      ],
+      "costs": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500
+      ]
+    },
+    {
+      "relicId": "soul-lightning-voltaic-equilibrium",
+      "x": 1000,
+      "y": 350,
+      "size": 120,
+      "requires": [
+        {
+          "relicId": "soul-lightning-storm-sanctuary",
+          "level": 1
+        }
+      ],
+      "costs": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500
+      ]
+    },
+    {
+      "relicId": "soul-lightning-storm-cascade",
+      "x": 1540,
+      "y": 350,
+      "size": 120,
+      "requires": [
+        {
+          "relicId": "soul-lightning-conductive-brand",
+          "level": 1
+        }
+      ],
+      "costs": [
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350,
+        400,
+        450,
+        500
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "crest",
+      "to": "soul-lightning-copper-root"
+    },
+    {
+      "from": "crest",
+      "to": "soul-lightning-storm-command"
+    },
+    {
+      "from": "crest",
+      "to": "soul-lightning-spark-fang"
+    },
+    {
+      "from": "soul-lightning-copper-root",
+      "to": "soul-lightning-copper-lamella"
+    },
+    {
+      "from": "soul-lightning-copper-root",
+      "to": "soul-lightning-storm-mantle"
+    },
+    {
+      "from": "soul-lightning-storm-command",
+      "to": "soul-lightning-charge-vessel"
+    },
+    {
+      "from": "soul-lightning-storm-command",
+      "to": "soul-lightning-arc-sieve"
+    },
+    {
+      "from": "soul-lightning-spark-fang",
+      "to": "soul-lightning-static-contact"
+    },
+    {
+      "from": "soul-lightning-spark-fang",
+      "to": "soul-lightning-volt-script"
+    },
+    {
+      "from": "soul-lightning-copper-lamella",
+      "to": "soul-lightning-faraday-carapace"
+    },
+    {
+      "from": "soul-lightning-storm-mantle",
+      "to": "soul-lightning-faraday-carapace"
+    },
+    {
+      "from": "soul-lightning-charge-vessel",
+      "to": "soul-lightning-storm-reservoir"
+    },
+    {
+      "from": "soul-lightning-arc-sieve",
+      "to": "soul-lightning-storm-reservoir"
+    },
+    {
+      "from": "soul-lightning-static-contact",
+      "to": "soul-lightning-stormneedle"
+    },
+    {
+      "from": "soul-lightning-volt-script",
+      "to": "soul-lightning-stormneedle"
+    },
+    {
+      "from": "soul-lightning-faraday-carapace",
+      "to": "soul-lightning-grounding-reprisal"
+    },
+    {
+      "from": "soul-lightning-storm-reservoir",
+      "to": "soul-lightning-current-relay"
+    },
+    {
+      "from": "soul-lightning-stormneedle",
+      "to": "soul-lightning-arc-verdict"
+    },
+    {
+      "from": "soul-lightning-grounding-reprisal",
+      "to": "soul-lightning-grounded-soul"
+    },
+    {
+      "from": "soul-lightning-current-relay",
+      "to": "soul-lightning-storm-sanctuary"
+    },
+    {
+      "from": "soul-lightning-arc-verdict",
+      "to": "soul-lightning-conductive-brand"
+    },
+    {
+      "from": "soul-lightning-grounded-soul",
+      "to": "soul-lightning-faraday-refuge"
+    },
+    {
+      "from": "soul-lightning-storm-sanctuary",
+      "to": "soul-lightning-voltaic-equilibrium"
+    },
+    {
+      "from": "soul-lightning-conductive-brand",
+      "to": "soul-lightning-storm-cascade"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ashen-font",
+  "name": "Ashen Font",
+  "description": "An exhausted font slows the return of spent mana. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "mana",
+    "regen",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/ashen-font.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedManaRegen"
+      },
+      "values": [
+        -10,
+        -20,
+        -30,
+        -40,
+        -60
+      ]
+    }
+  ]
+}

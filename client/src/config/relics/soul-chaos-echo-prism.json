@@ -1,0 +1,50 @@
+{
+  "id": "soul-chaos-echo-prism",
+  "name": "Echo Prism",
+  "description": "Emitted offensive projectile volleys may be replayed by this timed mirror. The echo pays no cost and cannot echo itself.",
+  "tags": [
+    "soul",
+    "chaos",
+    "prism"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-echo-prism.svg",
+  "effects": [
+    {
+      "trigger": "onSpellCast",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        20,
+        30,
+        40,
+        50,
+        65
+      ],
+      "mechanic": {
+        "kind": "echoSpell",
+        "delaySeconds": 0.35,
+        "cooldown": [
+          12,
+          10,
+          8,
+          6,
+          4
+        ],
+        "percentages": [
+          20,
+          30,
+          40,
+          50,
+          65
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "id": "stack-lab-reset-or",
+  "name": "Stack Lab \u2014 Reset Alternatives",
+  "description": "Developer stacking example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/stack-lab-reset-or.svg",
+  "tags": [
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "parameters": {
+        "statGiven": "elements.physical.flatDamage",
+        "stackId": "reset-or",
+        "operation": "multiply"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "reset-or-objective",
+      "name": "Careful Practice",
+      "objective": {
+        "metric": "count",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1,
+        "resetWhen": {
+          "any": [
+            {
+              "event": "onHitTaken"
+            },
+            {
+              "idle": {
+                "event": "onAutoAttack",
+                "seconds": 3
+              }
+            }
+          ]
+        }
+      },
+      "stacksNeedForObjectiv": 10,
+      "maxStacks": 10,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onAutoAttack"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "reset-or",
+        "name": "Careful Practice",
+        "maxStacks": 20,
+        "stacksPerObjective": 1
+      }
+    }
+  ]
+}

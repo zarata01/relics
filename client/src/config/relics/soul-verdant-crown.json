@@ -1,0 +1,39 @@
+{
+  "id": "soul-verdant-crown",
+  "name": "Verdant Crown",
+  "description": "The right branch opens into a greater canopy. Each rank adds 3% increased maximum health.",
+  "tags": [
+    "soul",
+    "health",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-verdant-crown.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedMaxHp"
+      },
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15,
+        18,
+        21,
+        24,
+        27,
+        30
+      ]
+    }
+  ]
+}

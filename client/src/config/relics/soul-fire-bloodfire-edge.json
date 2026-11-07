@@ -1,0 +1,83 @@
+{
+  "id": "soul-fire-bloodfire-edge",
+  "name": "Bloodfire Edge",
+  "description": "Every third consecutive landed auto attack on the same enemy turns a portion of your missing life into additional fire damage. Switching targets resets the sequence.",
+  "tags": [
+    "soul",
+    "fire",
+    "offense",
+    "health",
+    "counter",
+    "hit-time",
+    "auto-attack"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-bloodfire-edge.svg",
+  "effects": [
+    {
+      "trigger": "onAutoAttack",
+      "act": "addHitDamageMark",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        4,
+        5,
+        6,
+        8,
+        10
+      ],
+      "hitDamage": {
+        "id": "bloodfire-missing-health",
+        "appliesTo": "auto-attack",
+        "element": "fire",
+        "damageType": "normal",
+        "valueUnit": "percent",
+        "counter": {
+          "key": "bloodfireLandedAutos",
+          "scope": "sameTarget",
+          "divisor": 3,
+          "remainder": 0
+        },
+        "formula": {
+          "calc": "multiply",
+          "values": [
+            {
+              "calc": "max",
+              "values": [
+                0,
+                {
+                  "calc": "subtract",
+                  "values": [
+                    {
+                      "scope": "caster",
+                      "path": "maxHp"
+                    },
+                    {
+                      "scope": "caster",
+                      "path": "currentHp"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "calc": "divide",
+              "values": [
+                {
+                  "scope": "event",
+                  "path": "markValue"
+                },
+                100
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

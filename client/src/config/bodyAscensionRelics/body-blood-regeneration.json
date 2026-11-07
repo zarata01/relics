@@ -1,0 +1,38 @@
+{
+  "id": "body-blood-regeneration",
+  "name": "Blood Regeneration",
+  "description": "",
+  "tags": [
+    "body",
+    "ascension"
+  ],
+  "tier": "common",
+  "type": "tree",
+  "image": "/relics/body-blood-regeneration.svg",
+  "statLabel": "Flat HP Regen",
+  "upgradeName": "Blood Regeneration",
+  "bodyLevelRequired": 1,
+  "levelValues": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "hpRegen"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

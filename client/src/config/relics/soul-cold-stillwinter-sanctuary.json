@@ -1,0 +1,152 @@
+{
+  "id": "soul-cold-stillwinter-sanctuary",
+  "name": "Stillwinter Sanctuary",
+  "description": "Spend 40 cold power to sustain a caster-following sanctuary. Every second restore your mana and health and refresh a short cold barrier. Pure support: its visual radius does not damage enemies or heal allies. Recasting refreshes the same sanctuary without stacking its effects or speeding up its pulse clock.",
+  "tags": [
+    "soul",
+    "cold",
+    "utility",
+    "aura",
+    "mana",
+    "health",
+    "shield"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-cold-stillwinter-sanctuary.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7
+      ],
+      "spell": {
+        "id": "stillwinter-sanctuary",
+        "name": "Stillwinter Sanctuary",
+        "type": "aura",
+        "cooldown": [
+          16,
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "center": "caster",
+        "element": "cold",
+        "radius": [
+          2,
+          2,
+          2.5,
+          2.5,
+          3,
+          3,
+          3.5,
+          3.5,
+          4,
+          4
+        ],
+        "distanceUnit": "meters",
+        "costs": [
+          {
+            "resource": "absorbedPower:cold",
+            "amount": 40
+          }
+        ],
+        "aura": {
+          "durationSeconds": [
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            7
+          ],
+          "tickIntervalSeconds": 1,
+          "pulseEffects": [
+            {
+              "act": "gainMana",
+              "values": [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11
+              ]
+            },
+            {
+              "act": "gainHealth",
+              "values": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ]
+            },
+            {
+              "act": "gainElementShield",
+              "values": [
+                6,
+                8,
+                10,
+                12,
+                14,
+                16,
+                18,
+                20,
+                22,
+                24
+              ],
+              "parameters": {
+                "element": "cold",
+                "durationSeconds": 1.25
+              }
+            }
+          ],
+          "pulseAnimation": {
+            "id": "stillwinter-halo"
+          },
+          "stacking": "refresh"
+        }
+      }
+    }
+  ]
+}

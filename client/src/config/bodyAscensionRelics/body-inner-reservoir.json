@@ -1,0 +1,38 @@
+{
+  "id": "body-inner-reservoir",
+  "name": "Inner Reservoir",
+  "description": "",
+  "tags": [
+    "body",
+    "ascension"
+  ],
+  "tier": "common",
+  "type": "tree",
+  "image": "/relics/body-inner-reservoir.svg",
+  "statLabel": "Flat Mana",
+  "upgradeName": "Inner Reservoir",
+  "bodyLevelRequired": 1,
+  "levelValues": [
+    15,
+    30,
+    50,
+    75,
+    105
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "maxMana"
+      },
+      "values": [
+        15,
+        30,
+        50,
+        75,
+        105
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "glacial-wyrm",
+  "name": "Glacial Wyrm",
+  "description": "A rare ancient wyrm whose breath freezes the air around its massive body.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 500,
+    "hpRegen": 6,
+    "maxMana": 240,
+    "manaRegen": 4,
+    "attackSpeed": 0.6,
+    "moveSpeed": 2.6,
+    "attackDamage": 40,
+    "durability": 18
+  },
+  "elements": {
+    "physical": {
+      "resistance": 20
+    },
+    "fire": {
+      "resistance": 0
+    },
+    "cold": {
+      "resistance": 65
+    },
+    "light": {
+      "resistance": 15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "rime-vortex",
+      "glacier-urn",
+      "winter-mantle",
+      "frostplate-seal",
+      "rime-crown",
+      "rimeheart-censer",
+      "frostbound-seal",
+      "prism-capacitor"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "frost-bite",
+        "frost-ward",
+        "vital-pulse",
+        "ember-vitality",
+        "mana-weave",
+        "physical-force",
+        "rime-vortex",
+        "glacier-urn",
+        "winter-mantle",
+        "frostplate-seal",
+        "rime-crown",
+        "rimeheart-censer",
+        "frostbound-seal",
+        "prism-capacitor"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "cold",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 18,
+  "rarityRole": "Elite",
+  "worlds": [
+    "Frostbound Vale",
+    "Glacier Crown"
+  ],
+  "picture": "/creatures/glacial-wyrm.svg",
+  "spells": {
+    "offensive": [
+      "frost-bolt"
+    ],
+    "defensive": [
+      "barrier"
+    ],
+    "special": [
+      "glacial-lance"
+    ]
+  },
+  "bossWorlds": [
+    "The Frost Reliquary"
+  ]
+}

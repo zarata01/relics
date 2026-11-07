@@ -1,0 +1,32 @@
+{
+  "id": "radiant-ward",
+  "name": "Radiant Ward",
+  "description": "A luminous ward that reinforces light resistance.",
+  "tags": [
+    "light",
+    "defense"
+  ],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/radiant-ward.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.resistance"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "yeti-skyfall-spears",
+  "name": "Skyfall Ice Spears",
+  "type": "projectile",
+  "element": "cold",
+  "damage": [48, 58, 70, 84, 102],
+  "costs": [{ "resource": "mana", "amount": [100, 112, 126, 142, 160] }],
+  "cooldown": [19, 18, 17, 16, 14],
+  "projectileSpeed": [1400, 1500, 1600, 1700, 1800],
+  "projectileScale": [1.35, 1.48, 1.62, 1.78, 1.95],
+  "projectileVisual": "/projectiles/boss-yeti-ice-spear.svg",
+  "delivery": { "origin": "aboveTarget", "height": 340, "flight": "targeted", "trackTarget": false, "retargetOnLaunch": true, "impactOnArrival": true },
+  "projectileCount": [1, 1, 1, 1, 1],
+  "projectileWaves": { "count": [5, 6, 7, 8, 9], "intervalMs": [500, 460, 430, 400, 370] },
+  "onImpact": { "type": "area", "element": "cold", "damage": [24, 30, 36, 44, 54], "radiusMeters": [1.05, 1.15, 1.25, 1.38, 1.52], "animation": { "id": "frost-nova", "durationMs": 680 } },
+  "description": "Summon a sequence of ice spears directly above the targeted point. Each spear visibly falls from the sky and detonates in its own small cold area; higher ranks add more, faster drops.",
+  "maxRank": 5,
+  "targeting": { "mode": "direction" },
+  "damageClass": "primary",
+  "ailmentChanceBonus": { "chill": [10, 14, 18, 23, 28] }
+}

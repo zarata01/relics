@@ -1,0 +1,33 @@
+{
+  "id": "arcane-current",
+  "name": "Arcane Current",
+  "description": "A refined current that increases mana regeneration by percentage.",
+  "tags": [
+    "mana",
+    "regen",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/arcane-current.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "manaRegen"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    }
+  ]
+}

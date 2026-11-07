@@ -1,0 +1,76 @@
+{
+  "id": "rime-lion",
+  "name": "Rime Lion",
+  "description": "Powerful jaws, claws and faster attacks; higher offensive threat than the bear, but less raw health. Rime coats the fur and paws; bites and claws carry cold.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 475,
+    "hpRegen": 1.4,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1.2,
+    "moveSpeed": 5.6,
+    "attackDamage": 28,
+    "dodgeChance": 6,
+    "blockChance": 0,
+    "durability": 11
+  },
+  "elements": {
+    "physical": {
+      "resistance": 5
+    },
+    "cold": {
+      "resistance": 35,
+      "flatDamage": 8
+    },
+    "fire": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "frost-bite",
+      "frost-ward",
+      "velocity-edge"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "frost-bite",
+        "frost-ward",
+        "velocity-edge"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "cold",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Frost Reliquary"
+  ],
+  "picture": "/creatures/rime-lion.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "blood-pulse",
+  "name": "Blood Pulse",
+  "description": "Each basic attack feeds a small burst of vitality back into its bearer.",
+  "tags": [
+    "hp",
+    "regen",
+    "on-auto-attack"
+  ],
+  "tier": "common",
+  "type": "normal",
+  "effects": [
+    {
+      "trigger": "onAutoAttack",
+      "act": "gainFlatAmountStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "hp"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    }
+  ],
+  "image": "/relics/blood-pulse.svg"
+}

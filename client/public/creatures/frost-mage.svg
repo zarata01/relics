@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+<title id="title">Frost Mage</title><desc id="desc">A blue-robed frost arcanist with a pointed ice hood, white beard and crystalline staff.</desc>
+<defs>
+<linearGradient id="robe" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#729bac"/><stop offset="1" stop-color="#2b4865"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d1e0d8"/><stop offset="1" stop-color="#859faa"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d8a3"/><stop offset="1" stop-color="#8a754e"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d0dee1"/><stop offset="1" stop-color="#5f7587"/></linearGradient>
+<linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3d7"/><stop offset="1" stop-color="#b0b8b4"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9da58b"/><stop offset="1" stop-color="#58695e"/></linearGradient>
+<linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b7454"/><stop offset="1" stop-color="#4c403a"/></linearGradient>
+<linearGradient id="horn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8c4a1"/><stop offset="1" stop-color="#6c594f"/></linearGradient>
+<linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ecf6ef"/><stop offset="1" stop-color="#89b3c6"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5fbff"/><stop offset="1" stop-color="#558eaf"/></linearGradient>
+<linearGradient id="ember" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e18e59"/><stop offset="1" stop-color="#833b3c"/></linearGradient>
+<linearGradient id="basalt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68525b"/><stop offset="1" stop-color="#252937"/></linearGradient>
+<linearGradient id="straw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0c69a"/><stop offset="1" stop-color="#a48a62"/></linearGradient>
+<linearGradient id="lightcloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee2e0"/><stop offset="1" stop-color="#9c8eae"/></linearGradient>
+<linearGradient id="lightblade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8ce"/><stop offset="1" stop-color="#99bfd2"/></linearGradient>
+<radialGradient id="atmo" cx="50%" cy="42%" r="65%"><stop stop-color="#293f59"/><stop offset=".65" stop-color="#17212a"/><stop offset="1" stop-color="#0b1119"/></radialGradient>
+<linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ed8050"/><stop offset=".58" stop-color="#ffc67b"/><stop offset="1" stop-color="#fff1b8"/></linearGradient>
+<linearGradient id="spectral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ccf7fc" stop-opacity=".92"/><stop offset=".5" stop-color="#79b9d6" stop-opacity=".85"/><stop offset="1" stop-color="#597695" stop-opacity=".25"/></linearGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3e3ff" stop-opacity=".65"/><stop offset=".55" stop-color="#a6a4e0" stop-opacity=".3"/><stop offset="1" stop-color="#e8d0f1" stop-opacity=".08"/></linearGradient>
+</defs>
+<rect width="320" height="320" rx="20" fill="url(#atmo)"/>
+<circle cx="160" cy="151" r="123" fill="none" stroke="#93deec" stroke-opacity=".13" stroke-width="1"/>
+<path d="M57 71a127 127 0 0 1 209 51M246 245a127 127 0 0 1-184-23" fill="none" stroke="#93deec" stroke-opacity=".22" stroke-width="2"/>
+<path d="M40 264q55-18 93 2 54-14 138-2" fill="none" stroke="#93deec" stroke-opacity=".1" stroke-width="2"/>
+<ellipse cx="162" cy="266" rx="83" ry="14" fill="#050b11" fill-opacity=".65"/>
+<g stroke="#172029" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="m117 162-22 69-11 24 59-6 20 8 24-11 39 8-17-57-26-42Z" fill="url(#robe)"/>
+<path d="m119 175-9 67m40-73-11 75m38-75 17 70m-42-20 16 30" fill="none" stroke="#d9e5e3" stroke-opacity=".22" stroke-width="3"/>
+<path d="m112 174-25 34 16 18 27-35m55-20 34 39 19-10-36-40" fill="url(#robe)"/>
+<path d="m104 222 13-9 10 7-5 14-15 0m100-19 13-9 11 4-2 12-15 7" fill="url(#skin)"/>
+<path d="m119 197 76 4" stroke="url(#gold)" stroke-width="7"/>
+<path d="M241 79 235 256" stroke="#74583f" stroke-width="9"/>
+
+<path d="m108 145 7-56 41-43 43 54 9 49-35 20-50-3Z" fill="url(#robe)"/>
+<path d="m124 123 33-41 30 43-9 30-21 19-24-16Z" fill="#314e63"/>
+<path d="m133 122 24-24 21 23-6 31-17 9-19-10Z" fill="#b0c9ca"/>
+<path d="m133 133 15 0m13-1 12-2" stroke="#b5f0ff" stroke-width="3"/>
+<path d="m137 148 18 3 17-5-7 24-13 14-16-15Z" fill="#dcebec"/>
+<path d="m108 150 34 22 29-3 33-24-13 34-40 7-42-19Z" fill="#6f9aab"/>
+<path d="m148 201 11 18 12-15" fill="none" stroke="#a5e6ff" stroke-width="3"/>
+<path d="m240 47 13 26-11 33-15-25Z" fill="url(#ice)" stroke="#cdf8ff"/>
+<path d="m240 52-2 26 3 22 5-25Z" fill="#f2ffff" stroke="none"/>
+<path d="m230 89-9-13 1-17m28 31 11-12-1-17" fill="none" stroke="#97cfe5" stroke-width="4"/>
+<path d="m118 115 9 4m58-4 10-1" stroke="#d3eeff" stroke-width="2"/>
+
+</g>
+<g fill="#93deec" opacity=".55"><circle cx="40" cy="96" r="1.5"/><circle cx="276" cy="209" r="1.4"/><circle cx="78" cy="49" r="1"/><circle cx="241" cy="45" r="1.2"/></g>
+</svg>

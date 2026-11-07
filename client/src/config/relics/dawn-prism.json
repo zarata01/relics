@@ -1,0 +1,33 @@
+{
+  "id": "dawn-prism",
+  "name": "Dawn Prism",
+  "description": "A faceted prism gathers incoming radiance within its heart. While equipped, grants light % absorption.",
+  "tags": [
+    "light",
+    "defense",
+    "percent"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/dawn-prism.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.absorbPercent"
+      },
+      "values": [
+        6,
+        12,
+        18,
+        24,
+        36
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "soul-vital-sap",
+  "name": "Vital Sap",
+  "description": "Life rises through the left branch. Each rank strengthens natural health recovery.",
+  "tags": [
+    "soul",
+    "health",
+    "regen",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-vital-sap.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "hpRegen"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

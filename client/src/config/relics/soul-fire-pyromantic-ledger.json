@@ -1,0 +1,119 @@
+{
+  "id": "soul-fire-pyromantic-ledger",
+  "name": "Pyromantic Ledger",
+  "description": "Bank actual mana spending until it reaches one fifth of your maximum mana. Consume that bank for a fire nova and a healing offer. Collection pauses while its cooldown is active.",
+  "tags": [
+    "soul",
+    "fire",
+    "utility",
+    "mana",
+    "bank",
+    "healing",
+    "spell",
+    "nova"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-pyromantic-ledger.svg",
+  "effects": [
+    {
+      "trigger": "onManaSpent",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "mechanic": {
+        "kind": "accumulateEvent",
+        "event": "manaSpent",
+        "threshold": {
+          "stat": "maxMana",
+          "percentages": [
+            20,
+            20,
+            20,
+            20,
+            20
+          ]
+        },
+        "cooldown": [
+          8,
+          7,
+          6,
+          5,
+          4
+        ],
+        "onThreshold": {
+          "id": "pyromantic-bloom",
+          "name": "Pyromantic Bloom",
+          "type": "aoe",
+          "cooldown": [
+            8,
+            7,
+            6,
+            5,
+            4
+          ],
+          "targeting": {
+            "mode": "self"
+          },
+          "element": "fire",
+          "costs": [],
+          "center": "caster",
+          "radius": [
+            3,
+            3.5,
+            4,
+            4.5,
+            5
+          ],
+          "distanceUnit": "meters",
+          "damage": {
+            "context": "accumulatedEventAmount",
+            "percentages": [
+              150,
+              180,
+              210,
+              250,
+              300
+            ]
+          },
+          "effects": [
+            {
+              "act": "gainHealth",
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amount": {
+                "context": "accumulatedEventAmount",
+                "percentages": [
+                  20,
+                  25,
+                  30,
+                  40,
+                  50
+                ]
+              }
+            }
+          ],
+          "animation": {
+            "id": "furnace-bloom"
+          }
+        }
+      }
+    }
+  ]
+}

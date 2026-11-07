@@ -1,0 +1,8 @@
+{
+  "id": "energy-absorption",
+  "name": "Energy Absorption",
+  "type": "pulse",
+  "asset": "/effects/energy-absorption.svg",
+  "durationMs": 800,
+  "color": "#65cfff"
+}

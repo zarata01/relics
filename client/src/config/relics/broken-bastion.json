@@ -1,0 +1,119 @@
+{
+  "id": "broken-bastion",
+  "name": "Broken Bastion",
+  "description": "Each non-decaying shield point actually lost builds 1 Broken Shield stack, capped at [100,140,180,240,300]. Fractional losses accumulate toward the next point. When these shield points reach zero, consume this relic’s entire bank and partial progress, then cast Bastion Reprisal at the nearest enemy within 8 m. Base Physical damage equals stacks consumed; normal modifiers apply. Base 1 projectile, medium speed, no internal cooldown. Temporary, elemental and spell-counter shields never contribute.",
+  "tier": "epic",
+  "type": "normal",
+  "maxLevel": 5,
+  "image": "/relics/broken-bastion.svg",
+  "tags": [
+    "physical",
+    "defense",
+    "shield",
+    "stacking",
+    "offense"
+  ],
+  "effects": [
+    {
+      "trigger": "onShieldPointsLost",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "consumeStacksAndCast",
+        "stackId": "broken-shield",
+        "spell": {
+          "id": "broken-bastion-release",
+          "name": "Bastion Reprisal",
+          "description": "One primary Physical projectile; base damage is the Broken Shield bank consumed at release. Ordinary spell modifiers apply.",
+          "type": "projectile",
+          "damageClass": "primary",
+          "cooldown": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "targeting": {
+            "mode": "nearestEnemy",
+            "range": 8
+          },
+          "distanceUnit": "meters",
+          "element": "physical",
+          "damage": 0,
+          "projectileCount": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "delivery": {
+            "origin": "caster",
+            "speed": 500,
+            "visual": "/projectiles/moss-stone.svg",
+            "flight": "targeted"
+          }
+        }
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "shieldPointsAfterLoss"
+        },
+        "op": "eq",
+        "right": 0
+      }
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "broken-bastion-loss",
+      "name": "Broken Shield",
+      "objective": {
+        "metric": "amount",
+        "amount": {
+          "scope": "event",
+          "path": "shieldPointsLost"
+        },
+        "retainExtraProgress": true,
+        "progressBarLimit": -1
+      },
+      "stacksNeedForObjectiv": 1,
+      "maxStacks": 1,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "run",
+      "stackResetCondition": "run_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onShieldPointsLost"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "broken-shield",
+        "name": "Broken Shield",
+        "maxStacks": [
+          100,
+          140,
+          180,
+          240,
+          300
+        ],
+        "stacksPerObjective": 1
+      }
+    }
+  ]
+}

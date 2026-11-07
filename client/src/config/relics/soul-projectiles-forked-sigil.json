@@ -1,0 +1,35 @@
+{
+  "id": "soul-projectiles-forked-sigil",
+  "name": "Forked Sigil",
+  "description": "One flying pattern opens into many paths.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "projectiles",
+    "spell"
+  ],
+  "image": "/relics/soul-projectiles-forked-sigil.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "additionalSpellProjectiles"
+      },
+      "values": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ]
+    }
+  ]
+}

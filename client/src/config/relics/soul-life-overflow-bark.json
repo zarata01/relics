@@ -1,0 +1,57 @@
+{
+  "id": "soul-life-overflow-bark",
+  "name": "Overflow Bark",
+  "description": "Convert otherwise wasted healing beyond full HP into temporary bark armor. It does not restore HP or retrigger healing by itself. By default, scheduled regeneration skips full HP; a separate full-health regeneration permission can enable those excess-healing events.",
+  "tags": [
+    "soul",
+    "life",
+    "defense",
+    "healing",
+    "overheal",
+    "shield",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-overflow-bark.svg",
+  "effects": [
+    {
+      "trigger": "onOverheal",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        25,
+        35,
+        45,
+        55,
+        75
+      ],
+      "mechanic": {
+        "kind": "grantTemporaryShield",
+        "amount": {
+          "event": "overheal",
+          "percentages": [
+            25,
+            35,
+            45,
+            55,
+            75
+          ]
+        },
+        "durationSeconds": 5,
+        "cooldown": [
+          3,
+          2.75,
+          2.5,
+          2.25,
+          2
+        ]
+      }
+    }
+  ]
+}

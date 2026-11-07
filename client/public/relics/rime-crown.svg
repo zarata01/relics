@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">Rime Crown</title><desc id="desc">A crown of frozen spires sharpens its bearer’s command of cold. While equipped, grants cold control power. A control power relic with a cold emblem.</desc>
+<defs>
+<radialGradient id="bg" cx="48%" cy="38%" r="70%"><stop stop-color="#6866d9" stop-opacity=".8"/><stop offset="1" stop-color="#10182c"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8faff"/><stop offset=".3" stop-color="#73d9ff"/><stop offset=".7" stop-color="#6866d9"/><stop offset="1" stop-color="#10182c"/></linearGradient>
+<linearGradient id="gem" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#73d9ff"/><stop offset=".55" stop-color="#6866d9"/><stop offset="1" stop-color="#10182c"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8faff"/><stop offset=".45" stop-color="#73d9ff"/><stop offset="1" stop-color="#6866d9"/></linearGradient>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="64" cy="64" r="59" fill="url(#bg)" stroke="#6866d9" stroke-width="2"/>
+<circle cx="64" cy="64" r="52" fill="none" stroke="#73d9ff" opacity=".3" stroke-width="1" stroke-dasharray="20 5 3 5"/>
+<g stroke="#73d9ff" opacity=".5" fill="none" stroke-linecap="round"><path d="M64 9v5M114 64h5M64 114v5M9 64h5M24 24l5 5M104 24l-5 5M104 104l-5-5M24 104l5-5" stroke-width="2"/><path d="M20 48l5-3-1 6M101 78l5-3-1 6M44 109l5-3-1 6" stroke-width="1.5"/></g>
+<g><path d="M59 63h10v38l-5 10-5-10Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="2"/><path d="M35 35 45 57 54 27 64 46 75 23 84 55 96 34 88 73H40Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="3"/><path d="M45 70 64 77 84 70M57 88h14M58 98h12" fill="none" stroke="#e8faff" stroke-width="3"/><path d="M64 33 82 54 64 71 47 54Z" fill="url(#gem)" stroke="#e8faff" stroke-width="2"/></g><g filter="url(#glow)"><g transform="translate(12.8 2.8) scale(.8)"><path d="M64 47v31M50 55l28 16M50 71l28-16M59 50l5 5 5-5M59 75l5-5 5 5M52 60l6-1-1-6M71 73l-1-6 6-1M51 66l6 1 1 6M71 53l-1 6 6 1" stroke="#e8faff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g></g>
+<path d="M31 20v8M27 24h8M102 94v10M97 99h10" stroke="#e8faff" stroke-width="1.6" stroke-linecap="round"/><circle cx="22" cy="86" r="1.5" fill="#73d9ff"/><circle cx="105" cy="43" r="2" fill="#e8faff"/>
+</svg>

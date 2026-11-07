@@ -1,0 +1,50 @@
+{
+  "id": "battle-lab-overflow-well",
+  "name": "Battle Lab — Overflow Well",
+  "description": "Convert genuine overhealing into mana. Blocked/absorbed healing is not overflow. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-overflow-well.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "health"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onOverheal",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResourceFromEvent",
+        "resource": "mana",
+        "amount": {
+          "event": "overheal",
+          "percentages": [
+            10,
+            20,
+            30,
+            40,
+            50
+          ]
+        },
+        "cooldown": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

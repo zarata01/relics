@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <radialGradient id="fill"><stop stop-color="#c9f8ff" stop-opacity=".8"/><stop offset=".35" stop-color="#58c9ff" stop-opacity=".32"/><stop offset="1" stop-color="#1c53c7" stop-opacity="0"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <circle cx="128" cy="128" r="112" fill="url(#fill)"/>
+  <g stroke="#8ce6ff" stroke-linecap="round" filter="url(#glow)">
+    <circle cx="128" cy="128" r="89" stroke-width="4" stroke-dasharray="36 18"/>
+    <circle cx="128" cy="128" r="58" stroke-width="3" stroke-dasharray="18 12"/>
+    <path d="M24 128h70m68 0h70M128 24v70m0 68v70" stroke-width="4"/>
+  </g>
+  <path d="m101 128 18-18v12h18v-12l18 18-18 18v-12h-18v12z" fill="#e8feff" filter="url(#glow)"/>
+</svg>

@@ -1,0 +1,115 @@
+{
+  "id": "dragon",
+  "name": "Ancient Fire Dragon",
+  "description": "A colossal fire creature with enormous health and strong elemental resistance.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 8000,
+    "hpRegen": 25,
+    "maxMana": 1200,
+    "manaRegen": 12,
+    "attackSpeed": 0.8,
+    "haste": 10,
+    "moveSpeed": 3.5,
+    "attackDamage": 150,
+    "dodgeChance": 2,
+    "blockChance": 15,
+    "durability": 30
+  },
+  "elements": {
+    "physical": {
+      "resistance": 35
+    },
+    "fire": {
+      "resistance": 50,
+      "flatDamage": 25
+    },
+    "cold": {
+      "resistance": 10
+    },
+    "light": {
+      "resistance": 20
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "arcane-reservoir",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "cinder-chalice",
+      "ember-crucible",
+      "ashen-bulwark",
+      "coalguard-plate",
+      "pyre-diadem"
+    ],
+    "starting": [
+      "cinder-ward"
+    ],
+    "roomSpawn": {
+      "min": 1,
+      "max": 2,
+      "pool": [
+        "ember-fang",
+        "cinder-ward",
+        "ember-vitality",
+        "arcane-reservoir",
+        "mana-weave",
+        "physical-force",
+        "frost-bite",
+        "cinder-chalice",
+        "ember-crucible",
+        "ashen-bulwark",
+        "coalguard-plate",
+        "pyre-diadem"
+      ]
+    },
+    "maxHeld": 5,
+    "allowedRelicTags": [
+      "fire",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 30,
+  "rarityRole": "Boss",
+  "worlds": [
+    "Ember Wastes",
+    "Ashen Marches"
+  ],
+  "picture": "/creatures/dragon.svg",
+  "spells": {
+    "offensive": [
+      "fire-bolt"
+    ],
+    "defensive": [
+      "barrier"
+    ],
+    "boss": [
+      "dragon-breath",
+      "dragon-scale"
+    ]
+  },
+  "bossWorlds": [
+    "The Ember Vault"
+  ]
+}

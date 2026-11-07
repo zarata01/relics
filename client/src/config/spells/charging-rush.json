@@ -1,0 +1,38 @@
+{
+  "id": "charging-rush",
+  "name": "Stampeding Charge",
+  "type": "instant",
+  "maxRank": 5,
+  "element": "physical",
+  "damage": {
+    "stat": "maxHp",
+    "percentages": [
+      20,
+      28,
+      34,
+      40,
+      50
+    ]
+  },
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [
+        14,
+        18,
+        22,
+        26,
+        30
+      ]
+    }
+  ],
+  "cooldown": 6.5,
+  "description": "Channel a locked direction, then rush through enemies. Each creature is struck once by body contact; dodge works, block and spell-counter shields do not.",
+  "spatialProgram": {
+    "type": "charge",
+    "channelSeconds": 0.8,
+    "distanceMeters": 8,
+    "moveSpeedMultiplier": 3,
+    "recoverySeconds": 0.45
+  }
+}

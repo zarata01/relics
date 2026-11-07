@@ -1,0 +1,83 @@
+{
+  "id": "prism-capacitor",
+  "name": "Prism Capacitor",
+  "description": "Four crystal chambers surround a rotating prism. Periodically spends 50 power from the fullest eligible absorption pool, then fires that element at the closest enemy. If no pool can pay, it remains ready.",
+  "tags": [
+    "resource",
+    "offense",
+    "trigger"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/prism-capacitor.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "parameters": {},
+      "values": [
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "spell": {
+        "id": "prism-discharge",
+        "name": "Prism Discharge",
+        "type": "projectile",
+        "cooldown": [
+          8,
+          7,
+          6,
+          5,
+          4
+        ],
+        "targeting": {
+          "mode": "nearestEnemy"
+        },
+        "element": "selectedElement",
+        "resourceSelection": {
+          "prefix": "absorbedPower",
+          "strategy": "largest",
+          "minimum": 50
+        },
+        "damage": {
+          "context": "consumedResource",
+          "percentages": [
+            80,
+            100,
+            120,
+            150,
+            200
+          ]
+        },
+        "projectileCount": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "delivery": {
+          "speed": 760,
+          "origin": "caster",
+          "flight": "directional"
+        },
+        "hits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "costs": [
+          {
+            "resource": "selectedResource",
+            "amount": 50
+          }
+        ]
+      }
+    }
+  ]
+}

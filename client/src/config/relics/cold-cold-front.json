@@ -1,0 +1,75 @@
+{
+  "id": "cold-cold-front",
+  "name": "Cold Front",
+  "description": "Taking positive actual Cold damage grants one Cold Front level for 5 seconds, up to 3. Each level adds [3, 4, 5, 6, 7] Cold Control. Reapplication refreshes the entire buff; expiration and removal return its stat contribution.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/cold-cold-front.svg",
+  "tags": [
+    "cold",
+    "defense",
+    "control",
+    "stacking"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onDamageTaken",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantTimedBuff",
+        "id": "cold-front",
+        "name": "Cold Front",
+        "durationSeconds": [
+          5,
+          5,
+          5,
+          5,
+          5
+        ],
+        "maxLevels": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "levelsPerApplication": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stats": [
+          {
+            "stat": "elements.cold.control",
+            "values": [
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          }
+        ]
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "actualResourceDamage.cold"
+        },
+        "op": "gt",
+        "right": 0
+      }
+    }
+  ]
+}

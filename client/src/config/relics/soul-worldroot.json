@@ -1,0 +1,30 @@
+{
+  "id": "soul-worldroot",
+  "name": "Worldroot",
+  "description": "Awaken the final root of life, adding 20% increased maximum health.",
+  "tags": [
+    "soul",
+    "health",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 1,
+  "image": "/relics/soul-worldroot.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedMaxHp"
+      },
+      "values": [
+        20
+      ]
+    }
+  ]
+}

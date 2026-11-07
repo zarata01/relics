@@ -1,0 +1,52 @@
+{
+  "id": "dawn-conductor",
+  "name": "Dawn Conductor",
+  "description": "A sunlit conductor focuses its bearer\u2019s command of radiance. While equipped, grants light control power and lets Frozen Conductor chains return to their original target when no other enemy is available.",
+  "tags": [
+    "light",
+    "control",
+    "offense",
+    "flat"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/dawn-conductor.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.control"
+      },
+      "values": [
+        20,
+        40,
+        60,
+        80,
+        120
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.frozenConductorReturn"
+      },
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

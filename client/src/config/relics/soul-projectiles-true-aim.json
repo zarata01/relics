@@ -1,0 +1,35 @@
+{
+  "id": "soul-projectiles-true-aim",
+  "name": "True Aim",
+  "description": "Loose trajectories draw together without losing the volley formation.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "projectiles",
+    "spell"
+  ],
+  "image": "/relics/soul-projectiles-true-aim.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "reducedProjectileSpellScatter"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

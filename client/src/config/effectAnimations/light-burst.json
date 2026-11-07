@@ -1,0 +1,8 @@
+{
+  "id": "light-burst",
+  "name": "Lightning Shatter Pulse",
+  "type": "radialExplosion",
+  "asset": "/effects/light-burst.svg",
+  "durationMs": 400,
+  "color": "#ffe48c"
+}

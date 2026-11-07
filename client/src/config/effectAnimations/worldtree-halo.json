@@ -1,0 +1,8 @@
+{
+  "id": "worldtree-halo",
+  "name": "Worldtree Halo",
+  "type": "pulse",
+  "asset": "/effects/worldtree-halo.svg",
+  "durationMs": 800,
+  "color": "#d7f6b4"
+}

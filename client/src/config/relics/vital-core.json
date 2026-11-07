@@ -1,0 +1,31 @@
+{
+  "id": "vital-core",
+  "name": "Vital Core",
+  "description": "A compact core that reinforces the bearer's maximum vitality.",
+  "tags": [
+    "hp"
+  ],
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/vital-core.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedMaxHp"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

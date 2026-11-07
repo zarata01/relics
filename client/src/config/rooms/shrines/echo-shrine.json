@@ -1,0 +1,52 @@
+{
+  "id": "echo-shrine",
+  "name": "Shrine of Echoes",
+  "description": "A wider circle strengthens area magic.",
+  "weight": 1,
+  "blessings": [
+    {
+      "stat": "increasedAoeSpellDamage",
+      "amountByLevel": [
+        24,
+        32,
+        40,
+        48,
+        56
+      ]
+    },
+    {
+      "stat": "additionalAoeSpellRadius",
+      "amountByLevel": [
+        1.6,
+        2.4,
+        3.2,
+        4.0,
+        4.8
+      ]
+    }
+  ],
+  "guardians": {
+    "source": "worldShrineEncounter",
+    "receiveBlessing": true,
+    "monsterOnlyModifiers": [
+      {
+        "stat": "durability",
+        "amountByLevel": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "claim": {
+    "requiresAllGuardiansDefeated": true,
+    "range": 220,
+    "lifetime": "run",
+    "once": true
+  },
+  "tier": "standard",
+  "minLayer": 0
+}

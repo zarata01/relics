@@ -1,0 +1,100 @@
+{
+  "id": "soul-cold-frostbrand-sigil",
+  "name": "Frostbrand Sigil",
+  "description": "Landed cold spell hits stack Frostbrand for 6 seconds on each target. At three stacks, consume three and queue a cold explosion centered on that target. Its own explosion cannot reapply its marks. Marks are not a movement slow or freeze.",
+  "tags": [
+    "soul",
+    "cold",
+    "offense",
+    "status",
+    "trigger",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-cold-frostbrand-sigil.svg",
+  "effects": [
+    {
+      "trigger": "onSpellHit",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        25,
+        40,
+        55,
+        70,
+        100
+      ],
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "elements"
+            },
+            "op": "includes",
+            "right": "cold"
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "landed"
+            },
+            "op": "eq",
+            "right": true
+          }
+        ]
+      },
+      "mechanic": {
+        "kind": "addStatus",
+        "status": {
+          "id": "frostbrand",
+          "name": "Frostbrand",
+          "element": "cold",
+          "durationSeconds": 6,
+          "stacksPerHit": 1,
+          "threshold": 3,
+          "consume": 3
+        },
+        "maxDepth": 5,
+        "onThreshold": {
+          "id": "frostbrand-shatter",
+          "name": "Frostbrand Shatter",
+          "type": "aoe",
+          "cooldown": [
+            0
+          ],
+          "targeting": {
+            "mode": "eventTarget"
+          },
+          "center": "target",
+          "element": "cold",
+          "damage": [
+            25,
+            40,
+            55,
+            70,
+            100
+          ],
+          "radius": [
+            1.5,
+            1.8,
+            2.2,
+            2.6,
+            3
+          ],
+          "distanceUnit": "meters",
+          "costs": [],
+          "animation": {
+            "id": "frost-nova"
+          }
+        }
+      }
+    }
+  ]
+}

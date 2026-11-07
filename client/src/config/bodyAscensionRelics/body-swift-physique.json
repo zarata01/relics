@@ -1,0 +1,38 @@
+{
+  "id": "body-swift-physique",
+  "name": "Swift Physique",
+  "description": "",
+  "tags": [
+    "body",
+    "ascension"
+  ],
+  "tier": "common",
+  "type": "tree",
+  "image": "/relics/body-swift-physique.svg",
+  "statLabel": "Haste",
+  "upgradeName": "Swift Physique",
+  "bodyLevelRequired": 1,
+  "levelValues": [
+    3,
+    6,
+    9,
+    12,
+    15
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "haste"
+      },
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15
+      ]
+    }
+  ]
+}

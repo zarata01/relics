@@ -1,0 +1,62 @@
+{
+  "id": "radiance-shrine",
+  "name": "Shrine of Radiance",
+  "description": "A guarded crystal channels radiance.",
+  "weight": 1,
+  "blessings": [
+    {
+      "stat": "elements.light.flatDamage",
+      "amountByLevel": [
+        8,
+        12.0,
+        16,
+        20.0,
+        24
+      ]
+    },
+    {
+      "stat": "elements.light.resistance",
+      "amountByLevel": [
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    {
+      "stat": "elements.light.control",
+      "amountByLevel": [
+        8,
+        12.0,
+        16,
+        20.0,
+        24
+      ]
+    }
+  ],
+  "guardians": {
+    "source": "worldShrineEncounter",
+    "receiveBlessing": true,
+    "monsterOnlyModifiers": [
+      {
+        "stat": "durability",
+        "amountByLevel": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "claim": {
+    "requiresAllGuardiansDefeated": true,
+    "range": 220,
+    "lifetime": "run",
+    "once": true
+  },
+  "tier": "standard",
+  "minLayer": 0
+}

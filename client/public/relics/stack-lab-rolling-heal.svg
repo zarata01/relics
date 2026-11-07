@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">Stack Lab — Rolling Healing</title><desc id="desc">Clock symbol with heart badge. Simple developer identification artwork; not a new mechanic.</desc>
+<defs><radialGradient id="bg" cx="40%" cy="30%" r="80%"><stop stop-color="#0d2922"/><stop offset="1" stop-color="#0a0d16"/></radialGradient><linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d2ffe6"/><stop offset="1" stop-color="#63d9a2"/></linearGradient></defs>
+<circle cx="64" cy="64" r="59" fill="url(#bg)" stroke="#63d9a2" stroke-width="2"/><circle cx="64" cy="64" r="51" fill="none" stroke="#63d9a2" opacity=".16"/>
+<path d="m59 14 5-3 5 3M59 114l5 3 5-3M14 59l-3 5 3 5m100-10 3 5-3 5" fill="none" stroke="#d2ffe6" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+<g transform="translate(32 27) scale(2.5)" fill="none" stroke="url(#metal)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v7l5 3M5 2 2 5m17-3 3 3"/><circle cx="12" cy="12" r="10"/></g>
+<circle cx="91" cy="91" r="18" fill="#0d2922" stroke="#63d9a2" stroke-width="2"/>
+<g transform="translate(80 80) scale(.916667)" fill="none" stroke="#d2ffe6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 3.8 13C-3 5 7 0 12 6c5-6 15-1 8.2 7Z"/></g>
+<path d="m25 25 2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#d2ffe6" opacity=".65"/><circle cx="99" cy="29" r="2" fill="#d2ffe6" opacity=".5"/>
+</svg>

@@ -1,0 +1,38 @@
+{
+  "id": "body-iron-flesh",
+  "name": "Iron Flesh",
+  "description": "",
+  "tags": [
+    "body",
+    "ascension"
+  ],
+  "tier": "common",
+  "type": "tree",
+  "image": "/relics/body-iron-flesh.svg",
+  "statLabel": "Durability",
+  "upgradeName": "Iron Flesh",
+  "bodyLevelRequired": 1,
+  "levelValues": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "durability"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    }
+  ]
+}

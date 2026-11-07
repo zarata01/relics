@@ -1,0 +1,107 @@
+{
+  "id": "runebound-shaman",
+  "name": "Runebound Shaman",
+  "description": "An earth mage who commands stones and ancient runes from beneath the ground.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 300,
+    "hpRegen": 4,
+    "maxMana": 240,
+    "manaRegen": 3,
+    "attackSpeed": 0.8,
+    "haste": 5,
+    "moveSpeed": 3.2,
+    "attackDamage": 17,
+    "durability": 12
+  },
+  "elements": {
+    "physical": {
+      "resistance": 45
+    },
+    "fire": {
+      "resistance": 10
+    },
+    "cold": {
+      "resistance": 10
+    },
+    "light": {
+      "resistance": 5
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "stone-maw",
+      "basalt-vessel",
+      "granite-aegis",
+      "iron-lamella",
+      "tectonic-scepter",
+      "last-breath-edge",
+      "bloodthorn-quiver",
+      "mind-over-matter"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "physical-force",
+        "iron-ward",
+        "vital-pulse",
+        "ember-vitality",
+        "mana-weave",
+        "ember-fang",
+        "stone-maw",
+        "basalt-vessel",
+        "granite-aegis",
+        "iron-lamella",
+        "tectonic-scepter",
+        "last-breath-edge",
+        "bloodthorn-quiver",
+        "mind-over-matter"
+      ]
+    },
+    "maxHeld": 4,
+    "allowedRelicTags": [
+      "physical",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 10,
+  "rarityRole": "Magic",
+  "worlds": [
+    "Greenwild Verge",
+    "Stonehollow"
+  ],
+  "picture": "/creatures/runebound-shaman.svg",
+  "spells": {
+    "offensive": [
+      "lightning-bolt"
+    ],
+    "defensive": [
+      "second-wind"
+    ]
+  }
+}

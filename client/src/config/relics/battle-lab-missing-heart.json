@@ -1,0 +1,35 @@
+{
+  "id": "battle-lab-missing-heart",
+  "name": "Battle Lab — Missing Heart",
+  "description": "Each complete 10% of missing HP grants additional Physical damage. At 15% missing HP, only one group counts. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-missing-heart.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "health"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "giveStatsBasedOnStat",
+      "parameters": {
+        "statGiven": "elements.physical.flatDamage",
+        "statBased": "missingHpPercentage",
+        "operation": "perMissingStatStep",
+        "step": 10,
+        "operationParameter": 1
+      },
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        500
+      ]
+    }
+  ]
+}

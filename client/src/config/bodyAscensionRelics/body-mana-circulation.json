@@ -1,0 +1,38 @@
+{
+  "id": "body-mana-circulation",
+  "name": "Mana Circulation",
+  "description": "",
+  "tags": [
+    "body",
+    "ascension"
+  ],
+  "tier": "common",
+  "type": "tree",
+  "image": "/relics/body-mana-circulation.svg",
+  "statLabel": "% Mana Regen",
+  "upgradeName": "Mana Circulation",
+  "bodyLevelRequired": 1,
+  "levelValues": [
+    5,
+    10,
+    15,
+    20,
+    25
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "increasedManaRegen"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    }
+  ]
+}

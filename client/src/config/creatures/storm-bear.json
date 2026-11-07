@@ -1,0 +1,72 @@
+{
+  "id": "storm-bear",
+  "name": "Storm Bear",
+  "description": "Massive shoulders and heavy paws; the most durable animal here, with slower attacks. Static traces cross the fur; bites and claws carry lightning.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 510,
+    "hpRegen": 1.5,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 0.85,
+    "moveSpeed": 3.8,
+    "attackDamage": 24,
+    "dodgeChance": 1,
+    "blockChance": 0,
+    "durability": 14
+  },
+  "elements": {
+    "physical": {
+      "resistance": -15
+    },
+    "light": {
+      "resistance": 35,
+      "flatDamage": 7,
+      "shockChance": 8
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "radiant-edge",
+      "radiant-ward"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "radiant-edge",
+        "radiant-ward"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "light",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Luminous Sanctum"
+  ],
+  "picture": "/creatures/storm-bear.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

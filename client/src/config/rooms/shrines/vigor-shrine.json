@@ -1,0 +1,52 @@
+{
+  "id": "vigor-shrine",
+  "name": "Shrine of Vigor",
+  "description": "A steady heart strengthens its guardians.",
+  "weight": 1,
+  "blessings": [
+    {
+      "stat": "maxHp",
+      "amountByLevel": [
+        64,
+        80,
+        96,
+        112,
+        128
+      ]
+    },
+    {
+      "stat": "hpRegen",
+      "amountByLevel": [
+        1.6,
+        2.0,
+        2.4,
+        2.8,
+        3.2
+      ]
+    }
+  ],
+  "guardians": {
+    "source": "worldShrineEncounter",
+    "receiveBlessing": true,
+    "monsterOnlyModifiers": [
+      {
+        "stat": "durability",
+        "amountByLevel": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "claim": {
+    "requiresAllGuardiansDefeated": true,
+    "range": 220,
+    "lifetime": "run",
+    "once": true
+  },
+  "tier": "standard",
+  "minLayer": 0
+}

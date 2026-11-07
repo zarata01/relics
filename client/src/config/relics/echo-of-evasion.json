@@ -1,0 +1,45 @@
+{
+  "id": "echo-of-evasion",
+  "name": "Echo of Evasion",
+  "description": "Dodging restores 10 mana and reduces the last successfully cast ability\u2019s current cooldown by 1 second.",
+  "tags": [
+    "mana",
+    "utility",
+    "defense",
+    "trigger"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/echo-of-evasion.svg",
+  "effects": [
+    {
+      "trigger": "onDodge",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentMana"
+      },
+      "values": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "trigger": "onDodge",
+      "act": "reduceCooldown",
+      "parameters": {
+        "spellTarget": "lastSpellUsed",
+        "amountMode": "milliseconds"
+      },
+      "values": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1000
+      ]
+    }
+  ]
+}

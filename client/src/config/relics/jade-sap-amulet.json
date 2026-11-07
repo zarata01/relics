@@ -1,0 +1,16 @@
+{
+  "id": "jade-sap-amulet",
+  "name": "Jade Sap Amulet",
+  "description": "A living amber charm that steadily restores the bearer.",
+  "tags": ["health", "regen", "utility"],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/jade-sap-amulet.svg",
+  "effects": [{
+    "trigger": "onEquipe",
+    "act": "addFlatStat",
+    "condition": { "type": "always", "parameters": {} },
+    "parameters": { "stat": "hpRegen" },
+    "values": [1, 2, 3, 4, 6]
+  }]
+}

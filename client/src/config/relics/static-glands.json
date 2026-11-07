@@ -1,0 +1,31 @@
+{
+  "id": "static-glands",
+  "name": "Static Glands",
+  "description": "Electrified glands grant a small additive chance for Lightning hits to apply Shock and increase Lightning Conductivity. Conductivity scales successful Shock relays; it adds no flat damage, so the scorpion\u2019s base spear damage remains 4 at rank 1.",
+  "tier": "common",
+  "type": "normal",
+  "maxLevel": 5,
+  "image": "/relics/static-glands.svg",
+  "tags": [
+    "light",
+    "offense"
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.light.shockChance"
+      },
+      "values": [5, 8, 11, 14, 18]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.light.conductivity"
+      },
+      "values": [10, 20, 30, 40, 50]
+    }
+  ]
+}

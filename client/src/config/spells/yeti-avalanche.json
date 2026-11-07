@@ -1,0 +1,37 @@
+{
+  "id": "yeti-avalanche",
+  "name": "Avalanche Volley",
+  "type": "projectile",
+  "damage": [
+    95,
+    114,
+    133,
+    152,
+    190
+  ],
+  "element": "cold",
+  "costs": [{ "resource": "mana", "amount": [90, 98, 108, 120, 134] }],
+  "cooldown": [14, 13, 12, 11, 10],
+  "projectileSpeed": [240, 255, 270, 285, 305],
+  "projectileAcceleration": [190, 220, 250, 280, 315],
+  "projectileDirectionChangeDegreesPerSecond": [8, 10, 12, 14, 16],
+  "projectileScale": [1.7, 1.86, 2.02, 2.18, 2.35],
+  "projectileVisual": "/projectiles/boss-yeti-avalanche.svg",
+  "description": "Call down a curving avalanche fan. Each rank widens the collapse, adds ice, and strengthens the Frost Nova impact.",
+  "projectileCount": [
+    5, 5, 6, 7, 7
+  ],
+  "scatterAngleDegrees": [18, 20, 22, 24, 27],
+  "launchPattern": {
+    "pattern": "circle",
+    "radius": 20,
+    "baseCircleCapacity": 8
+  },
+  "maxRank": 5,
+  "targeting": {
+    "mode": "direction"
+  },
+  "damageClass": "primary",
+  "ailmentChanceBonus": {},
+  "onImpact": { "type": "area", "element": "cold", "damage": [35, 44, 54, 66, 82], "radiusMeters": [1.2, 1.35, 1.5, 1.65, 1.85], "animation": { "id": "frost-nova", "durationMs": 620 } }
+}

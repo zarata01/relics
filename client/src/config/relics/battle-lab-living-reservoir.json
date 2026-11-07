@@ -1,0 +1,45 @@
+{
+  "id": "battle-lab-living-reservoir",
+  "name": "Battle Lab — Living Reservoir",
+  "description": "Gain maximum HP but disable only normal HP regeneration. External and relic healing remain allowed. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-living-reservoir.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "health"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "increasedMaxHp"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "can_regenerate_health"
+      },
+      "values": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    }
+  ]
+}

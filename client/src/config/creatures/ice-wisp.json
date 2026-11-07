@@ -1,0 +1,101 @@
+{
+  "id": "ice-wisp",
+  "name": "Ice Wisp",
+  "description": "A fragile cold spirit that drifts through frozen ruins.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 85,
+    "hpRegen": 1,
+    "maxMana": 110,
+    "manaRegen": 2,
+    "attackSpeed": 1.2,
+    "moveSpeed": 4.2,
+    "attackDamage": 6
+  },
+  "elements": {
+    "physical": {
+      "resistance": -5
+    },
+    "fire": {
+      "resistance": -20
+    },
+    "cold": {
+      "resistance": 30
+    },
+    "light": {
+      "resistance": 5
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "rime-vortex",
+      "glacier-urn",
+      "winter-mantle",
+      "frostplate-seal",
+      "rime-crown",
+      "rimeheart-censer"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "frost-bite",
+        "frost-ward",
+        "vital-pulse",
+        "ember-vitality",
+        "mana-weave",
+        "physical-force",
+        "rime-vortex",
+        "glacier-urn",
+        "winter-mantle",
+        "frostplate-seal",
+        "rime-crown",
+        "rimeheart-censer"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "cold",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 4,
+  "rarityRole": "Normal",
+  "worlds": [
+    "Frostbound Vale",
+    "Moonlit Tundra"
+  ],
+  "picture": "/creatures/ice-wisp.svg",
+  "spells": {
+    "offensive": [
+      "frost-bolt"
+    ],
+    "defensive": [
+      "heal"
+    ]
+  }
+}

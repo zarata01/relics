@@ -1,0 +1,56 @@
+{
+  "id": "moonlit-keystone",
+  "name": "Moonlit Keystone",
+  "description": "A pale stone that stores quiet mana and releases cold through practiced attacks.",
+  "tags": [
+    "cold",
+    "mana",
+    "offense",
+    "auto-attack"
+  ],
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/moonlit-keystone.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedMaxMana"
+      },
+      "values": [
+        12,
+        22,
+        34,
+        48,
+        68
+      ]
+    },
+    {
+      "trigger": "onAutoAttack",
+      "act": "gainFlatAmountStat",
+      "condition": {
+        "type": "counterModulo",
+        "parameters": {
+          "counter": "autoAttacksPerformedNumber.thisRoom",
+          "divisor": 3,
+          "remainder": 0
+        }
+      },
+      "parameters": {
+        "stat": "mana"
+      },
+      "values": [
+        2,
+        3,
+        4,
+        5,
+        7
+      ]
+    }
+  ]
+}

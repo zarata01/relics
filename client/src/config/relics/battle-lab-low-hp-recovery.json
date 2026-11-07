@@ -1,0 +1,46 @@
+{
+  "id": "battle-lab-low-hp-recovery",
+  "name": "Battle Lab \u2014 Low HP Recovery",
+  "description": "Developer example: after surviving HP damage, restore HP only at or below 50% HP. Uses the completed event and an explicit numeric comparison.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-low-hp-recovery.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onHpDamageTaken",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentHp"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "condition": {
+        "type": "statComparison",
+        "parameters": {
+          "stat": "currentHpPercentage",
+          "operator": "lte",
+          "number": 50
+        }
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "hpDamage"
+        },
+        "op": "gt",
+        "right": 0
+      }
+    }
+  ]
+}

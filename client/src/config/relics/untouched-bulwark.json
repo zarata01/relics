@@ -1,0 +1,60 @@
+{
+  "id": "untouched-bulwark",
+  "name": "Untouched Bulwark",
+  "description": "Every room completed without actual incoming damage adds one defensive stack.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/physical-force.svg",
+  "tags": [
+    "defense",
+    "physical",
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "unbroken-rooms",
+      "name": "Unbroken Rooms",
+      "stacksNeedForObjectiv": 1,
+      "maxStacks": 20,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "run",
+      "stackResetCondition": "run_start",
+      "stackOverflowMode": "discard_excess",
+      "stackRewardMode": "continuous",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 20,
+      "generators": [
+        {
+          "event": "onRoomCompleted",
+          "rules": {
+            "left": {
+              "scope": "event",
+              "path": "roomDamage"
+            },
+            "op": "eq",
+            "right": 0
+          }
+        }
+      ],
+      "rewardPerObjective": [
+        {
+          "id": "bulwark-durability",
+          "kind": "stat",
+          "stat": "durability",
+          "values": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "maxGranted": 100
+        }
+      ]
+    }
+  ]
+}

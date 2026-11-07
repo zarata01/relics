@@ -1,0 +1,135 @@
+{
+  "id": "soul-fire-crucible-lance",
+  "name": "Crucible Lance",
+  "description": "Spend part of your current universal shield to forge fire projectiles and restore mana. Each projectile scales from the exact shield paid. Needs at least 10 shield to cast; shield spending is not an incoming hit.",
+  "tags": [
+    "soul",
+    "fire",
+    "offense",
+    "shield",
+    "mana",
+    "spell",
+    "projectile",
+    "tradeoff"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-crucible-lance.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        10,
+        9,
+        8,
+        7,
+        5
+      ],
+      "spell": {
+        "id": "crucible-lance",
+        "name": "Crucible Lance",
+        "type": "projectile",
+        "cooldown": [
+          10,
+          9,
+          8,
+          7,
+          5
+        ],
+        "targeting": {
+          "mode": "nearestEnemy"
+        },
+        "element": "fire",
+        "costs": [
+          {
+            "resource": "shield",
+            "amount": {
+              "stat": "currentShield",
+              "percentages": [
+                10,
+                12,
+                14,
+                16,
+                20
+              ]
+            }
+          }
+        ],
+        "damage": {
+          "context": "consumedResource:shield",
+          "percentages": [
+            150,
+            180,
+            220,
+            270,
+            350
+          ]
+        },
+        "projectileCount": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "scatterAngleDegrees": 16,
+        "delivery": {
+          "origin": "caster",
+          "speed": 850,
+          "flight": "directional",
+          "visual": "/projectiles/crucible-spark.svg"
+        },
+        "launchPattern": {
+          "pattern": "circle",
+          "radius": 0.65,
+          "baseCircleCapacity": 8
+        },
+        "effects": [
+          {
+            "act": "gainMana",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "amount": {
+              "context": "consumedResource:shield",
+              "percentages": [
+                15,
+                20,
+                25,
+                30,
+                35
+              ]
+            }
+          }
+        ],
+        "rules": {
+          "left": {
+            "scope": "caster",
+            "path": "currentShield"
+          },
+          "op": "gte",
+          "right": 10
+        }
+      },
+      "rules": {
+        "left": {
+          "scope": "caster",
+          "path": "currentShield"
+        },
+        "op": "gte",
+        "right": 10
+      }
+    }
+  ]
+}

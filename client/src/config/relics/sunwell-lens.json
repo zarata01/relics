@@ -1,0 +1,33 @@
+{
+  "id": "sunwell-lens",
+  "name": "Sunwell Lens",
+  "description": "A golden lens traps a measure of incoming light. While equipped, grants light flat absorption.",
+  "tags": [
+    "light",
+    "defense",
+    "flat"
+  ],
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/sunwell-lens.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.absorbFlat"
+      },
+      "values": [
+        9,
+        18,
+        27,
+        36,
+        54
+      ]
+    }
+  ]
+}

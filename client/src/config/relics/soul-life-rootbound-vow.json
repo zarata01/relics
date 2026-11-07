@@ -1,0 +1,74 @@
+{
+  "id": "soul-life-rootbound-vow",
+  "name": "Rootbound Vow",
+  "description": "Renounce outside healing and root your survival in powerful natural regeneration.",
+  "tags": [
+    "soul",
+    "life",
+    "utility",
+    "regen",
+    "health",
+    "tradeoff",
+    "healing"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-rootbound-vow.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "can_heal_by_spells"
+      },
+      "values": [
+        -1,
+        -1,
+        -1,
+        -1,
+        -1
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "hpRegen"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        9,
+        12
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedHpRegen"
+      },
+      "values": [
+        100,
+        200,
+        300,
+        400,
+        600
+      ]
+    }
+  ]
+}

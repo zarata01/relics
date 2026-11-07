@@ -1,0 +1,38 @@
+{
+  "id": "the-relentless-storm",
+  "name": "The Relentless Storm",
+  "description": "For each auto attack performed in the last 4 seconds, add Lightning damage to your auto attacks.",
+  "tags": [
+    "light",
+    "lightning",
+    "auto-attack",
+    "periodic",
+    "counter"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/the-relentless-storm.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "giveStatsBasedOnStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "statGiven": "elements.light.flatDamage",
+        "statBased": "autoAttacksPerformedNumber.last4Seconds",
+        "operation": "multiply",
+        "operationParameter": 3
+      },
+      "values": [
+        100,
+        120,
+        140,
+        160,
+        200
+      ]
+    }
+  ]
+}

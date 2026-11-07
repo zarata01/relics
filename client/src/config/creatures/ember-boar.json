@@ -1,0 +1,75 @@
+{
+  "id": "ember-boar",
+  "name": "Ember Boar",
+  "description": "Thick hide and curved tusks; less evasive but tougher than the lighter predators. Warm fissures glow through the fur; bites and claws carry fire.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 315,
+    "hpRegen": 1.1,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1,
+    "moveSpeed": 4.3,
+    "attackDamage": 17,
+    "dodgeChance": 2,
+    "blockChance": 0,
+    "durability": 10
+  },
+  "elements": {
+    "physical": {
+      "resistance": 5
+    },
+    "fire": {
+      "resistance": 35,
+      "flatDamage": 5,
+      "igniteChance": 8
+    },
+    "cold": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "ember-fang",
+      "cinder-ward"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "ember-fang",
+        "cinder-ward"
+      ]
+    },
+    "maxHeld": 2,
+    "allowedRelicTags": [
+      "fire",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Ember Vault"
+  ],
+  "picture": "/creatures/ember-boar.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

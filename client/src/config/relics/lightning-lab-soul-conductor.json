@@ -1,0 +1,60 @@
+{
+  "id": "lightning-lab-soul-conductor",
+  "name": "Lightning Lab — Soul Conductor",
+  "description": "In elite or boss rooms, any enemy’s actual Lightning resource damage earns 10% as pending Soul Shards. Fractions accumulate; damage is unchanged. Test Area pays no campaign rewards. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-soul-conductor.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onDamageDealt",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainRoomReward",
+        "currency": "soulShards",
+        "amount": {
+          "calc": "multiply",
+          "values": [
+            {
+              "damageAmount": {
+                "metric": "actualResourceDamage",
+                "selection": {
+                  "element": "light",
+                  "nature": "any"
+                }
+              }
+            },
+            0.1
+          ]
+        }
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "roomType"
+        },
+        "op": "in",
+        "right": {
+          "list": [
+            "elite",
+            "boss"
+          ]
+        }
+      }
+    }
+  ]
+}

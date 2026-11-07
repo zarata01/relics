@@ -1,0 +1,46 @@
+{
+  "id": "arc-of-light",
+  "name": "Arc of Light",
+  "maxRank": 5,
+  "starter": true,
+  "type": "projectile",
+  "element": "light",
+  "damage": [
+    7, 12, 17, 26, 38
+  ],
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [
+        14, 25, 36, 47, 60
+      ]
+    }
+  ],
+  "cooldown": 2,
+  "ailmentChanceBonus": {
+    "shock": [
+      20, 30, 40, 50, 60
+    ]
+  },
+  "deliveryProgram": {
+    "type": "chainBeam",
+    "extraBounces": [
+      3, 5, 7, 10, 14
+    ],
+    "bounceDelaySeconds": 0.05,
+    "chainRangeMeters": [
+      6, 7, 8, 9, 10
+    ],
+    "initialRangeMeters": 18,
+    "preventImmediateBacktracking": true,
+    "moreDamagePerBouncePercent": [
+      14, 17, 20, 24, 28
+    ]
+  },
+  "description": "Aim a Lightning beam. On impact, it bounces to the nearest eligible enemy after 0.05s. It cannot bounce directly back to the previous enemy. Bounce range and compounded MORE damage increase with rank after caster damage bonuses and before target defenses.",
+  "rankProgression": {
+    "castsRequiredPerRank": [
+      100, 200, 300, 400
+    ]
+  }
+}

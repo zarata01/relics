@@ -1,0 +1,89 @@
+{
+  "id": "soul-cold-winter-mirror",
+  "name": "Winter Mirror",
+  "description": "Echo cold-containing projectile spell volleys after 0.3 seconds. Copy resolved damage and count without spending again or applying modifiers twice. Echoes cannot echo themselves.",
+  "tags": [
+    "soul",
+    "cold",
+    "offense",
+    "echo",
+    "trigger",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-cold-winter-mirror.svg",
+  "effects": [
+    {
+      "trigger": "onSpellCast",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60
+      ],
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "elements"
+            },
+            "op": "includes",
+            "right": "cold"
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "projectile"
+            },
+            "op": "eq",
+            "right": true
+          }
+        ]
+      },
+      "mechanic": {
+        "kind": "echoSpell",
+        "delaySeconds": 0.3,
+        "cooldown": [
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "percentages": [
+          15,
+          20,
+          25,
+          30,
+          35,
+          40,
+          45,
+          50,
+          55,
+          60
+        ],
+        "maxDepth": 5
+      }
+    }
+  ]
+}

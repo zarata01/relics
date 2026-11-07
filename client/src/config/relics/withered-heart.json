@@ -1,0 +1,32 @@
+{
+  "id": "withered-heart",
+  "name": "Withered Heart",
+  "description": "A fractured heart-stone drains the vessel\u2019s maximum life. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "health",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/withered-heart.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxHp"
+      },
+      "values": [
+        -20,
+        -40,
+        -60,
+        -80,
+        -120
+      ]
+    }
+  ]
+}

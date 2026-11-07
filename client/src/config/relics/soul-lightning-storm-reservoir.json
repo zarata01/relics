@@ -1,0 +1,88 @@
+{
+  "id": "soul-lightning-storm-reservoir",
+  "name": "Storm Reservoir",
+  "description": "Consume 20 stored Light power to restore mana and create a short Lightning barrier. Failed costs remain ready without restarting cooldown.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "utility",
+    "mana",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-lightning-storm-reservoir.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "spell": {
+        "id": "storm-reservoir",
+        "name": "Charge Recovery",
+        "type": "instant",
+        "cooldown": [
+          8,
+          7,
+          6,
+          5,
+          4
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "light",
+        "costs": [
+          {
+            "resource": "absorbedPower:light",
+            "amount": 20
+          }
+        ],
+        "effects": [
+          {
+            "act": "gainMana",
+            "values": [
+              8,
+              16,
+              24,
+              32,
+              40
+            ]
+          },
+          {
+            "act": "gainElementShield",
+            "values": [
+              10,
+              20,
+              30,
+              40,
+              50
+            ],
+            "parameters": {
+              "element": "light",
+              "durationSeconds": 4
+            }
+          }
+        ],
+        "radius": 0.65,
+        "distanceUnit": "meters",
+        "animation": {
+          "id": "charge-recovery"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "skitter-coil",
+  "name": "Skitter Coil",
+  "description": "After a successful spell cast, gain Skitter for 1.5 seconds: [15,18,21,25,30]% increased movement speed. One level only; further casts refresh it rather than stacking. Does not grant Haste or additional projectiles.",
+  "tier": "uncommon",
+  "type": "normal",
+  "maxLevel": 5,
+  "image": "/relics/skitter-coil.svg",
+  "tags": [
+    "light",
+    "speed",
+    "buff"
+  ],
+  "effects": [
+    {
+      "trigger": "onSuccessfulSpellCast",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantTimedBuff",
+        "id": "skitter-coil-movement",
+        "name": "Skitter",
+        "durationSeconds": [
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "maxLevels": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "levelsPerApplication": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stats": [
+          {
+            "stat": "increasedMoveSpeed",
+            "values": [
+              15,
+              18,
+              21,
+              25,
+              30
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

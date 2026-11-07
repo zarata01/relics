@@ -1,0 +1,8 @@
+{
+  "id": "small-curse-cast",
+  "name": "Small Curse Cast",
+  "type": "pulse",
+  "asset": "/effects/small-curse-cast.svg",
+  "durationMs": 520,
+  "color": "#d49aff"
+}

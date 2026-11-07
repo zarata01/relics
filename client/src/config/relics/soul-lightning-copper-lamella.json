@@ -1,0 +1,35 @@
+{
+  "id": "soul-lightning-copper-lamella",
+  "name": "Copper Lamella",
+  "description": "Subtract flat incoming Lightning damage in the common reduction layer.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "stat"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-lightning-copper-lamella.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.reduceFlatDamage"
+      },
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        24
+      ]
+    }
+  ]
+}

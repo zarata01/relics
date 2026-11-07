@@ -1,0 +1,53 @@
+{
+  "id": "soul-chaos-fracture-mantle",
+  "name": "Fracture Mantle",
+  "description": "Ordinary blocks create a short-lived shield from a portion of the avoided hit\u2019s original damage.",
+  "tags": [
+    "soul",
+    "chaos",
+    "mantle"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-fracture-mantle.svg",
+  "effects": [
+    {
+      "trigger": "onBlock",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        10,
+        15,
+        20,
+        25,
+        35
+      ],
+      "mechanic": {
+        "kind": "grantTemporaryShield",
+        "amount": {
+          "event": "incomingDamage",
+          "percentages": [
+            10,
+            15,
+            20,
+            25,
+            35
+          ]
+        },
+        "durationSeconds": 4,
+        "cooldown": [
+          7,
+          6,
+          5,
+          4,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "id": "frost-wolf",
+  "name": "Frost Wolf",
+  "description": "A fast predator adapted to cold environments.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 260,
+    "hpRegen": 3,
+    "maxMana": 100,
+    "manaRegen": 1,
+    "attackSpeed": 1.5,
+    "moveSpeed": 6,
+    "attackDamage": 14,
+    "dodgeChance": 10,
+    "durability": 8
+  },
+  "elements": {
+    "physical": {
+      "resistance": 10
+    },
+    "fire": {
+      "resistance": -15
+    },
+    "cold": {
+      "resistance": 45
+    },
+    "light": {
+      "resistance": 5
+    }
+  },
+  "autoAttack": {
+    "projectileSpeed": 520,
+    "visual": "/projectiles/frost-wolf-fang.svg"
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "rime-vortex",
+      "glacier-urn",
+      "winter-mantle",
+      "frostplate-seal",
+      "rime-crown",
+      "rimeheart-censer",
+      "frostbound-seal"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "frost-bite",
+        "frost-ward",
+        "vital-pulse",
+        "ember-vitality",
+        "mana-weave",
+        "physical-force",
+        "rime-vortex",
+        "glacier-urn",
+        "winter-mantle",
+        "frostplate-seal",
+        "rime-crown",
+        "rimeheart-censer",
+        "frostbound-seal"
+      ]
+    },
+    "maxHeld": 5,
+    "allowedRelicTags": [
+      "cold",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 7,
+  "rarityRole": "Common",
+  "worlds": [
+    "Frostbound Vale",
+    "Moonlit Tundra"
+  ],
+  "picture": "/creatures/frost-wolf.svg",
+  "spells": {
+    "offensive": [
+      "frost-bolt"
+    ],
+    "defensive": [
+      "second-wind"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "scorpion-royal-tempest",
+  "name": "Royal Tempest",
+  "type": "projectile",
+  "damage": [
+    70,
+    84,
+    98,
+    112,
+    140
+  ],
+  "element": "light",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": 120
+    }
+  ],
+  "cooldown": 16,
+  "projectileSpeed": 350,
+  "projectileAcceleration": 260,
+  "projectileDirectionChangeDegreesPerSecond": -18,
+  "projectileScale": 1.55,
+  "projectileVisual": "/projectiles/boss-storm-stinger.svg",
+  "description": "Ultimate: five lightning projectiles spread across 50 degrees. Each bolt is a separate projectile, not chain lightning or an unavoidable arena hit.",
+  "projectileCount": [
+    5,
+    5,
+    5,
+    5,
+    5
+  ],
+  "scatterAngleDegrees": 50,
+  "launchPattern": {
+    "pattern": "circle",
+    "radius": 20,
+    "baseCircleCapacity": 8
+  },
+  "maxRank": 5,
+  "targeting": {
+    "mode": "direction"
+  },
+  "damageClass": "primary",
+  "ailmentChanceBonus": {}
+}

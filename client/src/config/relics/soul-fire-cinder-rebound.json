@@ -1,0 +1,56 @@
+{
+  "id": "soul-fire-cinder-rebound",
+  "name": "Cinder Rebound",
+  "description": "Shield lost to a real hit becomes a healing offer. Elemental and universal shield losses count; expiring, spending or removing shields does not.",
+  "tags": [
+    "soul",
+    "fire",
+    "defense",
+    "shield",
+    "healing",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-cinder-rebound.svg",
+  "effects": [
+    {
+      "trigger": "onShieldDamageTaken",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        5,
+        4.5,
+        4,
+        3.5,
+        3
+      ],
+      "mechanic": {
+        "kind": "gainResourceFromEvent",
+        "resource": "health",
+        "amount": {
+          "event": "shieldDamage",
+          "percentages": [
+            12,
+            16,
+            20,
+            26,
+            35
+          ]
+        },
+        "cooldown": [
+          5,
+          4.5,
+          4,
+          3.5,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "verdant-rhythm",
+  "name": "Verdant Rhythm",
+  "description": "A living rhythm that increases health regeneration by percentage.",
+  "tags": [
+    "hp",
+    "regen",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/verdant-rhythm.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "hpRegen"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        12
+      ]
+    }
+  ]
+}

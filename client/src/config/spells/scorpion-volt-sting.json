@@ -1,0 +1,39 @@
+{
+  "id": "scorpion-volt-sting",
+  "name": "Volt Sting",
+  "type": "projectile",
+  "damage": [
+    38,
+    46,
+    54,
+    62,
+    76
+  ],
+  "element": "light",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": 18
+    }
+  ],
+  "cooldown": 1.15,
+  "projectileSpeed": 1100,
+  "projectileAcceleration": 0,
+  "projectileScale": 1.1,
+  "projectileVisual": "/projectiles/boss-storm-stinger.svg",
+  "description": "A frequent lightning projectile aimed from the stinger. Native Shock chance can apply on a successful surviving hit; no poison is added.",
+  "projectileCount": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "scatterAngleDegrees": 0,
+  "maxRank": 5,
+  "targeting": {
+    "mode": "direction"
+  },
+  "damageClass": "primary",
+  "ailmentChanceBonus": {}
+}

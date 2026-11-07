@@ -1,0 +1,43 @@
+{
+  "id": "cold-whiteglass-mantle",
+  "name": "Whiteglass Mantle",
+  "description": "Gain [5, 10, 15, 20, 25] Cold Resistance and [10, 20, 30, 40, 50] percentage points of chance to avoid Freeze. Specific and general ailment avoidance add together.",
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/cold-whiteglass-mantle.svg",
+  "tags": [
+    "cold",
+    "defense"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.resistance"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "avoidFreezeChance"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    }
+  ]
+}

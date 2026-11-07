@@ -1,0 +1,70 @@
+{
+  "id": "skyfall-spire",
+  "name": "Skyfall Spire",
+  "description": "A storm-forged spearhead suspended in a broken halo. It calls living lightning from the heavens, fueled by the mana you still hold.",
+  "tags": [
+    "light",
+    "mana",
+    "offense",
+    "trigger",
+    "damage"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/skyfall-spire.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "parameters": {},
+      "values": [
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "spell": {
+        "id": "skyfall-lightning-spear",
+        "name": "Skyfall Lightning Spear",
+        "description": "A lightning spear descends onto one random living enemy anywhere on the map.",
+        "type": "projectile",
+        "cooldown": [
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "targeting": {
+          "mode": "randomEnemy"
+        },
+        "delivery": {
+          "origin": "aboveTarget",
+          "height": 280,
+          "speed": 1100,
+          "visual": "/projectiles/lightning-spear.svg"
+        },
+        "element": "light",
+        "damage": {
+          "stat": "currentMana",
+          "percentages": [
+            60,
+            100,
+            140,
+            180,
+            300
+          ]
+        },
+        "hits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "costs": []
+      }
+    }
+  ]
+}

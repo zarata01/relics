@@ -1,0 +1,35 @@
+{
+  "id": "soul-support-merciful-tempo",
+  "name": "Merciful Tempo",
+  "description": "Healing and shielding spells become ready sooner.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "support",
+    "spell"
+  ],
+  "image": "/relics/soul-support-merciful-tempo.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "supportSpellHaste"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "rising-encore",
+  "name": "Rising Encore",
+  "description": "A protected barrage builds confidence instead of an unsafe global cast counter.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/rising-encore.svg",
+  "tags": [
+    "speed",
+    "defense",
+    "stacking"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "parameters": {
+        "statGiven": "increasedMoveSpeed",
+        "stackId": "rising-encore",
+        "operation": "multiply"
+      },
+      "values": [
+        0.5,
+        0.75,
+        1,
+        1.25,
+        1.5
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "rising-encore-objective",
+      "name": "Encore",
+      "objective": {
+        "metric": "count",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1,
+        "windowSeconds": 4
+      },
+      "stacksNeedForObjectiv": 8,
+      "maxStacks": 8,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onSuccessfulSpellCast",
+          "rules": {
+            "left": {
+              "scope": "caster",
+              "path": "shielded"
+            },
+            "op": "eq",
+            "right": true
+          }
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "rising-encore",
+        "name": "Encore",
+        "maxStacks": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "stacksPerObjective": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

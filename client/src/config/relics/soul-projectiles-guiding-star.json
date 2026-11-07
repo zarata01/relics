@@ -1,0 +1,53 @@
+{
+  "id": "soul-projectiles-guiding-star",
+  "name": "Guiding Star",
+  "description": "Your projectiles steer toward enemies. Upgrading this node increases their turning speed.",
+  "type": "soul",
+  "tier": "legendary",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "projectiles",
+    "homing"
+  ],
+  "image": "/relics/soul-projectiles-guiding-star.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "projectiles_auto_aim"
+      },
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "projectiles_auto_aim_rotating_speed"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    }
+  ]
+}

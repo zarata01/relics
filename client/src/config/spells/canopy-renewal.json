@@ -1,0 +1,51 @@
+{
+  "id": "canopy-renewal",
+  "name": "Canopy Renewal",
+  "type": "instant",
+  "maxRank": 5,
+  "element": "physical",
+  "targeting": {
+    "mode": "allies"
+  },
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [
+        18,
+        26,
+        32,
+        42,
+        54
+      ]
+    }
+  ],
+  "cooldown": 5,
+  "description": "Green light descends directly onto nearby living allies, including yourself. Lowest HP percentage first; unique recipients before repeats, rechecking health after every heal.",
+  "spatialProgram": {
+    "type": "allyHeal",
+    "amount": [
+      15,
+      21,
+      27,
+      33,
+      42
+    ],
+    "targetCount": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "rangeMeters": [
+      7,
+      8,
+      7,
+      9,
+      10
+    ],
+    "includeSelf": true,
+    "selection": "lowestHealthPercent",
+    "repeatAfterUnique": true
+  }
+}

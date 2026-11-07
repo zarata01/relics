@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Summon Wolves</title>
+  <desc id="desc">A spectral wolf emerges from a glowing summoning circle.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%"><stop stop-color="#4d8d73"/><stop offset="1" stop-color="#0b1820"/></radialGradient>
+    <linearGradient id="wolf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eaffd0"/><stop offset="1" stop-color="#8ad6a0"/></linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#bg)" stroke="#bcffd0" stroke-width="3"/>
+  <circle cx="64" cy="93" r="27" fill="none" stroke="#d8ffbf" stroke-width="3" opacity=".9"/>
+  <circle cx="64" cy="93" r="17" fill="none" stroke="#7ef0ad" stroke-width="2" stroke-dasharray="4 5"/>
+  <path d="M37 54 43 23l20 16 20-16 8 31-7 25-20 13-20-13z" fill="url(#wolf)" stroke="#f2ffe5" stroke-width="2"/>
+  <path d="m47 54 8 5m26-5-8 5M54 72q10 9 20 0M58 82h12" fill="none" stroke="#17352d" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="53" cy="58" r="3" fill="#13352e"/><circle cx="75" cy="58" r="3" fill="#13352e"/>
+  <path d="M24 31h12m-6-6v12m72 0h12m-6-6v12" stroke="#e6ffd2" stroke-width="2" stroke-linecap="round"/>
+</svg>

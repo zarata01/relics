@@ -1,0 +1,115 @@
+{
+  "id": "soul-fire-sunscar-covenant",
+  "name": "Sunscar Covenant",
+  "description": "HP damage dealt by a fire-containing hit feeds your life, including Ignite ticks. Mixed hits use their total actual HP damage. Each credited kill also feeds stored fire power, regardless of its damage element.",
+  "tags": [
+    "soul",
+    "fire",
+    "offense",
+    "health",
+    "healing",
+    "ignite",
+    "kill",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-sunscar-covenant.svg",
+  "effects": [
+    {
+      "trigger": "onDamageDealt",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        1.5,
+        1.25,
+        1,
+        0.75,
+        0.5
+      ],
+      "mechanic": {
+        "kind": "gainResourceFromEvent",
+        "resource": "health",
+        "amount": {
+          "event": "hpDamage",
+          "percentages": [
+            8,
+            12,
+            16,
+            20,
+            28
+          ]
+        },
+        "cooldown": [
+          1.5,
+          1.25,
+          1,
+          0.75,
+          0.5
+        ]
+      },
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "elements"
+            },
+            "op": "includes",
+            "right": "fire"
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "hpDamage"
+            },
+            "op": "gt",
+            "right": 0
+          }
+        ]
+      }
+    },
+    {
+      "trigger": "onKill",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        3,
+        2.5,
+        2,
+        1.5,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResourceFromEvent",
+        "resource": "absorbedPower:fire",
+        "amount": {
+          "event": "targetMaxHp",
+          "percentages": [
+            10,
+            15,
+            20,
+            25,
+            30
+          ]
+        },
+        "cooldown": [
+          3,
+          2.5,
+          2,
+          1.5,
+          1
+        ]
+      }
+    }
+  ]
+}

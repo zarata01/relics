@@ -1,0 +1,909 @@
+{
+  "system": {
+    "maxMonsterLevel": 10,
+    "levelStatBonusPercent": 50,
+    "maxLevelBonusPercent": 500,
+    "maxHeldLevelBonusEveryLevels": 2,
+    "maxHeldLevelBonusAmount": 1,
+    "relicMinimumLevel": 1,
+    "relicMaximumLevelSource": "effect-values-length",
+    "levelBandsByWorldNumber": {
+      "1": {
+        "min": 0,
+        "max": 2
+      },
+      "2": {
+        "min": 2,
+        "max": 4
+      },
+      "3": {
+        "min": 4,
+        "max": 6
+      },
+      "4": {
+        "min": 6,
+        "max": 8
+      },
+      "5": {
+        "min": 8,
+        "max": 10
+      },
+      "default": {
+        "min": 10,
+        "max": 10
+      }
+    },
+    "scalableStats": [
+      "maxHp",
+      "hpRegen",
+      "maxMana",
+      "manaRegen",
+      "attackSpeed",
+      "haste",
+      "moveSpeed",
+      "attackDamage",
+      "dodgeChance",
+      "blockChance",
+      "durability",
+      "omnivamp",
+      "lifesteal"
+    ],
+    "scalableElementStats": [
+      "resistance",
+      "control",
+      "flatDamage",
+      "reduceFlatDamage",
+      "reducePercentDamage",
+      "bonusMaxAbsorbedPower",
+      "absorbPercent",
+      "absorbFlat",
+      "increasedResistance"
+    ],
+    "levelProgressionBias": 0.55,
+    "normalMonsterCountByWorld": {
+      "1": {
+        "early": {
+          "min": 1,
+          "max": 2
+        },
+        "late": {
+          "min": 1,
+          "max": 2
+        }
+      },
+      "2": {
+        "early": {
+          "min": 1,
+          "max": 2
+        },
+        "late": {
+          "min": 2,
+          "max": 3
+        }
+      },
+      "3": {
+        "early": {
+          "min": 1,
+          "max": 2
+        },
+        "late": {
+          "min": 3,
+          "max": 3
+        }
+      },
+      "4": {
+        "early": {
+          "min": 2,
+          "max": 2
+        },
+        "late": {
+          "min": 3,
+          "max": 4
+        }
+      },
+      "5": {
+        "early": {
+          "min": 2,
+          "max": 3
+        },
+        "late": {
+          "min": 4,
+          "max": 4
+        }
+      },
+      "default": {
+        "early": {
+          "min": 3,
+          "max": 3
+        },
+        "late": {
+          "min": 4,
+          "max": 5
+        }
+      }
+    },
+    "eliteMonsterCount": {
+      "min": 1,
+      "max": 2
+    },
+    "bossMonsterCount": {
+      "min": 1,
+      "max": 1
+    },
+    "shrineMonsterCountMultiplier": 2,
+    "shrineMonsterCountClamp": {
+      "min": 2,
+      "max": 5
+    },
+    "encounterGenerationVersion": 8,
+    "encounterNativeHpMultiplier": 0.15
+  },
+  "worlds": [
+    {
+      "id": "fire",
+      "worldNumber": 1,
+      "name": "The Ember Vault",
+      "descriptor": "Fire / ash / pressure",
+      "atmosphere": "The stone remembers what burned.",
+      "accent": "ember",
+      "background": "/images/backgrounds/relics-biome-ember.jpg",
+      "shrineSpawn": { "weight": 12, "minLayer": 1, "maxLayer": 17 },
+      "normalSpawnAreas": [
+        {
+          "fromLayer": 0,
+          "toLayer": 4,
+          "monsters": [
+            {
+              "monsterId": "ember-fox",
+              "weight": 35
+            },
+            {
+              "monsterId": "ember-lynx",
+              "weight": 20
+            },
+            {
+              "monsterId": "ember-wolf",
+              "weight": 20
+            },
+            {
+              "monsterId": "ember-boar",
+              "weight": 5
+            },
+            {
+              "monsterId": "ember-imp",
+              "weight": 14.0
+            },
+            {
+              "monsterId": "goblin",
+              "weight": 6.0
+            }
+          ]
+        },
+        {
+          "fromLayer": 5,
+          "toLayer": 9,
+          "monsters": [
+            {
+              "monsterId": "ember-fox",
+              "weight": 15
+            },
+            {
+              "monsterId": "ember-lynx",
+              "weight": 15
+            },
+            {
+              "monsterId": "ember-wolf",
+              "weight": 35
+            },
+            {
+              "monsterId": "ember-boar",
+              "weight": 15
+            },
+            {
+              "monsterId": "ember-imp",
+              "weight": 9.0
+            },
+            {
+              "monsterId": "pyre-sorcerer",
+              "weight": 7.0
+            },
+            {
+              "monsterId": "goblin",
+              "weight": 4.0
+            }
+          ]
+        },
+        {
+          "fromLayer": 10,
+          "toLayer": 14,
+          "monsters": [
+            {
+              "monsterId": "ember-fox",
+              "weight": 5
+            },
+            {
+              "monsterId": "ember-lynx",
+              "weight": 10
+            },
+            {
+              "monsterId": "ember-wolf",
+              "weight": 25
+            },
+            {
+              "monsterId": "ember-boar",
+              "weight": 25
+            },
+            {
+              "monsterId": "ember-bear",
+              "weight": 15
+            },
+            {
+              "monsterId": "pyre-sorcerer",
+              "weight": 10.0
+            },
+            {
+              "monsterId": "ember-imp",
+              "weight": 5.0
+            },
+            {
+              "monsterId": "inferno-golem",
+              "weight": 5.0
+            }
+          ]
+        },
+        {
+          "fromLayer": 15,
+          "toLayer": 18,
+          "monsters": [
+            {
+              "monsterId": "ember-lynx",
+              "weight": 5
+            },
+            {
+              "monsterId": "ember-wolf",
+              "weight": 15
+            },
+            {
+              "monsterId": "ember-boar",
+              "weight": 25
+            },
+            {
+              "monsterId": "ember-bear",
+              "weight": 35
+            },
+            {
+              "monsterId": "pyre-sorcerer",
+              "weight": 9.0
+            },
+            {
+              "monsterId": "inferno-golem",
+              "weight": 7.0
+            },
+            {
+              "monsterId": "ember-imp",
+              "weight": 4.0
+            }
+          ]
+        }
+      ],
+      "eliteLayers": [
+        5,
+        10,
+        15,
+        18
+      ],
+      "eliteMonsters": [
+        {
+          "monsterId": "ember-bear",
+          "weight": 45
+        },
+        {
+          "monsterId": "ember-lion",
+          "weight": 35
+        },
+        {
+          "monsterId": "pyre-sorcerer",
+          "weight": 11.0
+        },
+        {
+          "monsterId": "inferno-golem",
+          "weight": 9.0
+        }
+      ],
+      "boss": {
+        "layer": 19,
+        "monsters": [
+          {
+            "monsterId": "dragon",
+            "weight": 70
+          },
+          {
+            "monsterId": "inferno-golem",
+            "weight": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "cold",
+      "worldNumber": 2,
+      "name": "The Frost Reliquary",
+      "descriptor": "Cold / silence / suspended time",
+      "atmosphere": "Every breath becomes part of the archive.",
+      "accent": "frost",
+      "background": "/images/backgrounds/relics-biome-frost.jpg",
+      "shrineSpawn": { "weight": 14, "minLayer": 1, "maxLayer": 17 },
+      "normalSpawnAreas": [
+        {
+          "fromLayer": 0,
+          "toLayer": 4,
+          "monsters": [
+            {
+              "monsterId": "rime-fox",
+              "weight": 35
+            },
+            {
+              "monsterId": "rime-lynx",
+              "weight": 20
+            },
+            {
+              "monsterId": "rime-wolf",
+              "weight": 20
+            },
+            {
+              "monsterId": "rime-boar",
+              "weight": 5
+            },
+            {
+              "monsterId": "ice-wisp",
+              "weight": 13.0
+            },
+            {
+              "monsterId": "frost-wolf",
+              "weight": 7.0
+            }
+          ]
+        },
+        {
+          "fromLayer": 5,
+          "toLayer": 9,
+          "monsters": [
+            {
+              "monsterId": "rime-fox",
+              "weight": 15
+            },
+            {
+              "monsterId": "rime-lynx",
+              "weight": 15
+            },
+            {
+              "monsterId": "rime-wolf",
+              "weight": 35
+            },
+            {
+              "monsterId": "rime-boar",
+              "weight": 15
+            },
+            {
+              "monsterId": "frost-wolf",
+              "weight": 9.0
+            },
+            {
+              "monsterId": "ice-wisp",
+              "weight": 5.0
+            },
+            {
+              "monsterId": "frost-mage",
+              "weight": 6.0
+            }
+          ]
+        },
+        {
+          "fromLayer": 10,
+          "toLayer": 14,
+          "monsters": [
+            {
+              "monsterId": "rime-fox",
+              "weight": 5
+            },
+            {
+              "monsterId": "rime-lynx",
+              "weight": 10
+            },
+            {
+              "monsterId": "rime-wolf",
+              "weight": 25
+            },
+            {
+              "monsterId": "rime-boar",
+              "weight": 25
+            },
+            {
+              "monsterId": "rime-bear",
+              "weight": 15
+            },
+            {
+              "monsterId": "frost-mage",
+              "weight": 11.0
+            },
+            {
+              "monsterId": "frost-wolf",
+              "weight": 5.0
+            },
+            {
+              "monsterId": "glacial-wyrm",
+              "weight": 4.0
+            }
+          ]
+        },
+        {
+          "fromLayer": 15,
+          "toLayer": 18,
+          "monsters": [
+            {
+              "monsterId": "rime-lynx",
+              "weight": 5
+            },
+            {
+              "monsterId": "rime-wolf",
+              "weight": 15
+            },
+            {
+              "monsterId": "rime-boar",
+              "weight": 25
+            },
+            {
+              "monsterId": "rime-bear",
+              "weight": 35
+            },
+            {
+              "monsterId": "frost-mage",
+              "weight": 9.0
+            },
+            {
+              "monsterId": "glacial-wyrm",
+              "weight": 7.0
+            },
+            {
+              "monsterId": "frost-wolf",
+              "weight": 4.0
+            }
+          ]
+        }
+      ],
+      "eliteLayers": [
+        5,
+        10,
+        15,
+        18
+      ],
+      "eliteMonsters": [
+        {
+          "monsterId": "rime-bear",
+          "weight": 45
+        },
+        {
+          "monsterId": "rime-lion",
+          "weight": 35
+        },
+        {
+          "monsterId": "frost-mage",
+          "weight": 11.0
+        },
+        {
+          "monsterId": "glacial-wyrm",
+          "weight": 9.0
+        }
+      ],
+      "boss": {
+        "layer": 19,
+        "monsters": [
+          {
+            "monsterId": "giant-yeti",
+            "weight": 70
+          },
+          {
+            "monsterId": "glacial-wyrm",
+            "weight": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "light",
+      "worldNumber": 3,
+      "name": "The Luminous Sanctum",
+      "descriptor": "Light / radiance / judgment",
+      "atmosphere": "Nothing hidden survives the dawn.",
+      "accent": "light",
+      "background": "/images/backgrounds/relics-biome-storm.jpg",
+      "shrineSpawn": { "weight": 16, "minLayer": 2, "maxLayer": 17 },
+      "normalSpawnAreas": [
+        {
+          "fromLayer": 0,
+          "toLayer": 4,
+          "monsters": [
+            {
+              "monsterId": "storm-fox",
+              "weight": 35
+            },
+            {
+              "monsterId": "storm-lynx",
+              "weight": 20
+            },
+            {
+              "monsterId": "storm-wolf",
+              "weight": 20
+            },
+            {
+              "monsterId": "storm-boar",
+              "weight": 5
+            },
+            {
+              "monsterId": "spark-fairy",
+              "weight": 14.0
+            },
+            {
+              "monsterId": "dawn-priest",
+              "weight": 6.0
+            },
+            {
+              "monsterId": "small-lightning-scorpion",
+              "weight": 12
+            }
+          ]
+        },
+        {
+          "fromLayer": 5,
+          "toLayer": 9,
+          "monsters": [
+            {
+              "monsterId": "storm-fox",
+              "weight": 15
+            },
+            {
+              "monsterId": "storm-lynx",
+              "weight": 15
+            },
+            {
+              "monsterId": "storm-wolf",
+              "weight": 35
+            },
+            {
+              "monsterId": "storm-boar",
+              "weight": 15
+            },
+            {
+              "monsterId": "spark-fairy",
+              "weight": 7.0
+            },
+            {
+              "monsterId": "dawn-priest",
+              "weight": 9.0
+            },
+            {
+              "monsterId": "celestial-knight",
+              "weight": 4.0
+            },
+            {
+              "monsterId": "small-lightning-scorpion",
+              "weight": 12
+            }
+          ]
+        },
+        {
+          "fromLayer": 10,
+          "toLayer": 14,
+          "monsters": [
+            {
+              "monsterId": "storm-fox",
+              "weight": 5
+            },
+            {
+              "monsterId": "storm-lynx",
+              "weight": 10
+            },
+            {
+              "monsterId": "storm-wolf",
+              "weight": 25
+            },
+            {
+              "monsterId": "storm-boar",
+              "weight": 25
+            },
+            {
+              "monsterId": "storm-bear",
+              "weight": 15
+            },
+            {
+              "monsterId": "dawn-priest",
+              "weight": 10.0
+            },
+            {
+              "monsterId": "celestial-knight",
+              "weight": 7.0
+            },
+            {
+              "monsterId": "spark-fairy",
+              "weight": 3.0
+            },
+            {
+              "monsterId": "small-lightning-scorpion",
+              "weight": 7
+            }
+          ]
+        },
+        {
+          "fromLayer": 15,
+          "toLayer": 18,
+          "monsters": [
+            {
+              "monsterId": "storm-lynx",
+              "weight": 5
+            },
+            {
+              "monsterId": "storm-wolf",
+              "weight": 15
+            },
+            {
+              "monsterId": "storm-boar",
+              "weight": 25
+            },
+            {
+              "monsterId": "storm-bear",
+              "weight": 35
+            },
+            {
+              "monsterId": "celestial-knight",
+              "weight": 9.0
+            },
+            {
+              "monsterId": "dawn-priest",
+              "weight": 7.0
+            },
+            {
+              "monsterId": "spark-fairy",
+              "weight": 4.0
+            },
+            {
+              "monsterId": "small-lightning-scorpion",
+              "weight": 7
+            }
+          ]
+        }
+      ],
+      "eliteLayers": [
+        5,
+        10,
+        15,
+        18
+      ],
+      "eliteMonsters": [
+        {
+          "monsterId": "storm-bear",
+          "weight": 45
+        },
+        {
+          "monsterId": "storm-lion",
+          "weight": 35
+        },
+        {
+          "monsterId": "dawn-priest",
+          "weight": 11.0
+        },
+        {
+          "monsterId": "celestial-knight",
+          "weight": 9.0
+        }
+      ],
+      "boss": {
+        "layer": 19,
+        "monsters": [
+          {
+            "monsterId": "lightning-scorpion-king",
+            "weight": 70
+          },
+          {
+            "monsterId": "celestial-knight",
+            "weight": 30
+          }
+        ]
+      }
+    },
+    {
+      "id": "physical",
+      "worldNumber": 4,
+      "name": "The Stonehollow Reliquary",
+      "descriptor": "Earth / stone / ancient force",
+      "atmosphere": "The oldest walls are still awake.",
+      "accent": "physical",
+      "background": "/images/backgrounds/relics-biome-storm.jpg",
+      "shrineSpawn": { "weight": 13, "minLayer": 1, "maxLayer": 17 },
+      "normalSpawnAreas": [
+        {
+          "fromLayer": 0,
+          "toLayer": 4,
+          "monsters": [
+            {
+              "monsterId": "stonehide-fox",
+              "weight": 35
+            },
+            {
+              "monsterId": "stonehide-lynx",
+              "weight": 20
+            },
+            {
+              "monsterId": "stonehide-wolf",
+              "weight": 20
+            },
+            {
+              "monsterId": "stonehide-boar",
+              "weight": 5
+            },
+            {
+              "monsterId": "stoneling",
+              "weight": 13.0
+            },
+            {
+              "monsterId": "goblin",
+              "weight": 7.0
+            }
+          ]
+        },
+        {
+          "fromLayer": 5,
+          "toLayer": 9,
+          "monsters": [
+            {
+              "monsterId": "stonehide-fox",
+              "weight": 15
+            },
+            {
+              "monsterId": "stonehide-lynx",
+              "weight": 15
+            },
+            {
+              "monsterId": "stonehide-wolf",
+              "weight": 35
+            },
+            {
+              "monsterId": "stonehide-boar",
+              "weight": 15
+            },
+            {
+              "monsterId": "stoneling",
+              "weight": 8.0
+            },
+            {
+              "monsterId": "runebound-shaman",
+              "weight": 8.0
+            },
+            {
+              "monsterId": "goblin",
+              "weight": 4.0
+            }
+          ]
+        },
+        {
+          "fromLayer": 10,
+          "toLayer": 14,
+          "monsters": [
+            {
+              "monsterId": "stonehide-fox",
+              "weight": 5
+            },
+            {
+              "monsterId": "stonehide-lynx",
+              "weight": 10
+            },
+            {
+              "monsterId": "stonehide-wolf",
+              "weight": 25
+            },
+            {
+              "monsterId": "stonehide-boar",
+              "weight": 25
+            },
+            {
+              "monsterId": "stonehide-bear",
+              "weight": 15
+            },
+            {
+              "monsterId": "runebound-shaman",
+              "weight": 10.0
+            },
+            {
+              "monsterId": "stoneling",
+              "weight": 5.0
+            },
+            {
+              "monsterId": "ancient-earth-titan",
+              "weight": 5.0
+            }
+          ]
+        },
+        {
+          "fromLayer": 15,
+          "toLayer": 18,
+          "monsters": [
+            {
+              "monsterId": "stonehide-lynx",
+              "weight": 5
+            },
+            {
+              "monsterId": "stonehide-wolf",
+              "weight": 15
+            },
+            {
+              "monsterId": "stonehide-boar",
+              "weight": 25
+            },
+            {
+              "monsterId": "stonehide-bear",
+              "weight": 35
+            },
+            {
+              "monsterId": "ancient-earth-titan",
+              "weight": 7.0
+            },
+            {
+              "monsterId": "runebound-shaman",
+              "weight": 9.0
+            },
+            {
+              "monsterId": "stoneling",
+              "weight": 4.0
+            }
+          ]
+        }
+      ],
+      "eliteLayers": [
+        5,
+        10,
+        15,
+        18
+      ],
+      "eliteMonsters": [
+        {
+          "monsterId": "stonehide-bear",
+          "weight": 45
+        },
+        {
+          "monsterId": "stonehide-lion",
+          "weight": 35
+        },
+        {
+          "monsterId": "runebound-shaman",
+          "weight": 11.0
+        },
+        {
+          "monsterId": "ancient-earth-titan",
+          "weight": 9.0
+        },
+        {
+          "monsterId": "old-tree",
+          "weight": 15,
+          "minStage": 13
+        },
+        {
+          "monsterId": "green-earthly-golem",
+          "weight": 12,
+          "minStage": 15
+        }
+      ],
+      "boss": {
+        "layer": 19,
+        "monsters": [
+          {
+            "monsterId": "dark-earth-turtle",
+            "weight": 70
+          },
+          {
+            "monsterId": "ancient-earth-titan",
+            "weight": 30
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "lightning-lab-shock-primer",
+  "name": "Lightning Lab — Shock Primer",
+  "description": "Add Lightning to attacks and apply your snapshotted Shock. Other relics can react to each application. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-shock-primer.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.light.flatDamage"
+      },
+      "values": [
+        4,
+        6,
+        8,
+        10,
+        12
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.light.shockChance"
+      },
+      "values": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.light.increasedShockEffect"
+      },
+      "values": [
+        0,
+        10,
+        20,
+        30,
+        50
+      ]
+    }
+  ]
+}

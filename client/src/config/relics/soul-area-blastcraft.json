@@ -1,0 +1,35 @@
+{
+  "id": "soul-area-blastcraft",
+  "name": "Blastcraft",
+  "description": "Strength gathers across every offensive area of a spell.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "area",
+    "spell"
+  ],
+  "image": "/relics/soul-area-blastcraft.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedAoeSpellDamage"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

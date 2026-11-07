@@ -1,0 +1,36 @@
+{
+  "id": "glacial-lance",
+  "name": "Glacial Lance",
+  "type": "projectile",
+  "damage": [
+    35,
+    42,
+    49,
+    56,
+    70
+  ],
+  "element": "cold",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [17.5, 22, 27, 33, 40]
+    }
+  ],
+  "cooldown": [5, 4.6, 4.2, 3.8, 3.4],
+  "projectileSpeed": 380,
+  "projectileAcceleration": 300,
+  "projectileScale": 1.7,
+  "projectileVisual": "/projectiles/boss-glacial-lance.svg",
+  "description": "Launch a powerful Cold projectile that stops on contact; it does not inherently pierce. Uses the caster’s Chill and Freeze chances.",
+  "maxRank": 5,
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] },
+  "targeting": {
+    "mode": "direction"
+  },
+  "damageClass": "primary",
+  "projectileCount": [
+    1
+  ],
+  "scatterAngleDegrees": 0,
+  "ailmentChanceBonus": {}
+}

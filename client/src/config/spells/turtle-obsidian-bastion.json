@@ -1,0 +1,61 @@
+{
+  "id": "turtle-obsidian-bastion",
+  "name": "Obsidian Bastion",
+  "type": "instant",
+  "effects": [
+    {
+      "act": "gainTemporaryShield",
+      "amount": {
+        "stat": "maxHp",
+        "percentages": [
+          14,
+          17,
+          20,
+          23,
+          28
+        ]
+      },
+      "parameters": {
+        "durationSeconds": 12
+      }
+    },
+    {
+      "act": "gainElementShield",
+      "amount": {
+        "stat": "maxHp",
+        "percentages": [
+          8,
+          10,
+          12,
+          14,
+          16
+        ]
+      },
+      "parameters": {
+        "durationSeconds": 12,
+        "element": "physical"
+      }
+    }
+  ],
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": 110
+    }
+  ],
+  "cooldown": 24,
+  "description": "Gain a temporary universal shield against every damage type plus a separate Physical-only barrier, each lasting 12 base seconds.",
+  "maxRank": 5,
+  "targeting": {
+    "mode": "self"
+  },
+  "ai": {
+    "healthBelowPercent": 65,
+    "requiresEmptyShield": true
+  },
+  "animation": {
+    "id": "obsidian-bastion",
+    "durationMs": 800
+  },
+  "element": "physical"
+}

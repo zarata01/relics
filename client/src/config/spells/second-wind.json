@@ -1,0 +1,49 @@
+{
+  "id": "second-wind",
+  "name": "Second Wind",
+  "type": "instant",
+  "effects": [
+    {
+      "act": "gainHealth",
+      "values": [
+        20,
+        30,
+        42,
+        56,
+        74
+      ]
+    },
+    {
+      "act": "gainShield",
+      "values": [
+        20,
+        30,
+        42,
+        56,
+        74
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [12.5, 17, 22, 28, 35]
+    }
+  ],
+  "cooldown": [8, 7.25, 6.5, 5.75, 5],
+  "description": "Restore health and gain non-decaying universal shield points. Healing and shielding modifiers apply to their corresponding effects.",
+  "unlockedByDefault": false,
+  "maxRank": 5,
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] },
+  "targeting": {
+    "mode": "self"
+  },
+  "ai": {
+    "healthBelowPercent": 75,
+    "requiresMissingHp": true
+  },
+  "animation": {
+    "id": "lifebloom-pulse",
+    "durationMs": 750
+  }
+}

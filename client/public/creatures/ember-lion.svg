@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc"><title id="title">Ember Lion</title><desc id="desc">A wild lion with a natural mane, powerful forequarters and a long tufted tail; Warm fissures glow through the fur; bites and claws carry fire.</desc>
+<defs><radialGradient id="bg"><stop stop-color="#241614"/><stop offset="1" stop-color="#0c1115"/></radialGradient><linearGradient id="fur" x2=".2" y2="1"><stop stop-color="#bd744c"/><stop offset="1" stop-color="#653b32"/></linearGradient><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#653b32"/><stop offset="1" stop-color="#253036"/></linearGradient><linearGradient id="pale" x2="0" y2="1"><stop stop-color="#e4c392"/><stop offset="1" stop-color="#bd744c"/></linearGradient><linearGradient id="mane" x2="0" y2="1"><stop stop-color="#492b29"/><stop offset="1" stop-color="#20262c"/></linearGradient></defs>
+<rect width="320" height="320" rx="16" fill="url(#bg)"/><circle cx="161" cy="164" r="122" stroke="#ffab58" stroke-opacity=".15" fill="none"/><path d="M30 272Q152 249 289 267" stroke="#ffab58" stroke-opacity=".25" fill="none"/><ellipse cx="159" cy="256" rx="118" ry="11" fill="#050a0d" opacity=".6"/>
+<g stroke="#17232a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M69 182Q41 172 40 141Q33 109 24 117" fill="none" stroke="#bd744c" stroke-width="7"/><path d="M18 111Q17 96 31 103L39 121L29 131Z" fill="url(#shade)"/>
+<path d="M84 202L79 251L112 251L117 204M151 205L149 252L183 252L185 202" fill="url(#shade)"/>
+<path d="M63 173Q77 138 119 146L165 150L187 133L211 176L203 214Q153 233 75 214Z" fill="url(#fur)"/>
+<path d="M100 199L108 228L101 251L135 251L143 210M189 184L181 231L176 253L213 253L215 211L227 178" fill="url(#fur)"/>
+<path d="M172 147L163 125L181 117L179 97L200 100L212 86L229 104L248 99L248 119L267 128L257 147L272 171L256 183L251 206L230 201L216 216L198 203L178 207L180 184L159 181Z" fill="url(#mane)"/>
+<circle cx="209" cy="119" r="12" fill="url(#fur)"/><circle cx="242" cy="124" r="11" fill="url(#fur)"/>
+<path d="M194 136Q201 113 226 124L246 136L252 159L264 173L253 191L229 198L207 183L193 159Z" fill="url(#fur)"/>
+<path d="M219 160L239 155L260 170L256 184L234 193L215 182Z" fill="url(#pale)"/>
+<path d="M239 162L253 166L246 175L235 170Z" fill="#18232a"/><path d="M207 143L222 144L215 153M237 140L247 140L244 148" fill="#18232a"/>
+<path d="M211 147L218 148M240 143L245 143" stroke="#ffab58" stroke-width="3"/><path d="M228 184L239 187L248 181" fill="none"/>
+<path d="M176 142L187 165L179 190M197 192L210 203M251 123L254 145M214 104L205 122" fill="none" stroke="#bd744c" stroke-opacity=".45"/>
+<path d="M219 172L202 166M219 178L199 181M253 176L273 178" fill="none" stroke="#e3ded0" stroke-width="1"/></g>
+<g stroke="#ffab58" fill="none" stroke-width="2.2" stroke-linejoin="round" opacity=".8"><path d="M110 183l12-15 7 13 13-12M177 176l8-16 9 16"/></g>
+<g fill="#ffab58" opacity=".5"><circle cx="73" cy="87" r="2"/><circle cx="273" cy="111" r="1.4"/><circle cx="144" cy="75" r="1"/></g></svg>

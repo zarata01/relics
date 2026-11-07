@@ -1,0 +1,32 @@
+{
+  "id": "gravebound-oath",
+  "name": "Gravebound Oath",
+  "description": "A burial seal binds a portion of the bearer\u2019s vitality. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "health",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/gravebound-oath.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedMaxHp"
+      },
+      "values": [
+        -5,
+        -10,
+        -15,
+        -20,
+        -30
+      ]
+    }
+  ]
+}

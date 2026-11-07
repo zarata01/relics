@@ -1,0 +1,70 @@
+{
+  "id": "soul-fire-pyre-carapace",
+  "name": "Pyre Carapace",
+  "description": "Periodically raise a separate fire-only barrier for 8 seconds. Its own recast refreshes instead of endlessly stacking. Other barrier sources can stack.",
+  "tags": [
+    "soul",
+    "fire",
+    "defense",
+    "shield"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-pyre-carapace.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "spell": {
+        "id": "pyre-carapace",
+        "name": "Pyre Barrier",
+        "type": "instant",
+        "cooldown": [
+          10,
+          9,
+          8,
+          7,
+          6
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "fire",
+        "effects": [
+          {
+            "act": "gainElementShield",
+            "values": [
+              20,
+              40,
+              60,
+              80,
+              120
+            ],
+            "parameters": {
+              "element": "fire",
+              "durationSeconds": 8
+            }
+          }
+        ],
+        "animation": {
+          "id": "pyre-ward"
+        },
+        "radius": 0.7,
+        "distanceUnit": "meters"
+      }
+    }
+  ]
+}

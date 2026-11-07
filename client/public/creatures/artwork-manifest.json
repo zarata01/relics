@@ -1,0 +1,122 @@
+{
+  "goblin": {
+    "name": "Goblin",
+    "element": "physical",
+    "path": "/creatures/goblin.svg",
+    "description": "A sharp-eared green goblin with a crooked grin, leather armor and a notched dagger."
+  },
+  "frost-wolf": {
+    "name": "Frost Wolf",
+    "element": "cold",
+    "path": "/creatures/frost-wolf.svg",
+    "description": "An alert ice-white wolf with a long muzzle, blue eyes and crystalline fur."
+  },
+  "ember-imp": {
+    "name": "Ember Imp",
+    "element": "fire",
+    "path": "/creatures/ember-imp.svg",
+    "description": "A mischievous red imp with obsidian horns, bat wings and a burning tail."
+  },
+  "ice-wisp": {
+    "name": "Ice Wisp",
+    "element": "cold",
+    "path": "/creatures/ice-wisp.svg",
+    "description": "A floating spectral ice wisp with luminous eyes and streaming frozen ribbons."
+  },
+  "stoneling": {
+    "name": "Stoneling",
+    "element": "physical",
+    "path": "/creatures/stoneling.svg",
+    "description": "A squat boulder creature with mossy shoulders, a broad stone face and amber rune eyes."
+  },
+  "inferno-golem": {
+    "name": "Inferno Golem",
+    "element": "fire",
+    "path": "/creatures/inferno-golem.svg",
+    "description": "A massive volcanic golem with obsidian armor, molten seams and an exposed fiery core."
+  },
+  "ancient-earth-titan": {
+    "name": "Ancient Earth Titan",
+    "element": "physical",
+    "path": "/creatures/ancient-earth-titan.svg",
+    "description": "An immense living-bedrock guardian with terraced shoulders, a ruin crown and green rune seams."
+  },
+  "dragon": {
+    "name": "Ancient Fire Dragon",
+    "element": "fire",
+    "path": "/creatures/dragon.svg",
+    "description": "An ancient scarlet dragon with sweeping horns, a serrated crest and ember-lit wing membranes."
+  },
+  "glacial-wyrm": {
+    "name": "Glacial Wyrm",
+    "element": "cold",
+    "path": "/creatures/glacial-wyrm.svg",
+    "description": "An ancient serpentine ice dragon with a coiled body, translucent fins and a long fanged muzzle."
+  },
+  "spark-fairy": {
+    "name": "Spark Fairy",
+    "element": "light",
+    "path": "/creatures/spark-fairy.svg",
+    "description": "A luminous fae with four translucent wings, a star crown and tiny arcs of living lightning."
+  },
+  "frost-mage": {
+    "name": "Frost Mage",
+    "element": "cold",
+    "path": "/creatures/frost-mage.svg",
+    "description": "A blue-robed frost arcanist with a pointed ice hood, white beard and crystalline staff."
+  },
+  "pyre-sorcerer": {
+    "name": "Pyre Sorcerer",
+    "element": "fire",
+    "path": "/creatures/pyre-sorcerer.svg",
+    "description": "A masked fire mystic in crimson robes carrying a cracked ember staff and a live flame."
+  },
+  "runebound-shaman": {
+    "name": "Runebound Shaman",
+    "element": "physical",
+    "path": "/creatures/runebound-shaman.svg",
+    "description": "An earth shaman in moss-green robes wearing an antlered stone mask and a rune-carved staff."
+  },
+  "dawn-priest": {
+    "name": "Dawn Priest",
+    "element": "light",
+    "path": "/creatures/dawn-priest.svg",
+    "description": "A radiant cleric in ivory robes with a sun halo, gilded vestments and a solar reliquary staff."
+  },
+  "celestial-knight": {
+    "name": "Celestial Knight",
+    "element": "light",
+    "path": "/creatures/celestial-knight.svg",
+    "description": "A star-crowned celestial champion in silver and gold armor holding a luminous sword and a heraldic shield."
+  },
+  "player": {
+    "name": "Adventurer",
+    "element": "cold",
+    "path": "/creatures/player.svg",
+    "description": "A hooded adventurer in a blue cloak with a leather harness, iron sword and small round shield."
+  },
+  "training-dummy": {
+    "name": "Training Dummy",
+    "element": "physical",
+    "path": "/creatures/training-dummy.svg",
+    "description": "A straw-and-wood training creature with a stitched sack face, red target emblem and wooden stand."
+  },
+  "giant-yeti": {
+    "name": "Giant Yeti",
+    "element": "cold",
+    "path": "/creatures/giant-yeti.svg",
+    "description": "A towering white-furred mountain brute. Thick winter hide softens physical blows; heavy ice volleys punish players who stand still."
+  },
+  "lightning-scorpion-king": {
+    "name": "Lightning Scorpion King",
+    "element": "light",
+    "path": "/creatures/lightning-scorpion-king.svg",
+    "description": "A huge eight-legged scorpion with plated claws and an arched charged stinger. Fast electric stings build pressure before a wide lightning barrage."
+  },
+  "dark-earth-turtle": {
+    "name": "Dark Earth Turtle",
+    "element": "physical",
+    "path": "/creatures/dark-earth-turtle.svg",
+    "description": "A low, immense turtle bearing a fractured dark-basalt shell. Slow movement and heavy stone attacks are backed by layered physical protection."
+  }
+}

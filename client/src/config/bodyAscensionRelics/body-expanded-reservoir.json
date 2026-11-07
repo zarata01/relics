@@ -1,0 +1,38 @@
+{
+  "id": "body-expanded-reservoir",
+  "name": "Expanded Reservoir",
+  "description": "",
+  "tags": [
+    "body",
+    "ascension"
+  ],
+  "tier": "common",
+  "type": "tree",
+  "image": "/relics/body-expanded-reservoir.svg",
+  "statLabel": "% Mana",
+  "upgradeName": "Expanded Reservoir",
+  "bodyLevelRequired": 1,
+  "levelValues": [
+    5,
+    10,
+    15,
+    20,
+    25
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "increasedMaxMana"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    }
+  ]
+}

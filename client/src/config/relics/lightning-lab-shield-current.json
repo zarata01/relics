@@ -1,0 +1,49 @@
+{
+  "id": "lightning-lab-shield-current",
+  "name": "Lightning Lab — Shield Current",
+  "description": "Any active shield qualifies: universal, temporary, elemental or spell-blocking. Haste disappears when no shield remains. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-shield-current.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "maintainStatFormula",
+        "stat": "haste",
+        "amount": {
+          "levels": [
+            5,
+            8,
+            11,
+            14,
+            20
+          ]
+        }
+      },
+      "rules": {
+        "left": {
+          "scope": "caster",
+          "path": "shielded"
+        },
+        "op": "eq",
+        "right": true
+      }
+    }
+  ]
+}

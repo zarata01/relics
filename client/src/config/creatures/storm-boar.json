@@ -1,0 +1,72 @@
+{
+  "id": "storm-boar",
+  "name": "Storm Boar",
+  "description": "Thick hide and curved tusks; less evasive but tougher than the lighter predators. Static traces cross the fur; bites and claws carry lightning.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 315,
+    "hpRegen": 1.1,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1,
+    "moveSpeed": 4.3,
+    "attackDamage": 17,
+    "dodgeChance": 2,
+    "blockChance": 0,
+    "durability": 10
+  },
+  "elements": {
+    "physical": {
+      "resistance": -15
+    },
+    "light": {
+      "resistance": 35,
+      "flatDamage": 5,
+      "shockChance": 8
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "radiant-edge",
+      "radiant-ward"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "radiant-edge",
+        "radiant-ward"
+      ]
+    },
+    "maxHeld": 2,
+    "allowedRelicTags": [
+      "light",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Luminous Sanctum"
+  ],
+  "picture": "/creatures/storm-boar.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "veil-of-three",
+  "name": "Veil of Three",
+  "description": "Three genuine dodges weave a short-lived shield.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/frost-bite.svg",
+  "tags": [
+    "defense",
+    "cold",
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "dodge-veil",
+      "name": "Dodge Veil",
+      "stacksNeedForObjectiv": 3,
+      "maxStacks": 3,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "stackConsumeMode": "threshold",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000,
+      "generators": [
+        {
+          "event": "onDodge"
+        }
+      ],
+      "rewardPerObjective": [
+        {
+          "id": "dodge-shield",
+          "kind": "temporaryShield",
+          "amount": {
+            "stat": "maxHp",
+            "percentages": [
+              3,
+              4,
+              5,
+              6,
+              8
+            ]
+          },
+          "durationSeconds": 6
+        }
+      ]
+    }
+  ]
+}

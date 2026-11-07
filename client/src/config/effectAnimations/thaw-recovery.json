@@ -1,0 +1,8 @@
+{
+  "id": "thaw-recovery",
+  "name": "Thaw Recovery",
+  "type": "pulse",
+  "asset": "/effects/thaw-recovery.svg",
+  "durationMs": 750,
+  "color": "#a3e4ff"
+}

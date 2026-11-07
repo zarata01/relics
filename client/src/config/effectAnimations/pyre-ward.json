@@ -1,0 +1,8 @@
+{
+  "id": "pyre-ward",
+  "name": "Pyre Ward",
+  "type": "pulse",
+  "asset": "/effects/pyre-ward.svg",
+  "durationMs": 700,
+  "color": "#ff965b"
+}

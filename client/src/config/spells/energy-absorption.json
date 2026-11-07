@@ -1,0 +1,28 @@
+{
+  "id": "energy-absorption",
+  "name": "Energy Absorption",
+  "description": "Draw surrounding arcane energy inward to restore a percentage of the caster's maximum mana. It costs no resource.",
+  "type": "instant",
+  "element": "light",
+  "access": "developer",
+  "galleryCategory": "monsters",
+  "maxRank": 5,
+  "targeting": {
+    "mode": "self"
+  },
+  "effects": [
+    {
+      "act": "gainMana",
+      "amount": {
+        "stat": "maxMana",
+        "percentages": [20, 35, 50, 65, 80],
+        "flat": [0, 0, 0, 0, 0]
+      }
+    }
+  ],
+  "cooldown": [24, 22, 20, 18, 16],
+  "animation": {
+    "id": "energy-absorption",
+    "durationMs": 800
+  }
+}

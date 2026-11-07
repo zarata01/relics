@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Lair Summon Wolves</title>
+  <desc id="desc">A stone den releases spectral wolves through a green summoning gate.</desc>
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%"><stop stop-color="#557044"/><stop offset="1" stop-color="#151d1c"/></radialGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#9ab38d"/><stop offset="1" stop-color="#42564c"/></linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="60" fill="url(#bg)" stroke="#d2e9ae" stroke-width="3"/>
+  <path d="M24 104V55l17-25 23 14 23-14 17 25v49z" fill="url(#stone)" stroke="#d5f4b7" stroke-width="3"/>
+  <path d="M42 104V74c0-18 10-29 22-29s22 11 22 29v30" fill="#10221e" stroke="#a8ef9a" stroke-width="4"/>
+  <path d="M48 82q16-18 32 0M53 91q11-11 22 0" fill="none" stroke="#e7ffc8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M64 18v18m-9-9h18M18 74h16m60 0h16" stroke="#efffd4" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="64" cy="74" r="5" fill="#caff91"/>
+</svg>

@@ -1,0 +1,61 @@
+{
+  "type": "instant",
+  "maxRank": 5,
+  "damageClass": "primary",
+  "rankProgression": {
+    "castsRequiredPerRank": [
+      100,
+      200,
+      300,
+      400
+    ]
+  },
+  "id": "wuju-style",
+  "name": "Wuju Style",
+  "description": "Gain flat added Lightning damage for a duration. A real caster stat buff, not a next-cast charge; normal elemental eligibility applies. Recasting refreshes/replaces the same buff, never stacks copies.",
+  "element": "light",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [
+        12,
+        15,
+        18,
+        21,
+        24
+      ]
+    }
+  ],
+  "cooldown": [
+    10,
+    9.5,
+    9,
+    8.5,
+    8
+  ],
+  "targeting": {
+    "mode": "self"
+  },
+  "spatialProgram": {
+    "type": "timedStats",
+    "durationSeconds": [
+      4,
+      4.5,
+      5,
+      5.5,
+      6
+    ],
+    "stats": [
+      {
+        "stat": "elements.light.flatDamage",
+        "amount": [
+          3,
+          5,
+          7,
+          9,
+          12
+        ]
+      }
+    ]
+  }
+}

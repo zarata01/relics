@@ -1,0 +1,56 @@
+{
+  "id": "guardians-pendulum",
+  "name": "Guardian\u2019s Pendulum",
+  "description": "A little shield swings from a golden pendulum. Surviving actual HP damage creates a three-second shield based on the HP lost. Dodged hits, shield-only damage and lethal hits do not activate it.",
+  "tags": [
+    "defense",
+    "health",
+    "trigger"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/guardians-pendulum.svg",
+  "effects": [
+    {
+      "trigger": "onHpDamageTaken",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        20,
+        30,
+        40,
+        50,
+        70
+      ],
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "hpDamage"
+        },
+        "op": "gt",
+        "right": 0
+      },
+      "mechanic": {
+        "kind": "grantTemporaryShield",
+        "amount": {
+          "event": "hpDamage",
+          "percentages": [
+            20,
+            30,
+            40,
+            50,
+            70
+          ]
+        },
+        "durationSeconds": 3,
+        "cooldown": [
+          8,
+          7,
+          6,
+          5,
+          4
+        ]
+      }
+    }
+  ]
+}

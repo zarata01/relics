@@ -1,0 +1,46 @@
+{
+  "id": "verdant-last-ward",
+  "name": "Verdant Last Ward",
+  "description": "On finalized death, grant living allies within 8 m [40,60,80,100,132] non-decaying shield points. Does not trigger on prevented death, removal or room cleanup. Shields retain the ordinary 5 × maximum HP cap.",
+  "tier": "rare",
+  "type": "normal",
+  "maxLevel": 5,
+  "image": "/relics/verdant-last-ward.svg",
+  "tags": [
+    "physical",
+    "defense",
+    "shield",
+    "allies"
+  ],
+  "effects": [
+    {
+      "trigger": "onDeath",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantAlliesResource",
+        "resource": "shield",
+        "amount": [
+          40,
+          60,
+          80,
+          100,
+          132
+        ],
+        "rangeMeters": 8,
+        "includeSelf": false,
+        "animation": {
+          "id": "verdant-ward",
+          "durationMs": 650
+        }
+      }
+    }
+  ]
+}

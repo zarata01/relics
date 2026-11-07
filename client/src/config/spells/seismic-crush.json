@@ -1,0 +1,37 @@
+{
+  "id": "seismic-crush",
+  "name": "Seismic Crush",
+  "type": "projectile",
+  "damage": [
+    45,
+    54,
+    63,
+    72,
+    90
+  ],
+  "element": "physical",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [20, 25, 31, 38, 46]
+    }
+  ],
+  "cooldown": [6, 5.5, 5, 4.5, 4],
+  "projectileSpeed": 300,
+  "projectileAcceleration": 220,
+  "projectileDirectionChangeDegreesPerSecond": -14,
+  "projectileScale": 1.95,
+  "projectileVisual": "/projectiles/boss-seismic-crush.svg",
+  "description": "A crushing wave of earth and stone.",
+  "maxRank": 5,
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] },
+  "targeting": {
+    "mode": "direction"
+  },
+  "damageClass": "primary",
+  "projectileCount": [
+    1
+  ],
+  "scatterAngleDegrees": 0,
+  "ailmentChanceBonus": {}
+}

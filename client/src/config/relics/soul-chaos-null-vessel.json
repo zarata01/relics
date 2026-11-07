@@ -1,0 +1,79 @@
+{
+  "id": "soul-chaos-null-vessel",
+  "name": "Null Vessel",
+  "description": "A hollow vessel opens extra spell-shield capacity and slowly conjures counterspell charges.",
+  "tags": [
+    "soul",
+    "chaos",
+    "vessel"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-null-vessel.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxSpellShields"
+      },
+      "values": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ]
+    },
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        18,
+        16,
+        14,
+        12,
+        10
+      ],
+      "spell": {
+        "id": "chaos-null-charge",
+        "name": "Null Charge",
+        "type": "instant",
+        "cooldown": [
+          18,
+          16,
+          14,
+          12,
+          10
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "physical",
+        "costs": [],
+        "effects": [
+          {
+            "act": "gainSpellShields",
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

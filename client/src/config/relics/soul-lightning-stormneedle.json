@@ -1,0 +1,108 @@
+{
+  "id": "soul-lightning-stormneedle",
+  "name": "Stormneedle",
+  "description": "Strengthens Shock effect and Lightning flat damage while equipped, and automatically launches a Lightning spell volley at the nearest enemy.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "offense",
+    "shock",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-lightning-stormneedle.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.increasedShockEffect"
+      },
+      "values": [
+        20,
+        40,
+        60,
+        80,
+        120
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.increasedFlatDamage"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    },
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "spell": {
+        "id": "stormneedle",
+        "name": "Stormneedle Volley",
+        "type": "projectile",
+        "cooldown": [
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "targeting": {
+          "mode": "nearestEnemy"
+        },
+        "element": "light",
+        "damage": [
+          25,
+          40,
+          55,
+          70,
+          100
+        ],
+        "projectileCount": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "scatterAngleDegrees": 12,
+        "delivery": {
+          "origin": "caster",
+          "speed": 820,
+          "flight": "directional"
+        },
+        "costs": []
+      }
+    }
+  ]
+}

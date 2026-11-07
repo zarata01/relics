@@ -1,0 +1,50 @@
+{
+  "id": "soul-chaos-rebound-well",
+  "name": "Rebound Well",
+  "description": "Blocked hits spill a small reserve of mana back into the bearer.",
+  "tags": [
+    "soul",
+    "chaos",
+    "well"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-rebound-well.svg",
+  "effects": [
+    {
+      "trigger": "onBlock",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        3,
+        2.75,
+        2.5,
+        2.25,
+        2
+      ],
+      "mechanic": {
+        "kind": "gainResource",
+        "resource": "mana",
+        "amount": [
+          3,
+          6,
+          9,
+          12,
+          18
+        ],
+        "cooldown": [
+          3,
+          2.75,
+          2.5,
+          2.25,
+          2
+        ]
+      }
+    }
+  ]
+}

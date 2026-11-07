@@ -1,0 +1,33 @@
+{
+  "id": "vital-pulse",
+  "name": "Vital Pulse",
+  "description": "A warm pulse that steadily improves health regeneration.",
+  "tags": [
+    "hp",
+    "regen",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/vital-pulse.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "hpRegen"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        12
+      ]
+    }
+  ]
+}

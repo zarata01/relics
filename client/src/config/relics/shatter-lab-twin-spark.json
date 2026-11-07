@@ -1,0 +1,23 @@
+{
+  "format": "readable-relic/v1",
+  "id": "shatter-lab-twin-spark",
+  "name": "Shatter Lab — Twin Spark",
+  "description": "Self-contained thermal-shatter starter: auto-attacks gain [1, 2, 3, 4, 5] Fire and the same Cold damage, plus 100 percentage points each of Burn and Freeze chance. On a fresh eligible target, one mixed hit can propose both ailments: their combined full Burn + Freeze power becomes a Fire explosion (100%) and four fixed cardinal Cold projectiles (50% each). Existing opposing ailments cancel first; surviving positive residual Fire/Cold and both successful ailment checks are required. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/shatter-lab-twin-spark.svg",
+  "tags": [
+    "fire",
+    "cold",
+    "control",
+    "developer",
+    "test"
+  ],
+  "stats": {
+    "fire.flatDamage": [1, 2, 3, 4, 5],
+    "cold.flatDamage": [1, 2, 3, 4, 5],
+    "burn.chance": 100,
+    "freeze.chance": 100
+  }
+}

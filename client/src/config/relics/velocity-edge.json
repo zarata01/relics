@@ -1,0 +1,37 @@
+{
+  "id": "velocity-edge",
+  "name": "Velocity Edge",
+  "description": "Your physical auto attacks grow stronger with your current attack speed.",
+  "tags": [
+    "physical",
+    "offense",
+    "speed",
+    "damage"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/velocity-edge.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "giveStatsBasedOnStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "statGiven": "elements.physical.flatDamage",
+        "statBased": "attackSpeed",
+        "operation": "multiply",
+        "operationParameter": 10
+      },
+      "values": [
+        100,
+        125,
+        150,
+        175,
+        200
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "body-crimson-blood",
+  "name": "Crimson Blood",
+  "description": "",
+  "tags": [
+    "body",
+    "ascension"
+  ],
+  "tier": "common",
+  "type": "tree",
+  "image": "/relics/body-crimson-blood.svg",
+  "statLabel": "Flat Max HP",
+  "upgradeName": "Crimson Blood",
+  "bodyLevelRequired": 1,
+  "levelValues": [
+    25,
+    50,
+    80,
+    115,
+    155
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "maxHp"
+      },
+      "values": [
+        25,
+        50,
+        80,
+        115,
+        155
+      ]
+    }
+  ]
+}

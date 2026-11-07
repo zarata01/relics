@@ -1,0 +1,31 @@
+{
+  "id": "arcane-reservoir",
+  "name": "Arcane Reservoir",
+  "description": "A quiet reservoir of condensed magic that increases maximum mana.",
+  "tags": [
+    "mana"
+  ],
+  "tier": "rare",
+  "type": "buff",
+  "image": "/relics/arcane-reservoir.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedMaxMana"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

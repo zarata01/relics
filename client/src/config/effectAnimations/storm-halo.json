@@ -1,0 +1,8 @@
+{
+  "id": "storm-halo",
+  "name": "Storm Halo",
+  "type": "pulse",
+  "asset": "/effects/storm-halo.svg",
+  "durationMs": 750,
+  "color": "#ffe48c"
+}

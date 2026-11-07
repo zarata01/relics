@@ -1,0 +1,52 @@
+{
+  "id": "soul-chaos-iron-lattice",
+  "name": "Iron Lattice",
+  "description": "A metallic web reduces Physical damage before it reaches the bearer.",
+  "tags": [
+    "soul",
+    "chaos",
+    "lattice"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-iron-lattice.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.reduceFlatDamage"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        12
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.reducePercentDamage"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        12
+      ]
+    }
+  ]
+}

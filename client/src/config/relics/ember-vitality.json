@@ -1,0 +1,31 @@
+{
+  "id": "ember-vitality",
+  "name": "Ember Vitality",
+  "description": "A warm relic of living flame that strengthens the bearer's life force.",
+  "tags": [
+    "hp"
+  ],
+  "tier": "common",
+  "type": "buff",
+  "image": "/relics/ember-vitality.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxHp"
+      },
+      "values": [
+        30,
+        60,
+        90,
+        120,
+        180
+      ]
+    }
+  ]
+}

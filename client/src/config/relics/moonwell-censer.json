@@ -1,0 +1,13 @@
+{
+  "id": "moonwell-censer",
+  "name": "Moonwell Censer",
+  "description": "A silver censer whose quiet vapor deepens your mana reserve.",
+  "tags": ["mana", "resource", "utility"],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/moonwell-censer.svg",
+  "effects": [{
+    "trigger": "onEquipe", "act": "addFlatStat", "condition": { "type": "always", "parameters": {} },
+    "parameters": { "stat": "maxMana" }, "values": [12, 24, 36, 48, 72]
+  }]
+}

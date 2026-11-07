@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs><radialGradient id="mist"><stop stop-color="#f1ceff" stop-opacity=".8"/><stop offset=".38" stop-color="#a24ee0" stop-opacity=".35"/><stop offset="1" stop-color="#260b40" stop-opacity="0"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <circle cx="128" cy="128" r="118" fill="url(#mist)"/>
+  <g stroke="#e6b6ff" filter="url(#glow)" stroke-linecap="round"><circle cx="128" cy="128" r="83" stroke-width="4" stroke-dasharray="13 10"/><path d="m128 47 19 44-19 17-19-17zm0 162-19-44 19-17 19 17zM47 128l44-19 17 19-17 19zm162 0-44 19-17-19 17-19z" stroke-width="4"/><path d="m105 143 23-58 23 58-23 27z" fill="#9d4bd4" fill-opacity=".45" stroke-width="3"/></g>
+  <circle cx="128" cy="128" r="16" fill="#f4d8ff" filter="url(#glow)"/>
+</svg>

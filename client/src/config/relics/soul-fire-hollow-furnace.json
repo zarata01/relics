@@ -1,0 +1,56 @@
+{
+  "id": "soul-fire-hollow-furnace",
+  "name": "Hollow Furnace",
+  "description": "Mana actually spent by this creature, including damage redirected to mana, offers healing. Enemy mana burns, drains and theft do not count as spending.",
+  "tags": [
+    "soul",
+    "fire",
+    "utility",
+    "mana",
+    "healing",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-hollow-furnace.svg",
+  "effects": [
+    {
+      "trigger": "onManaSpent",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        4,
+        3.5,
+        3,
+        2.5,
+        2
+      ],
+      "mechanic": {
+        "kind": "gainResourceFromEvent",
+        "resource": "health",
+        "amount": {
+          "event": "manaSpent",
+          "percentages": [
+            40,
+            55,
+            70,
+            85,
+            100
+          ]
+        },
+        "cooldown": [
+          4,
+          3.5,
+          3,
+          2.5,
+          2
+        ]
+      }
+    }
+  ]
+}

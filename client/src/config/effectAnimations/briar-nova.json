@@ -1,0 +1,8 @@
+{
+  "id": "briar-nova",
+  "name": "Briar Nova",
+  "type": "radialExplosion",
+  "asset": "/effects/briar-nova.svg",
+  "durationMs": 850,
+  "color": "#a6d980"
+}

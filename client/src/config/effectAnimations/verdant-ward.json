@@ -1,0 +1,8 @@
+{
+  "id": "verdant-ward",
+  "name": "Verdant Ward",
+  "type": "pulse",
+  "asset": "/effects/verdant-ward.svg",
+  "durationMs": 650,
+  "color": "#a3ed87"
+}

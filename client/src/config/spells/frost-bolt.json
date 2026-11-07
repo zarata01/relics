@@ -1,0 +1,49 @@
+{
+  "id": "frost-bolt",
+  "name": "Rime Lance",
+  "type": "projectile",
+  "damage": [
+    6,
+    8,
+    10,
+    12,
+    14
+  ],
+  "element": "cold",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [12, 14, 16, 18, 20]
+    }
+  ],
+  "cooldown": [4.8, 4.5, 4.2, 3.9, 3.6],
+  "projectileSpeed": [800, 840, 880, 920, 960],
+  "projectileScale": [1.18, 1.24, 1.3, 1.36, 1.42],
+  "projectileVisual": "/projectiles/rime-lance.svg",
+  "description": "Launch a low-damage, piercing Rime Lance. Each shard strongly Chills and can Freeze every enemy it crosses, then returns through them after its pierces are spent, shortly after leaving view, or immediately on a wall.",
+  "unlockedByDefault": false,
+  "maxRank": 5,
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] },
+  "targeting": {
+    "mode": "direction"
+  },
+  "damageClass": "primary",
+  "projectileCount": [2, 3, 3, 4, 5],
+  "projectileSpread": {
+    "mode": "alternating",
+    "stepDegrees": 6
+  },
+  "automaticProjectileOrigins": false,
+  "pierce": [2, 3, 3, 4, 5],
+  "returning": {
+    "damagePercent": 100,
+    "maxTravelSeconds": 1.8,
+    "returnAfterViewportPadding": 120,
+    "returnOnPierceExhausted": true,
+    "returnOnWall": true
+  },
+  "ailmentChanceBonus": {
+    "chill": [75, 85, 95, 100, 100],
+    "freeze": [8, 16, 28, 42, 60]
+  }
+}

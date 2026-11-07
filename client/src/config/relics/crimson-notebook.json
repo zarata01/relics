@@ -1,0 +1,82 @@
+{
+  "id": "crimson-notebook",
+  "name": "Crimson Notebook",
+  "description": "Every wound writes a permanent lesson for the current run.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/crimson-notebook.svg",
+  "tags": [
+    "health",
+    "mana",
+    "resource",
+    "stacking"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "parameters": {
+        "statGiven": "maxMana",
+        "stackId": "crimson-notebook",
+        "operation": "multiply"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "crimson-notebook-objective",
+      "name": "Scar Script",
+      "objective": {
+        "metric": "amount",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1,
+        "amount": {
+          "scope": "event",
+          "path": "hpLost"
+        }
+      },
+      "stacksNeedForObjectiv": 100,
+      "maxStacks": 100,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "run",
+      "stackResetCondition": "run_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onHpLost"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "crimson-notebook",
+        "name": "Scar Script",
+        "maxStacks": [
+          15,
+          20,
+          25,
+          30,
+          40
+        ],
+        "stacksPerObjective": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

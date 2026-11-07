@@ -1,0 +1,25 @@
+{
+  "id": "blood-pact",
+  "name": "Blood Pact",
+  "type": "instant",
+  "effects": [
+    {
+      "act": "loseHealth",
+      "values": [
+        10, 12, 14, 16, 18
+      ]
+    },
+    {
+      "act": "gainMana",
+      "values": [
+        40, 58, 80, 106, 136
+      ]
+    }
+  ],
+  "costs": [],
+  "cooldown": [8, 7, 6, 5, 4],
+  "maxRank": 5,
+  "description": "Sacrifice vitality to restore a greater reserve of mana.",
+  "unlockedByDefault": false,
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] }
+}

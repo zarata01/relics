@@ -1,0 +1,76 @@
+{
+  "id": "rime-fox",
+  "name": "Rime Fox",
+  "description": "Small, light-bodied hunter; quick reactions but fragile in a direct fight. Rime coats the fur and paws; bites and claws carry cold.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 95,
+    "hpRegen": 0.4,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1.25,
+    "moveSpeed": 6.3,
+    "attackDamage": 5,
+    "dodgeChance": 10,
+    "blockChance": 0,
+    "durability": 1
+  },
+  "elements": {
+    "physical": {
+      "resistance": 0
+    },
+    "cold": {
+      "resistance": 35,
+      "flatDamage": 2
+    },
+    "fire": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "frost-bite",
+      "frost-ward",
+      "velocity-edge"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "frost-bite",
+        "frost-ward",
+        "velocity-edge"
+      ]
+    },
+    "maxHeld": 1,
+    "allowedRelicTags": [
+      "cold",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Frost Reliquary"
+  ],
+  "picture": "/creatures/rime-fox.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "renewal-shrine",
+  "name": "Shrine of Renewal",
+  "description": "A gentle light deepens restorative magic.",
+  "weight": 1,
+  "blessings": [
+    {
+      "stat": "healingPower",
+      "amountByLevel": [
+        24,
+        32,
+        40,
+        48,
+        56
+      ]
+    },
+    {
+      "stat": "increasedHealingSpellEffect",
+      "amountByLevel": [
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    }
+  ],
+  "guardians": {
+    "source": "worldShrineEncounter",
+    "receiveBlessing": true,
+    "monsterOnlyModifiers": [
+      {
+        "stat": "durability",
+        "amountByLevel": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "claim": {
+    "requiresAllGuardiansDefeated": true,
+    "range": 220,
+    "lifetime": "run",
+    "once": true
+  },
+  "tier": "standard",
+  "minLayer": 0
+}

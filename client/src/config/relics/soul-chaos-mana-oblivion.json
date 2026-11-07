@@ -1,0 +1,78 @@
+{
+  "id": "soul-chaos-mana-oblivion",
+  "name": "Mana Oblivion",
+  "description": "Empty your current mana into a random-element detonation around a random enemy. This is a full-pool commitment, not a discounted ordinary mana cost.",
+  "tags": [
+    "soul",
+    "chaos",
+    "random"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-mana-oblivion.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        14,
+        12,
+        10,
+        8,
+        6
+      ],
+      "spell": {
+        "id": "mana-oblivion",
+        "name": "Mana Oblivion",
+        "type": "aoe",
+        "cooldown": [
+          14,
+          12,
+          10,
+          8,
+          6
+        ],
+        "targeting": {
+          "mode": "randomEnemy"
+        },
+        "element": "random",
+        "damage": {
+          "context": "consumedResource",
+          "percentages": [
+            150,
+            200,
+            250,
+            300,
+            400
+          ]
+        },
+        "costs": [
+          {
+            "resource": "mana",
+            "amount": 0,
+            "mode": "all",
+            "minimum": 1
+          }
+        ],
+        "center": "target",
+        "radius": [
+          2,
+          2.5,
+          3,
+          3.5,
+          4
+        ],
+        "distanceUnit": "meters",
+        "animation": {
+          "id": "chaos-fracture"
+        }
+      }
+    }
+  ]
+}

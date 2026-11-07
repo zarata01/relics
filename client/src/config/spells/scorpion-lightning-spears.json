@@ -1,0 +1,52 @@
+{
+  "id": "scorpion-lightning-spears",
+  "name": "Lightning Spear Fan",
+  "description": "Fire three fast Lightning spears from the caster toward the aim direction: 0, -5, +5 degrees. Extra projectiles extend the fan in alternating left/right pairs. Even counts use half-step pairs to stay symmetric. Each spear is a separate ordinary hit from one paid cast; the fan is not guaranteed to shotgun one target.",
+  "type": "projectile",
+  "damage": [
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "element": "light",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  ],
+  "cooldown": [
+    2.4,
+    2.3,
+    2.2,
+    2.1,
+    2
+  ],
+  "projectileSpeed": 1100,
+  "projectileVisual": "/projectiles/scorpion-lightning-spear.svg",
+  "projectileCount": [
+    3,
+    3,
+    3,
+    3,
+    3
+  ],
+  "projectileSpread": {
+    "mode": "alternating",
+    "stepDegrees": 5
+  },
+  "maxRank": 5,
+  "targeting": {
+    "mode": "direction"
+  },
+  "damageClass": "primary",
+  "ailmentChanceBonus": {}
+}

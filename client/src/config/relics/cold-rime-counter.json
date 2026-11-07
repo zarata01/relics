@@ -1,0 +1,66 @@
+{
+  "id": "cold-rime-counter",
+  "name": "Rime Counter",
+  "description": "After a successful passive dodge, launch a primary Cold spike at the nearest enemy within 6 m, dealing base [5, 7, 9, 12, 15] Cold damage. Base cooldown 3 seconds. Uses normal spell/projectile scaling and your equipped ailment chances; it does not guarantee Chill.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/cold-rime-counter.svg",
+  "tags": [
+    "cold",
+    "defense",
+    "counter",
+    "trigger"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onDodge",
+      "act": "castSpell",
+      "parameters": {},
+      "values": [
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "spell": {
+        "id": "rime-counter-spike",
+        "name": "Rime Counter",
+        "type": "projectile",
+        "cooldown": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "targeting": {
+          "mode": "nearestEnemy",
+          "range": 6
+        },
+        "element": "cold",
+        "damage": [
+          5,
+          7,
+          9,
+          12,
+          15
+        ],
+        "projectileCount": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "delivery": {
+          "speed": 620,
+          "visual": "/projectiles/cold-projectile.svg",
+          "flight": "directional"
+        },
+        "distanceUnit": "meters"
+      }
+    }
+  ]
+}

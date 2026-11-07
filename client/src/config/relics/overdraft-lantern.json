@@ -1,0 +1,133 @@
+{
+  "id": "overdraft-lantern",
+  "name": "Overdraft Lantern",
+  "description": "Expenditure engraves a stronger container for future excess mana.",
+  "tier": "legendary",
+  "type": "normal",
+  "image": "/relics/overdraft-lantern.svg",
+  "tags": [
+    "mana",
+    "defense",
+    "resource",
+    "stacking"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onManaOffered",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "manaOverflow"
+        },
+        "op": "gt",
+        "right": 0
+      },
+      "mechanic": {
+        "kind": "gainResourceByFormula",
+        "resource": "shield",
+        "amount": {
+          "calc": "multiply",
+          "values": [
+            {
+              "scope": "event",
+              "path": "manaOverflow"
+            },
+            {
+              "levels": [
+                0.2,
+                0.3,
+                0.4,
+                0.5,
+                0.6
+              ]
+            },
+            {
+              "calc": "add",
+              "values": [
+                1,
+                {
+                  "calc": "multiply",
+                  "values": [
+                    {
+                      "stacks": {
+                        "scope": "caster",
+                        "id": "overdraft-lantern"
+                      }
+                    },
+                    0.05
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "cooldown": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "overdraft-lantern-objective",
+      "name": "Ledger",
+      "objective": {
+        "metric": "amount",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1,
+        "amount": {
+          "scope": "event",
+          "path": "manaSpent"
+        }
+      },
+      "stacksNeedForObjectiv": 75,
+      "maxStacks": 75,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "run",
+      "stackResetCondition": "run_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onManaSpent"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "overdraft-lantern",
+        "name": "Ledger",
+        "maxStacks": [
+          5,
+          10,
+          15,
+          20,
+          25
+        ],
+        "stacksPerObjective": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

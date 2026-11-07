@@ -1,0 +1,47 @@
+{
+  "id": "lightning-lab-shock-seal",
+  "name": "Lightning Lab — Shock Seal",
+  "description": "Each landed spell hit directly applies a snapshotted Shock, including refreshing an existing one. Does not require a Lightning component. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-shock-seal.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onSpellHit",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "applyDamageStatus",
+        "statusId": "shock",
+        "to": "target",
+        "effectPercent": [
+          10,
+          20,
+          30,
+          40,
+          60
+        ],
+        "durationSeconds": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      }
+    }
+  ]
+}

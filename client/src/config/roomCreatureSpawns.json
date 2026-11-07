@@ -1,0 +1,335 @@
+{
+  "encounter": {
+    "creatures": [
+      {
+        "creatureId": "goblin",
+        "weight": 30,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "ember-imp",
+        "weight": 12,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "ice-wisp",
+        "weight": 12,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "spark-fairy",
+        "weight": 12,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "stoneling",
+        "weight": 20,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "frost-wolf",
+        "weight": 14,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "ember-fox",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "ember-lynx",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "ember-wolf",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "ember-boar",
+        "weight": 3,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "ember-bear",
+        "weight": 3,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "rime-fox",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "rime-lynx",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "rime-wolf",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "rime-boar",
+        "weight": 3,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "rime-bear",
+        "weight": 3,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "storm-fox",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "storm-lynx",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "storm-wolf",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "storm-boar",
+        "weight": 3,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "storm-bear",
+        "weight": 3,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "stonehide-fox",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "stonehide-lynx",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "stonehide-wolf",
+        "weight": 8,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "creatureId": "stonehide-boar",
+        "weight": 3,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "stonehide-bear",
+        "weight": 3,
+        "min": 1,
+        "max": 2
+      }
+    ]
+  },
+  "elite": {
+    "creatures": [
+      {
+        "creatureId": "pyre-sorcerer",
+        "weight": 15,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "frost-mage",
+        "weight": 15,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "dawn-priest",
+        "weight": 15,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "runebound-shaman",
+        "weight": 15,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "frost-wolf",
+        "weight": 15,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "dragon",
+        "weight": 10,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "inferno-golem",
+        "weight": 5,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "glacial-wyrm",
+        "weight": 5,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "celestial-knight",
+        "weight": 5,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "ancient-earth-titan",
+        "weight": 5,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "ember-bear",
+        "weight": 10,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "ember-lion",
+        "weight": 10,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "rime-bear",
+        "weight": 10,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "rime-lion",
+        "weight": 10,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "storm-bear",
+        "weight": 10,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "storm-lion",
+        "weight": 10,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "stonehide-bear",
+        "weight": 10,
+        "min": 1,
+        "max": 2
+      },
+      {
+        "creatureId": "stonehide-lion",
+        "weight": 10,
+        "min": 1,
+        "max": 2
+      }
+    ]
+  },
+  "boss": {
+    "creatures": [
+      {
+        "creatureId": "dragon",
+        "weight": 20,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "inferno-golem",
+        "weight": 20,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "glacial-wyrm",
+        "weight": 20,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "celestial-knight",
+        "weight": 20,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "ancient-earth-titan",
+        "weight": 20,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "giant-yeti",
+        "weight": 20,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "lightning-scorpion-king",
+        "weight": 20,
+        "min": 1,
+        "max": 1
+      },
+      {
+        "creatureId": "dark-earth-turtle",
+        "weight": 20,
+        "min": 1,
+        "max": 1
+      }
+    ]
+  },
+  "shrine": {
+    "creatures": []
+  },
+  "cache": {
+    "creatures": []
+  },
+  "anomaly": {
+    "creatures": []
+  }
+}

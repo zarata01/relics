@@ -1,0 +1,33 @@
+{
+  "id": "frostplate-seal",
+  "name": "Frostplate Seal",
+  "description": "A sealed frostplate blunts each piercing wave of cold. While equipped, grants cold flat damage reduction.",
+  "tags": [
+    "cold",
+    "defense",
+    "flat"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/frostplate-seal.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.cold.reduceFlatDamage"
+      },
+      "values": [
+        12,
+        24,
+        36,
+        48,
+        64
+      ]
+    }
+  ]
+}

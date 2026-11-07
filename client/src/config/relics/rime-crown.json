@@ -1,0 +1,34 @@
+{
+  "id": "rime-crown",
+  "name": "Rime Crown",
+  "description": "A crown of frozen spires sharpens its bearer\u2019s command of cold. While equipped, grants cold control power.",
+  "tags": [
+    "cold",
+    "control",
+    "offense",
+    "flat"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/rime-crown.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.cold.control"
+      },
+      "values": [
+        20,
+        40,
+        60,
+        80,
+        120
+      ]
+    }
+  ]
+}

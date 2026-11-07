@@ -1,0 +1,100 @@
+{
+  "id": "dark-earth-turtle",
+  "name": "Dark Earth Turtle",
+  "description": "A low, immense turtle bearing a fractured dark-basalt shell. Slow movement and heavy stone attacks are backed by layered physical protection.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 4600,
+    "hpRegen": 10,
+    "maxMana": 420,
+    "manaRegen": 6,
+    "attackSpeed": 0.45,
+    "haste": 0,
+    "moveSpeed": 1.5,
+    "attackDamage": 95,
+    "dodgeChance": 0,
+    "blockChance": 12,
+    "durability": 40
+  },
+  "elements": {
+    "physical": {
+      "resistance": 60,
+      "reducePercentDamage": 7,
+      "flatDamage": 22
+    },
+    "cold": {
+      "resistance": 20
+    },
+    "fire": {
+      "resistance": 20
+    },
+    "light": {
+      "resistance": -20
+    }
+  },
+  "relics": {
+    "allowed": [
+      "stone-maw",
+      "basalt-vessel",
+      "granite-aegis",
+      "iron-lamella",
+      "iron-ward",
+      "vital-core",
+      "ember-vitality",
+      "vital-pulse",
+      "mana-weave",
+      "physical-force",
+      "tectonic-scepter",
+      "guardians-pendulum"
+    ],
+    "starting": [],
+    "maxHeld": 5,
+    "allowedRelicTags": [
+      "physical",
+      "hp",
+      "health",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ],
+    "roomSpawn": {
+      "min": 2,
+      "max": 4,
+      "pool": [
+        "stone-maw",
+        "basalt-vessel",
+        "granite-aegis",
+        "iron-lamella",
+        "iron-ward",
+        "vital-core",
+        "ember-vitality",
+        "vital-pulse",
+        "mana-weave",
+        "physical-force",
+        "tectonic-scepter",
+        "guardians-pendulum"
+      ]
+    }
+  },
+  "level": 0,
+  "rarityRole": "Boss",
+  "worlds": [
+    "The Stonehollow Reliquary"
+  ],
+  "bossWorlds": [
+    "The Stonehollow Reliquary"
+  ],
+  "picture": "/creatures/dark-earth-turtle.svg",
+  "spells": {
+    "offensive": [
+      "turtle-stone-spit",
+      "turtle-bedrock-rupture"
+    ],
+    "defensive": [
+      "turtle-obsidian-bastion"
+    ],
+    "special": [],
+    "boss": []
+  }
+}

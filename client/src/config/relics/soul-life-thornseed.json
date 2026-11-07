@@ -1,0 +1,36 @@
+{
+  "id": "soul-life-thornseed",
+  "name": "Thornseed",
+  "description": "A living thorn adds physical flat damage to attacks and matching spells. Life-tree offense uses Physical damage, not a new element.",
+  "tags": [
+    "soul",
+    "life",
+    "offense",
+    "physical",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-thornseed.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.flatDamage"
+      },
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        18
+      ]
+    }
+  ]
+}

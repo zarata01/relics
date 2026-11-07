@@ -1,0 +1,83 @@
+{
+  "id": "soul-life-overgrowth-nova",
+  "name": "Overgrowth Nova",
+  "description": "Life that cannot fit within the body erupts as a ring of physical thorns.",
+  "tags": [
+    "soul",
+    "life",
+    "offense",
+    "physical",
+    "healing",
+    "overheal",
+    "spell",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-overgrowth-nova.svg",
+  "effects": [
+    {
+      "trigger": "onOverheal",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        8,
+        7,
+        6,
+        5,
+        3
+      ],
+      "spell": {
+        "id": "overgrowth-nova",
+        "name": "Overgrowth Nova",
+        "type": "aoe",
+        "cooldown": [
+          8,
+          7,
+          6,
+          5,
+          3
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "center": "caster",
+        "element": "physical",
+        "damage": {
+          "context": "overheal",
+          "percentages": [
+            75,
+            100,
+            125,
+            150,
+            200
+          ],
+          "flat": [
+            5,
+            10,
+            15,
+            20,
+            30
+          ]
+        },
+        "radius": [
+          2,
+          2.5,
+          3,
+          3.5,
+          4
+        ],
+        "distanceUnit": "meters",
+        "costs": [],
+        "animation": {
+          "id": "briar-nova"
+        }
+      }
+    }
+  ]
+}

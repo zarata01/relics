@@ -1,0 +1,25 @@
+{
+  "id": "multi-curse",
+  "name": "Multi Curse",
+  "type": "instant",
+  "element": "physical",
+  "maxRank": 5,
+  "access": "developer",
+  "description": "Cast at a point within range. The nearest enemy inside the attachment area receives 1–5 random Common curse applications, based on rank; the spell fades if the area is empty.",
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] },
+  "cooldown": [20, 18, 16, 14, 12],
+  "costs": [{ "resource": "mana", "amount": [40, 36, 32, 28, 24] }],
+  "targeting": { "mode": "otherCreature" },
+  "spatialProgram": {
+    "type": "targetRelic",
+    "rangeMeters": [8, 8, 8, 8, 8],
+    "attachmentRangeMeters": [12, 13, 14, 15, 16],
+    "pool": { "type": "curse", "tier": "common" },
+    "applicationsPerCast": [1, 2, 3, 4, 5],
+    "curseLevelPerApplication": [1, 1, 1, 1, 1],
+    "applicationMode": "upgrade",
+    "selection": "uniformUpgradeable",
+    "castAnimation": { "id": "small-curse-cast", "durationMs": 520 },
+    "animation": { "id": "small-curse", "durationMs": 780 }
+  }
+}

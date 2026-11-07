@@ -1,0 +1,33 @@
+{
+  "id": "mana-thread",
+  "name": "Mana Thread",
+  "description": "Arcane fibers that steadily improve mana regeneration.",
+  "tags": [
+    "mana",
+    "regen",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/mana-thread.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "manaRegen"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ]
+    }
+  ]
+}

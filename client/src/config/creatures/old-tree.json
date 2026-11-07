@@ -1,0 +1,65 @@
+{
+  "id": "old-tree",
+  "name": "Old Tree",
+  "description": "An ancient Earth elite. Thick bark and slow roots shelter allies with descending Canopy Renewal. Appears only after layer 12.",
+  "kind": "monster",
+  "level": 0,
+  "rarityRole": "Elite",
+  "worlds": [
+    "The Stonehollow Reliquary"
+  ],
+  "picture": "/creatures/old-tree.svg",
+  "baseStats": {
+    "maxHp": 900,
+    "hpRegen": 1,
+    "maxMana": 180,
+    "manaRegen": 3,
+    "attackSpeed": 0.55,
+    "haste": 0,
+    "moveSpeed": 1.5,
+    "attackDamage": 8,
+    "durability": 8
+  },
+  "elements": {
+    "physical": {
+      "resistance": 20
+    },
+    "fire": {
+      "resistance": -10
+    },
+    "cold": {
+      "resistance": 10
+    }
+  },
+  "spells": {
+    "offensive": [],
+    "defensive": [
+      "canopy-renewal"
+    ]
+  },
+  "relics": {
+    "allowed": [
+      "iron-ward",
+      "vital-pulse",
+      "mana-weave"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "iron-ward",
+        "vital-pulse",
+        "mana-weave"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "physical",
+      "hp",
+      "mana",
+      "defense",
+      "regen"
+    ]
+  }
+}

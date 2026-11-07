@@ -1,0 +1,50 @@
+{
+  "id": "battle-lab-loss-ward",
+  "name": "Battle Lab — Loss Ward",
+  "description": "HP actually lost to damage, costs or relic consumption grants a temporary shield. Maximum-HP clamping is not HP lost. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-loss-ward.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "health"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onHpLost",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantTemporaryShield",
+        "amount": {
+          "event": "hpLost",
+          "percentages": [
+            10,
+            15,
+            20,
+            25,
+            30
+          ]
+        },
+        "durationSeconds": 5,
+        "cooldown": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

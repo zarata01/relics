@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Sparkglass Talon</title><desc id="desc">A violet glass talon containing a bright lightning bolt.</desc>
+  <defs><radialGradient id="bg" cx="50%" cy="35%" r="70%"><stop stop-color="#e9b8ff"/><stop offset=".52" stop-color="#5b3494"/><stop offset="1" stop-color="#120d28"/></radialGradient><linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff4ff"/><stop offset=".42" stop-color="#cc78ff"/><stop offset="1" stop-color="#5a188e"/></linearGradient></defs>
+  <circle cx="64" cy="64" r="58" fill="url(#bg)" stroke="#f6d8ff" stroke-width="4"/><path d="M34 25c44 5 60 32 50 76-13-9-21-23-22-38-11 16-22 25-35 28 2-29 13-51 7-66Z" fill="url(#glass)" stroke="#ffe7ff" stroke-width="4" stroke-linejoin="round"/>
+  <path d="m66 37-15 29h13l-6 25 21-34H66Z" fill="#fff7a6" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M37 38 55 29M85 84l13 9M30 79l13 1" stroke="#fce6ff" stroke-width="3" stroke-linecap="round"/><circle cx="96" cy="35" r="4" fill="#fff"/>
+</svg>

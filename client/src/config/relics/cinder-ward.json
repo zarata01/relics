@@ -1,0 +1,32 @@
+{
+  "id": "cinder-ward",
+  "name": "Cinder Ward",
+  "description": "A heat-forged ward that reinforces fire resistance.",
+  "tags": [
+    "fire",
+    "defense"
+  ],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/cinder-ward.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.fire.resistance"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

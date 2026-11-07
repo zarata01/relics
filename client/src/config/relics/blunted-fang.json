@@ -1,0 +1,33 @@
+{
+  "id": "blunted-fang",
+  "name": "Blunted Fang",
+  "description": "A splintered fang dulls the physical force of every strike. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "physical",
+    "damage",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/blunted-fang.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "attackDamage"
+      },
+      "values": [
+        -2,
+        -4,
+        -6,
+        -8,
+        -12
+      ]
+    }
+  ]
+}

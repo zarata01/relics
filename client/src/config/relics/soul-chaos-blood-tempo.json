@@ -1,0 +1,52 @@
+{
+  "id": "soul-chaos-blood-tempo",
+  "name": "Blood Tempo",
+  "description": "A chaotic metronome accelerates attacks and strengthens life stolen from all damage.",
+  "tags": [
+    "soul",
+    "chaos",
+    "hourglass"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-blood-tempo.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedAttackSpeed"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "omnivamp"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

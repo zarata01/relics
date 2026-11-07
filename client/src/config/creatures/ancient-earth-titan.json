@@ -1,0 +1,111 @@
+{
+  "id": "ancient-earth-titan",
+  "name": "Ancient Earth Titan",
+  "description": "A rare colossal guardian carved from living bedrock, older than the kingdoms around it.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 2600,
+    "hpRegen": 28,
+    "maxMana": 500,
+    "manaRegen": 5,
+    "attackSpeed": 0.45,
+    "moveSpeed": 1.8,
+    "attackDamage": 95,
+    "blockChance": 20,
+    "durability": 40
+  },
+  "elements": {
+    "physical": {
+      "resistance": 80
+    },
+    "fire": {
+      "resistance": 30
+    },
+    "cold": {
+      "resistance": 35
+    },
+    "light": {
+      "resistance": 20
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "stone-maw",
+      "basalt-vessel",
+      "granite-aegis",
+      "iron-lamella",
+      "tectonic-scepter",
+      "last-breath-edge",
+      "bloodthorn-quiver"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "physical-force",
+        "iron-ward",
+        "vital-pulse",
+        "ember-vitality",
+        "mana-weave",
+        "ember-fang",
+        "stone-maw",
+        "basalt-vessel",
+        "granite-aegis",
+        "iron-lamella",
+        "tectonic-scepter",
+        "last-breath-edge",
+        "bloodthorn-quiver"
+      ]
+    },
+    "maxHeld": 5,
+    "allowedRelicTags": [
+      "physical",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 18,
+  "rarityRole": "Elite",
+  "worlds": [
+    "Greenwild Verge",
+    "Worldroot Caverns"
+  ],
+  "picture": "/creatures/ancient-earth-titan.svg",
+  "spells": {
+    "offensive": [
+      "heavy-strike"
+    ],
+    "defensive": [
+      "barrier"
+    ],
+    "special": [
+      "seismic-crush"
+    ]
+  },
+  "bossWorlds": [
+    "The Stonehollow Reliquary"
+  ]
+}

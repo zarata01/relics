@@ -1,0 +1,8 @@
+{
+  "id": "obsidian-bastion",
+  "name": "Obsidian Bastion",
+  "type": "pulse",
+  "asset": "/effects/obsidian-bastion.svg",
+  "durationMs": 800,
+  "color": "#95817c"
+}

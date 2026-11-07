@@ -1,0 +1,579 @@
+[
+  {
+    "format": "readable-relic/v1",
+    "id": "fire-lab-burn-primer",
+    "name": "Fire Lab — Burn Primer",
+    "description": "Self-contained Burn source: add [1, 2, 3, 4, 5] Fire damage to auto-attacks, 100 percentage points of Burn chance, and [20, 40, 60, 80, 100]% Burn Spread chance. Uses actual Fire damage after mitigation: base tick damage is actual Fire / 4, normally 16 ticks over 4 seconds. Target avoidance/immunity and positive-damage requirements still apply. Does not add Cold. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/fire-lab-burn-primer.svg",
+    "tags": [
+      "fire",
+      "offense",
+      "control",
+      "developer",
+      "test"
+    ],
+    "stats": {
+      "fire.flatDamage": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "burn.chance": 100,
+      "elements.fire.burnSpreadChance": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    }
+  },
+  {
+    "format": "readable-relic/v1",
+    "id": "fire-lab-cinder-hourglass",
+    "name": "Fire Lab — Cinder Hourglass",
+    "description": "Add [25, 50, 75, 100, 125]% Burn duration. Every 4 actual Burn applications/refreshes triggers a 2 m secondary Fire burst for [2, 4, 6, 8, 10] damage, base spell-reward cooldown 0.5 seconds. Burn ticks and uncommitted thermal-shatter Burn candidates do not fill this objective; the burst cannot create Burn. Progress carries between rooms. Pair with Burn Primer. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/fire-lab-cinder-hourglass.svg",
+    "tags": [
+      "fire",
+      "control",
+      "stacking",
+      "trigger",
+      "developer",
+      "test"
+    ],
+    "stats": {
+      "burn.durationPercent": [
+        25,
+        50,
+        75,
+        100,
+        125
+      ]
+    },
+    "spells": {
+      "cinderBurst": {
+        "id": "fire-lab-cinder-receipt-burst",
+        "name": "Cinder Receipt",
+        "shape": "aoe",
+        "damageClass": "secondary",
+        "element": "fire",
+        "damage": [
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "cooldownSeconds": 0.5,
+        "target": "eventTarget",
+        "area": {
+          "radiusMeters": 2,
+          "center": "target"
+        },
+        "animation": {
+          "id": "furnace-bloom",
+          "durationMs": 650
+        }
+      }
+    },
+    "objectives": [
+      {
+        "id": "fire-lab-cinder-hourglass-applications",
+        "name": "Cinder Receipts",
+        "on": "ailment.applied",
+        "when": {
+          "event.ailmentId": "ignite"
+        },
+        "every": 4,
+        "reset": "run",
+        "rewards": [
+          {
+            "id": "cinder-receipt",
+            "type": "castSpell",
+            "spell": "cinderBurst"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "format": "readable-relic/v1",
+    "id": "fire-lab-ember-clock",
+    "name": "Fire Lab — Ember Clock",
+    "description": "Add [10, 20, 30, 40, 50]% general DoT tick speed and [15, 30, 45, 60, 75]% Burn-specific tick speed. They add to [25, 50, 75, 100, 125]%; base Burn interval becomes 0.25 / (1 + total/100), with unchanged per-tick damage and duration for a fresh application. More ticks therefore increase total damage. Does not supply Burn chance or Fire damage. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/fire-lab-ember-clock.svg",
+    "tags": [
+      "fire",
+      "speed",
+      "control",
+      "developer",
+      "test"
+    ],
+    "stats": {
+      "dot.tickSpeedPercent": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ],
+      "burn.tickSpeedPercent": [
+        15,
+        30,
+        45,
+        60,
+        75
+      ]
+    }
+  },
+  {
+    "format": "readable-relic/v1",
+    "id": "fire-lab-flashpoint",
+    "name": "Fire Lab — Flashpoint",
+    "description": "Deal [10, 20, 30, 40, 50]% of each new Burn contribution immediately as secondary Fire DoT, then pool its remainder with existing unpaid Burn. Only the new contribution is split; old remaining damage is not paid instantly again. Instant and later DoT bypass normal mitigation, route through existing resource layers and respect invulnerability. Needs a Burn source; does not add damage/chance. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/fire-lab-flashpoint.svg",
+    "tags": [
+      "fire",
+      "control",
+      "trigger",
+      "developer",
+      "test"
+    ],
+    "stats": {
+      "burn.instantPercent": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    }
+  },
+  {
+    "format": "readable-relic/v1",
+    "id": "shatter-lab-aftershock-relay",
+    "name": "Shatter Lab — Aftershock Relay",
+    "description": "A landed core Thermal Shatter spell hit queues one NEW primary Fire + Cold projectile toward its surviving victim, with base [1, 2, 3, 4, 5] damage per element and base cooldown 0.25 seconds. Uses normal spell/projectile scaling and owned ailment chances; with Twin Spark it can start another shatter. This stress-lab effect may activate at most 3 times per descendant branch under the shared per-node guard. Siblings have independent budgets; cooldown/pending coalescing can produce fewer casts. Equip last, after the basic shatter test. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shatter-lab-aftershock-relay.svg",
+    "tags": [
+      "fire",
+      "cold",
+      "trigger",
+      "counter",
+      "developer",
+      "test"
+    ],
+    "spells": {
+      "relayBolt": {
+        "id": "shatter-lab-relay-bolt",
+        "name": "Aftershock Relay",
+        "shape": "projectile",
+        "damageClass": "primary",
+        "element": "fire",
+        "components": [
+          {
+            "element": "fire",
+            "damage": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "element": "cold",
+            "damage": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ],
+        "cooldownSeconds": 0.25,
+        "target": "eventTarget",
+        "projectile": {
+          "count": 1,
+          "speed": 420,
+          "flight": "directional",
+          "visual": "/projectiles/cold-projectile.svg"
+        }
+      }
+    },
+    "behaviors": [
+      {
+        "id": "trigger-spell",
+        "on": "spell.hit",
+        "when": {
+          "all": [
+            {
+              "event.spellId": "core:thermal-shatter",
+              "event.secondaryDamage": true,
+              "event.hitDamage": true,
+              "event.tags": {
+                "includes": "thermalShatter"
+              }
+            },
+            {
+              "event.landed": true
+            }
+          ]
+        },
+        "cooldownSeconds": 0.25,
+        "action": {
+          "type": "castSpell",
+          "spell": "relayBolt"
+        }
+      }
+    ]
+  },
+  {
+    "format": "readable-relic/v1",
+    "id": "shatter-lab-reaction-lens",
+    "name": "Shatter Lab — Reaction Lens",
+    "description": "Add [25, 50, 75, 100, 150]% explicit Thermal Shatter damage. This scales the combined reaction budget once, affecting its central Fire explosion and four Cold projectiles. Does not scale radius, projectile count or speed; ordinary offensive bonuses are still not reapplied. Pair with Twin Spark. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shatter-lab-reaction-lens.svg",
+    "tags": [
+      "fire",
+      "cold",
+      "offense",
+      "developer",
+      "test"
+    ],
+    "stats": {
+      "thermalShatter.damagePercent": [
+        25,
+        50,
+        75,
+        100,
+        150
+      ]
+    }
+  },
+  {
+    "format": "readable-relic/v1",
+    "id": "shatter-lab-secondary-witness",
+    "name": "Shatter Lab — Secondary Witness",
+    "description": "Every 3 core Thermal Shatter hit resolutions that deal positive actual damage earns 1 Reaction Note (run cap [5, 8, 10, 12, 15]). Each Note grants +[1, 1, 2, 2, 3] Max Mana. Central Fire hits and Cold shard impacts qualify separately; dodges, blocks, zero-damage contacts, ordinary spells and DoT do not. Earned Notes persist across rooms; no Mana is directly restored by increasing Max Mana. Pair with Twin Spark. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shatter-lab-secondary-witness.svg",
+    "tags": [
+      "fire",
+      "cold",
+      "mana",
+      "counter",
+      "stacking",
+      "developer",
+      "test"
+    ],
+    "objectives": [
+      {
+        "id": "shatter-lab-secondary-witness-objective",
+        "name": "Reaction Notes",
+        "on": "damage.dealt",
+        "when": {
+          "event.spellId": "core:thermal-shatter",
+          "event.secondaryDamage": true,
+          "event.hitDamage": true,
+          "event.tags": {
+            "includes": "thermalShatter"
+          }
+        },
+        "every": 3,
+        "reset": "run",
+        "progress": {
+          "metric": "count",
+          "retainExtra": true,
+          "completionsPerEvent": -1
+        },
+        "bank": {
+          "id": "shatter-lab-secondary-witness",
+          "name": "Reaction Notes",
+          "cap": [
+            5,
+            8,
+            10,
+            12,
+            15
+          ],
+          "earn": 1,
+          "perStack": {
+            "maxMana": [
+              1,
+              1,
+              2,
+              2,
+              3
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "format": "readable-relic/v1",
+    "id": "shatter-lab-twin-spark",
+    "name": "Shatter Lab — Twin Spark",
+    "description": "Self-contained thermal-shatter starter: auto-attacks gain [1, 2, 3, 4, 5] Fire and the same Cold damage, plus 100 percentage points each of Burn and Freeze chance. On a fresh eligible target, one mixed hit can propose both ailments: their combined full Burn + Freeze power becomes a Fire explosion (100%) and four fixed cardinal Cold projectiles (50% each). Existing opposing ailments cancel first; surviving positive residual Fire/Cold and both successful ailment checks are required. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shatter-lab-twin-spark.svg",
+    "tags": [
+      "fire",
+      "cold",
+      "control",
+      "developer",
+      "test"
+    ],
+    "stats": {
+      "fire.flatDamage": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "cold.flatDamage": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "burn.chance": 100,
+      "freeze.chance": 100
+    }
+  },
+  {
+    "format": "readable-relic/v1",
+    "id": "shock-lab-long-circuit",
+    "name": "Shock Lab — Long Circuit",
+    "description": "Add [1, 2, 3, 4, 5] seconds to base Shock duration (normally 3 seconds). No damage or chance is granted: pair with Voltage Dial or an existing Shock Primer. A new application keeps whichever existing/new remaining expiry is longer; changing this item does not rescale a saved Shock immediately. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shock-lab-long-circuit.svg",
+    "tags": [
+      "light",
+      "control",
+      "utility",
+      "developer",
+      "test"
+    ],
+    "stats": {
+      "shock.extraDurationSeconds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  },
+  {
+    "format": "readable-relic/v1",
+    "id": "shock-lab-refresh-ledger",
+    "name": "Shock Lab — Refresh Ledger",
+    "description": "Each successful refresh of an already-Shocked enemy offers [1, 2, 3, 4, 5] Mana (base recovery cooldown 1 second). Every 5 such refresh events also earns 1 Circuit Note, run cap [5, 8, 10, 12, 15]; each Note adds 1 Lightning Control. Weaker refreshes qualify; failed/avoided applications do not. The objective counts refreshes independently of the Mana cooldown/full-Mana capacity. Needs a Shock source. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shock-lab-refresh-ledger.svg",
+    "tags": [
+      "light",
+      "mana",
+      "stacking",
+      "counter",
+      "developer",
+      "test"
+    ],
+    "behaviors": [
+      {
+        "id": "recover-mana",
+        "on": "ailment.applied",
+        "when": {
+          "event.ailmentId": "shock",
+          "event.newApplication": 0
+        },
+        "cooldownSeconds": 1,
+        "action": {
+          "type": "gainResource",
+          "resource": "mana",
+          "amount": {
+            "perRank": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        }
+      }
+    ],
+    "objectives": [
+      {
+        "id": "shock-lab-refresh-ledger-objective",
+        "name": "Circuit Notes",
+        "on": "ailment.applied",
+        "when": {
+          "event.ailmentId": "shock",
+          "event.newApplication": 0
+        },
+        "every": 5,
+        "reset": "run",
+        "progress": {
+          "metric": "count",
+          "retainExtra": true,
+          "completionsPerEvent": -1
+        },
+        "bank": {
+          "id": "shock-lab-refresh-ledger",
+          "name": "Circuit Notes",
+          "cap": [
+            5,
+            8,
+            10,
+            12,
+            15
+          ],
+          "earn": 1,
+          "perStack": {
+            "lightning.control": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "format": "readable-relic/v1",
+    "id": "shock-lab-secondary-discharge",
+    "name": "Shock Lab — Secondary Discharge",
+    "description": "Refreshing an existing Shock triggers a 2 m secondary Lightning burst at that enemy: [2, 4, 6, 8, 10] + 1% of target maximum HP. Base internal cooldown 1 second. Ordinary outgoing spell/element/Control scaling is not applied again; live target defenses and Shock amplification still apply. The secondary burst cannot Shock again. Needs a Shock source. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shock-lab-secondary-discharge.svg",
+    "tags": [
+      "light",
+      "trigger",
+      "developer",
+      "test"
+    ],
+    "spells": {
+      "discharge": {
+        "id": "shock-lab-secondary-burst",
+        "name": "Secondary Discharge",
+        "shape": "aoe",
+        "damageClass": "secondary",
+        "element": "lightning",
+        "damage": 0,
+        "cooldownSeconds": 0,
+        "target": "eventTarget",
+        "area": {
+          "radiusMeters": 2,
+          "center": "target"
+        },
+        "animation": {
+          "id": "light-burst",
+          "durationMs": 650
+        }
+      }
+    },
+    "behaviors": [
+      {
+        "id": "trigger-spell",
+        "on": "ailment.applied",
+        "when": {
+          "event.ailmentId": "shock",
+          "event.newApplication": 0
+        },
+        "cooldownSeconds": 1,
+        "action": {
+          "type": "castSpell",
+          "spell": "discharge",
+          "damageFormula": {
+            "sum": [
+              {
+                "perRank": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10
+                ]
+              },
+              {
+                "product": [
+                  {
+                    "resource": "target.hp.maximum"
+                  },
+                  0.01
+                ]
+              }
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "format": "readable-relic/v1",
+    "id": "shock-lab-voltage-dial",
+    "name": "Shock Lab — Voltage Dial",
+    "description": "Self-contained Shock source: add [1, 2, 3, 4, 5] Lightning damage to auto-attacks, 100 percentage points of Shock chance, and [0, 5, 10, 20, 30] Shock Effectiveness. Base 10% Shock therefore offers [10, 15, 20, 30, 40]% increased hit damage taken before target ailment-effect reduction. Application snapshots its source values; weaker refreshes keep the stronger debuff. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shock-lab-voltage-dial.svg",
+    "tags": [
+      "light",
+      "control",
+      "developer",
+      "test"
+    ],
+    "stats": {
+      "lightning.flatDamage": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "shock.chance": 100,
+      "shock.effectiveness": [
+        0,
+        5,
+        10,
+        20,
+        30
+      ]
+    }
+  }
+]

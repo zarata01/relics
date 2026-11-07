@@ -1,0 +1,86 @@
+{
+  "type": "instant",
+  "maxRank": 5,
+  "damageClass": "primary",
+  "rankProgression": {
+    "castsRequiredPerRank": [
+      100,
+      200,
+      300,
+      400
+    ]
+  },
+  "id": "meditate",
+  "name": "Meditate",
+  "description": "Stand still and channel self-healing every 0.2s. Each tick recalculates missing HP. Gain Durability only while channeling. Movement, attack, another deliberate cast, dash or Freeze ends it; damage and automatic relic triggers do not.",
+  "element": "physical",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [
+        18,
+        22,
+        26,
+        30,
+        34
+      ]
+    }
+  ],
+  "cooldown": [
+    9,
+    8.5,
+    8,
+    7.5,
+    7
+  ],
+  "targeting": {
+    "mode": "self"
+  },
+  "spatialProgram": {
+    "type": "healingChannel",
+    "durationSeconds": [
+      3,
+      3.25,
+      3.5,
+      3.75,
+      4
+    ],
+    "tickIntervalSeconds": 0.2,
+    "healingPerSecond": {
+      "context": "missingHp",
+      "flat": [
+        8,
+        10,
+        12,
+        15,
+        18
+      ],
+      "percentages": [
+        10,
+        12,
+        14,
+        16,
+        18
+      ]
+    },
+    "stats": [
+      {
+        "stat": "durability",
+        "amount": [
+          20,
+          25,
+          30,
+          35,
+          40
+        ]
+      }
+    ],
+    "cancelOn": [
+      "movement",
+      "attack",
+      "cast",
+      "dash",
+      "freeze"
+    ]
+  }
+}

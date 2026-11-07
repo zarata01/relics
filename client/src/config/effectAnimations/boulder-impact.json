@@ -1,0 +1,8 @@
+{
+  "id": "boulder-impact",
+  "name": "Boulder Breaker Impact",
+  "type": "radialExplosion",
+  "asset": "/effects/boulder-impact.svg",
+  "durationMs": 520,
+  "color": "#d9b989"
+}

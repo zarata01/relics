@@ -1,0 +1,8 @@
+{
+  "id": "solar-judgment",
+  "name": "Solar Judgment",
+  "type": "radialExplosion",
+  "asset": "/effects/solar-judgment.svg",
+  "durationMs": 540,
+  "color": "#fff0a6"
+}

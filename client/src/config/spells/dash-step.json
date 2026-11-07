@@ -1,0 +1,18 @@
+{
+  "id": "dash-step",
+  "name": "Dash",
+  "description": "Structured mobility skill: use the creature’s dash profile and charge bank. No damage or mana cost. Same charges as the intrinsic Space action, not a second dash bank.",
+  "type": "instant",
+  "element": "physical",
+  "costs": [],
+  "cooldown": 0,
+  "maxRank": 1,
+  "access": "developer",
+  "targeting": {
+    "mode": "direction"
+  },
+  "spatialProgram": {
+    "type": "dash"
+  },
+  "damageClass": "primary"
+}

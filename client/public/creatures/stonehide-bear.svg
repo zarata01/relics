@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc"><title id="title">Stonehide Bear</title><desc id="desc">A wild bear with rounded ears, a deep chest and heavy forepaws; Mineral plates reinforce the hide without changing the animal anatomy.</desc>
+<defs><radialGradient id="bg"><stop stop-color="#192019"/><stop offset="1" stop-color="#0c1115"/></radialGradient><linearGradient id="fur" x2=".2" y2="1"><stop stop-color="#887759"/><stop offset="1" stop-color="#4a493d"/></linearGradient><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#4a493d"/><stop offset="1" stop-color="#253036"/></linearGradient><linearGradient id="pale" x2="0" y2="1"><stop stop-color="#c6b18a"/><stop offset="1" stop-color="#887759"/></linearGradient><linearGradient id="mane" x2="0" y2="1"><stop stop-color="#343e31"/><stop offset="1" stop-color="#20262c"/></linearGradient></defs>
+<rect width="320" height="320" rx="16" fill="url(#bg)"/><circle cx="161" cy="164" r="122" stroke="#b3cf87" stroke-opacity=".15" fill="none"/><path d="M30 272Q152 249 289 267" stroke="#b3cf87" stroke-opacity=".25" fill="none"/><ellipse cx="159" cy="256" rx="118" ry="11" fill="#050a0d" opacity=".6"/>
+<g stroke="#17232a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M73 184Q52 177 55 190L74 197" fill="url(#shade)"/>
+<path d="M79 200L74 252L113 252L120 204M168 203L166 253L205 253L210 202" fill="url(#shade)"/>
+<path d="M54 168Q67 116 110 114Q141 102 174 124L189 113L216 138L230 197L210 226Q157 244 72 218L52 193Z" fill="url(#fur)"/>
+<path d="M97 198L105 225L98 253L138 253L148 209M191 189L184 230L178 253L223 253L226 215L237 173" fill="url(#fur)"/>
+<circle cx="198" cy="123" r="17" fill="url(#fur)"/><circle cx="235" cy="131" r="14" fill="url(#fur)"/>
+<path d="M180 144Q183 119 209 123Q236 127 246 149L266 166L270 190L249 205L220 202L195 180Z" fill="url(#fur)"/>
+<path d="M230 164Q251 154 269 173L268 189L253 199L226 188Z" fill="url(#pale)"/>
+<path d="M255 164L271 174L264 182L250 176Z" fill="#172126"/>
+<path d="M221 150L233 153L227 160Z" fill="#172126"/><path d="M224 154L230 155" stroke="#b3cf87" stroke-width="3"/>
+<path d="M244 192L256 191" fill="none"/><path d="M196 129L196 122M235 135L237 130" stroke="#887759" stroke-width="6"/>
+<path d="M105 246L103 253M117 247L116 254M129 247L129 254M190 247L188 254M202 247L201 254M214 247L214 254" stroke="#e5dcc6" stroke-width="2"/></g>
+<g stroke="#b3cf87" fill="none" stroke-width="2.2" stroke-linejoin="round" opacity=".8"><path d="M108 172l10 14-5 15M117 186l18-11M156 170l-7 20 13 17M191 180l9 16-8 12"/></g>
+<g fill="#b3cf87" opacity=".5"><circle cx="73" cy="87" r="2"/><circle cx="273" cy="111" r="1.4"/><circle cx="144" cy="75" r="1"/></g></svg>

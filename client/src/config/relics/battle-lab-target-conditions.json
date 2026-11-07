@@ -1,0 +1,83 @@
+{
+  "id": "battle-lab-target-conditions",
+  "name": "Battle Lab — Target Conditions",
+  "description": "Developer condition example; equip in Test Area. Conditions gate the resource gain, not the action that triggers it.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-target-conditions.svg",
+  "tags": [
+    "battle",
+    "conditions",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onDamageDealt",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentMana"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "condition": {
+        "type": "rule",
+        "parameters": {
+          "rule": {
+            "all": [
+              {
+                "exists": {
+                  "scope": "target",
+                  "path": "currentHp"
+                }
+              },
+              {
+                "left": {
+                  "resource": {
+                    "scope": "target",
+                    "pool": "hp",
+                    "measure": "percent"
+                  }
+                },
+                "op": "lte",
+                "right": 50
+              },
+              {
+                "damage": {
+                  "kind": "compare",
+                  "amount": {
+                    "metric": "damageDealt",
+                    "selection": {
+                      "element": "fire",
+                      "nature": "any"
+                    }
+                  },
+                  "op": "gte",
+                  "threshold": {
+                    "kind": "percent",
+                    "value": [
+                      1,
+                      2,
+                      3,
+                      4,
+                      5
+                    ],
+                    "of": {
+                      "stat": "ownerMaxHp"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

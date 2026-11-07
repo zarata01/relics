@@ -1,0 +1,39 @@
+{
+  "id": "turtle-stone-spit",
+  "name": "Stone Spit",
+  "type": "projectile",
+  "damage": [
+    55,
+    66,
+    77,
+    88,
+    110
+  ],
+  "element": "physical",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": 20
+    }
+  ],
+  "cooldown": 1.8,
+  "projectileSpeed": 780,
+  "projectileAcceleration": 0,
+  "projectileScale": 1.15,
+  "projectileVisual": "/projectiles/boss-obsidian-spike.svg",
+  "description": "A frequent aimed stone projectile. It is physical spell damage, not a bonus basic attack.",
+  "projectileCount": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "scatterAngleDegrees": 0,
+  "maxRank": 5,
+  "targeting": {
+    "mode": "direction"
+  },
+  "damageClass": "primary",
+  "ailmentChanceBonus": {}
+}

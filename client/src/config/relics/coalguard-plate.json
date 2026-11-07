@@ -1,0 +1,33 @@
+{
+  "id": "coalguard-plate",
+  "name": "Coalguard Plate",
+  "description": "A coal-black plate strips heat from each incoming flame. While equipped, grants fire flat damage reduction.",
+  "tags": [
+    "fire",
+    "defense",
+    "flat"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/coalguard-plate.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.fire.reduceFlatDamage"
+      },
+      "values": [
+        12,
+        24,
+        36,
+        48,
+        64
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "type": "instant",
+  "maxRank": 5,
+  "damageClass": "primary",
+  "rankProgression": {
+    "castsRequiredPerRank": [
+      100,
+      200,
+      300,
+      400
+    ]
+  },
+  "id": "alpha-strike",
+  "name": "Alpha Strike",
+  "description": "Vanish into a rapid sequence of direct Lightning strikes, then return to your starting position. Unique nearby targets before full-damage repeats. Effective Dodge and Block 100%, Freeze immunity during the sequence.",
+  "element": "light",
+  "damage": [
+    12,
+    17,
+    23,
+    30,
+    38
+  ],
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [
+        20,
+        24,
+        28,
+        32,
+        36
+      ]
+    }
+  ],
+  "cooldown": [
+    8,
+    7.5,
+    7,
+    6.5,
+    6
+  ],
+  "targeting": {
+    "mode": "otherCreature"
+  },
+  "spatialProgram": {
+    "type": "strikeSequence",
+    "strikes": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "castRangeMeters": [
+      6,
+      6.5,
+      7,
+      7.5,
+      8
+    ],
+    "bounceRangeMeters": [
+      3,
+      3.25,
+      3.5,
+      3.75,
+      4
+    ],
+    "intervalSeconds": 0.14,
+    "hasteScalesInterval": true,
+    "selection": "uniqueBeforeRepeats",
+    "repeatDamageMultiplier": 1,
+    "returnToOrigin": true,
+    "defense": {
+      "dodgeChance": 100,
+      "blockChance": 100,
+      "immuneAilments": [
+        "freeze"
+      ]
+    }
+  }
+}

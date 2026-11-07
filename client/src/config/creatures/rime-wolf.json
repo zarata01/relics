@@ -1,0 +1,80 @@
+{
+  "id": "rime-wolf",
+  "name": "Rime Wolf",
+  "description": "Larger jaws and a stronger frame than a fox or lynx; balanced attack pressure. Rime coats the fur and paws; bites and claws carry cold.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 225,
+    "hpRegen": 0.9,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1.3,
+    "moveSpeed": 5.8,
+    "attackDamage": 12,
+    "dodgeChance": 7,
+    "blockChance": 0,
+    "durability": 5
+  },
+  "elements": {
+    "physical": {
+      "resistance": 2
+    },
+    "cold": {
+      "resistance": 35,
+      "flatDamage": 4
+    },
+    "fire": {
+      "resistance": -15
+    }
+  },
+  "autoAttack": {
+    "projectileSpeed": 520,
+    "visual": "/projectiles/rime-wolf-shard.svg"
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "frost-bite",
+      "frost-ward",
+      "velocity-edge"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "frost-bite",
+        "frost-ward",
+        "velocity-edge"
+      ]
+    },
+    "maxHeld": 2,
+    "allowedRelicTags": [
+      "cold",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Frost Reliquary"
+  ],
+  "picture": "/creatures/rime-wolf.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

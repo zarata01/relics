@@ -1,0 +1,33 @@
+{
+  "id": "orbitspool",
+  "name": "Orbitspool",
+  "description": "An engraved brass spindle surrounded by floating crystal satellites. Its woven orbits split each projectile spell into additional shots; larger volleys unfurl into wider launch circles.",
+  "tags": [
+    "utility",
+    "offense",
+    "flat"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/orbitspool.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "additionalSpellProjectiles"
+      },
+      "values": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ]
+    }
+  ]
+}

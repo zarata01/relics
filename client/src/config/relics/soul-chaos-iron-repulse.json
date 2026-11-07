@@ -1,0 +1,71 @@
+{
+  "id": "soul-chaos-iron-repulse",
+  "name": "Iron Repulse",
+  "description": "Blocking a hit erupts into a free Physical nova around the bearer.",
+  "tags": [
+    "soul",
+    "chaos",
+    "burst"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-iron-repulse.svg",
+  "effects": [
+    {
+      "trigger": "onBlock",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "spell": {
+        "id": "chaos-iron-repulse",
+        "name": "Iron Repulse",
+        "type": "aoe",
+        "cooldown": [
+          8,
+          7,
+          6,
+          5,
+          4
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "physical",
+        "costs": [],
+        "damage": {
+          "stat": "maxHp",
+          "percentages": [
+            5,
+            7,
+            9,
+            11,
+            15
+          ]
+        },
+        "center": "caster",
+        "radius": [
+          2,
+          2.5,
+          3,
+          3.5,
+          4
+        ],
+        "distanceUnit": "meters",
+        "animation": {
+          "id": "chaos-fracture"
+        }
+      }
+    }
+  ]
+}

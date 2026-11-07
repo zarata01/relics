@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">Dawn Prism</title><desc id="desc">A faceted prism gathers incoming radiance within its heart. While equipped, grants light % absorption. A percentage absorption relic with a light emblem.</desc>
+<defs>
+<radialGradient id="bg" cx="48%" cy="38%" r="70%"><stop stop-color="#b17cdf" stop-opacity=".8"/><stop offset="1" stop-color="#21162f"/></radialGradient>
+<linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffde3"/><stop offset=".3" stop-color="#fbe48b"/><stop offset=".7" stop-color="#b17cdf"/><stop offset="1" stop-color="#21162f"/></linearGradient>
+<linearGradient id="gem" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fbe48b"/><stop offset=".55" stop-color="#b17cdf"/><stop offset="1" stop-color="#21162f"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffde3"/><stop offset=".45" stop-color="#fbe48b"/><stop offset="1" stop-color="#b17cdf"/></linearGradient>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="64" cy="64" r="59" fill="url(#bg)" stroke="#b17cdf" stroke-width="2"/>
+<circle cx="64" cy="64" r="52" fill="none" stroke="#fbe48b" opacity=".3" stroke-width="1" stroke-dasharray="20 5 3 5"/>
+<g stroke="#fbe48b" opacity=".5" fill="none" stroke-linecap="round"><path d="M64 9v5M114 64h5M64 114v5M9 64h5M24 24l5 5M104 24l-5 5M104 104l-5-5M24 104l5-5" stroke-width="2"/><path d="M20 48l5-3-1 6M101 78l5-3-1 6M44 109l5-3-1 6" stroke-width="1.5"/></g>
+<g><path d="M64 20 96 38 101 69 82 100 47 106 25 80 28 44Z" fill="url(#metal)" stroke="url(#edge)" stroke-width="3"/><path d="M64 30 87 43 93 68 77 91 49 95 36 76 38 49Z" fill="#0d1018" stroke="url(#gem)" stroke-width="4"/><path d="M39 54 48 57 44 68M87 54 79 57 83 68M51 87 56 78M74 87 70 78" fill="none" stroke="url(#edge)" stroke-width="3"/></g><g filter="url(#glow)"><circle cx="64" cy="64" r="9" fill="url(#edge)" stroke="#fffde3" stroke-width="2"/><path d="M64 46v5M64 77v5M46 64h5M77 64h5M51 51l4 4M73 73l4 4M51 77l4-4M73 55l4-4" stroke="#fffde3" stroke-width="2.5" stroke-linecap="round"/></g>
+<path d="M31 20v8M27 24h8M102 94v10M97 99h10" stroke="#fffde3" stroke-width="1.6" stroke-linecap="round"/><circle cx="22" cy="86" r="1.5" fill="#fbe48b"/><circle cx="105" cy="43" r="2" fill="#fffde3"/>
+</svg>

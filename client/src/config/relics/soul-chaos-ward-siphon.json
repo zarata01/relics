@@ -1,0 +1,50 @@
+{
+  "id": "soul-chaos-ward-siphon",
+  "name": "Ward Siphon",
+  "description": "After dodging, recover a counterspell charge when the cooldown is ready.",
+  "tags": [
+    "soul",
+    "chaos",
+    "ward"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-ward-siphon.svg",
+  "effects": [
+    {
+      "trigger": "onDodge",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        14,
+        12,
+        10,
+        8,
+        6
+      ],
+      "mechanic": {
+        "kind": "gainResource",
+        "resource": "spellShields",
+        "amount": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "cooldown": [
+          14,
+          12,
+          10,
+          8,
+          6
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "rime-vortex",
+  "name": "Rime Vortex",
+  "description": "A frozen spiral draws the bite of winter into its core. While equipped, grants cold % absorption.",
+  "tags": [
+    "cold",
+    "defense",
+    "percent"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/rime-vortex.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.cold.absorbPercent"
+      },
+      "values": [
+        6,
+        12,
+        18,
+        24,
+        36
+      ]
+    }
+  ]
+}

@@ -1,0 +1,943 @@
+{
+  "id": "chaos",
+  "name": "Tree of Chaos",
+  "description": "Begin in the center and follow a tangled, outward-growing web of avoidance, hunger, Physical damage and counterspells.",
+  "x": -3000,
+  "y": -3000,
+  "width": 2000,
+  "height": 2000,
+  "background": "/images/progressiontree/chaos_ele.png",
+  "backgroundOpacity": 0.32,
+  "crest": {
+    "x": 1000,
+    "y": 1000
+  },
+  "nodes": [
+    {
+      "relicId": "soul-chaos-entropy-seed",
+      "x": 1000,
+      "y": 1000,
+      "size": 84,
+      "requires": [],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-chaos-fractured-guard",
+      "x": 730,
+      "y": 800,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-chaos-entropy-seed",
+          "level": 1
+        }
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-chaos-unbound-step",
+      "x": 1280,
+      "y": 800,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-chaos-entropy-seed",
+          "level": 1
+        }
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-chaos-hunger-knot",
+      "x": 1300,
+      "y": 1130,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-chaos-entropy-seed",
+          "level": 1
+        }
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-chaos-drift-coil",
+      "x": 1130,
+      "y": 1290,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-chaos-entropy-seed",
+          "level": 1
+        }
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-chaos-thrift-sigil",
+      "x": 820,
+      "y": 1240,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-chaos-entropy-seed",
+          "level": 1
+        }
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-chaos-null-vessel",
+      "x": 1000,
+      "y": 680,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-chaos-entropy-seed",
+          "level": 1
+        }
+      ],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-chaos-iron-fang",
+      "x": 410,
+      "y": 780,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-fractured-guard",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-chaos-stone-script",
+      "x": 1350,
+      "y": 1430,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-hunger-knot",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-chaos-rebound-well",
+      "x": 690,
+      "y": 390,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-fractured-guard",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-chaos-afterimage-well",
+      "x": 1420,
+      "y": 650,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-unbound-step",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-chaos-gore-harvest",
+      "x": 1510,
+      "y": 1090,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-hunger-knot",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-chaos-soul-scavenger",
+      "x": 710,
+      "y": 1460,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-thrift-sigil",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-chaos-null-stitch",
+      "x": 1030,
+      "y": 350,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-null-vessel",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-chaos-weightless-fury",
+      "x": 1670,
+      "y": 480,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-unbound-step",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-drift-coil",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-chaos-iron-lattice",
+      "x": 400,
+      "y": 1110,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-fractured-guard",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-chaos-blood-tempo",
+      "x": 1720,
+      "y": 1260,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-hunger-knot",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-drift-coil",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-chaos-stone-mouth",
+      "x": 310,
+      "y": 490,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-iron-fang",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-chaos-iron-repulse",
+      "x": 160,
+      "y": 850,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-iron-fang",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-rebound-well",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-chaos-feint-volley",
+      "x": 1720,
+      "y": 820,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-afterimage-well",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-chaos-execution-surge",
+      "x": 1480,
+      "y": 1700,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-gore-harvest",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-stone-script",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-chaos-ward-siphon",
+      "x": 950,
+      "y": 90,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-null-stitch",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-rebound-well",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-chaos-mana-cleaver",
+      "x": 1080,
+      "y": 1700,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-soul-scavenger",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-thrift-sigil",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-chaos-fracture-mantle",
+      "x": 180,
+      "y": 1390,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-iron-lattice",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-thrift-sigil",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-chaos-echo-prism",
+      "x": 450,
+      "y": 1720,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-mana-cleaver",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-soul-scavenger",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-chaos-survival-knot",
+      "x": 1730,
+      "y": 1700,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-execution-surge",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-blood-tempo",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-chaos-entropy-crown",
+      "x": 500,
+      "y": 110,
+      "size": 112,
+      "requires": [
+        {
+          "relicId": "soul-chaos-ward-siphon",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-stone-mouth",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300
+      ]
+    },
+    {
+      "relicId": "soul-chaos-endless-pursuit",
+      "x": 1890,
+      "y": 1060,
+      "size": 112,
+      "requires": [
+        {
+          "relicId": "soul-chaos-feint-volley",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-blood-tempo",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300
+      ]
+    },
+    {
+      "relicId": "soul-chaos-shard-lottery",
+      "x": 770,
+      "y": 1880,
+      "size": 112,
+      "requires": [
+        {
+          "relicId": "soul-chaos-soul-scavenger",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-echo-prism",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200,
+        240,
+        280,
+        320,
+        360,
+        400
+      ]
+    },
+    {
+      "relicId": "soul-chaos-chromatic-bastion",
+      "x": 600,
+      "y": 1030,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-fractured-guard",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-stone-mouth",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-chaos-wild-dice",
+      "x": 1460,
+      "y": 330,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-afterimage-well",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-thrift-sigil",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-chaos-mana-oblivion",
+      "x": 1190,
+      "y": 520,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-null-vessel",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-thrift-sigil",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-chaos-blood-bargain",
+      "x": 1180,
+      "y": 1460,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-hunger-knot",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-stone-script",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-chaos-fate-rebound",
+      "x": 1850,
+      "y": 640,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-chaos-unbound-step",
+          "level": 1
+        },
+        {
+          "relicId": "soul-chaos-afterimage-well",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "soul-chaos-entropy-seed",
+      "to": "soul-chaos-fractured-guard"
+    },
+    {
+      "from": "soul-chaos-entropy-seed",
+      "to": "soul-chaos-unbound-step"
+    },
+    {
+      "from": "soul-chaos-entropy-seed",
+      "to": "soul-chaos-hunger-knot"
+    },
+    {
+      "from": "soul-chaos-entropy-seed",
+      "to": "soul-chaos-drift-coil"
+    },
+    {
+      "from": "soul-chaos-entropy-seed",
+      "to": "soul-chaos-thrift-sigil"
+    },
+    {
+      "from": "soul-chaos-entropy-seed",
+      "to": "soul-chaos-null-vessel"
+    },
+    {
+      "from": "soul-chaos-fractured-guard",
+      "to": "soul-chaos-iron-fang"
+    },
+    {
+      "from": "soul-chaos-hunger-knot",
+      "to": "soul-chaos-stone-script"
+    },
+    {
+      "from": "soul-chaos-fractured-guard",
+      "to": "soul-chaos-rebound-well"
+    },
+    {
+      "from": "soul-chaos-unbound-step",
+      "to": "soul-chaos-afterimage-well"
+    },
+    {
+      "from": "soul-chaos-hunger-knot",
+      "to": "soul-chaos-gore-harvest"
+    },
+    {
+      "from": "soul-chaos-thrift-sigil",
+      "to": "soul-chaos-soul-scavenger"
+    },
+    {
+      "from": "soul-chaos-null-vessel",
+      "to": "soul-chaos-null-stitch"
+    },
+    {
+      "from": "soul-chaos-unbound-step",
+      "to": "soul-chaos-weightless-fury"
+    },
+    {
+      "from": "soul-chaos-drift-coil",
+      "to": "soul-chaos-weightless-fury"
+    },
+    {
+      "from": "soul-chaos-fractured-guard",
+      "to": "soul-chaos-iron-lattice"
+    },
+    {
+      "from": "soul-chaos-hunger-knot",
+      "to": "soul-chaos-blood-tempo"
+    },
+    {
+      "from": "soul-chaos-drift-coil",
+      "to": "soul-chaos-blood-tempo"
+    },
+    {
+      "from": "soul-chaos-iron-fang",
+      "to": "soul-chaos-stone-mouth"
+    },
+    {
+      "from": "soul-chaos-iron-fang",
+      "to": "soul-chaos-iron-repulse"
+    },
+    {
+      "from": "soul-chaos-rebound-well",
+      "to": "soul-chaos-iron-repulse"
+    },
+    {
+      "from": "soul-chaos-afterimage-well",
+      "to": "soul-chaos-feint-volley"
+    },
+    {
+      "from": "soul-chaos-gore-harvest",
+      "to": "soul-chaos-execution-surge"
+    },
+    {
+      "from": "soul-chaos-stone-script",
+      "to": "soul-chaos-execution-surge"
+    },
+    {
+      "from": "soul-chaos-null-stitch",
+      "to": "soul-chaos-ward-siphon"
+    },
+    {
+      "from": "soul-chaos-rebound-well",
+      "to": "soul-chaos-ward-siphon"
+    },
+    {
+      "from": "soul-chaos-soul-scavenger",
+      "to": "soul-chaos-mana-cleaver"
+    },
+    {
+      "from": "soul-chaos-thrift-sigil",
+      "to": "soul-chaos-mana-cleaver"
+    },
+    {
+      "from": "soul-chaos-iron-lattice",
+      "to": "soul-chaos-fracture-mantle"
+    },
+    {
+      "from": "soul-chaos-thrift-sigil",
+      "to": "soul-chaos-fracture-mantle"
+    },
+    {
+      "from": "soul-chaos-mana-cleaver",
+      "to": "soul-chaos-echo-prism"
+    },
+    {
+      "from": "soul-chaos-soul-scavenger",
+      "to": "soul-chaos-echo-prism"
+    },
+    {
+      "from": "soul-chaos-execution-surge",
+      "to": "soul-chaos-survival-knot"
+    },
+    {
+      "from": "soul-chaos-blood-tempo",
+      "to": "soul-chaos-survival-knot"
+    },
+    {
+      "from": "soul-chaos-ward-siphon",
+      "to": "soul-chaos-entropy-crown"
+    },
+    {
+      "from": "soul-chaos-stone-mouth",
+      "to": "soul-chaos-entropy-crown"
+    },
+    {
+      "from": "soul-chaos-feint-volley",
+      "to": "soul-chaos-endless-pursuit"
+    },
+    {
+      "from": "soul-chaos-blood-tempo",
+      "to": "soul-chaos-endless-pursuit"
+    },
+    {
+      "from": "soul-chaos-soul-scavenger",
+      "to": "soul-chaos-shard-lottery"
+    },
+    {
+      "from": "soul-chaos-echo-prism",
+      "to": "soul-chaos-shard-lottery"
+    },
+    {
+      "from": "soul-chaos-fractured-guard",
+      "to": "soul-chaos-chromatic-bastion"
+    },
+    {
+      "from": "soul-chaos-stone-mouth",
+      "to": "soul-chaos-chromatic-bastion"
+    },
+    {
+      "from": "soul-chaos-afterimage-well",
+      "to": "soul-chaos-wild-dice"
+    },
+    {
+      "from": "soul-chaos-thrift-sigil",
+      "to": "soul-chaos-wild-dice"
+    },
+    {
+      "from": "soul-chaos-null-vessel",
+      "to": "soul-chaos-mana-oblivion"
+    },
+    {
+      "from": "soul-chaos-thrift-sigil",
+      "to": "soul-chaos-mana-oblivion"
+    },
+    {
+      "from": "soul-chaos-hunger-knot",
+      "to": "soul-chaos-blood-bargain"
+    },
+    {
+      "from": "soul-chaos-stone-script",
+      "to": "soul-chaos-blood-bargain"
+    },
+    {
+      "from": "soul-chaos-unbound-step",
+      "to": "soul-chaos-fate-rebound"
+    },
+    {
+      "from": "soul-chaos-afterimage-well",
+      "to": "soul-chaos-fate-rebound"
+    }
+  ]
+}

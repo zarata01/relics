@@ -1,0 +1,33 @@
+{
+  "id": "winter-wound",
+  "name": "Winter Wound",
+  "description": "A broken frost sigil leaves the bearer vulnerable to cold. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "cold",
+    "defense",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/winter-wound.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.cold.resistance"
+      },
+      "values": [
+        -5,
+        -10,
+        -15,
+        -20,
+        -30
+      ]
+    }
+  ]
+}

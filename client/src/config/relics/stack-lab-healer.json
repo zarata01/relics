@@ -1,0 +1,67 @@
+{
+  "id": "stack-lab-healer",
+  "name": "Stack Lab \u2014 Accumulated Healing",
+  "description": "Developer stacking example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/stack-lab-healer.svg",
+  "tags": [
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onHealingAttempt",
+      "act": "modifyHealingBasedOnStack",
+      "parameters": {
+        "stackId": "healer",
+        "healingMode": "increase"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "healer-objective",
+      "name": "Healer",
+      "objective": {
+        "metric": "amount",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1,
+        "amount": {
+          "scope": "event",
+          "path": "healing"
+        }
+      },
+      "stacksNeedForObjectiv": 500,
+      "maxStacks": 500,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onHeal"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "healer",
+        "name": "Healer",
+        "maxStacks": 20,
+        "stacksPerObjective": 1
+      }
+    }
+  ]
+}

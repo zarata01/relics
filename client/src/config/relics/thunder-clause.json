@@ -1,0 +1,187 @@
+{
+  "id": "thunder-clause",
+  "name": "Thunder Clause",
+  "description": "A defensive reading of the enemy becomes a conditional Lightning sentence.",
+  "tier": "legendary",
+  "type": "normal",
+  "image": "/relics/thunder-clause.svg",
+  "tags": [
+    "light",
+    "counter",
+    "trigger",
+    "stacking"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onAilmentApplied",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "castFormulaSpell",
+        "amount": {
+          "calc": "add",
+          "values": [
+            {
+              "levels": [
+                8,
+                12,
+                16,
+                20,
+                25
+              ]
+            },
+            {
+              "calc": "multiply",
+              "values": [
+                {
+                  "resource": {
+                    "scope": "caster",
+                    "pool": "mana",
+                    "measure": "maximum"
+                  }
+                },
+                0.15
+              ]
+            },
+            {
+              "calc": "multiply",
+              "values": [
+                {
+                  "stacks": {
+                    "scope": "caster",
+                    "id": "thunder-clause"
+                  }
+                },
+                {
+                  "levels": [
+                    1,
+                    1.5,
+                    2,
+                    2.5,
+                    3
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "spell": {
+          "id": "thunder-clause-burst",
+          "name": "Thunder Clause",
+          "type": "aoe",
+          "cooldown": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "targeting": {
+            "mode": "eventTarget"
+          },
+          "element": "light",
+          "damage": 0,
+          "radius": 3,
+          "distanceUnit": "meters",
+          "center": "target",
+          "animation": {
+            "id": "light-burst",
+            "durationMs": 400
+          }
+        },
+        "cooldown": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "ailmentId"
+            },
+            "op": "eq",
+            "right": "shock"
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "newApplication"
+            },
+            "op": "eq",
+            "right": 0
+          },
+          {
+            "left": {
+              "resource": {
+                "scope": "caster",
+                "pool": "hp",
+                "measure": "percent"
+              }
+            },
+            "op": "lt",
+            "right": 40
+          }
+        ]
+      }
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "thunder-clause-objective",
+      "name": "Clause",
+      "objective": {
+        "metric": "count",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1,
+        "windowSeconds": 5
+      },
+      "stacksNeedForObjectiv": 3,
+      "maxStacks": 3,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onBlock"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "thunder-clause",
+        "name": "Clause",
+        "maxStacks": [
+          5,
+          8,
+          10,
+          12,
+          15
+        ],
+        "stacksPerObjective": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

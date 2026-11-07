@@ -1,0 +1,43 @@
+{
+  "id": "cold-frostseed",
+  "name": "Frostseed",
+  "description": "Gain [5, 10, 15, 20, 25] percentage points of Freeze chance on positive actual Cold hits and [20, 40, 60, 80, 100]% increased Frozen Shatter damage. Does not add damage; pair with a Cold spell or Cold auto-attack damage. Freeze avoidance and immunity still apply.",
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/cold-frostseed.svg",
+  "tags": [
+    "cold",
+    "control"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.freezeChance"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "increasedFrozenShatterDamage"
+      },
+      "values": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    }
+  ]
+}

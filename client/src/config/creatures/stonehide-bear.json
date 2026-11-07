@@ -1,0 +1,67 @@
+{
+  "id": "stonehide-bear",
+  "name": "Stonehide Bear",
+  "description": "Massive shoulders and heavy paws; the most durable animal here, with slower attacks. Mineral plates reinforce the hide without changing the animal anatomy.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 510,
+    "hpRegen": 1.5,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 0.85,
+    "moveSpeed": 3.8,
+    "attackDamage": 24,
+    "dodgeChance": 1,
+    "blockChance": 0,
+    "durability": 17
+  },
+  "elements": {
+    "physical": {
+      "resistance": 35,
+      "flatDamage": 7
+    },
+    "light": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "physical",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Stonehollow Reliquary"
+  ],
+  "picture": "/creatures/stonehide-bear.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

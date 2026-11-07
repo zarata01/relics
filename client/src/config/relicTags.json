@@ -1,0 +1,45 @@
+{
+  "elements": [
+    "physical",
+    "fire",
+    "cold",
+    "light"
+  ],
+  "purpose": [
+    "offense",
+    "defense",
+    "health",
+    "mana",
+    "speed",
+    "control",
+    "resource",
+    "summon",
+    "utility",
+    "trigger"
+  ],
+  "tags": [
+    "physical",
+    "fire",
+    "cold",
+    "light",
+    "offense",
+    "defense",
+    "health",
+    "mana",
+    "speed",
+    "control",
+    "resource",
+    "summon",
+    "utility",
+    "trigger",
+    "regen",
+    "flat",
+    "percent",
+    "damage",
+    "body",
+    "auto-attack",
+    "counter",
+    "true-damage",
+    "stacking"
+  ]
+}

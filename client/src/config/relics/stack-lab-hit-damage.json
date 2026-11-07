@@ -1,0 +1,64 @@
+{
+  "id": "stack-lab-hit-damage",
+  "name": "Stack Lab \u2014 Hit Damage Only",
+  "description": "Developer stacking example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/stack-lab-hit-damage.svg",
+  "tags": [
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "parameters": {
+        "statGiven": "elements.physical.flatDamage",
+        "stackId": "hit-damage",
+        "operation": "multiply"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "hit-damage-objective",
+      "name": "Impact",
+      "objective": {
+        "metric": "count",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1
+      },
+      "stacksNeedForObjectiv": 5,
+      "maxStacks": 5,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onHitDamage"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "hit-damage",
+        "name": "Impact",
+        "maxStacks": 20,
+        "stacksPerObjective": 1
+      }
+    }
+  ]
+}

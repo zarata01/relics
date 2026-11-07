@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+<title id="title">Bloodthorn Quiver</title><desc id="desc">A brass-bound living quiver holding three bone thorns, with a crimson vitality gem.</desc>
+<defs>
+ <radialGradient id="bg" cx="50%" cy="38%" r="68%"><stop stop-color="#69353c"/><stop offset=".62" stop-color="#30252a"/><stop offset="1" stop-color="#15171b"/></radialGradient>
+ <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c5"/><stop offset=".42" stop-color="#c6a263"/><stop offset="1" stop-color="#67533c"/></linearGradient>
+ <linearGradient id="bone" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff8e8"/><stop offset=".55" stop-color="#d6c4ad"/><stop offset="1" stop-color="#807664"/></linearGradient>
+ <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6e3a40"/><stop offset="1" stop-color="#282832"/></linearGradient>
+ <linearGradient id="heart" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#ffc3ae"/><stop offset=".45" stop-color="#ff5d6b"/><stop offset="1" stop-color="#8f244a"/></linearGradient>
+ <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.5" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="64" cy="64" r="59" fill="url(#bg)" stroke="#9e8263" stroke-width="2"/>
+<circle cx="64" cy="64" r="52" fill="none" stroke="#e4b981" stroke-opacity=".4" stroke-dasharray="17 5 3 5"/>
+<path d="M43 37 38 16 29 39l9-5 7 11M62 35 66 11 78 35l-10-4-7 13M80 44 98 21l-2 25-5-8-12 13" fill="url(#bone)" stroke="#f2dcc0" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="m38 31 12 31M67 29l-4 33M90 36 75 64" stroke="url(#brass)" stroke-width="4" stroke-linecap="round"/>
+<path d="M38 48Q64 40 91 48L80 101Q65 112 47 101Z" fill="url(#leather)" stroke="#be9965" stroke-width="2.5"/>
+<path d="M39 50Q64 58 90 50M43 64Q64 71 87 64M47 99Q65 106 80 99" fill="none" stroke="url(#brass)" stroke-width="5"/>
+<path d="m40 48-7 6 6 12M90 48l7 6-9 13M47 95l-5 8 9-2M81 94l5 9-9-2" fill="url(#brass)" stroke="#eed0a0" stroke-width="1.5"/>
+<path d="M63 74c-11-13-24-1-15 9l16 15 17-18c7-10-9-17-18-6Z" fill="url(#heart)" stroke="#fcbda3" stroke-width="1.5" filter="url(#glow)"/>
+<path d="m48 84 10 1 5-9 4 16 6-9 7-1" fill="none" stroke="#fff0c9" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="m50 51 4 12M76 52l-3 12" stroke="#f4d7a3" stroke-width="1.2"/>
+<g fill="none" stroke="#ffe6bf" stroke-width="1.5" stroke-linecap="round"><path d="M23 29v8M19 33h8M104 91v8M100 95h8"/></g>
+<circle cx="25" cy="83" r="1.5" fill="#fbbba6"/><circle cx="101" cy="53" r="1.5" fill="#f8d39a"/>
+</svg>

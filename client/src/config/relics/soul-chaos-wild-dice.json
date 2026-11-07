@@ -1,0 +1,74 @@
+{
+  "id": "soul-chaos-wild-dice",
+  "name": "Wild Dice",
+  "description": "A pair of restless dice throws elemental bolts at a random enemy. Each cast chooses Physical, Cold, Fire or Lightning with equal chance.",
+  "tags": [
+    "soul",
+    "chaos",
+    "random"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-wild-dice.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        6,
+        5,
+        4,
+        3,
+        2
+      ],
+      "spell": {
+        "id": "wild-dice-volley",
+        "name": "Wild Dice Volley",
+        "type": "projectile",
+        "cooldown": [
+          6,
+          5,
+          4,
+          3,
+          2
+        ],
+        "targeting": {
+          "mode": "randomEnemy"
+        },
+        "element": "random",
+        "damage": [
+          25,
+          35,
+          50,
+          65,
+          90
+        ],
+        "costs": [],
+        "projectileCount": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "scatterAngleDegrees": 20,
+        "delivery": {
+          "origin": "caster",
+          "speed": 820,
+          "flight": "directional"
+        },
+        "launchPattern": {
+          "pattern": "circle",
+          "radius": 0.8,
+          "baseCircleCapacity": 8
+        }
+      }
+    }
+  ]
+}

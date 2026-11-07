@@ -1,0 +1,77 @@
+{
+  "id": "soul-lightning-current-relay",
+  "name": "Current Relay",
+  "description": "When you inflict Shock on a previously unshocked enemy, gain stored Light power based on its effective Shock percentage. Refreshing an active Shock cannot farm this reward.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "utility",
+    "shock",
+    "power",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-lightning-current-relay.svg",
+  "effects": [
+    {
+      "trigger": "onAilmentApplied",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        100,
+        150,
+        200,
+        250,
+        300
+      ],
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "ailmentId"
+            },
+            "op": "eq",
+            "right": "shock"
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "newApplication"
+            },
+            "op": "eq",
+            "right": 1
+          }
+        ]
+      },
+      "mechanic": {
+        "kind": "gainResourceFromEvent",
+        "resource": "absorbedPower:light",
+        "amount": {
+          "event": "ailmentEffectPercent",
+          "percentages": [
+            100,
+            150,
+            200,
+            250,
+            300
+          ]
+        },
+        "cooldown": [
+          2,
+          1.75,
+          1.5,
+          1.25,
+          1
+        ]
+      }
+    }
+  ]
+}

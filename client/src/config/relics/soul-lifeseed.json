@@ -1,0 +1,30 @@
+{
+  "id": "soul-lifeseed",
+  "name": "Lifeseed",
+  "description": "The first spark of the life tree. Permanently adds 20 maximum health to the soul\u2019s vessel.",
+  "tags": [
+    "soul",
+    "health",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 1,
+  "image": "/relics/soul-lifeseed.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxHp"
+      },
+      "values": [
+        20
+      ]
+    }
+  ]
+}

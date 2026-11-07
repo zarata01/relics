@@ -1,0 +1,52 @@
+{
+  "id": "tempo-shrine",
+  "name": "Shrine of Tempo",
+  "description": "A measured rhythm quickens spellcraft.",
+  "weight": 1,
+  "blessings": [
+    {
+      "stat": "haste",
+      "amountByLevel": [
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    {
+      "stat": "reducedSpellCooldown",
+      "amountByLevel": [
+        8,
+        12.0,
+        16,
+        20.0,
+        24
+      ]
+    }
+  ],
+  "guardians": {
+    "source": "worldShrineEncounter",
+    "receiveBlessing": true,
+    "monsterOnlyModifiers": [
+      {
+        "stat": "durability",
+        "amountByLevel": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "claim": {
+    "requiresAllGuardiansDefeated": true,
+    "range": 220,
+    "lifetime": "run",
+    "once": true
+  },
+  "tier": "standard",
+  "minLayer": 0
+}

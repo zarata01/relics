@@ -1,0 +1,112 @@
+{
+  "version": 1,
+  "waves": {
+    "batches": [
+      [3, 4, 5],
+      [4, 5, 6],
+      [5, 6, 7]
+    ],
+    "batchGapMs": 5000,
+    "waveGapMs": 15000,
+    "portalWarningMs": 1000,
+    "earlyClearLevelIncrease": 1,
+    "adaptive": {
+      "fastClearMs": 6500,
+      "lowLivingThreshold": 2,
+      "lowLivingMaxWaitMs": 2200,
+      "fastClearAdvanceMs": 1800,
+      "maxSpawnAdvanceMs": 9000,
+      "maxStrengthStacks": 4,
+      "levelPerStack": 1,
+      "maxExtraRelics": 2
+    }
+  },
+  "pickups": {
+    "capacityPerKind": 64,
+    "pullRange": 145,
+    "collectRange": 22,
+    "pullSpeed": 620,
+    "bloodFlightSpeed": 1100,
+    "healthChance": 0.35,
+    "manaChance": 0.3,
+    "maxActiveHealth": 10,
+    "maxActiveMana": 10,
+    "healthMaxFraction": 0.15,
+    "manaMaxFraction": 0.2,
+    "minimumHealth": 12,
+    "minimumMana": 16
+  },
+  "monsterBalance": {
+    "version": 204,
+    "nativeDamageMultiplier": 0.7,
+    "nativeMovementMultiplier": 0.7,
+    "spellBaseDamageMultiplier": 0.7,
+    "projectileSpeedMultiplier": 0.7
+  },
+  "relicPickup": {
+    "range": 130,
+    "rearmDistance": 154,
+    "destroySoulShardsByTier": {
+      "common": 3,
+      "uncommon": 5,
+      "rare": 8,
+      "epic": 12,
+      "legendary": 20,
+      "mythique": 30,
+      "ultimate": 45
+    },
+    "inputBufferMs": 1000
+  },
+  "playerDeath": {
+    "animationMs": 1100
+  },
+  "masterProgress": {
+    "normalKillXp": 7,
+    "firstRequirement": 120,
+    "requirementMultiplier": 1.05,
+    "eliteMultiplier": 2.5,
+    "bossMultiplier": 6,
+    "levelBonusPerLevel": 0.02,
+    "relicBonusPerRelic": 0.1
+  },
+  "comeback": {
+    "rollIntervalMs": 1000,
+    "baseChancePercent": 1,
+    "missingHealthWeight": 8,
+    "missingManaWeight": 4,
+    "timeBonusCap": 5,
+    "timeBonusDivisor": 10,
+    "chanceCapPercent": 15,
+    "timeReductionOnSpawnSeconds": 15,
+    "healthFraction": 0.4,
+    "manaFraction": 0.4,
+    "shieldMaxHpFraction": 0.4,
+    "shieldDurationSeconds": 8,
+    "spawnDistanceMin": 170,
+    "spawnDistanceMax": 300
+  },
+  "particles": {
+    "capacity": 96,
+    "deathReserve": 16,
+    "perDeath": 8,
+    "hitMin": 3,
+    "hitMax": 5,
+    "hitGapMs": 100,
+    "emberGapMs": 150,
+    "lifeMinMs": 220,
+    "lifeMaxMs": 350
+  },
+  "shardDrops": {
+    "monsterBloodEnabled": false,
+    "soulChanceMultiplier": 2.5,
+    "hpLostPerBloodShard": 16,
+    "bloodSpawnIntervalMs": 250
+  },
+  "shrineWaves": {
+    "batches": [
+      [4, 5, 6],
+      [5, 6, 7],
+      [6, 7, 8]
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "id": "projectiles",
+  "name": "Projectiles",
+  "description": "Volley count, projectile damage and speed, specialized haste and accuracy. Legendary homing unlocks at Soul Level 20.",
+  "kind": "cluster",
+  "x": -2700,
+  "y": 0,
+  "width": 1000,
+  "height": 1450,
+  "background": "",
+  "backgroundOpacity": 0,
+  "crest": {
+    "x": 500,
+    "y": 220
+  },
+  "nodes": [
+    {
+      "relicId": "soul-projectiles-forked-sigil",
+      "x": 500,
+      "y": 330,
+      "size": 90,
+      "requires": [],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-projectiles-flightcraft",
+      "x": 280,
+      "y": 550,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-projectiles-forked-sigil",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-projectiles-quickstring",
+      "x": 720,
+      "y": 550,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-projectiles-forked-sigil",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-projectiles-true-aim",
+      "x": 500,
+      "y": 800,
+      "size": 106,
+      "requires": [
+        {
+          "relicId": "soul-projectiles-flightcraft",
+          "level": 1
+        },
+        {
+          "relicId": "soul-projectiles-quickstring",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-projectiles-guiding-star",
+      "x": 500,
+      "y": 1120,
+      "size": 120,
+      "requiredSoulLevel": 20,
+      "requires": [
+        {
+          "relicId": "soul-projectiles-true-aim",
+          "level": 1
+        }
+      ],
+      "costs": [
+        250,
+        500,
+        750,
+        1000,
+        1500
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "soul-projectiles-forked-sigil",
+      "to": "soul-projectiles-flightcraft"
+    },
+    {
+      "from": "soul-projectiles-forked-sigil",
+      "to": "soul-projectiles-quickstring"
+    },
+    {
+      "from": "soul-projectiles-flightcraft",
+      "to": "soul-projectiles-true-aim"
+    },
+    {
+      "from": "soul-projectiles-quickstring",
+      "to": "soul-projectiles-true-aim"
+    },
+    {
+      "from": "soul-projectiles-true-aim",
+      "to": "soul-projectiles-guiding-star"
+    }
+  ]
+}

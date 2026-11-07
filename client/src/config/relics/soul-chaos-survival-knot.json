@@ -1,0 +1,90 @@
+{
+  "id": "soul-chaos-survival-knot",
+  "name": "Survival Knot",
+  "description": "Dodge a hit to recover a fraction of maximum HP; kill an enemy to restore a fraction of maximum mana.",
+  "tags": [
+    "soul",
+    "chaos",
+    "heart"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-survival-knot.svg",
+  "effects": [
+    {
+      "trigger": "onDodge",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "mechanic": {
+        "kind": "gainResource",
+        "resource": "health",
+        "amount": {
+          "stat": "maxHp",
+          "percentages": [
+            1,
+            1.5,
+            2,
+            2.5,
+            3
+          ]
+        },
+        "cooldown": [
+          8,
+          7,
+          6,
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "trigger": "onKill",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        2,
+        1.75,
+        1.5,
+        1.25,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResource",
+        "resource": "mana",
+        "amount": {
+          "stat": "maxMana",
+          "percentages": [
+            2,
+            3,
+            4,
+            5,
+            7
+          ]
+        },
+        "cooldown": [
+          2,
+          1.75,
+          1.5,
+          1.25,
+          1
+        ]
+      }
+    }
+  ]
+}

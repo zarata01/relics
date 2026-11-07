@@ -1,0 +1,113 @@
+{
+  "id": "spark-fairy",
+  "name": "Spark Fairy",
+  "description": "A tiny luminous fae that flickers between moonlight and living lightning.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 90,
+    "hpRegen": 1.2,
+    "maxMana": 100,
+    "manaRegen": 2,
+    "attackSpeed": 1.4,
+    "moveSpeed": 5,
+    "attackDamage": 6
+  },
+  "elements": {
+    "physical": {
+      "resistance": 0
+    },
+    "fire": {
+      "resistance": 5
+    },
+    "cold": {
+      "resistance": 5
+    },
+    "light": {
+      "resistance": 25
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "dawn-prism",
+      "sunwell-lens",
+      "halo-bastion",
+      "gleaming-buckler",
+      "dawn-conductor",
+      "skyfall-spire",
+      "slipstream-veil",
+      "stormrail-conductor",
+      "orbitspool",
+      "prism-capacitor",
+      "echo-lantern",
+      "returning-comet"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "radiant-edge",
+        "radiant-ward",
+        "vital-pulse",
+        "ember-vitality",
+        "mana-weave",
+        "physical-force",
+        "dawn-prism",
+        "sunwell-lens",
+        "halo-bastion",
+        "gleaming-buckler",
+        "dawn-conductor",
+        "skyfall-spire",
+        "slipstream-veil",
+        "stormrail-conductor",
+        "orbitspool",
+        "prism-capacitor",
+        "echo-lantern",
+        "returning-comet"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "light",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 4,
+  "rarityRole": "Normal",
+  "worlds": [
+    "Luminous Wilds",
+    "Sunken Ruins"
+  ],
+  "picture": "/creatures/spark-fairy.svg",
+  "spells": {
+    "offensive": [
+      "lightning-bolt"
+    ],
+    "defensive": [
+      "heal"
+    ]
+  }
+}

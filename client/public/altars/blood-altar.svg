@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="440" viewBox="0 0 256 440" fill="none">
+<title>Blood altar — obsidian spire, bone claws and a fractured crimson heart</title>
+<defs>
+ <linearGradient id="metal" x1="70" y1="80" x2="176" y2="370" gradientUnits="userSpaceOnUse"><stop stop-color="#b49c7c"/><stop offset=".18" stop-color="#36302d"/><stop offset=".45" stop-color="#111116"/><stop offset=".7" stop-color="#514037"/><stop offset="1" stop-color="#111015"/></linearGradient>
+ <linearGradient id="bone" x1="0" y1="0" x2="60" y2="80" gradientUnits="userSpaceOnUse"><stop stop-color="#ede1bd"/><stop offset=".4" stop-color="#b4a184"/><stop offset="1" stop-color="#47352d"/></linearGradient>
+ <linearGradient id="blood" x1="106" y1="173" x2="151" y2="274" gradientUnits="userSpaceOnUse"><stop stop-color="#ff836a"/><stop offset=".25" stop-color="#ef302e"/><stop offset=".6" stop-color="#980d1e"/><stop offset="1" stop-color="#310919"/></linearGradient>
+ <radialGradient id="halo"><stop stop-color="#e32438" stop-opacity=".24"/><stop offset=".55" stop-color="#930a21" stop-opacity=".1"/><stop offset="1" stop-color="#930a21" stop-opacity="0"/></radialGradient>
+ <filter id="glow" x="-90%" y="-90%" width="280%" height="280%"><feGaussianBlur stdDeviation="2.6"/></filter>
+ <g id="claw">
+  <path d="M98 147 79 122 64 138 47 131 24 143 16 164 25 157 21 186 32 212 35 191 44 176 55 175 49 157 66 150 76 155 77 174 91 165Z" fill="url(#metal)" stroke="#8d6350" stroke-width="1.2"/>
+  <path d="M28 144 45 134 57 139 63 148 55 157 45 154 36 165 30 160 23 171 23 157Z" fill="url(#bone)" stroke="#b49b79"/>
+  <path d="m24 175 8-18 8-7m-7 51-8-18 7-13m17-15 8-9 14-2 16 11" stroke="#c8232d" stroke-width="2"/>
+  <path d="M35 195c-2 10-7 16-4 20 5 7 10 0 8-5Z" fill="#c32530" stroke="#e75442" stroke-width=".7"/>
+  <path d="m62 161 3 22-4 9 4 13 5-12-4-9" stroke="#986a4a"/>
+  <path d="m65 187-4 6 4 7 4-7Z" fill="#e44038" stroke="#f59762" stroke-width=".8"/>
+  <path d="m36 144 4 7m8-9-4 9m13-6-3 8" stroke="#60463b" stroke-width="1.7"/>
+ </g>
+</defs>
+<ellipse cx="128" cy="222" rx="124" ry="207" fill="url(#halo)"/>
+<path d="m128 9-8 39-14 23 8-3-9 24 14-10-9 34 18 23 18-23-9-34 14 10-9-24 8 3-14-23Z" fill="url(#metal)" stroke="#a2795b" stroke-width="1.3"/>
+<path d="M128 14v109m-1-82-7 15 7 28 9-21-7-5m-1 33-6 13 6 17 7-16Z" stroke="#ff403c" stroke-width="2"/>
+<path d="m127 24-4 31 5 28 4-12-4-9" stroke="#ffc29a" stroke-width=".9"/>
+<use href="#claw"/><use href="#claw" transform="translate(256 0) scale(-1 1)"/>
+<path d="m128 103-24 34-13-13-4 37-30 26 34 1-12 29 34-8 15 70 15-70 34 8-12-29 34-1-30-26-4-37-13 13Z" fill="url(#metal)" stroke="#94715a" stroke-width="1.5"/>
+<path d="m106 141 22-30 21 31-11 9 21 17-10 8m-43-33 8 16-17 16 11 8" stroke="#d54c3d" stroke-width="2"/>
+<path d="m89 183 17-23 10 19 12-23 12 23 10-19 17 23-15 11-24-7-24 7Z" fill="#221923" stroke="#b69066"/>
+<path d="M128 274 98 243 91 211 98 190 116 187 128 198 140 187 158 190 165 211 158 243Z" fill="url(#blood)" stroke="#ff7856" stroke-width="1.6"/>
+<path d="m128 199-6 17 7 20-10 18 9 19 10-26-8-12 10-16-9-20m-33 13 25 4m6 20-30 7m39 4 21-11m-9-29-9 12 23-8m-42 38-14-21" stroke="#ffbc8c" stroke-width="1.3"/>
+<path d="m128 203-5 14 6 19-10 18 9 15m-29-57 23 5m10 29 23-11" stroke="#ff3534" stroke-width="5" filter="url(#glow)"/>
+<path d="m128 280-22-18-6 10-14-13 6 28-23 15 26 1 5 17 16-10 12 36 12-36 16 10 5-17 26-1-23-15 6-28-14 13-6-10Z" fill="url(#metal)" stroke="#8e6951" stroke-width="1.3"/>
+<use href="#claw" transform="translate(20 420) scale(.84 -.62)"/><use href="#claw" transform="translate(236 420) scale(-.84 -.62)"/>
+<path d="m128 312-20 32 9 1-8 21 11-7-7 22 10 23 5 27 5-27 10-23-7-22 11 7-8-21 9-1Z" fill="url(#metal)" stroke="#a47b59" stroke-width="1.2"/>
+<path d="M128 317v108m0-96-7 17 7 14 7-14-7-8m0 26-4 16 5 11" stroke="#ef413a" stroke-width="1.8"/>
+<path d="m113 139 6 4m19-1 7-4m-45 48 8 2m41-1 8-3m-43 124-8-5m36 5 9-6" stroke="#e8c692" stroke-width="1.3"/>
+<path d="M103 245c0 6-5 12-2 16 3 4 7 0 6-4Zm49 9c-1 9-5 12-3 16 4 5 8 0 5-5Z" fill="#d72a35" stroke="#f45b45" stroke-width=".8"/>
+<circle cx="128" cy="149" r="3" fill="#ffac74"/>
+</svg>

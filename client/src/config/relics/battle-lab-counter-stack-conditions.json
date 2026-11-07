@@ -1,0 +1,76 @@
+{
+  "id": "battle-lab-counter-stack-conditions",
+  "name": "Battle Lab — Counter and Stack Conditions",
+  "description": "Developer condition example; equip in Test Area. Conditions gate the resource gain, not the action that triggers it.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-counter-stack-conditions.svg",
+  "tags": [
+    "battle",
+    "conditions",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onAutoAttack",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentShield"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "condition": {
+        "type": "rule",
+        "parameters": {
+          "rule": {
+            "all": [
+              {
+                "left": {
+                  "counter": {
+                    "scope": "caster",
+                    "id": "autoAttacksPerformedNumber.thisRoom"
+                  }
+                },
+                "op": "gt",
+                "right": 0
+              },
+              {
+                "left": {
+                  "calc": "modulo",
+                  "values": [
+                    {
+                      "counter": {
+                        "scope": "caster",
+                        "id": "autoAttacksPerformedNumber.thisRoom"
+                      }
+                    },
+                    3
+                  ]
+                },
+                "op": "eq",
+                "right": 0
+              },
+              {
+                "left": {
+                  "stacks": {
+                    "scope": "caster",
+                    "id": "edge"
+                  }
+                },
+                "op": "gte",
+                "right": 1
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

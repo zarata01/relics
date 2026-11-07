@@ -1,0 +1,52 @@
+{
+  "id": "aegis-shrine",
+  "name": "Shrine of the Aegis",
+  "description": "A patient ward reinforces the guard.",
+  "weight": 1,
+  "blessings": [
+    {
+      "stat": "blockChance",
+      "amountByLevel": [
+        8,
+        12.0,
+        16,
+        20.0,
+        24
+      ]
+    },
+    {
+      "stat": "durability",
+      "amountByLevel": [
+        8,
+        12.0,
+        16,
+        20.0,
+        24
+      ]
+    }
+  ],
+  "guardians": {
+    "source": "worldShrineEncounter",
+    "receiveBlessing": true,
+    "monsterOnlyModifiers": [
+      {
+        "stat": "durability",
+        "amountByLevel": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "claim": {
+    "requiresAllGuardiansDefeated": true,
+    "range": 220,
+    "lifetime": "run",
+    "once": true
+  },
+  "tier": "standard",
+  "minLayer": 0
+}

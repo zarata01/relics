@@ -1,0 +1,8 @@
+{
+  "id": "lifebloom-pulse",
+  "name": "Lifebloom Pulse",
+  "type": "pulse",
+  "asset": "/effects/lifebloom-pulse.svg",
+  "durationMs": 800,
+  "color": "#c5f5a6"
+}

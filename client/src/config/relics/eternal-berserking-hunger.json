@@ -1,0 +1,73 @@
+{
+  "id": "eternal-berserking-hunger",
+  "name": "Eternal Berserking Hunger",
+  "description": "Ravenous hunger grows as life fades. Gain lifesteal while equipped, with separate additional bonuses below 50% and 25% HP. Matching low-health bonuses stack.",
+  "tags": [
+    "hp",
+    "offense",
+    "lifesteal",
+    "auto-attack",
+    "periodic"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/eternal-berserking-hunger.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "lifesteal"
+      },
+      "values": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "trigger": "periodically",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "statIsLessThanNumber",
+        "parameters": {
+          "stat": "currentHpPercentage",
+          "number": 50
+        }
+      },
+      "parameters": {
+        "stat": "lifesteal"
+      },
+      "values": [
+        40,
+        80,
+        120,
+        160,
+        200
+      ]
+    },
+    {
+      "trigger": "periodically",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "statIsLessThanNumber",
+        "parameters": {
+          "stat": "currentHpPercentage",
+          "number": 25
+        }
+      },
+      "parameters": {
+        "stat": "lifesteal"
+      },
+      "values": [
+        80,
+        160,
+        240,
+        320,
+        400
+      ]
+    }
+  ]
+}

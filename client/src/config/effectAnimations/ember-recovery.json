@@ -1,0 +1,8 @@
+{
+  "id": "ember-recovery",
+  "name": "Ember Recovery",
+  "type": "pulse",
+  "asset": "/effects/ember-recovery.svg",
+  "durationMs": 700,
+  "color": "#ffc978"
+}

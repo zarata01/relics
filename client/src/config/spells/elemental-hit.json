@@ -1,0 +1,27 @@
+{
+  "id": "elemental-hit",
+  "name": "Elemental Hit",
+  "type": "projectile",
+  "maxRank": 5,
+  "damage": [14, 20, 27, 35, 44],
+  "element": "random",
+  "projectileCount": [1, 2, 3, 4, 5],
+  "scatterAngleDegrees": 12,
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [10, 12, 15, 18, 22]
+    }
+  ],
+  "cooldown": [4, 3.7, 3.4, 3.1, 2.8],
+  "projectileSpeed": 720,
+  "elementalHit": {
+    "ailmentChance": [20, 40, 60, 80, 100],
+    "physicalDamageMultiplier": [1.5, 1.6, 1.7, 1.8, 1.9],
+    "coldDamageMultiplier": [1.25, 1.35, 1.45, 1.55, 1.65],
+    "pierce": [1, 1, 2, 2, 3],
+    "autoAttackCooldownReductionPercent": [20, 25, 30, 35, 40]
+  },
+  "description": "Each cast chooses Fire, Lightning, Cold, or Physical. Fire explodes on impact; Lightning chains up to 3 times. Cold and Physical deal increased damage, and projectiles pierce additional targets by rank. Every auto attack reduces this skill's active cooldown by its rank-scaled percentage.",
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] }
+}

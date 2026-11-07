@@ -1,0 +1,123 @@
+{
+  "id": "cold-crystal-sentence",
+  "name": "Crystal Sentence",
+  "description": "An original non-echo Cold spell hit against an already-Frozen enemy triggers a 3 m secondary Cold explosion copying [15, 20, 25, 30, 35]% of the whole empowered hit before target amplification or mitigation. Converts all copied elements to Cold. Can hit the original target if it survives; triggered spells cannot cause another Crystal Sentence. Base internal cooldown 1 second.",
+  "tier": "legendary",
+  "type": "normal",
+  "image": "/relics/cold-crystal-sentence.svg",
+  "tags": [
+    "cold",
+    "offense",
+    "trigger"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onSpellHit",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "castFormulaSpell",
+        "amount": {
+          "calc": "multiply",
+          "values": [
+            {
+              "scope": "event",
+              "path": "hitPowerBeforeMitigation"
+            },
+            {
+              "calc": "divide",
+              "values": [
+                {
+                  "levels": [
+                    15,
+                    20,
+                    25,
+                    30,
+                    35
+                  ]
+                },
+                100
+              ]
+            }
+          ]
+        },
+        "spell": {
+          "id": "crystal-sentence-burst",
+          "name": "Crystal Sentence",
+          "type": "aoe",
+          "cooldown": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "targeting": {
+            "mode": "eventTarget"
+          },
+          "element": "cold",
+          "damage": 0,
+          "radius": 3,
+          "distanceUnit": "meters",
+          "center": "target",
+          "animation": {
+            "id": "frost-nova",
+            "durationMs": 650
+          },
+          "damageClass": "secondary"
+        },
+        "cooldown": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "originalSpellHit"
+            },
+            "op": "eq",
+            "right": true
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "landed"
+            },
+            "op": "eq",
+            "right": true
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "spellElements"
+            },
+            "op": "includes",
+            "right": "cold"
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "targetWasFrozen"
+            },
+            "op": "eq",
+            "right": true
+          }
+        ]
+      }
+    }
+  ]
+}

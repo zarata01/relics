@@ -1,0 +1,74 @@
+{
+  "id": "rime-boar",
+  "name": "Rime Boar",
+  "description": "Thick hide and curved tusks; less evasive but tougher than the lighter predators. Rime coats the fur and paws; bites and claws carry cold.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 315,
+    "hpRegen": 1.1,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1,
+    "moveSpeed": 4.3,
+    "attackDamage": 17,
+    "dodgeChance": 2,
+    "blockChance": 0,
+    "durability": 10
+  },
+  "elements": {
+    "physical": {
+      "resistance": 5
+    },
+    "cold": {
+      "resistance": 35,
+      "flatDamage": 5
+    },
+    "fire": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "frost-bite",
+      "frost-ward"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "frost-bite",
+        "frost-ward"
+      ]
+    },
+    "maxHeld": 2,
+    "allowedRelicTags": [
+      "cold",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Frost Reliquary"
+  ],
+  "picture": "/creatures/rime-boar.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Moonlit Keystone relic icon</title>
+  <desc id="desc">A pale blue keystone crystal with moonlight and cold runes.</desc>
+  <defs>
+    <linearGradient id="stone" x1="36" x2="92" y1="18" y2="112">
+      <stop stop-color="#e8fbff"/>
+      <stop offset="0.48" stop-color="#8fd7ff"/>
+      <stop offset="1" stop-color="#26466f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="55%">
+      <stop stop-color="#bfeeff" stop-opacity="0.85"/>
+      <stop offset="1" stop-color="#0a1024" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="#0a1024"/>
+  <circle cx="64" cy="64" r="52" fill="url(#glow)"/>
+  <path d="M64 13 97 40 85 109H43L31 40 64 13Z" fill="url(#stone)" stroke="#d7f6ff" stroke-width="4"/>
+  <path d="M64 13v96M31 40h66M43 109l21-69 21 69" stroke="#ffffff" stroke-opacity="0.35" stroke-width="3"/>
+  <path d="M46 57c8 7 27 7 36 0M50 76c7 6 21 6 28 0" stroke="#10213c" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+  <path d="M87 22c-9 2-15 10-15 19 0 10 7 18 16 20-3 2-7 3-11 3-14 0-25-11-25-25 0-11 7-21 18-24 5-1 12 1 17 7Z" fill="#f7fdff" opacity="0.82"/>
+</svg>

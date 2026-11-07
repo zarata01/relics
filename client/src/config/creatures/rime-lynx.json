@@ -1,0 +1,76 @@
+{
+  "id": "rime-lynx",
+  "name": "Rime Lynx",
+  "description": "Compact wild cat with stronger claws than a fox; evasive rather than durable. Rime coats the fur and paws; bites and claws carry cold.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 150,
+    "hpRegen": 0.6,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1.35,
+    "moveSpeed": 6,
+    "attackDamage": 8,
+    "dodgeChance": 10,
+    "blockChance": 0,
+    "durability": 3
+  },
+  "elements": {
+    "physical": {
+      "resistance": 1
+    },
+    "cold": {
+      "resistance": 35,
+      "flatDamage": 3
+    },
+    "fire": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "frost-bite",
+      "frost-ward",
+      "velocity-edge"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "frost-bite",
+        "frost-ward",
+        "velocity-edge"
+      ]
+    },
+    "maxHeld": 1,
+    "allowedRelicTags": [
+      "cold",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Frost Reliquary"
+  ],
+  "picture": "/creatures/rime-lynx.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

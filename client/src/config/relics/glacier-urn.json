@@ -1,0 +1,33 @@
+{
+  "id": "glacier-urn",
+  "name": "Glacier Urn",
+  "description": "An icebound urn catches shards of hostile frost. While equipped, grants cold flat absorption.",
+  "tags": [
+    "cold",
+    "defense",
+    "flat"
+  ],
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/glacier-urn.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.cold.absorbFlat"
+      },
+      "values": [
+        9,
+        18,
+        27,
+        36,
+        54
+      ]
+    }
+  ]
+}

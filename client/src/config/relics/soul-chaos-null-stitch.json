@@ -1,0 +1,50 @@
+{
+  "id": "soul-chaos-null-stitch",
+  "name": "Null Stitch",
+  "description": "A successful ordinary block occasionally knits another counterspell charge. Countered spells do not count as blocks.",
+  "tags": [
+    "soul",
+    "chaos",
+    "needle"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-null-stitch.svg",
+  "effects": [
+    {
+      "trigger": "onBlock",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        14,
+        12,
+        10,
+        8,
+        6
+      ],
+      "mechanic": {
+        "kind": "gainResource",
+        "resource": "spellShields",
+        "amount": [
+          1,
+          1,
+          1,
+          1,
+          2
+        ],
+        "cooldown": [
+          14,
+          12,
+          10,
+          8,
+          6
+        ]
+      }
+    }
+  ]
+}

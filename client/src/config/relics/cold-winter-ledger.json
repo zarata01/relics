@@ -1,0 +1,80 @@
+{
+  "id": "cold-winter-ledger",
+  "name": "Frostscript Ledger",
+  "description": "Every 20 successful non-echo spell casts grants 1 Winter Script for the current run, capped at [10, 12, 15, 18, 20]. Each Script adds [1, 1.5, 2, 2.5, 3] flat Cold spell damage. All spell elements and triggered casts qualify; projectiles and aura pulses do not count as extra casts. Unearned progress carries between rooms.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/cold-winter-ledger.svg",
+  "tags": [
+    "cold",
+    "offense",
+    "counter",
+    "stacking"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "parameters": {
+        "stackId": "cold-winter-ledger",
+        "statGiven": "elements.cold.bonusSpellDamage",
+        "operation": "multiply"
+      },
+      "values": [
+        1,
+        1.5,
+        2,
+        2.5,
+        3
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "cold-winter-ledger-objective",
+      "name": "Winter Script",
+      "objective": {
+        "metric": "count",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1
+      },
+      "stacksNeedForObjectiv": 20,
+      "maxStacks": 20,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "run",
+      "stackResetCondition": "run_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onSuccessfulSpellCast",
+          "rules": {
+            "left": {
+              "scope": "event",
+              "path": "castOrigin"
+            },
+            "op": "ne",
+            "right": "echo"
+          }
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "cold-winter-ledger",
+        "name": "Winter Script",
+        "maxStacks": [
+          10,
+          12,
+          15,
+          18,
+          20
+        ],
+        "stacksPerObjective": 1
+      }
+    }
+  ]
+}

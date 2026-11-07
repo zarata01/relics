@@ -1,0 +1,56 @@
+{
+  "id": "soul-life-bloomguard",
+  "name": "Bloomguard",
+  "description": "Actual HP restored grows a short-lived temporary shield. Overhealing is not counted. Each proc has its own cooldown.",
+  "tags": [
+    "soul",
+    "life",
+    "defense",
+    "healing",
+    "shield",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-bloomguard.svg",
+  "effects": [
+    {
+      "trigger": "onHeal",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        20,
+        25,
+        30,
+        35,
+        50
+      ],
+      "mechanic": {
+        "kind": "grantTemporaryShield",
+        "amount": {
+          "event": "healing",
+          "percentages": [
+            20,
+            25,
+            30,
+            35,
+            50
+          ]
+        },
+        "durationSeconds": 4,
+        "cooldown": [
+          3,
+          2.75,
+          2.5,
+          2.25,
+          2
+        ]
+      }
+    }
+  ]
+}

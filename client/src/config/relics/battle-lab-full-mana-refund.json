@@ -1,0 +1,47 @@
+{
+  "id": "battle-lab-full-mana-refund",
+  "name": "Battle Lab \u2014 Full Mana Cast Refund",
+  "description": "Developer payment example; equip in Test Area. Refunds use actual payment, not the listed cost.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-full-mana-refund.svg",
+  "tags": [
+    "battle",
+    "mana",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onSuccessfulSpellCast",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "refundManaCost",
+        "percentages": [
+          25,
+          40,
+          50,
+          60,
+          75
+        ]
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "castManaPercentBefore"
+        },
+        "op": "eq",
+        "right": 100
+      }
+    }
+  ]
+}

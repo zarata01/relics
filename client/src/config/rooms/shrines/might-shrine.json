@@ -1,0 +1,52 @@
+{
+  "id": "might-shrine",
+  "name": "Shrine of Might",
+  "description": "Firm hands strike with renewed purpose.",
+  "weight": 1,
+  "blessings": [
+    {
+      "stat": "attackDamage",
+      "amountByLevel": [
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    },
+    {
+      "stat": "increasedAttackSpeed",
+      "amountByLevel": [
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    }
+  ],
+  "guardians": {
+    "source": "worldShrineEncounter",
+    "receiveBlessing": true,
+    "monsterOnlyModifiers": [
+      {
+        "stat": "durability",
+        "amountByLevel": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "claim": {
+    "requiresAllGuardiansDefeated": true,
+    "range": 220,
+    "lifetime": "run",
+    "once": true
+  },
+  "tier": "standard",
+  "minLayer": 0
+}

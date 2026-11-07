@@ -1,0 +1,33 @@
+{
+  "id": "leaden-pulse",
+  "name": "Leaden Pulse",
+  "description": "A cursed pendulum makes each attack arrive later. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "offense",
+    "speed",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/leaden-pulse.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedAttackSpeed"
+      },
+      "values": [
+        -5,
+        -10,
+        -15,
+        -20,
+        -30
+      ]
+    }
+  ]
+}

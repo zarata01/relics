@@ -1,0 +1,32 @@
+{
+  "id": "lightning-scorpion-king",
+  "element": "light",
+  "passiveDefense": {
+    "id": "conductive-chitin",
+    "name": "Conductive Chitin",
+    "statPaths": [
+      "elements.light.resistance",
+      "reducedShockEffect"
+    ]
+  },
+  "skills": [
+    {
+      "spellId": "scorpion-storm-carapace",
+      "role": "activeDefense",
+      "healthBelowPercent": 65,
+      "requiresEmptyShield": true
+    },
+    {
+      "spellId": "scorpion-tempest-swarm",
+      "role": "ultimate"
+    },
+    {
+      "spellId": "scorpion-royal-tempest",
+      "role": "ultimate"
+    },
+    {
+      "spellId": "scorpion-volt-sting",
+      "role": "frequent"
+    }
+  ]
+}

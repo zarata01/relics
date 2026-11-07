@@ -1,0 +1,67 @@
+{
+  "id": "stack-lab-received-heal",
+  "name": "Stack Lab \u2014 Received Healing",
+  "description": "Developer stacking example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/stack-lab-received-heal.svg",
+  "tags": [
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onHealingAttempt",
+      "act": "modifyHealingBasedOnStack",
+      "parameters": {
+        "stackId": "received-heal",
+        "healingMode": "absorb"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "received-heal-objective",
+      "name": "Received Healing",
+      "objective": {
+        "metric": "amount",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1,
+        "amount": {
+          "scope": "event",
+          "path": "effectiveHealing"
+        }
+      },
+      "stacksNeedForObjectiv": 500,
+      "maxStacks": 500,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onReceiveHealing"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "received-heal",
+        "name": "Received Healing",
+        "maxStacks": 20,
+        "stacksPerObjective": 1
+      }
+    }
+  ]
+}

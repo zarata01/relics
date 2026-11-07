@@ -1,0 +1,34 @@
+{
+  "id": "soul-fire-coal-vessel",
+  "name": "Coal Vessel",
+  "description": "The utility root splits into a vessel that absorbs flat fire damage from each hit.",
+  "tags": [
+    "soul",
+    "fire",
+    "stat"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-coal-vessel.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.fire.absorbFlat"
+      },
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        18
+      ]
+    }
+  ]
+}

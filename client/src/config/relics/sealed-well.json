@@ -1,0 +1,32 @@
+{
+  "id": "sealed-well",
+  "name": "Sealed Well",
+  "description": "A chained well closes off part of the bearer\u2019s mana capacity. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "mana",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/sealed-well.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedMaxMana"
+      },
+      "values": [
+        -5,
+        -10,
+        -15,
+        -20,
+        -30
+      ]
+    }
+  ]
+}

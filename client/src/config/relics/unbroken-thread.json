@@ -1,0 +1,104 @@
+{
+  "id": "unbroken-thread",
+  "name": "Unbroken Thread",
+  "description": "A wounded duelist learns the rhythm of a single opponent.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/unbroken-thread.svg",
+  "tags": [
+    "physical",
+    "auto-attack",
+    "speed",
+    "stacking"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "parameters": {
+        "statGiven": "increasedAttackSpeed",
+        "stackId": "unbroken-thread",
+        "operation": "multiply"
+      },
+      "values": [
+        1,
+        1.5,
+        2,
+        2.5,
+        3
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "unbroken-thread-objective",
+      "name": "Thread",
+      "objective": {
+        "metric": "count",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1,
+        "windowSeconds": 4,
+        "perTarget": true,
+        "resetWhen": {
+          "any": [
+            {
+              "event": "onDamageTaken"
+            },
+            {
+              "idle": {
+                "event": "onAutoAttackHit",
+                "seconds": 3
+              }
+            }
+          ]
+        }
+      },
+      "stacksNeedForObjectiv": 6,
+      "maxStacks": 6,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onAutoAttackHit",
+          "rules": {
+            "left": {
+              "resource": {
+                "scope": "caster",
+                "pool": "hp",
+                "measure": "percent"
+              }
+            },
+            "op": "lt",
+            "right": 60
+          }
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "unbroken-thread",
+        "name": "Thread",
+        "maxStacks": [
+          12,
+          18,
+          24,
+          30,
+          40
+        ],
+        "stacksPerObjective": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

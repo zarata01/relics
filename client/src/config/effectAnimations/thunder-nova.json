@@ -1,0 +1,8 @@
+{
+  "id": "thunder-nova",
+  "name": "Thunder Nova",
+  "type": "radialExplosion",
+  "asset": "/effects/thunder-nova.svg",
+  "durationMs": 750,
+  "color": "#ffe48c"
+}

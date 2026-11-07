@@ -1,0 +1,74 @@
+{
+  "id": "storm-lion",
+  "name": "Storm Lion",
+  "description": "Powerful jaws, claws and faster attacks; higher offensive threat than the bear, but less raw health. Static traces cross the fur; bites and claws carry lightning.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 475,
+    "hpRegen": 1.4,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1.2,
+    "moveSpeed": 5.6,
+    "attackDamage": 28,
+    "dodgeChance": 6,
+    "blockChance": 0,
+    "durability": 11
+  },
+  "elements": {
+    "physical": {
+      "resistance": -15
+    },
+    "light": {
+      "resistance": 35,
+      "flatDamage": 8,
+      "shockChance": 8
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "radiant-edge",
+      "radiant-ward",
+      "velocity-edge"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "radiant-edge",
+        "radiant-ward",
+        "velocity-edge"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "light",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Luminous Sanctum"
+  ],
+  "picture": "/creatures/storm-lion.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

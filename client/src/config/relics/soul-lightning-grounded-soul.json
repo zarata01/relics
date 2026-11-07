@@ -1,0 +1,37 @@
+{
+  "id": "soul-lightning-grounded-soul",
+  "name": "Grounded Soul",
+  "description": "Reduce the effect of incoming Shock on yourself. This reduces the damage amplification, not Lightning damage directly, and does not cleanse the ailment.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "defense",
+    "shock",
+    "stat"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-lightning-grounded-soul.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "reducedShockEffect"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

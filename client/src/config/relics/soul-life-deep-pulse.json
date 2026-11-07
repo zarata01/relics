@@ -1,0 +1,55 @@
+{
+  "id": "soul-life-deep-pulse",
+  "name": "Deep Pulse",
+  "description": "An ancient heart gathers life slowly, then releases a much stronger pulse.",
+  "tags": [
+    "soul",
+    "life",
+    "utility",
+    "regen",
+    "health",
+    "cadence"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-deep-pulse.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedHpRegen"
+      },
+      "values": [
+        50,
+        100,
+        150,
+        225,
+        300
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedHpRegenInterval"
+      },
+      "values": [
+        50,
+        100,
+        150,
+        225,
+        300
+      ]
+    }
+  ]
+}

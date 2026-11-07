@@ -1,0 +1,152 @@
+{
+  "id": "soul-life-worldtree-sanctuary",
+  "name": "Worldtree Sanctuary",
+  "description": "Spend 35 mana for a self-support aura. Each second restore a percentage of your maximum HP and cleanse Shock. Healing scales live each pulse and can activate other heal relics. It is not an allied-healing area or resurrection.",
+  "tags": [
+    "soul",
+    "life",
+    "defense",
+    "utility",
+    "healing",
+    "aura",
+    "spell",
+    "cleanse"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-life-worldtree-sanctuary.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        22,
+        21,
+        20,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14,
+        12
+      ],
+      "spell": {
+        "id": "worldtree-sanctuary",
+        "name": "Worldtree Sanctuary",
+        "type": "aura",
+        "cooldown": [
+          22,
+          21,
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          12
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "physical",
+        "costs": [
+          {
+            "resource": "mana",
+            "amount": 35
+          }
+        ],
+        "center": "caster",
+        "radius": [
+          3,
+          3.2,
+          3.4,
+          3.6,
+          3.8,
+          4,
+          4.2,
+          4.4,
+          4.6,
+          5
+        ],
+        "distanceUnit": "meters",
+        "aura": {
+          "durationSeconds": [
+            4,
+            4,
+            4,
+            5,
+            5,
+            5,
+            6,
+            6,
+            6,
+            7
+          ],
+          "tickIntervalSeconds": 1,
+          "stacking": "refresh",
+          "pulseEffects": [
+            {
+              "act": "gainHealth",
+              "values": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "amount": {
+                "stat": "maxHp",
+                "percentages": [
+                  1,
+                  1.2,
+                  1.4,
+                  1.6,
+                  1.8,
+                  2,
+                  2.2,
+                  2.4,
+                  2.6,
+                  3
+                ]
+              }
+            },
+            {
+              "act": "removeDamageStatus",
+              "values": [
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1,
+                1
+              ],
+              "parameters": {
+                "ailmentId": "shock"
+              }
+            }
+          ],
+          "pulseAnimation": {
+            "id": "worldtree-halo"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "zephyr-buckle",
+  "name": "Zephyr Buckle",
+  "description": "A wind-carved clasp that makes every step lighter.",
+  "tags": ["speed", "utility"],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/zephyr-buckle.svg",
+  "effects": [{
+    "trigger": "onEquipe", "act": "addFlatStat", "condition": { "type": "always", "parameters": {} },
+    "parameters": { "stat": "increasedMoveSpeed" }, "values": [2, 4, 6, 8, 12]
+  }]
+}

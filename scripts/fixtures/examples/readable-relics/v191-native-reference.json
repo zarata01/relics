@@ -1,0 +1,920 @@
+[
+  {
+    "id": "shock-lab-voltage-dial",
+    "name": "Shock Lab \u2014 Voltage Dial",
+    "description": "Self-contained Shock source: add [1, 2, 3, 4, 5] Lightning damage to auto-attacks, 100 percentage points of Shock chance, and [0, 5, 10, 20, 30] Shock Effectiveness. Base 10% Shock therefore offers [10, 15, 20, 30, 40]% increased hit damage taken before target ailment-effect reduction. Application snapshots its source values; weaker refreshes keep the stronger debuff. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shock-lab-voltage-dial.svg",
+    "tags": [
+      "light",
+      "control",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.light.flatDamage"
+        },
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.light.shockChance"
+        },
+        "values": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.light.increasedShockEffect"
+        },
+        "values": [
+          0,
+          5,
+          10,
+          20,
+          30
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shock-lab-long-circuit",
+    "name": "Shock Lab \u2014 Long Circuit",
+    "description": "Add [1, 2, 3, 4, 5] seconds to base Shock duration (normally 3 seconds). No damage or chance is granted: pair with Voltage Dial or an existing Shock Primer. A new application keeps whichever existing/new remaining expiry is longer; changing this item does not rescale a saved Shock immediately. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shock-lab-long-circuit.svg",
+    "tags": [
+      "light",
+      "control",
+      "utility",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.light.shockDurationSeconds"
+        },
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shock-lab-refresh-ledger",
+    "name": "Shock Lab \u2014 Refresh Ledger",
+    "description": "Each successful refresh of an already-Shocked enemy offers [1, 2, 3, 4, 5] Mana (base recovery cooldown 1 second). Every 5 such refresh events also earns 1 Circuit Note, run cap [5, 8, 10, 12, 15]; each Note adds 1 Lightning Control. Weaker refreshes qualify; failed/avoided applications do not. The objective counts refreshes independently of the Mana cooldown/full-Mana capacity. Needs a Shock source. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shock-lab-refresh-ledger.svg",
+    "tags": [
+      "light",
+      "mana",
+      "stacking",
+      "counter",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onAilmentApplied",
+        "act": "structured",
+        "parameters": {},
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "mechanic": {
+          "kind": "gainResourceByFormula",
+          "resource": "mana",
+          "amount": {
+            "levels": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "cooldown": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "rules": {
+          "all": [
+            {
+              "left": {
+                "scope": "event",
+                "path": "ailmentId"
+              },
+              "op": "eq",
+              "right": "shock"
+            },
+            {
+              "left": {
+                "scope": "event",
+                "path": "newApplication"
+              },
+              "op": "eq",
+              "right": 0
+            }
+          ]
+        }
+      },
+      {
+        "trigger": "onEquipe",
+        "act": "giveStatsBasedOnStack",
+        "parameters": {
+          "stackId": "shock-lab-refresh-ledger",
+          "statGiven": "elements.light.control",
+          "operation": "multiply"
+        },
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "stacking": [
+      {
+        "enabled": true,
+        "stackNameOrID": "shock-lab-refresh-ledger-objective",
+        "name": "Circuit Notes",
+        "objective": {
+          "metric": "count",
+          "retainExtraProgress": true,
+          "progressBarLimit": -1
+        },
+        "stacksNeedForObjectiv": 5,
+        "maxStacks": 5,
+        "stacksPerTrigger": 1,
+        "currentStackScope": "run",
+        "stackResetCondition": "run_start",
+        "stackOverflowMode": "carry",
+        "stackRewardMode": "repeat",
+        "rewardResetCondition": "run_start",
+        "maxRewards": 1000000,
+        "generators": [
+          {
+            "event": "onAilmentApplied",
+            "rules": {
+              "all": [
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "ailmentId"
+                  },
+                  "op": "eq",
+                  "right": "shock"
+                },
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "newApplication"
+                  },
+                  "op": "eq",
+                  "right": 0
+                }
+              ]
+            }
+          }
+        ],
+        "rewardPerObjective": [],
+        "completedStack": {
+          "id": "shock-lab-refresh-ledger",
+          "name": "Circuit Notes",
+          "maxStacks": [
+            5,
+            8,
+            10,
+            12,
+            15
+          ],
+          "stacksPerObjective": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "shock-lab-secondary-discharge",
+    "name": "Shock Lab \u2014 Secondary Discharge",
+    "description": "Refreshing an existing Shock triggers a 2 m secondary Lightning burst at that enemy: [2, 4, 6, 8, 10] + 1% of target maximum HP. Base internal cooldown 1 second. Ordinary outgoing spell/element/Control scaling is not applied again; live target defenses and Shock amplification still apply. The secondary burst cannot Shock again. Needs a Shock source. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shock-lab-secondary-discharge.svg",
+    "tags": [
+      "light",
+      "trigger",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onAilmentApplied",
+        "act": "structured",
+        "parameters": {},
+        "values": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "mechanic": {
+          "kind": "castFormulaSpell",
+          "amount": {
+            "calc": "add",
+            "values": [
+              {
+                "levels": [
+                  2,
+                  4,
+                  6,
+                  8,
+                  10
+                ]
+              },
+              {
+                "calc": "multiply",
+                "values": [
+                  {
+                    "resource": {
+                      "scope": "target",
+                      "pool": "hp",
+                      "measure": "maximum"
+                    }
+                  },
+                  0.01
+                ]
+              }
+            ]
+          },
+          "spell": {
+            "id": "shock-lab-secondary-burst",
+            "name": "Secondary Discharge",
+            "type": "aoe",
+            "cooldown": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "targeting": {
+              "mode": "eventTarget"
+            },
+            "element": "light",
+            "damage": 0,
+            "damageClass": "secondary",
+            "radius": 2,
+            "distanceUnit": "meters",
+            "center": "target",
+            "animation": {
+              "id": "light-burst",
+              "durationMs": 650
+            }
+          },
+          "cooldown": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "rules": {
+          "all": [
+            {
+              "left": {
+                "scope": "event",
+                "path": "ailmentId"
+              },
+              "op": "eq",
+              "right": "shock"
+            },
+            {
+              "left": {
+                "scope": "event",
+                "path": "newApplication"
+              },
+              "op": "eq",
+              "right": 0
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "id": "fire-lab-burn-primer",
+    "name": "Fire Lab \u2014 Burn Primer",
+    "description": "Self-contained Burn source: add [1, 2, 3, 4, 5] Fire damage to auto-attacks and 100 percentage points of Burn chance. Uses actual Fire damage after mitigation: base tick damage is actual Fire / 4, normally 16 ticks over 4 seconds. Target avoidance/immunity and positive-damage requirements still apply. Does not add Cold. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/fire-lab-burn-primer.svg",
+    "tags": [
+      "fire",
+      "offense",
+      "control",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.fire.flatDamage"
+        },
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.fire.igniteChance"
+        },
+        "values": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fire-lab-ember-clock",
+    "name": "Fire Lab \u2014 Ember Clock",
+    "description": "Add [10, 20, 30, 40, 50]% general DoT tick speed and [15, 30, 45, 60, 75]% Burn-specific tick speed. They add to [25, 50, 75, 100, 125]%; base Burn interval becomes 0.25 / (1 + total/100), with unchanged per-tick damage and duration for a fresh application. More ticks therefore increase total damage. Does not supply Burn chance or Fire damage. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/fire-lab-ember-clock.svg",
+    "tags": [
+      "fire",
+      "speed",
+      "control",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "increasedDotTickSpeed"
+        },
+        "values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      },
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.fire.increasedBurnTickSpeed"
+        },
+        "values": [
+          15,
+          30,
+          45,
+          60,
+          75
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fire-lab-cinder-hourglass",
+    "name": "Fire Lab \u2014 Cinder Hourglass",
+    "description": "Add [25, 50, 75, 100, 125]% Burn duration. Every 4 actual Burn applications/refreshes triggers a 2 m secondary Fire burst for [2, 4, 6, 8, 10] damage, base spell-reward cooldown 0.5 seconds. Burn ticks and uncommitted thermal-shatter Burn candidates do not fill this objective; the burst cannot create Burn. Progress carries between rooms. Pair with Burn Primer. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/fire-lab-cinder-hourglass.svg",
+    "tags": [
+      "fire",
+      "control",
+      "stacking",
+      "trigger",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.fire.increasedBurnDuration"
+        },
+        "values": [
+          25,
+          50,
+          75,
+          100,
+          125
+        ]
+      }
+    ],
+    "stacking": [
+      {
+        "enabled": true,
+        "stackNameOrID": "fire-lab-cinder-hourglass-applications",
+        "name": "Cinder Receipts",
+        "stacksNeedForObjectiv": 4,
+        "maxStacks": 4,
+        "stacksPerTrigger": 1,
+        "currentStackScope": "run",
+        "stackResetCondition": "run_start",
+        "stackOverflowMode": "carry",
+        "stackRewardMode": "repeat",
+        "rewardResetCondition": "run_start",
+        "maxRewards": 1000000,
+        "generators": [
+          {
+            "event": "onAilmentApplied",
+            "rules": {
+              "left": {
+                "scope": "event",
+                "path": "ailmentId"
+              },
+              "op": "eq",
+              "right": "ignite"
+            }
+          }
+        ],
+        "rewardPerObjective": [
+          {
+            "id": "cinder-receipt",
+            "kind": "spell",
+            "spell": {
+              "id": "fire-lab-cinder-receipt-burst",
+              "name": "Cinder Receipt",
+              "type": "aoe",
+              "cooldown": [
+                0.5,
+                0.5,
+                0.5,
+                0.5,
+                0.5
+              ],
+              "targeting": {
+                "mode": "eventTarget"
+              },
+              "element": "fire",
+              "damage": [
+                2,
+                4,
+                6,
+                8,
+                10
+              ],
+              "damageClass": "secondary",
+              "radius": 2,
+              "distanceUnit": "meters",
+              "center": "target",
+              "animation": {
+                "id": "furnace-bloom",
+                "durationMs": 650
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fire-lab-flashpoint",
+    "name": "Fire Lab \u2014 Flashpoint",
+    "description": "Deal [10, 20, 30, 40, 50]% of each new Burn contribution immediately as secondary Fire DoT, then pool its remainder with existing unpaid Burn. Only the new contribution is split; old remaining damage is not paid instantly again. Instant and later DoT bypass normal mitigation, route through existing resource layers and respect invulnerability. Needs a Burn source; does not add damage/chance. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/fire-lab-flashpoint.svg",
+    "tags": [
+      "fire",
+      "control",
+      "trigger",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.fire.instantBurnDamagePercent"
+        },
+        "values": [
+          10,
+          20,
+          30,
+          40,
+          50
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shatter-lab-twin-spark",
+    "name": "Shatter Lab \u2014 Twin Spark",
+    "description": "Self-contained thermal-shatter starter: auto-attacks gain [1, 2, 3, 4, 5] Fire and the same Cold damage, plus 100 percentage points each of Burn and Freeze chance. On a fresh eligible target, one mixed hit can propose both ailments: their combined full Burn + Freeze power becomes a Fire explosion (100%) and four fixed cardinal Cold projectiles (50% each). Existing opposing ailments cancel first; surviving positive residual Fire/Cold and both successful ailment checks are required. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shatter-lab-twin-spark.svg",
+    "tags": [
+      "fire",
+      "cold",
+      "control",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.fire.flatDamage"
+        },
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.cold.flatDamage"
+        },
+        "values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.fire.igniteChance"
+        },
+        "values": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      },
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "elements.cold.freezeChance"
+        },
+        "values": [
+          100,
+          100,
+          100,
+          100,
+          100
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shatter-lab-reaction-lens",
+    "name": "Shatter Lab \u2014 Reaction Lens",
+    "description": "Add [25, 50, 75, 100, 150]% explicit Thermal Shatter damage. This scales the combined reaction budget once, affecting its central Fire explosion and four Cold projectiles. Does not scale radius, projectile count or speed; ordinary offensive bonuses are still not reapplied. Pair with Twin Spark. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shatter-lab-reaction-lens.svg",
+    "tags": [
+      "fire",
+      "cold",
+      "offense",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onEquipe",
+        "act": "addFlatStat",
+        "parameters": {
+          "stat": "increasedThermalShatterDamage"
+        },
+        "values": [
+          25,
+          50,
+          75,
+          100,
+          150
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shatter-lab-secondary-witness",
+    "name": "Shatter Lab \u2014 Secondary Witness",
+    "description": "Every 3 core Thermal Shatter hit resolutions that deal positive actual damage earns 1 Reaction Note (run cap [5, 8, 10, 12, 15]). Each Note grants +[1, 1, 2, 2, 3] Max Mana. Central Fire hits and Cold shard impacts qualify separately; dodges, blocks, zero-damage contacts, ordinary spells and DoT do not. Earned Notes persist across rooms; no Mana is directly restored by increasing Max Mana. Pair with Twin Spark. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shatter-lab-secondary-witness.svg",
+    "tags": [
+      "fire",
+      "cold",
+      "mana",
+      "counter",
+      "stacking",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onEquipe",
+        "act": "giveStatsBasedOnStack",
+        "parameters": {
+          "stackId": "shatter-lab-secondary-witness",
+          "statGiven": "maxMana",
+          "operation": "multiply"
+        },
+        "values": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    ],
+    "stacking": [
+      {
+        "enabled": true,
+        "stackNameOrID": "shatter-lab-secondary-witness-objective",
+        "name": "Reaction Notes",
+        "objective": {
+          "metric": "count",
+          "retainExtraProgress": true,
+          "progressBarLimit": -1
+        },
+        "stacksNeedForObjectiv": 3,
+        "maxStacks": 3,
+        "stacksPerTrigger": 1,
+        "currentStackScope": "run",
+        "stackResetCondition": "run_start",
+        "stackOverflowMode": "carry",
+        "stackRewardMode": "repeat",
+        "rewardResetCondition": "run_start",
+        "maxRewards": 1000000,
+        "generators": [
+          {
+            "event": "onDamageDealt",
+            "rules": {
+              "all": [
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "spellId"
+                  },
+                  "op": "eq",
+                  "right": "core:thermal-shatter"
+                },
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "secondaryDamage"
+                  },
+                  "op": "eq",
+                  "right": true
+                },
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "hitDamage"
+                  },
+                  "op": "eq",
+                  "right": true
+                },
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "tags"
+                  },
+                  "op": "includes",
+                  "right": "thermalShatter"
+                }
+              ]
+            }
+          }
+        ],
+        "rewardPerObjective": [],
+        "completedStack": {
+          "id": "shatter-lab-secondary-witness",
+          "name": "Reaction Notes",
+          "maxStacks": [
+            5,
+            8,
+            10,
+            12,
+            15
+          ],
+          "stacksPerObjective": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "shatter-lab-aftershock-relay",
+    "name": "Shatter Lab \u2014 Aftershock Relay",
+    "description": "A landed core Thermal Shatter spell hit queues one NEW primary Fire + Cold projectile toward its surviving victim, with base [1, 2, 3, 4, 5] damage per element and base cooldown 0.25 seconds. Uses normal spell/projectile scaling and owned ailment chances; with Twin Spark it can start another shatter. This stress-lab effect may activate at most 3 times per descendant branch under the shared per-node guard. Siblings have independent budgets; cooldown/pending coalescing can produce fewer casts. Equip last, after the basic shatter test. Test-only; balance values are illustrative.",
+    "tier": "uncommon",
+    "type": "test",
+    "maxLevel": 5,
+    "image": "/relics/shatter-lab-aftershock-relay.svg",
+    "tags": [
+      "fire",
+      "cold",
+      "trigger",
+      "counter",
+      "developer",
+      "test"
+    ],
+    "effects": [
+      {
+        "trigger": "onSpellHit",
+        "act": "castSpell",
+        "parameters": {},
+        "values": [
+          0.25,
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "spell": {
+          "id": "shatter-lab-relay-bolt",
+          "name": "Aftershock Relay",
+          "type": "projectile",
+          "cooldown": [
+            0.25,
+            0.25,
+            0.25,
+            0.25,
+            0.25
+          ],
+          "targeting": {
+            "mode": "eventTarget"
+          },
+          "damageClass": "primary",
+          "element": "fire",
+          "damages": [
+            {
+              "element": "fire",
+              "amount": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            {
+              "element": "cold",
+              "amount": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            }
+          ],
+          "projectileCount": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "delivery": {
+            "speed": 420,
+            "flight": "directional",
+            "visual": "/projectiles/cold-projectile.svg"
+          }
+        },
+        "rules": {
+          "all": [
+            {
+              "all": [
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "spellId"
+                  },
+                  "op": "eq",
+                  "right": "core:thermal-shatter"
+                },
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "secondaryDamage"
+                  },
+                  "op": "eq",
+                  "right": true
+                },
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "hitDamage"
+                  },
+                  "op": "eq",
+                  "right": true
+                },
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "tags"
+                  },
+                  "op": "includes",
+                  "right": "thermalShatter"
+                }
+              ]
+            },
+            {
+              "left": {
+                "scope": "event",
+                "path": "landed"
+              },
+              "op": "eq",
+              "right": true
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

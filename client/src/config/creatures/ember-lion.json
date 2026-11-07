@@ -1,0 +1,77 @@
+{
+  "id": "ember-lion",
+  "name": "Ember Lion",
+  "description": "Powerful jaws, claws and faster attacks; higher offensive threat than the bear, but less raw health. Warm fissures glow through the fur; bites and claws carry fire.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 475,
+    "hpRegen": 1.4,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1.2,
+    "moveSpeed": 5.6,
+    "attackDamage": 28,
+    "dodgeChance": 6,
+    "blockChance": 0,
+    "durability": 11
+  },
+  "elements": {
+    "physical": {
+      "resistance": 5
+    },
+    "fire": {
+      "resistance": 35,
+      "flatDamage": 8,
+      "igniteChance": 8
+    },
+    "cold": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "ember-fang",
+      "cinder-ward",
+      "velocity-edge"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "ember-fang",
+        "cinder-ward",
+        "velocity-edge"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "fire",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Ember Vault"
+  ],
+  "picture": "/creatures/ember-lion.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "mana-weave",
+  "name": "Mana Weave",
+  "description": "A woven arcane charm that expands the bearer's mana reserve.",
+  "tags": [
+    "mana"
+  ],
+  "tier": "common",
+  "type": "buff",
+  "image": "/relics/mana-weave.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxMana"
+      },
+      "values": [
+        20,
+        40,
+        60,
+        80,
+        120
+      ]
+    }
+  ]
+}

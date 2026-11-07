@@ -1,0 +1,109 @@
+{
+  "id": "lightning-scorpion-king",
+  "name": "Lightning Scorpion King",
+  "description": "A huge eight-legged scorpion with plated claws and an arched charged stinger. Fast electric stings build pressure before a wide lightning barrage.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 2600,
+    "hpRegen": 8,
+    "maxMana": 600,
+    "manaRegen": 12,
+    "attackSpeed": 1.05,
+    "haste": 10,
+    "moveSpeed": 4.7,
+    "attackDamage": 62,
+    "dodgeChance": 8,
+    "blockChance": 5,
+    "durability": 20,
+    "reducedShockEffect": 50
+  },
+  "elements": {
+    "physical": {
+      "resistance": 20
+    },
+    "cold": {
+      "resistance": -15
+    },
+    "fire": {
+      "resistance": 15
+    },
+    "light": {
+      "resistance": 70,
+      "flatDamage": 18,
+      "shockChance": 18
+    }
+  },
+  "relics": {
+    "allowed": [
+      "radiant-edge",
+      "radiant-ward",
+      "velocity-edge",
+      "hourglass-fang",
+      "dawn-conductor",
+      "skyfall-spire",
+      "stormrail-conductor",
+      "prism-capacitor",
+      "slipstream-veil",
+      "mana-thread",
+      "mana-weave",
+      "vital-core",
+      "gleaming-buckler",
+      "soul-projectiles-guiding-star"
+    ],
+    "starting": [],
+    "startingWithLevels": [
+      { "relicId": "soul-projectiles-guiding-star", "level": 5 }
+    ],
+    "maxHeld": 5,
+    "allowedRelicTags": [
+      "light",
+      "hp",
+      "health",
+      "mana",
+      "offense",
+      "defense",
+      "regen",
+      "speed"
+    ],
+    "roomSpawn": {
+      "min": 2,
+      "max": 4,
+      "pool": [
+        "radiant-edge",
+        "radiant-ward",
+        "velocity-edge",
+        "hourglass-fang",
+        "dawn-conductor",
+        "skyfall-spire",
+        "stormrail-conductor",
+        "prism-capacitor",
+        "slipstream-veil",
+        "mana-thread",
+        "mana-weave",
+        "vital-core",
+        "gleaming-buckler"
+      ]
+    }
+  },
+  "level": 0,
+  "rarityRole": "Boss",
+  "worlds": [
+    "The Luminous Sanctum"
+  ],
+  "bossWorlds": [
+    "The Luminous Sanctum"
+  ],
+  "picture": "/creatures/lightning-scorpion-king.svg",
+  "spells": {
+    "offensive": [
+      "scorpion-volt-sting",
+      "scorpion-royal-tempest",
+      "scorpion-tempest-swarm"
+    ],
+    "defensive": [
+      "scorpion-storm-carapace"
+    ],
+    "special": [],
+    "boss": []
+  }
+}

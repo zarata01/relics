@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "runRules": {
+    "firstCache": {
+      "normalChestCount": 1,
+      "sacrificeChestChancePercent": 20
+    }
+  },
+  "bloodShards": {
+    "min": 3,
+    "max": 6
+  },
+  "relicChancePercent": 15,
+  "basicStatRewards": [
+    {
+      "stat": "maxHp",
+      "amount": 3
+    },
+    {
+      "stat": "maxMana",
+      "amount": 3
+    },
+    {
+      "stat": "attackDamage",
+      "amount": 1
+    }
+  ],
+  "commonRelicIds": [
+    "arcane-current",
+    "cinder-ward",
+    "ember-fang",
+    "frost-bite",
+    "frost-ward",
+    "iron-ward",
+    "mana-thread",
+    "physical-force",
+    "radiant-edge",
+    "radiant-ward"
+  ]
+}

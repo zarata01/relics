@@ -1,0 +1,161 @@
+{
+  "id": "soul-life-lifebloom-apotheosis",
+  "name": "Lifebloom Apotheosis",
+  "description": "A single heal restoring at least 5% of your maximum HP at the time of healing detonates a Physical bloom around you, restores mana and cleanses Shock. Damage keeps that exact healing receipt. Healing Power affects whether the threshold is reached.",
+  "tags": [
+    "soul",
+    "life",
+    "offense",
+    "utility",
+    "healing",
+    "conditional",
+    "spell",
+    "trigger",
+    "cleanse"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-life-lifebloom-apotheosis.svg",
+  "effects": [
+    {
+      "trigger": "onHeal",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        14,
+        13,
+        12,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6,
+        5
+      ],
+      "spell": {
+        "id": "lifebloom-apotheosis",
+        "name": "Lifebloom Apotheosis",
+        "type": "aoe",
+        "cooldown": [
+          14,
+          13,
+          12,
+          11,
+          10,
+          9,
+          8,
+          7,
+          6,
+          5
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "physical",
+        "costs": [],
+        "center": "caster",
+        "damage": {
+          "context": "healing",
+          "percentages": [
+            50,
+            60,
+            70,
+            80,
+            90,
+            100,
+            110,
+            120,
+            130,
+            150
+          ],
+          "flat": [
+            10,
+            15,
+            20,
+            25,
+            30,
+            35,
+            40,
+            45,
+            50,
+            60
+          ]
+        },
+        "radius": [
+          3,
+          3.2,
+          3.4,
+          3.6,
+          3.8,
+          4,
+          4.2,
+          4.4,
+          4.6,
+          5
+        ],
+        "distanceUnit": "meters",
+        "animation": {
+          "id": "briar-nova"
+        },
+        "effects": [
+          {
+            "act": "gainMana",
+            "values": [
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              15
+            ]
+          },
+          {
+            "act": "removeDamageStatus",
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "parameters": {
+              "ailmentId": "shock"
+            }
+          }
+        ]
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "healing"
+        },
+        "op": "gte",
+        "right": {
+          "calc": "multiply",
+          "values": [
+            {
+              "scope": "event",
+              "path": "maxHpAtHeal"
+            },
+            0.05
+          ]
+        }
+      }
+    }
+  ]
+}

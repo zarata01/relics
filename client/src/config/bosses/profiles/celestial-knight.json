@@ -1,0 +1,17 @@
+{
+  "id": "celestial-knight",
+  "element": "light",
+  "skills": [
+    {
+      "spellId": "barrier",
+      "healthBelowPercent": 75,
+      "requiresEmptyShield": true
+    },
+    {
+      "spellId": "radiant-smite"
+    },
+    {
+      "spellId": "heavy-strike"
+    }
+  ]
+}

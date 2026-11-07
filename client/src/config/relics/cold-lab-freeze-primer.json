@@ -1,0 +1,44 @@
+{
+  "id": "cold-lab-freeze-primer",
+  "name": "Cold Lab \u2014 Freeze Primer",
+  "description": "Developer example. Add Cold damage to auto-attacks and give positive actual Cold hits 100% Freeze chance before target avoidance/immunity. Freeze power equals actual Cold damage; Fire consumes it. Existing Burn must first be extinguished. Base duration: 2 seconds.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/cold-lab-freeze-primer.svg",
+  "tags": [
+    "cold",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.flatDamage"
+      },
+      "values": [
+        8,
+        12,
+        16,
+        20,
+        28
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.freezeChance"
+      },
+      "values": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    }
+  ]
+}

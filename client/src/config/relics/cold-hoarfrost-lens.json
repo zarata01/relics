@@ -1,0 +1,44 @@
+{
+  "id": "cold-hoarfrost-lens",
+  "name": "Hoarfrost Lens",
+  "description": "Add [3, 6, 9, 12, 15] percentage points to Chill strength and [10, 20, 30, 40, 50]% increased Chill duration. Effective Chill is still capped at 60%. Does not grant Chill chance.",
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/cold-hoarfrost-lens.svg",
+  "tags": [
+    "cold",
+    "control",
+    "percent"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.additionalChillEffect"
+      },
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        15
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.increasedChillDuration"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    }
+  ]
+}

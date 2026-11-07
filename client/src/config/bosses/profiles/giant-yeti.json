@@ -1,0 +1,40 @@
+{
+  "id": "giant-yeti",
+  "element": "cold",
+  "passiveDefense": {
+    "id": "winter-hide",
+    "name": "Thick Winter Hide",
+    "statPaths": [
+      "elements.physical.reducePercentDamage",
+      "elements.cold.resistance"
+    ]
+  },
+  "skills": [
+    {
+      "spellId": "yeti-glacial-refuge",
+      "role": "activeDefense",
+      "healthBelowPercent": 55,
+      "requiresEmptyShield": true
+    },
+    {
+      "spellId": "yeti-permafrost-roar",
+      "role": "special"
+    },
+    {
+      "spellId": "yeti-skyfall-spears",
+      "role": "ultimate"
+    },
+    {
+      "spellId": "yeti-frostquake",
+      "role": "ultimate"
+    },
+    {
+      "spellId": "yeti-avalanche",
+      "role": "ultimate"
+    },
+    {
+      "spellId": "yeti-ice-hurl",
+      "role": "frequent"
+    }
+  ]
+}

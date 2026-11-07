@@ -1,0 +1,52 @@
+{
+  "id": "ashen-heart",
+  "name": "Ashen Heart",
+  "description": "A sealed ember that hardens the body while feeding fire into every strike.",
+  "tags": [
+    "fire",
+    "defense",
+    "health",
+    "damage"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/ashen-heart.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedMaxHp"
+      },
+      "values": [
+        18,
+        32,
+        48,
+        66,
+        92
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.fire.flatDamage"
+      },
+      "values": [
+        3,
+        6,
+        9,
+        13,
+        18
+      ]
+    }
+  ]
+}

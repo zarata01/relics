@@ -1,0 +1,17 @@
+{
+  "id": "inferno-golem",
+  "element": "fire",
+  "skills": [
+    {
+      "spellId": "barrier",
+      "healthBelowPercent": 75,
+      "requiresEmptyShield": true
+    },
+    {
+      "spellId": "inferno-crush"
+    },
+    {
+      "spellId": "fire-bolt"
+    }
+  ]
+}

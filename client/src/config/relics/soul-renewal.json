@@ -1,0 +1,40 @@
+{
+  "id": "soul-renewal",
+  "name": "Renewal",
+  "description": "Let every new season amplify the vessel\u2019s natural health regeneration.",
+  "tags": [
+    "soul",
+    "health",
+    "regen",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-renewal.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedHpRegen"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100
+      ]
+    }
+  ]
+}

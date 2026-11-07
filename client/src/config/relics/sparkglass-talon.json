@@ -1,0 +1,13 @@
+{
+  "id": "sparkglass-talon",
+  "name": "Sparkglass Talon",
+  "description": "A crackling glass claw that lends a precise bolt of light to every spell.",
+  "tags": ["light", "offense", "damage"],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/sparkglass-talon.svg",
+  "effects": [{
+    "trigger": "onEquipe", "act": "addFlatStat", "condition": { "type": "always", "parameters": {} },
+    "parameters": { "stat": "elements.light.flatDamage" }, "values": [3, 6, 9, 12, 18]
+  }]
+}

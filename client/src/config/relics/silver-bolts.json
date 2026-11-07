@@ -1,0 +1,66 @@
+{
+  "id": "silver-bolts",
+  "name": "Silver Bolts",
+  "description": "Three consecutive landed auto attacks on the same target add bonus true damage based on that target\u2019s maximum health. Switching targets resets the sequence; dodged and blocked attacks do not advance it.",
+  "tags": [
+    "offense",
+    "auto-attack",
+    "counter",
+    "damage",
+    "true-damage"
+  ],
+  "tier": "legendary",
+  "type": "normal",
+  "image": "/relics/silver-bolts.svg",
+  "effects": [
+    {
+      "trigger": "onAutoAttack",
+      "act": "addHitDamageMark",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "hitDamage": {
+        "id": "silver-bolts-max-health",
+        "appliesTo": "auto-attack",
+        "element": "physical",
+        "damageType": "true",
+        "valueUnit": "percent",
+        "amountDescription": "of the target's maximum health",
+        "counter": {
+          "key": "landedAutoHits",
+          "scope": "sameTarget",
+          "divisor": 3,
+          "remainder": 0
+        },
+        "formula": {
+          "calc": "multiply",
+          "values": [
+            {
+              "scope": "target",
+              "path": "maxHp"
+            },
+            {
+              "calc": "divide",
+              "values": [
+                {
+                  "scope": "event",
+                  "path": "markValue"
+                },
+                100
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

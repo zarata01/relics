@@ -1,0 +1,65 @@
+{
+  "id": "soul-fire-mercy-furnace",
+  "name": "Mercy Furnace",
+  "description": "Life denied by a healing restriction is not wasted: turn prevented healing into stored fire power. Successful healing and ordinary excess are not counted.",
+  "tags": [
+    "soul",
+    "fire",
+    "utility",
+    "healing",
+    "suppression",
+    "absorption",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-mercy-furnace.svg",
+  "effects": [
+    {
+      "trigger": "onHealingAttempt",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        2,
+        1.75,
+        1.5,
+        1.25,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResourceFromEvent",
+        "resource": "absorbedPower:fire",
+        "amount": {
+          "event": "suppressedHealing",
+          "percentages": [
+            100,
+            125,
+            150,
+            175,
+            200
+          ]
+        },
+        "cooldown": [
+          2,
+          1.75,
+          1.5,
+          1.25,
+          1
+        ]
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "suppressedHealing"
+        },
+        "op": "gt",
+        "right": 0
+      }
+    }
+  ]
+}

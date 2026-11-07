@@ -1,0 +1,786 @@
+{
+  "id": "life",
+  "name": "Tree of Life",
+  "description": "Twenty-nine soul relics: enduring life, configurable regeneration cadence, healing conversions, defensive bark and offensive thorn spells.",
+  "x": 0,
+  "y": 0,
+  "width": 2000,
+  "height": 2000,
+  "background": "/images/progressiontree/heal_ele.png",
+  "backgroundOpacity": 0.32,
+  "crest": {
+    "x": 1000,
+    "y": 90
+  },
+  "nodes": [
+    {
+      "relicId": "soul-lifeseed",
+      "x": 1000,
+      "y": 1790,
+      "size": 72,
+      "requires": [],
+      "costs": [
+        5
+      ]
+    },
+    {
+      "relicId": "soul-vital-sap",
+      "x": 460,
+      "y": 1550,
+      "size": 88,
+      "requires": [
+        {
+          "relicId": "soul-lifeseed",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-deep-roots",
+      "x": 1000,
+      "y": 1550,
+      "size": 88,
+      "requires": [
+        {
+          "relicId": "soul-lifeseed",
+          "level": 1
+        }
+      ],
+      "costs": [
+        15,
+        30,
+        45,
+        60,
+        75
+      ]
+    },
+    {
+      "relicId": "soul-springdew",
+      "x": 300,
+      "y": 1290,
+      "size": 92,
+      "requires": [
+        {
+          "relicId": "soul-vital-sap",
+          "level": 1
+        }
+      ],
+      "costs": [
+        15,
+        30,
+        45,
+        60,
+        75
+      ]
+    },
+    {
+      "relicId": "soul-living-bark",
+      "x": 610,
+      "y": 1290,
+      "size": 92,
+      "requires": [
+        {
+          "relicId": "soul-deep-roots",
+          "level": 1
+        }
+      ],
+      "costs": [
+        15,
+        30,
+        45,
+        60,
+        75
+      ]
+    },
+    {
+      "relicId": "soul-bloodblossom",
+      "x": 1000,
+      "y": 1290,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-vital-sap",
+          "level": 1
+        },
+        {
+          "relicId": "soul-deep-roots",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-renewal",
+      "x": 300,
+      "y": 1030,
+      "size": 108,
+      "requires": [
+        {
+          "relicId": "soul-springdew",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200
+      ]
+    },
+    {
+      "relicId": "soul-heartwood",
+      "x": 610,
+      "y": 1030,
+      "size": 108,
+      "requires": [
+        {
+          "relicId": "soul-living-bark",
+          "level": 1
+        }
+      ],
+      "costs": [
+        25,
+        50,
+        75,
+        100,
+        125
+      ]
+    },
+    {
+      "relicId": "soul-verdant-crown",
+      "x": 1030,
+      "y": 770,
+      "size": 114,
+      "requires": [
+        {
+          "relicId": "soul-bloodblossom",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200
+      ]
+    },
+    {
+      "relicId": "soul-evergreen-heart",
+      "x": 1000,
+      "y": 500,
+      "size": 120,
+      "requires": [
+        {
+          "relicId": "soul-renewal",
+          "level": 1
+        },
+        {
+          "relicId": "soul-heartwood",
+          "level": 1
+        },
+        {
+          "relicId": "soul-verdant-crown",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150,
+        180,
+        210,
+        240,
+        270,
+        300
+      ]
+    },
+    {
+      "relicId": "soul-worldroot",
+      "x": 1000,
+      "y": 230,
+      "size": 130,
+      "requires": [
+        {
+          "relicId": "soul-evergreen-heart",
+          "level": 1
+        }
+      ],
+      "costs": [
+        200
+      ]
+    },
+    {
+      "relicId": "soul-life-thornseed",
+      "x": 1540,
+      "y": 1550,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-lifeseed",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-life-briar-script",
+      "x": 1540,
+      "y": 1290,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-life-thornseed",
+          "level": 1
+        }
+      ],
+      "costs": [
+        15,
+        30,
+        45,
+        60,
+        75
+      ]
+    },
+    {
+      "relicId": "soul-life-bloomguard",
+      "x": 1160,
+      "y": 1030,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-bloodblossom",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-life-sap-relay",
+      "x": 900,
+      "y": 1030,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-bloodblossom",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-life-thorn-volley",
+      "x": 1540,
+      "y": 1030,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-life-briar-script",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-life-verdant-pulse",
+      "x": 1280,
+      "y": 770,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-life-sap-relay",
+          "level": 1
+        }
+      ],
+      "costs": [
+        25,
+        50,
+        75,
+        100,
+        125
+      ]
+    },
+    {
+      "relicId": "soul-life-renewal-lance",
+      "x": 1540,
+      "y": 770,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-life-thorn-volley",
+          "level": 1
+        },
+        {
+          "relicId": "soul-life-bloomguard",
+          "level": 1
+        }
+      ],
+      "costs": [
+        25,
+        50,
+        75,
+        100,
+        125
+      ]
+    },
+    {
+      "relicId": "soul-life-overflow-bark",
+      "x": 460,
+      "y": 770,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-heartwood",
+          "level": 1
+        }
+      ],
+      "costs": [
+        25,
+        50,
+        75,
+        100,
+        125
+      ]
+    },
+    {
+      "relicId": "soul-life-briar-covenant",
+      "x": 460,
+      "y": 500,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-life-overflow-bark",
+          "level": 1
+        },
+        {
+          "relicId": "soul-renewal",
+          "level": 1
+        }
+      ],
+      "costs": [
+        35,
+        70,
+        105,
+        140,
+        175
+      ]
+    },
+    {
+      "relicId": "soul-life-life-ledger",
+      "x": 1540,
+      "y": 500,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-life-renewal-lance",
+          "level": 1
+        },
+        {
+          "relicId": "soul-life-verdant-pulse",
+          "level": 1
+        }
+      ],
+      "costs": [
+        35,
+        70,
+        105,
+        140,
+        175
+      ]
+    },
+    {
+      "relicId": "soul-life-worldtree-sanctuary",
+      "x": 460,
+      "y": 230,
+      "size": 112,
+      "requires": [
+        {
+          "relicId": "soul-life-briar-covenant",
+          "level": 1
+        },
+        {
+          "relicId": "soul-verdant-crown",
+          "level": 1
+        }
+      ],
+      "costs": [
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315,
+        360,
+        405,
+        450
+      ]
+    },
+    {
+      "relicId": "soul-life-lifebloom-apotheosis",
+      "x": 1540,
+      "y": 230,
+      "size": 112,
+      "requires": [
+        {
+          "relicId": "soul-life-life-ledger",
+          "level": 1
+        },
+        {
+          "relicId": "soul-evergreen-heart",
+          "level": 1
+        }
+      ],
+      "costs": [
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315,
+        360,
+        405,
+        450
+      ]
+    },
+    {
+      "relicId": "soul-life-quick-sap",
+      "x": 200,
+      "y": 770,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-springdew",
+          "level": 1
+        }
+      ],
+      "costs": [
+        25,
+        50,
+        75,
+        100,
+        125
+      ]
+    },
+    {
+      "relicId": "soul-life-deep-pulse",
+      "x": 200,
+      "y": 500,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-renewal",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-life-quick-current",
+      "x": 1280,
+      "y": 1550,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-deep-roots",
+          "level": 1
+        }
+      ],
+      "costs": [
+        15,
+        30,
+        45,
+        60,
+        75
+      ]
+    },
+    {
+      "relicId": "soul-life-deep-reservoir",
+      "x": 1280,
+      "y": 1290,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-bloodblossom",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-life-rootbound-vow",
+      "x": 200,
+      "y": 230,
+      "size": 112,
+      "requires": [
+        {
+          "relicId": "soul-life-quick-sap",
+          "level": 1
+        },
+        {
+          "relicId": "soul-life-deep-pulse",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200
+      ]
+    },
+    {
+      "relicId": "soul-life-overgrowth-nova",
+      "x": 1810,
+      "y": 500,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-life-life-ledger",
+          "level": 1
+        },
+        {
+          "relicId": "soul-life-overflow-bark",
+          "level": 1
+        }
+      ],
+      "costs": [
+        35,
+        70,
+        105,
+        140,
+        175
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "soul-lifeseed",
+      "to": "soul-vital-sap"
+    },
+    {
+      "from": "soul-lifeseed",
+      "to": "soul-deep-roots"
+    },
+    {
+      "from": "soul-vital-sap",
+      "to": "soul-springdew"
+    },
+    {
+      "from": "soul-deep-roots",
+      "to": "soul-living-bark"
+    },
+    {
+      "from": "soul-vital-sap",
+      "to": "soul-bloodblossom"
+    },
+    {
+      "from": "soul-deep-roots",
+      "to": "soul-bloodblossom"
+    },
+    {
+      "from": "soul-springdew",
+      "to": "soul-renewal"
+    },
+    {
+      "from": "soul-living-bark",
+      "to": "soul-heartwood"
+    },
+    {
+      "from": "soul-bloodblossom",
+      "to": "soul-verdant-crown"
+    },
+    {
+      "from": "soul-renewal",
+      "to": "soul-evergreen-heart"
+    },
+    {
+      "from": "soul-heartwood",
+      "to": "soul-evergreen-heart"
+    },
+    {
+      "from": "soul-verdant-crown",
+      "to": "soul-evergreen-heart"
+    },
+    {
+      "from": "soul-evergreen-heart",
+      "to": "soul-worldroot"
+    },
+    {
+      "from": "soul-worldroot",
+      "to": "crest"
+    },
+    {
+      "from": "soul-lifeseed",
+      "to": "soul-life-thornseed"
+    },
+    {
+      "from": "soul-life-thornseed",
+      "to": "soul-life-briar-script"
+    },
+    {
+      "from": "soul-bloodblossom",
+      "to": "soul-life-bloomguard"
+    },
+    {
+      "from": "soul-bloodblossom",
+      "to": "soul-life-sap-relay"
+    },
+    {
+      "from": "soul-life-briar-script",
+      "to": "soul-life-thorn-volley"
+    },
+    {
+      "from": "soul-life-sap-relay",
+      "to": "soul-life-verdant-pulse"
+    },
+    {
+      "from": "soul-life-thorn-volley",
+      "to": "soul-life-renewal-lance"
+    },
+    {
+      "from": "soul-life-bloomguard",
+      "to": "soul-life-renewal-lance"
+    },
+    {
+      "from": "soul-heartwood",
+      "to": "soul-life-overflow-bark"
+    },
+    {
+      "from": "soul-life-overflow-bark",
+      "to": "soul-life-briar-covenant"
+    },
+    {
+      "from": "soul-renewal",
+      "to": "soul-life-briar-covenant"
+    },
+    {
+      "from": "soul-life-renewal-lance",
+      "to": "soul-life-life-ledger"
+    },
+    {
+      "from": "soul-life-verdant-pulse",
+      "to": "soul-life-life-ledger"
+    },
+    {
+      "from": "soul-life-briar-covenant",
+      "to": "soul-life-worldtree-sanctuary"
+    },
+    {
+      "from": "soul-verdant-crown",
+      "to": "soul-life-worldtree-sanctuary"
+    },
+    {
+      "from": "soul-life-life-ledger",
+      "to": "soul-life-lifebloom-apotheosis"
+    },
+    {
+      "from": "soul-evergreen-heart",
+      "to": "soul-life-lifebloom-apotheosis"
+    },
+    {
+      "from": "soul-life-worldtree-sanctuary",
+      "to": "crest"
+    },
+    {
+      "from": "soul-life-lifebloom-apotheosis",
+      "to": "crest"
+    },
+    {
+      "from": "soul-springdew",
+      "to": "soul-life-quick-sap"
+    },
+    {
+      "from": "soul-renewal",
+      "to": "soul-life-deep-pulse"
+    },
+    {
+      "from": "soul-deep-roots",
+      "to": "soul-life-quick-current"
+    },
+    {
+      "from": "soul-bloodblossom",
+      "to": "soul-life-deep-reservoir"
+    },
+    {
+      "from": "soul-life-quick-sap",
+      "to": "soul-life-rootbound-vow"
+    },
+    {
+      "from": "soul-life-deep-pulse",
+      "to": "soul-life-rootbound-vow"
+    },
+    {
+      "from": "soul-life-life-ledger",
+      "to": "soul-life-overgrowth-nova"
+    },
+    {
+      "from": "soul-life-overflow-bark",
+      "to": "soul-life-overgrowth-nova"
+    }
+  ]
+}

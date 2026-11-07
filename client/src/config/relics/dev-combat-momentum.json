@@ -1,0 +1,71 @@
+{
+  "id": "dev-combat-momentum",
+  "name": "Combat Momentum",
+  "description": "A developer relic that grows stronger every time its bearer launches an auto attack.",
+  "tags": [
+    "test",
+    "on-auto-attack",
+    "hp",
+    "attack-speed",
+    "haste"
+  ],
+  "tier": "ultimate",
+  "type": "test",
+  "effects": [
+    {
+      "trigger": "onAutoAttack",
+      "act": "gainFlatAmountStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxHp"
+      },
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "trigger": "onAutoAttack",
+      "act": "gainFlatAmountStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedAttackSpeed"
+      },
+      "values": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    {
+      "trigger": "onAutoAttack",
+      "act": "gainFlatAmountStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "haste"
+      },
+      "values": [
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    }
+  ],
+  "image": "/relics/dev-combat-momentum.svg"
+}

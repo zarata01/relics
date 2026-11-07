@@ -1,0 +1,63 @@
+{
+  "format": "readable-relic/v1",
+  "id": "shock-lab-refresh-ledger",
+  "name": "Shock Lab — Refresh Ledger",
+  "description": "Each successful refresh of an already-Shocked enemy offers [1, 2, 3, 4, 5] Mana (base recovery cooldown 1 second). Every 5 such refresh events also earns 1 Circuit Note, run cap [5, 8, 10, 12, 15]; each Note adds 1 Lightning Control. Weaker refreshes qualify; failed/avoided applications do not. The objective counts refreshes independently of the Mana cooldown/full-Mana capacity. Needs a Shock source. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/shock-lab-refresh-ledger.svg",
+  "tags": [
+    "light",
+    "mana",
+    "stacking",
+    "counter",
+    "developer",
+    "test"
+  ],
+  "behaviors": [
+    {
+      "id": "recover-mana",
+      "on": "ailment.applied",
+      "when": {
+        "event.ailmentId": "shock",
+        "event.newApplication": 0
+      },
+      "cooldownSeconds": 1,
+      "action": {
+        "type": "gainResource",
+        "resource": "mana",
+        "amount": {
+          "perRank": [1, 2, 3, 4, 5]
+        }
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "shock-lab-refresh-ledger-objective",
+      "name": "Circuit Notes",
+      "on": "ailment.applied",
+      "when": {
+        "event.ailmentId": "shock",
+        "event.newApplication": 0
+      },
+      "every": 5,
+      "reset": "run",
+      "progress": {
+        "metric": "count",
+        "retainExtra": true,
+        "completionsPerEvent": -1
+      },
+      "bank": {
+        "id": "shock-lab-refresh-ledger",
+        "name": "Circuit Notes",
+        "cap": [5, 8, 10, 12, 15],
+        "earn": 1,
+        "perStack": {
+          "lightning.control": 1
+        }
+      }
+    }
+  ]
+}

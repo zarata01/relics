@@ -1,0 +1,72 @@
+{
+  "version": 3,
+  "actorRadius": 32,
+  "layouts": [
+    {
+      "id": "courtyard",
+      "name": "Broken courtyard",
+      "width": 2144,
+      "height": 1206,
+      "start": [
+        0.78,
+        0.55
+      ],
+      "walls": [
+        [
+          0.5,
+          0.73,
+          0.12,
+          0.045
+        ]
+      ]
+    },
+    {
+      "id": "long-hall",
+      "name": "The winding passage",
+      "width": 2144,
+      "height": 2800,
+      "start": [
+        0.5,
+        0.92
+      ],
+      "walls": [
+        [
+          0.02,
+          0.33,
+          0.38,
+          0.032
+        ],
+        [
+          0.6,
+          0.55,
+          0.38,
+          0.032
+        ],
+        [
+          0.02,
+          0.74,
+          0.33,
+          0.032
+        ]
+      ]
+    },
+    {
+      "id": "wide-chamber",
+      "name": "Open chamber",
+      "width": 3000,
+      "height": 1700,
+      "start": [
+        0.83,
+        0.7
+      ],
+      "walls": [
+        [
+          0.29,
+          0.69,
+          0.14,
+          0.045
+        ]
+      ]
+    }
+  ]
+}

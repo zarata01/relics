@@ -1,0 +1,47 @@
+{
+  "id": "lightning-lab-soul-bounty",
+  "name": "Lightning Lab — Soul Bounty",
+  "description": "Shocked enemies grant 50% more Soul Shards to their killer. Independent reward modifiers add together. Checked at death, before Shock cleanup. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-soul-bounty.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "modifyEnemyReward",
+        "currency": "soulShards",
+        "percentages": [
+          50,
+          50,
+          50,
+          50,
+          50
+        ]
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "targetStatuses.shock.active"
+        },
+        "op": "eq",
+        "right": true
+      }
+    }
+  ]
+}

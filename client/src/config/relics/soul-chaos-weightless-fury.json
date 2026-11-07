@@ -1,0 +1,37 @@
+{
+  "id": "soul-chaos-weightless-fury",
+  "name": "Weightless Fury",
+  "description": "Swift movement becomes live bonus Physical damage; the conversion recalculates rather than feeding itself.",
+  "tags": [
+    "soul",
+    "chaos",
+    "wings"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-weightless-fury.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "giveStatsBasedOnStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "statGiven": "elements.physical.flatDamage",
+        "statBased": "moveSpeed",
+        "operation": "multiply",
+        "operationParameter": 1
+      },
+      "values": [
+        100,
+        150,
+        200,
+        250,
+        350
+      ]
+    }
+  ]
+}

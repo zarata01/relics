@@ -1,0 +1,33 @@
+{
+  "id": "stone-maw",
+  "name": "Stone Maw",
+  "description": "A carved stone maw drinks the force of incoming blows. While equipped, grants physical % absorption.",
+  "tags": [
+    "physical",
+    "defense",
+    "percent"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/stone-maw.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.absorbPercent"
+      },
+      "values": [
+        6,
+        12,
+        18,
+        24,
+        36
+      ]
+    }
+  ]
+}

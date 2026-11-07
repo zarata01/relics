@@ -1,0 +1,47 @@
+import path from 'node:path';
+const {chromium}=await import(process.env.PLAYWRIGHT_MODULE || 'playwright');
+const reportDir=path.resolve(process.env.TEST_REPORT_DIR || 'test-results');
+const baseUrl=process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
+import fs from 'node:fs';
+fs.mkdirSync(reportDir,{recursive:true});
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE || undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+try{
+ const page=await browser.newPage();await page.goto(baseUrl+'/',{waitUntil:'networkidle'});
+ const results=await page.evaluate(async()=>{
+  const {Creature}=await import('/src/lib/creature.ts');
+  const {resolveCreatureHit}=await import('/src/lib/damage/resolveHit.ts');
+  const burn=await import('/src/lib/ailmentSystem.ts');
+  const cold=await import('/src/lib/coldEffects.ts');
+  const shock=await import('/src/lib/damageStatusSystem.ts');
+  const secondary=await import('/src/lib/secondaryDamage.ts');
+  const protection=await import('/src/lib/battleProtection.ts');
+  const chains=await import('/src/lib/effectLineage.ts');
+  const {gameClock}=await import('/src/lib/gameClock.ts');
+  const {ALL_RELICS}=await import('/src/lib/relics.ts');
+  const runtime=await import('/src/lib/relicEffects/runtime.ts');
+  const stacks=await import('/src/lib/relicStacking.ts');
+  const now=gameClock.wallNow(),out=[];
+  const check=(name,fn)=>{try{fn();out.push({name,passed:true});}catch(e){out.push({name,passed:false,error:e.message});}};
+  const eq=(a,b)=>{if(!Number.isFinite(a)||!Number.isFinite(b)||Math.abs(a-b)>0.00001)throw Error(`Expected ${b}; received ${a}`);};
+  const pair=()=>[new Creature('test-source',{maxHp:10000,currentHp:10000,durability:0},undefined,'allies'),new Creature('test-target',{maxHp:10000,currentHp:10000,durability:0},undefined,'enemies')];
+  const packet=(a,b,parts,dot=false)=>({id:crypto.randomUUID(),kind:'spell',source:'spell',spellId:'verification',spellName:'Verification',attacker:a,target:b,attackerTeam:a.team,targetTeam:b.team,damages:parts,totalDamage:parts.reduce((s,d)=>s+d.amount,0),speed:400,createdAt:now,destroyOnFirstHit:true,...(dot?{hitCategory:'damageOverTime',damageClass:'secondary'}:{})});
+  check('Shock keeps strongest snapshot and longer expiry',()=>{const[a,b]=pair();shock.applyDamageStatus(a,b,'shock',{effectPercent:60,durationSeconds:6},now);shock.applyDamageStatus(a,b,'shock',{effectPercent:10,durationSeconds:2},now+100);const saved=shock.snapshotDamageStatus(b,'shock',now+100);eq(saved.effectPercent,60);eq((shock.getDamageStatusFacts(b,now+100).shock.expiresAt-now-100)/1000,5.9);});
+  check('Shock amplifies a hit exactly once',()=>{const[a,b]=pair();shock.applyDamageStatus(a,b,'shock',{effectPercent:60,durationSeconds:6},now);eq(resolveCreatureHit(packet(a,b,[{element:'physical',amount:100}])).totalDamage,160);});
+  check('DoT bypasses resistance and Shock amplification',()=>{const[a,b]=pair();b.stats.elements.fire.resistance=90;b.stats.elements.fire.absorbPercent=100;shock.applyDamageStatus(a,b,'shock',{effectPercent:60,durationSeconds:6},now);eq(resolveCreatureHit(packet(a,b,[{element:'fire',amount:25}],true)).totalDamage,25);});
+  check('Burn base budget is 16 ticks over 4 seconds',()=>{const[a,b]=pair();burn.applyBurnContribution(a,b,{damagePerTick:25},now);eq(burn.getRemainingBurnDamage(b),400);});
+  check('Burn reapplication combines remaining and new budgets',()=>{const[a,b]=pair();burn.applyBurnContribution(a,b,{damagePerTick:25},now);eq(burn.collectAilmentTicks(a,now+3000).length,12);eq(burn.getRemainingBurnDamage(b),100);burn.applyBurnContribution(a,b,{damagePerTick:50},now+3000);eq(burn.getRemainingBurnDamage(b),900);});
+  check('General and Burn tick speed add, increasing full damage',()=>{const[a,b]=pair();a.stats.increasedDotTickSpeed=50;a.stats.elements.fire.increasedBurnTickSpeed=50;burn.applyBurnContribution(a,b,{damagePerTick:25},now);eq(burn.getRemainingBurnDamage(b),800);});
+  check('Chill keeps strongest slowdown, capped at 60 percent',()=>{const[a,b]=pair();a.stats.elements.cold.additionalChillEffect=100;cold.applyColdEffect(a,b,'chill',{},now);eq(cold.getColdEffects(b,now).chill.strength,60);a.stats.elements.cold.additionalChillEffect=0;cold.applyColdEffect(a,b,'chill',{},now+100);eq(cold.getColdEffects(b,now+100).chill.strength,60);});
+  check('Freeze pools power and Fire consumes exactly that budget',()=>{const[a,b]=pair();cold.applyColdEffect(a,b,'freeze',{power:100},now);cold.applyColdEffect(a,b,'freeze',{power:50},now+10);eq(cold.getColdEffects(b,now+10).freeze.power,150);eq(cold.consumeFreezePower(b,150,now+10),150);if(cold.getColdEffects(b,now+10).freeze)throw Error('Freeze did not clear');});
+  check('Frozen target cannot dodge/block; hits take 10 percent reduction',()=>{const[a,b]=pair();cold.applyColdEffect(a,b,'freeze',{power:100},now);b.stats.dodgeChance=100;b.stats.blockChance=100;eq(resolveCreatureHit(packet(a,b,[{element:'physical',amount:100}])).totalDamage,90);});
+  check('Same-hit Burn + Freeze queues combined Thermal Shatter',()=>{const[a,b]=pair();a.stats.elements.fire.igniteChance=100;a.stats.elements.cold.freezeChance=100;resolveCreatureHit(packet(a,b,[{element:'fire',amount:100},{element:'cold',amount:100}]));const q=secondary.takeThermalShatters(a);eq(q.length,1);eq(q[0].amount,500);eq(burn.getRemainingBurnDamage(b),0);if(cold.isFrozen(b))throw Error('Shatter left Freeze');});
+  check('Secondary hits cannot reapply ailments',()=>{const[a,b]=pair();a.stats.elements.fire.igniteChance=100;a.stats.elements.cold.freezeChance=100;a.stats.elements.light.shockChance=100;resolveCreatureHit(secondary.createSecondaryHit(a,b,'fire',50,now));eq(burn.getRemainingBurnDamage(b),0);});
+  check('Invulnerability preserves HP and shield resources',()=>{const[a,b]=pair();b.gainShield(100);protection.grantInvulnerability(b,{},3,now);resolveCreatureHit(packet(a,b,[{element:'physical',amount:50}]));eq(b.stats.currentShield,100);eq(b.stats.currentHp,10000);});
+  check('Per-node chain budget stops fourth activation, not sibling branches',()=>{let chain;for(let i=0;i<3;i++)chain=chains.enterEffectNode(chain,'A','relic','hit');if(chains.enterEffectNode(chain,'A','relic','hit'))throw Error('Fourth activation allowed');if(!chains.enterEffectNode(chain,'B','other','hit'))throw Error('Other node blocked');const parent=chains.enterEffectNode(undefined,'A','relic','hit');const one=chains.enterEffectNode(parent,'A','relic','hit'),two=chains.enterEffectNode(parent,'A','relic','hit');eq(one.nodeVisits.A,2);eq(two.nodeVisits.A,2);eq(parent.nodeVisits.A,1);});
+  check('Migrated Voltage Dial equip/remove updates live stats correctly',()=>{const[a]=pair();const r=ALL_RELICS.find(r=>r.id==='shock-lab-voltage-dial');const active=runtime.equipRelic(a,r,5);eq(a.stats.elements.light.flatDamage,5);eq(a.stats.elements.light.increasedShockEffect,30);runtime.deleteRelic(a,active);eq(a.stats.elements.light.flatDamage,0);eq(a.stats.elements.light.increasedShockEffect,0);});
+  check('Migrated Refresh Ledger independently awards Mana and completed stack',()=>{const[a,b]=pair();const r=ALL_RELICS.find(r=>r.id==='shock-lab-refresh-ledger');runtime.equipRelic(a,r,1);a.stats.currentMana=0;shock.applyDamageStatus(a,b,'shock',{},now);for(let i=0;i<5;i++)shock.applyDamageStatus(a,b,'shock',{},now+10+i);eq(a.stats.currentMana,1);eq(stacks.getCompletedStackCount(a,r.id),1);eq(a.stats.elements.light.control,1);});
+  check('Migrated Secondary Witness earns a bank from three core damage events',()=>{const[a,b]=pair();const r=ALL_RELICS.find(r=>r.id==='shatter-lab-secondary-witness');const before=a.stats.maxMana;runtime.equipRelic(a,r,1);for(let i=0;i<3;i++)resolveCreatureHit(secondary.createSecondaryHit(a,b,'fire',5,now,{depth:0,ancestors:[],tags:['secondary','thermalShatter']}));eq(stacks.getCompletedStackCount(a,r.id),1);eq(a.stats.maxMana,before+1);});
+  return out;
+ });
+ fs.writeFileSync(path.join(reportDir,'combat-result.json'),JSON.stringify(results,null,2));console.log(JSON.stringify(results,null,2));if(results.some(r=>!r.passed))process.exitCode=1;
+}finally{await browser.close();}

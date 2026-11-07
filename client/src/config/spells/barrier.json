@@ -1,0 +1,34 @@
+{
+  "id": "barrier",
+  "name": "Barrier",
+  "type": "instant",
+  "effects": [
+    {
+      "act": "gainShield",
+      "values": [
+        30, 46, 66, 92, 124
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [12.5, 17, 22, 28, 35]
+    }
+  ],
+  "cooldown": [6, 5.5, 5, 4.5, 4],
+  "description": "Gain non-decaying universal shield points, limited to 5 × maximum HP.",
+  "maxRank": 5,
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] },
+  "targeting": {
+    "mode": "self"
+  },
+  "ai": {
+    "healthBelowPercent": 75,
+    "requiresEmptyShield": true
+  },
+  "animation": {
+    "id": "glacial-ward",
+    "durationMs": 750
+  }
+}

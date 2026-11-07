@@ -1,0 +1,33 @@
+{
+  "id": "mind-over-matter",
+  "name": "Mind over Matter",
+  "tier": "rare",
+  "type": "normal",
+  "description": "A mindstone suspended in a silver cradle. Redirects a share of damage remaining after all defenses and shields to mana. Uncovered damage spills into health; mana efficiency improves its protection.",
+  "tags": [
+    "mana",
+    "defense",
+    "percent"
+  ],
+  "image": "/relics/mind-over-matter.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "damage_taken_from_mana_before_life"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    }
+  ]
+}

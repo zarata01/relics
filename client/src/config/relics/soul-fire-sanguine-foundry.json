@@ -1,0 +1,102 @@
+{
+  "id": "soul-fire-sanguine-foundry",
+  "name": "Sanguine Foundry",
+  "description": "Sacrifice life and mana to forge a six-second universal shield. Its strength comes only from HP actually paid, not the mana portion. The sacrifice must leave at least 1 HP.",
+  "tags": [
+    "soul",
+    "fire",
+    "utility",
+    "health",
+    "mana",
+    "shield",
+    "spell",
+    "tradeoff"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-sanguine-foundry.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        16,
+        14,
+        12,
+        10,
+        8
+      ],
+      "spell": {
+        "id": "sanguine-foundry",
+        "name": "Sanguine Foundry",
+        "type": "instant",
+        "cooldown": [
+          16,
+          14,
+          12,
+          10,
+          8
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "fire",
+        "costs": [
+          {
+            "resource": "health",
+            "amount": {
+              "stat": "maxHp",
+              "percentages": [
+                5,
+                5,
+                5,
+                5,
+                5
+              ]
+            }
+          },
+          {
+            "resource": "mana",
+            "amount": 15
+          }
+        ],
+        "effects": [
+          {
+            "act": "gainTemporaryShield",
+            "values": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "amount": {
+              "context": "consumedResource:health",
+              "percentages": [
+                400,
+                500,
+                600,
+                700,
+                800
+              ]
+            },
+            "parameters": {
+              "durationSeconds": 6
+            }
+          }
+        ],
+        "animation": {
+          "id": "molten-ward"
+        },
+        "radius": 1,
+        "distanceUnit": "meters"
+      }
+    }
+  ]
+}

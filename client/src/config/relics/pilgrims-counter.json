@@ -1,0 +1,118 @@
+{
+  "id": "pilgrims-counter",
+  "name": "Pilgrim's Counter",
+  "description": "A wounded evasive fighter learns from each escape, then answers with a bouncing strike.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/pilgrims-counter.svg",
+  "tags": [
+    "physical",
+    "auto-attack",
+    "counter",
+    "stacking"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onDodge",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "armAutoChain",
+        "charges": 3,
+        "bounces": 2,
+        "rangeMeters": 4
+      },
+      "rules": {
+        "left": {
+          "resource": {
+            "scope": "caster",
+            "pool": "hp",
+            "measure": "percent"
+          }
+        },
+        "op": "lt",
+        "right": 50
+      }
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "parameters": {
+        "statGiven": "elements.physical.flatDamage",
+        "stackId": "pilgrims-counter",
+        "operation": "multiply"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "pilgrims-counter-objective",
+      "name": "Footwork",
+      "objective": {
+        "metric": "count",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1
+      },
+      "stacksNeedForObjectiv": 5,
+      "maxStacks": 5,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "run",
+      "stackResetCondition": "run_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onDodge",
+          "rules": {
+            "left": {
+              "resource": {
+                "scope": "caster",
+                "pool": "hp",
+                "measure": "percent"
+              }
+            },
+            "op": "lt",
+            "right": 50
+          }
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "pilgrims-counter",
+        "name": "Footwork",
+        "maxStacks": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "stacksPerObjective": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

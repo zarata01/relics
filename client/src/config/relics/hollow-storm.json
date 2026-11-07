@@ -1,0 +1,38 @@
+{
+  "id": "hollow-storm",
+  "name": "Hollow Storm",
+  "description": "Gain 10 flat Light control for every full 100 missing mana. The bonus is recalculated from current missing mana, replacing its previous contribution instead of accumulating.",
+  "tags": [
+    "light",
+    "mana",
+    "control",
+    "offense"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/hollow-storm.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "giveStatsBasedOnStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "statGiven": "elements.light.control",
+        "statBased": "missingMana",
+        "operation": "perMissingStatStep",
+        "step": 100,
+        "operationParameter": 10
+      },
+      "values": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    }
+  ]
+}

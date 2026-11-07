@@ -1,0 +1,36 @@
+{
+  "id": "inferno-crush",
+  "name": "Inferno Crush",
+  "type": "projectile",
+  "damage": [
+    35,
+    42,
+    49,
+    56,
+    70
+  ],
+  "element": "fire",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [17.5, 22, 27, 33, 40]
+    }
+  ],
+  "cooldown": [5, 4.6, 4.2, 3.8, 3.4],
+  "projectileSpeed": 400,
+  "projectileAcceleration": 260,
+  "projectileScale": 1.75,
+  "projectileVisual": "/projectiles/boss-inferno-crush.svg",
+  "description": "A concentrated blast of molten force.",
+  "maxRank": 5,
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] },
+  "targeting": {
+    "mode": "direction"
+  },
+  "damageClass": "primary",
+  "projectileCount": [
+    1
+  ],
+  "scatterAngleDegrees": 0,
+  "ailmentChanceBonus": {}
+}

@@ -1,0 +1,29 @@
+{
+  "id": "dark-earth-turtle",
+  "element": "physical",
+  "passiveDefense": {
+    "id": "basalt-shell",
+    "name": "Layered Basalt Shell",
+    "statPaths": [
+      "durability",
+      "elements.physical.reducePercentDamage",
+      "elements.physical.resistance"
+    ]
+  },
+  "skills": [
+    {
+      "spellId": "turtle-obsidian-bastion",
+      "role": "activeDefense",
+      "healthBelowPercent": 65,
+      "requiresEmptyShield": true
+    },
+    {
+      "spellId": "turtle-bedrock-rupture",
+      "role": "ultimate"
+    },
+    {
+      "spellId": "turtle-stone-spit",
+      "role": "frequent"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "lair-missing-health-haste",
+  "name": "Lair’s Fading Pulse",
+  "description": "Gain [0.5, 1, 1.5, 2, 2.5] Haste for each 1% of missing health.",
+  "tier": "rare",
+  "type": "normal",
+  "dropRestricted": true,
+  "image": "/relics/lair-missing-health-haste.svg",
+  "tags": ["health", "speed", "monster-only"],
+  "maxLevel": 5,
+  "effects": [{
+    "trigger": "periodically",
+    "act": "giveStatsBasedOnStat",
+    "parameters": {
+      "statGiven": "haste",
+      "statBased": "missingHpPercentage",
+      "operation": "multiply",
+      "operationParameter": 1
+    },
+    "values": [50, 100, 150, 200, 250]
+  }]
+}

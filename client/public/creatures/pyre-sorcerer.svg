@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+<title id="title">Pyre Sorcerer</title><desc id="desc">A masked fire mystic in crimson robes carrying a cracked ember staff and a live flame.</desc>
+<defs>
+<linearGradient id="robe" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a75543"/><stop offset="1" stop-color="#562937"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dc986b"/><stop offset="1" stop-color="#8f4336"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d8a3"/><stop offset="1" stop-color="#8a754e"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d0dee1"/><stop offset="1" stop-color="#5f7587"/></linearGradient>
+<linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3d7"/><stop offset="1" stop-color="#b0b8b4"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9da58b"/><stop offset="1" stop-color="#58695e"/></linearGradient>
+<linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b7454"/><stop offset="1" stop-color="#4c403a"/></linearGradient>
+<linearGradient id="horn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8c4a1"/><stop offset="1" stop-color="#6c594f"/></linearGradient>
+<linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ecf6ef"/><stop offset="1" stop-color="#89b3c6"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5fbff"/><stop offset="1" stop-color="#558eaf"/></linearGradient>
+<linearGradient id="ember" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e18e59"/><stop offset="1" stop-color="#833b3c"/></linearGradient>
+<linearGradient id="basalt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68525b"/><stop offset="1" stop-color="#252937"/></linearGradient>
+<linearGradient id="straw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0c69a"/><stop offset="1" stop-color="#a48a62"/></linearGradient>
+<linearGradient id="lightcloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee2e0"/><stop offset="1" stop-color="#9c8eae"/></linearGradient>
+<linearGradient id="lightblade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8ce"/><stop offset="1" stop-color="#99bfd2"/></linearGradient>
+<radialGradient id="atmo" cx="50%" cy="42%" r="65%"><stop stop-color="#592e36"/><stop offset=".65" stop-color="#17212a"/><stop offset="1" stop-color="#0b1119"/></radialGradient>
+<linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ed8050"/><stop offset=".58" stop-color="#ffc67b"/><stop offset="1" stop-color="#fff1b8"/></linearGradient>
+<linearGradient id="spectral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ccf7fc" stop-opacity=".92"/><stop offset=".5" stop-color="#79b9d6" stop-opacity=".85"/><stop offset="1" stop-color="#597695" stop-opacity=".25"/></linearGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3e3ff" stop-opacity=".65"/><stop offset=".55" stop-color="#a6a4e0" stop-opacity=".3"/><stop offset="1" stop-color="#e8d0f1" stop-opacity=".08"/></linearGradient>
+</defs>
+<rect width="320" height="320" rx="20" fill="url(#atmo)"/>
+<circle cx="160" cy="151" r="123" fill="none" stroke="#f5a675" stroke-opacity=".13" stroke-width="1"/>
+<path d="M57 71a127 127 0 0 1 209 51M246 245a127 127 0 0 1-184-23" fill="none" stroke="#f5a675" stroke-opacity=".22" stroke-width="2"/>
+<path d="M40 264q55-18 93 2 54-14 138-2" fill="none" stroke="#f5a675" stroke-opacity=".1" stroke-width="2"/>
+<ellipse cx="162" cy="266" rx="83" ry="14" fill="#050b11" fill-opacity=".65"/>
+<g stroke="#172029" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+<path d="m117 162-22 69-11 24 59-6 20 8 24-11 39 8-17-57-26-42Z" fill="url(#robe)"/>
+<path d="m119 175-9 67m40-73-11 75m38-75 17 70m-42-20 16 30" fill="none" stroke="#d9e5e3" stroke-opacity=".22" stroke-width="3"/>
+<path d="m112 174-25 34 16 18 27-35m55-20 34 39 19-10-36-40" fill="url(#robe)"/>
+<path d="m104 222 13-9 10 7-5 14-15 0m100-19 13-9 11 4-2 12-15 7" fill="url(#skin)"/>
+<path d="m119 197 76 4" stroke="url(#gold)" stroke-width="7"/>
+<path d="M241 79 235 256" stroke="#74583f" stroke-width="9"/>
+
+<path d="m105 151 14-68 27-18 39 11 28 74-26 16-57 0Z" fill="url(#robe)"/>
+<path d="m129 101 23-19 24 15 9 38-18 21-28-1-15-22Z" fill="#302531"/>
+<path d="m135 115 18 6-13 7m18-7 17-8-7 15" fill="#ffbd69" stroke="#eb8550"/>
+<path d="m143 144 19 0" stroke="#986357" stroke-width="3"/>
+<path d="m116 162 24 21 37-2 25-19-17 36-42-1Z" fill="#bb7249"/>
+<path d="m151 80 0 22m-38 59-8 24m75 46 4 21" stroke="#e9985e" stroke-width="2"/>
+<path d="m241 89-15-8-1-27 11 6 7-27 9 22 9 3-2 21Z" fill="url(#flame)" stroke="#ffc077"/>
+<path d="m235 86 8-27 8 25Z" fill="#ffe8a2" stroke="none"/>
+<path d="M239 112l-6 16 8 17-5 29" fill="none" stroke="#eeb078" stroke-width="2"/>
+<path d="M97 203q-23-10-11-39 0 17 9 20 5-23 11-26 14 29-9 45Z" fill="url(#flame)"/>
+<path d="m156 211-9 11 14 17 9-25" fill="none" stroke="#f2b079" stroke-width="2"/>
+
+</g>
+<g fill="#f5a675" opacity=".55"><circle cx="40" cy="96" r="1.5"/><circle cx="276" cy="209" r="1.4"/><circle cx="78" cy="49" r="1"/><circle cx="241" cy="45" r="1.2"/></g>
+</svg>

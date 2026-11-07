@@ -1,0 +1,83 @@
+{
+  "id": "soul-fire-ember-wellspring",
+  "name": "Ember Wellspring",
+  "description": "Convert 20 stored fire absorbed power into mana and life. Waits when the cost is unavailable; the ready cooldown does not restart.",
+  "tags": [
+    "soul",
+    "fire",
+    "utility",
+    "mana",
+    "health"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-ember-wellspring.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "spell": {
+        "id": "ember-wellspring",
+        "name": "Ember Recovery",
+        "type": "instant",
+        "cooldown": [
+          8,
+          7,
+          6,
+          5,
+          4
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "fire",
+        "costs": [
+          {
+            "resource": "absorbedPower:fire",
+            "amount": 20
+          }
+        ],
+        "effects": [
+          {
+            "act": "gainMana",
+            "values": [
+              6,
+              12,
+              18,
+              24,
+              30
+            ]
+          },
+          {
+            "act": "gainHealth",
+            "values": [
+              3,
+              6,
+              9,
+              12,
+              15
+            ]
+          }
+        ],
+        "animation": {
+          "id": "ember-recovery"
+        },
+        "radius": 0.6,
+        "distanceUnit": "meters"
+      }
+    }
+  ]
+}

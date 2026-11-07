@@ -1,0 +1,30 @@
+{
+  "id": "yeti-ice-hurl",
+  "name": "Ice Hurl",
+  "type": "projectile",
+  "damage": [
+    45,
+    54,
+    63,
+    72,
+    90
+  ],
+  "element": "cold",
+  "costs": [{ "resource": "mana", "amount": [18, 20, 23, 26, 30] }],
+  "cooldown": [1.45, 1.35, 1.25, 1.15, 1.05],
+  "projectileSpeed": [650, 700, 760, 820, 900],
+  "projectileAcceleration": [80, 100, 120, 140, 170],
+  "projectileScale": [1.2, 1.3, 1.4, 1.52, 1.65],
+  "projectileVisual": "/projectiles/boss-yeti-ice-spear.svg",
+  "description": "Hurl a razor ice spear. Higher ranks add speed, weight, and extra shards to the aimed throw.",
+  "projectileCount": [
+    2, 2, 3, 3, 4
+  ],
+  "scatterAngleDegrees": [4, 5, 7, 9, 12],
+  "maxRank": 5,
+  "targeting": {
+    "mode": "direction"
+  },
+  "damageClass": "primary",
+  "ailmentChanceBonus": {}
+}

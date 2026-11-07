@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc"><title id="title">Ember Lynx</title><desc id="desc">A wild lynx with tufted ears, broad paws and a short bobtail; Warm fissures glow through the fur; bites and claws carry fire.</desc>
+<defs><radialGradient id="bg"><stop stop-color="#241614"/><stop offset="1" stop-color="#0c1115"/></radialGradient><linearGradient id="fur" x2=".2" y2="1"><stop stop-color="#bd744c"/><stop offset="1" stop-color="#653b32"/></linearGradient><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#653b32"/><stop offset="1" stop-color="#253036"/></linearGradient><linearGradient id="pale" x2="0" y2="1"><stop stop-color="#e4c392"/><stop offset="1" stop-color="#bd744c"/></linearGradient><linearGradient id="mane" x2="0" y2="1"><stop stop-color="#492b29"/><stop offset="1" stop-color="#20262c"/></linearGradient></defs>
+<rect width="320" height="320" rx="16" fill="url(#bg)"/><circle cx="161" cy="164" r="122" stroke="#ffab58" stroke-opacity=".15" fill="none"/><path d="M30 272Q152 249 289 267" stroke="#ffab58" stroke-opacity=".25" fill="none"/><ellipse cx="159" cy="256" rx="118" ry="11" fill="#050a0d" opacity=".6"/>
+<g stroke="#17232a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M78 171L62 166L55 189L80 192" fill="url(#shade)"/>
+<path d="M89 195L85 252L113 252L118 211M154 200L148 252L178 252L181 202" fill="url(#shade)"/>
+<path d="M74 177Q81 148 124 153L164 155L189 132L219 157L211 208Q158 232 82 212Z" fill="url(#fur)"/>
+<path d="M108 199L108 232L99 252L135 252L139 208M189 190L181 223L177 251L211 251L209 217L220 182" fill="url(#fur)"/>
+<path d="M177 132L181 92L198 102L224 97L243 128L251 154L239 177L213 189L190 173L174 166Z" fill="url(#fur)"/>
+<path d="M184 94L174 74M230 103L242 80" stroke="#20252d" stroke-width="5"/>
+<path d="M182 94L185 119L199 105M225 101L217 124L239 127" fill="url(#shade)"/>
+<path d="M191 150L213 153L237 144L251 154L237 177L215 190L197 174L180 169Z" fill="url(#pale)"/>
+<path d="M221 151L234 152L228 161L219 158Z" fill="#18242c"/><path d="M200 139L213 139L209 146M229 134L240 131L237 140" fill="#18242c"/>
+<path d="M203 141L210 142M232 135L237 134" stroke="#ffab58" stroke-width="3"/><path d="M205 171L219 176L231 167" fill="none"/>
+<g fill="url(#shade)" stroke="none"><ellipse cx="98" cy="174" rx="5" ry="7"/><ellipse cx="124" cy="190" rx="4" ry="7"/><ellipse cx="150" cy="173" rx="5" ry="6"/><ellipse cx="159" cy="208" rx="4" ry="6"/></g></g>
+<g stroke="#ffab58" fill="none" stroke-width="2.2" stroke-linejoin="round" opacity=".8"><path d="M110 183l12-15 7 13 13-12M177 176l8-16 9 16"/></g>
+<g fill="#ffab58" opacity=".5"><circle cx="73" cy="87" r="2"/><circle cx="273" cy="111" r="1.4"/><circle cx="144" cy="75" r="1"/></g></svg>

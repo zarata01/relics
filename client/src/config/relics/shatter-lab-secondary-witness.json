@@ -1,0 +1,50 @@
+{
+  "format": "readable-relic/v1",
+  "id": "shatter-lab-secondary-witness",
+  "name": "Shatter Lab — Secondary Witness",
+  "description": "Every 3 core Thermal Shatter hit resolutions that deal positive actual damage earns 1 Reaction Note (run cap [5, 8, 10, 12, 15]). Each Note grants +[1, 1, 2, 2, 3] Max Mana. Central Fire hits and Cold shard impacts qualify separately; dodges, blocks, zero-damage contacts, ordinary spells and DoT do not. Earned Notes persist across rooms; no Mana is directly restored by increasing Max Mana. Pair with Twin Spark. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/shatter-lab-secondary-witness.svg",
+  "tags": [
+    "fire",
+    "cold",
+    "mana",
+    "counter",
+    "stacking",
+    "developer",
+    "test"
+  ],
+  "objectives": [
+    {
+      "id": "shatter-lab-secondary-witness-objective",
+      "name": "Reaction Notes",
+      "on": "damage.dealt",
+      "when": {
+        "event.spellId": "core:thermal-shatter",
+        "event.secondaryDamage": true,
+        "event.hitDamage": true,
+        "event.tags": {
+          "includes": "thermalShatter"
+        }
+      },
+      "every": 3,
+      "reset": "run",
+      "progress": {
+        "metric": "count",
+        "retainExtra": true,
+        "completionsPerEvent": -1
+      },
+      "bank": {
+        "id": "shatter-lab-secondary-witness",
+        "name": "Reaction Notes",
+        "cap": [5, 8, 10, 12, 15],
+        "earn": 1,
+        "perStack": {
+          "maxMana": [1, 1, 2, 2, 3]
+        }
+      }
+    }
+  ]
+}

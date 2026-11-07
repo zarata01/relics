@@ -1,0 +1,53 @@
+{
+  "id": "soul-projectiles-flightcraft",
+  "name": "Flightcraft",
+  "description": "Sharper spell projectiles travel with greater force and speed.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "projectiles",
+    "spell"
+  ],
+  "image": "/relics/soul-projectiles-flightcraft.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedProjectileSpellDamage"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedProjectileSpellSpeed"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

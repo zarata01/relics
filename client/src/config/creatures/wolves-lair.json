@@ -1,0 +1,13 @@
+{
+  "id": "wolves-lair",
+  "name": "Wolves’ Lair",
+  "description": "A stationary structure that summons wolves and does not use ordinary attacks.",
+  "kind": "structure-enemy",
+  "rarityRole": "Elite",
+  "worlds": ["The Stonehollow Reliquary"],
+  "picture": "/creatures/wolves-lair.svg",
+  "baseStats": { "maxHp": 420, "hpRegen": 0, "maxMana": 100, "manaRegen": 1, "attackSpeed": 1, "moveSpeed": 0, "attackDamage": 0, "durability": 10 },
+  "spells": { "offensive": [], "defensive": [], "special": ["lair-summon-wolves"] },
+  "spellRankByLevel": [1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 5],
+  "relics": { "allowed": ["lair-missing-health-haste"], "starting": [], "startingWithLevels": [{ "relicId": "lair-missing-health-haste", "level": 1 }], "roomSpawn": { "min": 0, "max": 0, "pool": [] }, "maxHeld": 1, "allowedRelicTags": ["health", "speed", "monster-only"] }
+}

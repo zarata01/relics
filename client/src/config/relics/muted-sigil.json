@@ -1,0 +1,32 @@
+{
+  "id": "muted-sigil",
+  "name": "Muted Sigil",
+  "description": "A silenced rune weakens the damage of the bearer\u2019s spells. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "damage",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/muted-sigil.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedSpellDamage"
+      },
+      "values": [
+        -5,
+        -10,
+        -15,
+        -20,
+        -30
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "format": "readable-relic/v1",
+  "id": "fire-lab-burn-primer",
+  "name": "Fire Lab — Burn Primer",
+  "description": "Self-contained Burn source: add [1, 2, 3, 4, 5] Fire damage to auto-attacks, 100 percentage points of Burn chance, and [20, 40, 60, 80, 100]% Burn Spread chance. Uses actual Fire damage after mitigation: base tick damage is actual Fire / 4, normally 16 ticks over 4 seconds. Target avoidance/immunity and positive-damage requirements still apply. Does not add Cold. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/fire-lab-burn-primer.svg",
+  "tags": [
+    "fire",
+    "offense",
+    "control",
+    "developer",
+    "test"
+  ],
+  "stats": {
+    "fire.flatDamage": [1, 2, 3, 4, 5],
+    "burn.chance": 100,
+    "elements.fire.burnSpreadChance": [20, 40, 60, 80, 100]
+  }
+}

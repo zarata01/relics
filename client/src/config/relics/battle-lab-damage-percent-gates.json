@@ -1,0 +1,99 @@
+{
+  "id": "battle-lab-damage-percent-gates",
+  "name": "Battle Lab \u2014 Damage Percent Gates",
+  "description": "Developer example: absorbed Fire damage must be at least 30% of this hit's Fire damage before mitigation. A separate block reward checks incoming Fire damage before avoidance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-damage-percent-gates.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.fire.absorbPercent"
+      },
+      "values": [
+        30,
+        30,
+        30,
+        30,
+        30
+      ]
+    },
+    {
+      "trigger": "onDamageAbsorbed",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentMana"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rules": {
+        "damage": {
+          "kind": "compare",
+          "amount": {
+            "metric": "absorbedDamage",
+            "selection": {
+              "element": "fire",
+              "nature": "any"
+            }
+          },
+          "op": "gte",
+          "threshold": {
+            "kind": "percent",
+            "value": 30,
+            "of": {
+              "metric": "hitDamage",
+              "selection": {
+                "element": "fire",
+                "nature": "any"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "trigger": "onBlock",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentMana"
+      },
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rules": {
+        "damage": {
+          "kind": "compare",
+          "amount": {
+            "metric": "incomingDamage",
+            "selection": {
+              "element": "fire",
+              "nature": "any"
+            }
+          },
+          "op": "gte",
+          "threshold": {
+            "kind": "flat",
+            "value": 100
+          }
+        }
+      }
+    }
+  ]
+}

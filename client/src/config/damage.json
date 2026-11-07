@@ -1,0 +1,6 @@
+{
+  "maxEffectiveDurabilityPercent": 80,
+  "maxEffectiveResistancePercent": 90,
+  "alignmentChanceDefaultPercent": 0,
+  "projectileLifetimeMs": 5000
+}

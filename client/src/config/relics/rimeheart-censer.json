@@ -1,0 +1,78 @@
+{
+  "id": "rimeheart-censer",
+  "name": "Rimeheart Censer",
+  "description": "A frozen heart suspended inside a rune-bound censer. Stored winter bursts outward in a circular nova when enough Cold power has gathered.",
+  "tags": [
+    "cold",
+    "offense",
+    "trigger",
+    "resource",
+    "damage"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/rimeheart-censer.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "parameters": {},
+      "values": [
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "spell": {
+        "id": "rimeheart-nova",
+        "name": "Rimeheart Nova",
+        "description": "Explodes in a cold nova around the caster. If Cold absorbed power is insufficient, remains ready and waits without restarting cooldown.",
+        "type": "aoe",
+        "cooldown": [
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "center": "caster",
+        "radius": [
+          3,
+          4,
+          5,
+          5,
+          7
+        ],
+        "distanceUnit": "meters",
+        "element": "cold",
+        "damage": [
+          30,
+          40,
+          50,
+          60,
+          80
+        ],
+        "hits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "costs": [
+          {
+            "resource": "absorbedPower:cold",
+            "amount": 100
+          }
+        ],
+        "animation": {
+          "id": "frost-nova"
+        }
+      }
+    }
+  ]
+}

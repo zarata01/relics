@@ -1,0 +1,77 @@
+{
+  "id": "ember-lynx",
+  "name": "Ember Lynx",
+  "description": "Compact wild cat with stronger claws than a fox; evasive rather than durable. Warm fissures glow through the fur; bites and claws carry fire.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 150,
+    "hpRegen": 0.6,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1.35,
+    "moveSpeed": 6,
+    "attackDamage": 8,
+    "dodgeChance": 10,
+    "blockChance": 0,
+    "durability": 3
+  },
+  "elements": {
+    "physical": {
+      "resistance": 1
+    },
+    "fire": {
+      "resistance": 35,
+      "flatDamage": 3,
+      "igniteChance": 8
+    },
+    "cold": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "ember-fang",
+      "cinder-ward",
+      "velocity-edge"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "ember-fang",
+        "cinder-ward",
+        "velocity-edge"
+      ]
+    },
+    "maxHeld": 1,
+    "allowedRelicTags": [
+      "fire",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Ember Vault"
+  ],
+  "picture": "/creatures/ember-lynx.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

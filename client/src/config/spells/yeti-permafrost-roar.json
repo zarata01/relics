@@ -1,0 +1,6 @@
+{
+  "id": "yeti-permafrost-roar", "name": "Permafrost Roar", "type": "aoe", "element": "cold", "damage": [48, 58, 70, 84, 102],
+  "costs": [{ "resource": "mana", "amount": [72, 80, 90, 102, 116] }], "cooldown": [13, 12, 11, 10, 9], "radiusMeters": [2.4, 2.7, 3, 3.3, 3.6],
+  "deliveryProgram": { "type": "areaWindow", "durationSeconds": 1.5, "oncePerCreature": true }, "animation": { "id": "frost-nova", "durationMs": 1450 },
+  "description": "A ground-shaking roar freezes the targeted area in a wide burst. Its radius, damage, and chill pressure rise with rank.", "maxRank": 5, "targeting": { "mode": "direction" }, "damageClass": "primary", "ailmentChanceBonus": { "chill": [25, 32, 40, 50, 62], "freeze": [8, 12, 16, 20, 25] }
+}

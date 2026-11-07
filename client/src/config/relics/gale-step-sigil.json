@@ -1,0 +1,71 @@
+{
+  "id": "gale-step-sigil",
+  "name": "Gale-Step Sigil",
+  "description": "After a successful dodge, gain 1.5 seconds of increased movement speed. Further dodges refresh the effect instead of stacking it.",
+  "tier": "uncommon",
+  "type": "normal",
+  "maxLevel": 5,
+  "image": "/relics/gale-step-sigil.svg",
+  "tags": [
+    "wind",
+    "defense",
+    "speed",
+    "dodge"
+  ],
+  "effects": [
+    {
+      "trigger": "onDodge",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantTimedBuff",
+        "id": "gale-step-momentum",
+        "name": "Gale-Step",
+        "durationSeconds": [
+          1.5,
+          1.5,
+          1.5,
+          1.5,
+          1.5
+        ],
+        "maxLevels": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "levelsPerApplication": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stats": [
+          {
+            "stat": "increasedMoveSpeed",
+            "values": [
+              8,
+              10,
+              12,
+              14,
+              16
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

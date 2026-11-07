@@ -1,0 +1,33 @@
+{
+  "id": "ember-crucible",
+  "name": "Ember Crucible",
+  "description": "A glowing crucible captures sparks before they reach the flesh. While equipped, grants fire flat absorption.",
+  "tags": [
+    "fire",
+    "defense",
+    "flat"
+  ],
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/ember-crucible.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.fire.absorbFlat"
+      },
+      "values": [
+        9,
+        18,
+        27,
+        36,
+        54
+      ]
+    }
+  ]
+}

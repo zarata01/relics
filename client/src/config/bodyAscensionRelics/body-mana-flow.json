@@ -1,0 +1,38 @@
+{
+  "id": "body-mana-flow",
+  "name": "Mana Flow",
+  "description": "",
+  "tags": [
+    "body",
+    "ascension"
+  ],
+  "tier": "common",
+  "type": "tree",
+  "image": "/relics/body-mana-flow.svg",
+  "statLabel": "Flat Mana Regen",
+  "upgradeName": "Mana Flow",
+  "bodyLevelRequired": 1,
+  "levelValues": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "manaRegen"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

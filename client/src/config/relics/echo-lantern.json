@@ -1,0 +1,68 @@
+{
+  "id": "echo-lantern",
+  "name": "Echo Lantern",
+  "description": "Two ghost flames share one lantern. Successful projectile spell casts are echoed after 0.6 seconds at reduced damage, without another resource cost. Echoes preserve the resolved volley and cannot create further echoes.",
+  "tags": [
+    "utility",
+    "offense",
+    "trigger"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/echo-lantern.svg",
+  "effects": [
+    {
+      "trigger": "onSpellCast",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        20,
+        30,
+        40,
+        50,
+        70
+      ],
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "projectile"
+            },
+            "op": "eq",
+            "right": true
+          },
+          {
+            "not": {
+              "left": {
+                "scope": "event",
+                "path": "tags"
+              },
+              "op": "includes",
+              "right": "echo"
+            }
+          }
+        ]
+      },
+      "mechanic": {
+        "kind": "echoSpell",
+        "delaySeconds": 0.6,
+        "cooldown": [
+          10,
+          9,
+          8,
+          7,
+          5
+        ],
+        "percentages": [
+          20,
+          30,
+          40,
+          50,
+          70
+        ],
+        "maxDepth": 8
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "soul-lightning-voltaic-equilibrium",
+  "name": "Voltaic Equilibrium",
+  "description": "Gain live Lightning Control Power based on currently stored Light power. The tracked bonus is removed and recalculated as power is absorbed, spent or decays; it never accumulates itself.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "utility",
+    "power",
+    "control",
+    "dynamic"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-lightning-voltaic-equilibrium.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "giveStatsBasedOnStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "statGiven": "elements.light.control",
+        "statBased": "elements.light.currentAbsorbedPower",
+        "operation": "multiply",
+        "operationParameter": 0.05
+      },
+      "values": [
+        20,
+        30,
+        40,
+        50,
+        60,
+        70,
+        80,
+        90,
+        100,
+        120
+      ]
+    }
+  ]
+}

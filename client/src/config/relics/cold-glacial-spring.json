@@ -1,0 +1,65 @@
+{
+  "id": "cold-glacial-spring",
+  "name": "Glacial Spring",
+  "description": "For each complete 10 points of nonnegative total Cold Resistance before the cap, gain [0.10, 0.125, 0.15, 0.175, 0.20] Mana regeneration per base interval (normally 1 second). Normal regeneration timing and the full-Mana stop rule still apply.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/cold-glacial-spring.svg",
+  "tags": [
+    "cold",
+    "mana",
+    "regen"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "maintainStatFormula",
+        "stat": "manaRegen",
+        "amount": {
+          "calc": "multiply",
+          "values": [
+            {
+              "round": "floor",
+              "value": {
+                "calc": "divide",
+                "values": [
+                  {
+                    "calc": "max",
+                    "values": [
+                      0,
+                      {
+                        "scope": "caster",
+                        "path": "elements.cold.totalResistance"
+                      }
+                    ]
+                  },
+                  10
+                ]
+              }
+            },
+            {
+              "levels": [
+                0.1,
+                0.125,
+                0.15,
+                0.175,
+                0.2
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

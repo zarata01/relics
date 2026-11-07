@@ -1,0 +1,74 @@
+{
+  "id": "rime-bear",
+  "name": "Rime Bear",
+  "description": "Massive shoulders and heavy paws; the most durable animal here, with slower attacks. Rime coats the fur and paws; bites and claws carry cold.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 510,
+    "hpRegen": 1.5,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 0.85,
+    "moveSpeed": 3.8,
+    "attackDamage": 24,
+    "dodgeChance": 1,
+    "blockChance": 0,
+    "durability": 14
+  },
+  "elements": {
+    "physical": {
+      "resistance": 7
+    },
+    "cold": {
+      "resistance": 35,
+      "flatDamage": 7
+    },
+    "fire": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "frost-bite",
+      "frost-ward"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "frost-bite",
+        "frost-ward"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "cold",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Frost Reliquary"
+  ],
+  "picture": "/creatures/rime-bear.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

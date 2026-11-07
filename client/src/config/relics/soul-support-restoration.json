@@ -1,0 +1,35 @@
+{
+  "id": "soul-support-restoration",
+  "name": "Restoration",
+  "description": "A healing spell draws more life into its offered restoration.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "support",
+    "spell"
+  ],
+  "image": "/relics/soul-support-restoration.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedHealingSpellEffect"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

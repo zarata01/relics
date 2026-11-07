@@ -1,0 +1,31 @@
+{
+  "id": "stack-lab-relay",
+  "name": "Stack Lab \u2014 External Stack Grant",
+  "description": "Grants Edge to Stack Lab \u2014 Edge without resetting its attack progress; requires that recipient equipped.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/stack-lab-relay.svg",
+  "tags": [
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onAutoAttack",
+      "act": "grantStacks",
+      "parameters": {
+        "stackId": "edge",
+        "stackRelicId": "stack-lab-edge"
+      },
+      "values": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ]
+    }
+  ],
+  "stacking": []
+}

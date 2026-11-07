@@ -1,0 +1,32 @@
+{
+  "id": "frost-ward",
+  "name": "Frost Ward",
+  "description": "A cold-forged ward that reinforces cold resistance.",
+  "tags": [
+    "cold",
+    "defense"
+  ],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/frost-ward.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.cold.resistance"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

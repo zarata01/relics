@@ -1,0 +1,96 @@
+{
+  "id": "battle-lab-absorption",
+  "name": "Battle Lab \u2014 Damage Absorbed",
+  "description": "Developer example: grants 20 percentage points of Fire absorption; positive damage absorption restores mana and builds an observation counter even when power storage is full.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-absorption.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.fire.absorbPercent"
+      },
+      "values": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "trigger": "onDamageAbsorbed",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentMana"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "absorbedDamage"
+        },
+        "op": "gt",
+        "right": 0
+      }
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "battle-absorption-objective",
+      "name": "Absorption Record",
+      "objective": {
+        "metric": "amount",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1,
+        "amount": {
+          "scope": "event",
+          "path": "absorbedDamage"
+        }
+      },
+      "stacksNeedForObjectiv": 50,
+      "maxStacks": 50,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onDamageAbsorbed",
+          "stacksPerTrigger": 1
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "battle-absorption-record",
+        "name": "Absorption Record",
+        "maxStacks": 20,
+        "stacksPerObjective": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ]
+}

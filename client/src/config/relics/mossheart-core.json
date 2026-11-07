@@ -1,0 +1,59 @@
+{
+  "id": "mossheart-core",
+  "name": "Mossheart Core",
+  "description": "A living stone core grants maximum HP, steady HP regeneration and Physical Resistance. A standard removable stat relic, not a hidden monster-only multiplier.",
+  "tier": "uncommon",
+  "type": "normal",
+  "maxLevel": 5,
+  "image": "/relics/mossheart-core.svg",
+  "tags": [
+    "physical",
+    "hp",
+    "regen",
+    "defense"
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "maxHp"
+      },
+      "values": [
+        80,
+        120,
+        160,
+        220,
+        300
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "hpRegen"
+      },
+      "values": [
+        1,
+        1.5,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.physical.resistance"
+      },
+      "values": [
+        5,
+        8,
+        10,
+        12,
+        15
+      ]
+    }
+  ]
+}

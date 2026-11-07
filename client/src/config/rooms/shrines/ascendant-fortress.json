@@ -1,0 +1,121 @@
+{
+  "id": "ascendant-fortress",
+  "name": "Ascendant Shrine of the Fortress",
+  "description": "An ascendant crystal promises great power at a lasting cost.",
+  "tier": "ascendant",
+  "minLayer": 4,
+  "playstyle": "A durable blocking tank trades quick movement and attack tempo for staying power.",
+  "weight": 0.6,
+  "blessings": [
+    {
+      "stat": "increasedMaxHp",
+      "amountByLevel": [
+        200,
+        240,
+        280,
+        320,
+        360
+      ]
+    },
+    {
+      "stat": "durability",
+      "amountByLevel": [
+        64,
+        80,
+        96,
+        112,
+        128
+      ]
+    },
+    {
+      "stat": "blockChance",
+      "amountByLevel": [
+        64,
+        80,
+        96,
+        112,
+        128
+      ]
+    },
+    {
+      "stat": "elements.physical.resistance",
+      "amountByLevel": [
+        80,
+        96,
+        112,
+        128,
+        144
+      ]
+    }
+  ],
+  "tradeoffs": [
+    {
+      "stat": "increasedMoveSpeed",
+      "amountByLevel": [
+        -15,
+        -17.5,
+        -20,
+        -22.5,
+        -25
+      ]
+    },
+    {
+      "stat": "increasedAttackSpeed",
+      "amountByLevel": [
+        -10,
+        -12.5,
+        -15,
+        -17.5,
+        -20
+      ]
+    }
+  ],
+  "guardians": {
+    "source": "worldShrineEncounter",
+    "receiveBlessing": true,
+    "extraLevels": 2,
+    "extraGuardians": 2,
+    "maxGuardians": 9,
+    "extraRelics": 1,
+    "fortification": [
+      {
+        "stat": "increasedMaxHp",
+        "amountByLevel": [
+          360,
+          440,
+          520,
+          600,
+          680
+        ]
+      },
+      {
+        "stat": "increasedAttackSpeed",
+        "amountByLevel": [
+          80,
+          100.0,
+          120,
+          140.0,
+          160
+        ]
+      }
+    ],
+    "monsterOnlyModifiers": [
+      {
+        "stat": "durability",
+        "amountByLevel": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "claim": {
+    "requiresAllGuardiansDefeated": true,
+    "range": 220,
+    "lifetime": "run",
+    "once": true
+  }
+}

@@ -1,0 +1,457 @@
+{
+  "id": "cold",
+  "name": "Tree of Cold",
+  "description": "Defense left, utility center, offense right. Five ascending layers evolve from stats to spells, event triggers, stacked marks, a support aura and echo mechanics.",
+  "x": 3000,
+  "y": 3000,
+  "width": 2000,
+  "height": 2000,
+  "background": "/images/progressiontree/cold_ele.png",
+  "backgroundOpacity": 0.32,
+  "crest": {
+    "x": 1000,
+    "y": 1900
+  },
+  "nodes": [
+    {
+      "relicId": "soul-cold-rime-root",
+      "x": 460,
+      "y": 1750,
+      "size": 76,
+      "requires": [],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-cold-winter-command",
+      "x": 1000,
+      "y": 1750,
+      "size": 76,
+      "requires": [],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-cold-ice-fang",
+      "x": 1540,
+      "y": 1750,
+      "size": 76,
+      "requires": [],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-cold-frost-lamella",
+      "x": 280,
+      "y": 1450,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-cold-rime-root",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-cold-snow-mantle",
+      "x": 640,
+      "y": 1450,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-cold-rime-root",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-cold-glacier-vessel",
+      "x": 850,
+      "y": 1450,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-cold-winter-command",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-cold-rime-sieve",
+      "x": 1150,
+      "y": 1450,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-cold-winter-command",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-cold-ice-script",
+      "x": 1360,
+      "y": 1450,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-cold-ice-fang",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-cold-crystal-heart",
+      "x": 1720,
+      "y": 1450,
+      "size": 84,
+      "requires": [
+        {
+          "relicId": "soul-cold-ice-fang",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-cold-glacial-carapace",
+      "x": 460,
+      "y": 1120,
+      "size": 98,
+      "requires": [
+        {
+          "relicId": "soul-cold-frost-lamella",
+          "level": 1
+        },
+        {
+          "relicId": "soul-cold-snow-mantle",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-cold-thaw-wellspring",
+      "x": 1000,
+      "y": 1120,
+      "size": 98,
+      "requires": [
+        {
+          "relicId": "soul-cold-glacier-vessel",
+          "level": 1
+        },
+        {
+          "relicId": "soul-cold-rime-sieve",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-cold-hail-spindle",
+      "x": 1540,
+      "y": 1120,
+      "size": 98,
+      "requires": [
+        {
+          "relicId": "soul-cold-ice-script",
+          "level": 1
+        },
+        {
+          "relicId": "soul-cold-crystal-heart",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-cold-rime-reprisal",
+      "x": 460,
+      "y": 800,
+      "size": 110,
+      "requires": [
+        {
+          "relicId": "soul-cold-glacial-carapace",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-cold-winter-ledger",
+      "x": 1000,
+      "y": 800,
+      "size": 110,
+      "requires": [
+        {
+          "relicId": "soul-cold-thaw-wellspring",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-cold-frostbrand-sigil",
+      "x": 1540,
+      "y": 800,
+      "size": 110,
+      "requires": [
+        {
+          "relicId": "soul-cold-hail-spindle",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-cold-absolute-zero",
+      "x": 460,
+      "y": 450,
+      "size": 124,
+      "requires": [
+        {
+          "relicId": "soul-cold-rime-reprisal",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200,
+        240,
+        280,
+        320,
+        360,
+        400
+      ]
+    },
+    {
+      "relicId": "soul-cold-stillwinter-sanctuary",
+      "x": 1000,
+      "y": 450,
+      "size": 124,
+      "requires": [
+        {
+          "relicId": "soul-cold-winter-ledger",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200,
+        240,
+        280,
+        320,
+        360,
+        400
+      ]
+    },
+    {
+      "relicId": "soul-cold-winter-mirror",
+      "x": 1540,
+      "y": 450,
+      "size": 124,
+      "requires": [
+        {
+          "relicId": "soul-cold-frostbrand-sigil",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200,
+        240,
+        280,
+        320,
+        360,
+        400
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "crest",
+      "to": "soul-cold-rime-root"
+    },
+    {
+      "from": "crest",
+      "to": "soul-cold-winter-command"
+    },
+    {
+      "from": "crest",
+      "to": "soul-cold-ice-fang"
+    },
+    {
+      "from": "soul-cold-rime-root",
+      "to": "soul-cold-frost-lamella"
+    },
+    {
+      "from": "soul-cold-rime-root",
+      "to": "soul-cold-snow-mantle"
+    },
+    {
+      "from": "soul-cold-winter-command",
+      "to": "soul-cold-glacier-vessel"
+    },
+    {
+      "from": "soul-cold-winter-command",
+      "to": "soul-cold-rime-sieve"
+    },
+    {
+      "from": "soul-cold-ice-fang",
+      "to": "soul-cold-ice-script"
+    },
+    {
+      "from": "soul-cold-ice-fang",
+      "to": "soul-cold-crystal-heart"
+    },
+    {
+      "from": "soul-cold-frost-lamella",
+      "to": "soul-cold-glacial-carapace"
+    },
+    {
+      "from": "soul-cold-snow-mantle",
+      "to": "soul-cold-glacial-carapace"
+    },
+    {
+      "from": "soul-cold-glacier-vessel",
+      "to": "soul-cold-thaw-wellspring"
+    },
+    {
+      "from": "soul-cold-rime-sieve",
+      "to": "soul-cold-thaw-wellspring"
+    },
+    {
+      "from": "soul-cold-ice-script",
+      "to": "soul-cold-hail-spindle"
+    },
+    {
+      "from": "soul-cold-crystal-heart",
+      "to": "soul-cold-hail-spindle"
+    },
+    {
+      "from": "soul-cold-glacial-carapace",
+      "to": "soul-cold-rime-reprisal"
+    },
+    {
+      "from": "soul-cold-thaw-wellspring",
+      "to": "soul-cold-winter-ledger"
+    },
+    {
+      "from": "soul-cold-hail-spindle",
+      "to": "soul-cold-frostbrand-sigil"
+    },
+    {
+      "from": "soul-cold-rime-reprisal",
+      "to": "soul-cold-absolute-zero"
+    },
+    {
+      "from": "soul-cold-winter-ledger",
+      "to": "soul-cold-stillwinter-sanctuary"
+    },
+    {
+      "from": "soul-cold-frostbrand-sigil",
+      "to": "soul-cold-winter-mirror"
+    }
+  ]
+}

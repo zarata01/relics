@@ -1,0 +1,33 @@
+{
+  "id": "winter-mantle",
+  "name": "Winter Mantle",
+  "description": "A crystalline mantle softens the fury of winter. While equipped, grants cold % damage reduction.",
+  "tags": [
+    "cold",
+    "defense",
+    "percent"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/winter-mantle.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.cold.reducePercentDamage"
+      },
+      "values": [
+        8,
+        16,
+        24,
+        36,
+        52
+      ]
+    }
+  ]
+}

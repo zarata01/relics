@@ -1,0 +1,98 @@
+{
+  "id": "soul-life-life-ledger",
+  "name": "Life Ledger",
+  "description": "While ready, bank actual healing up to 20% of your live maximum HP. At that threshold consume the bank and queue one Physical nova. Surplus is discarded, collection pauses on cooldown and death/reset clears the bank.",
+  "tags": [
+    "soul",
+    "life",
+    "offense",
+    "utility",
+    "healing",
+    "counter",
+    "spell",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-life-ledger.svg",
+  "effects": [
+    {
+      "trigger": "onHeal",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "mechanic": {
+        "kind": "accumulateEvent",
+        "event": "healing",
+        "threshold": {
+          "stat": "maxHp",
+          "percentages": [
+            20,
+            20,
+            20,
+            20,
+            20
+          ]
+        },
+        "onThreshold": {
+          "id": "life-ledger-burst",
+          "name": "Life Ledger Burst",
+          "type": "aoe",
+          "cooldown": [
+            7,
+            6,
+            5,
+            4,
+            3
+          ],
+          "targeting": {
+            "mode": "self"
+          },
+          "element": "physical",
+          "costs": [],
+          "center": "caster",
+          "damage": {
+            "context": "accumulatedEventAmount",
+            "percentages": [
+              60,
+              70,
+              80,
+              90,
+              110
+            ]
+          },
+          "radius": [
+            3,
+            3.5,
+            4,
+            4.5,
+            5
+          ],
+          "distanceUnit": "meters",
+          "animation": {
+            "id": "briar-nova"
+          }
+        },
+        "cooldown": [
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "maxDepth": 8
+      }
+    }
+  ]
+}

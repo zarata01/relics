@@ -1,0 +1,20 @@
+{
+  "format": "readable-relic/v1",
+  "id": "fire-lab-flashpoint",
+  "name": "Fire Lab — Flashpoint",
+  "description": "Deal [10, 20, 30, 40, 50]% of each new Burn contribution immediately as secondary Fire DoT, then pool its remainder with existing unpaid Burn. Only the new contribution is split; old remaining damage is not paid instantly again. Instant and later DoT bypass normal mitigation, route through existing resource layers and respect invulnerability. Needs a Burn source; does not add damage/chance. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/fire-lab-flashpoint.svg",
+  "tags": [
+    "fire",
+    "control",
+    "trigger",
+    "developer",
+    "test"
+  ],
+  "stats": {
+    "burn.instantPercent": [10, 20, 30, 40, 50]
+  }
+}

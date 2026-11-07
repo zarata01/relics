@@ -1,0 +1,75 @@
+{
+  "id": "soul-chaos-feint-volley",
+  "name": "Feint Volley",
+  "description": "A successful dodge fires free Physical splinters toward the nearest living enemy.",
+  "tags": [
+    "soul",
+    "chaos",
+    "arrows"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-feint-volley.svg",
+  "effects": [
+    {
+      "trigger": "onDodge",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "spell": {
+        "id": "chaos-feint-volley",
+        "name": "Feint Volley",
+        "type": "projectile",
+        "cooldown": [
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "targeting": {
+          "mode": "nearestEnemy"
+        },
+        "element": "physical",
+        "costs": [],
+        "damage": [
+          15,
+          22,
+          30,
+          40,
+          60
+        ],
+        "projectileCount": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "scatterAngleDegrees": 12,
+        "delivery": {
+          "origin": "caster",
+          "speed": 800,
+          "flight": "directional",
+          "visual": "/projectiles/chaos-shard.svg"
+        },
+        "launchPattern": {
+          "pattern": "circle",
+          "radius": 0.8,
+          "baseCircleCapacity": 8
+        }
+      }
+    }
+  ]
+}

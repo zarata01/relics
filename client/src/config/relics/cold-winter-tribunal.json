@@ -1,0 +1,198 @@
+{
+  "id": "cold-winter-tribunal",
+  "name": "Winter Tribunal",
+  "description": "Land 6 primary Cold hits on the same enemy within 3 seconds while above 50% Mana to gain 1 Verdict (run cap [5, 8, 10, 12, 15]); taking damage resets unfinished progress, not earned Verdicts. Each Verdict grants 1 Cold Control. Whenever you successfully apply or refresh Freeze, trigger a 2.5 m secondary Cold burst: [4, 6, 8, 10, 12] + [2, 3, 4, 5, 6] per Verdict. Base internal cooldown 2 seconds. This objective counts landed hits, including blocked hits, not distinct casts.",
+  "tier": "legendary",
+  "type": "normal",
+  "image": "/relics/cold-winter-tribunal.svg",
+  "tags": [
+    "cold",
+    "control",
+    "counter",
+    "stacking",
+    "trigger"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "parameters": {
+        "stackId": "cold-winter-tribunal",
+        "statGiven": "elements.cold.control",
+        "operation": "multiply"
+      },
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "trigger": "onAilmentApplied",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "castFormulaSpell",
+        "amount": {
+          "calc": "add",
+          "values": [
+            {
+              "levels": [
+                4,
+                6,
+                8,
+                10,
+                12
+              ]
+            },
+            {
+              "calc": "multiply",
+              "values": [
+                {
+                  "stacks": {
+                    "scope": "caster",
+                    "id": "cold-winter-tribunal"
+                  }
+                },
+                {
+                  "levels": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "spell": {
+          "id": "winter-tribunal-burst",
+          "name": "Winter Tribunal",
+          "type": "aoe",
+          "cooldown": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "targeting": {
+            "mode": "eventTarget"
+          },
+          "element": "cold",
+          "damage": 0,
+          "radius": 2.5,
+          "distanceUnit": "meters",
+          "center": "target",
+          "animation": {
+            "id": "frost-nova",
+            "durationMs": 650
+          },
+          "damageClass": "secondary"
+        },
+        "cooldown": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "ailmentId"
+        },
+        "op": "eq",
+        "right": "freeze"
+      }
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "cold-winter-tribunal-objective",
+      "name": "Verdict",
+      "objective": {
+        "metric": "count",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1,
+        "windowSeconds": 3,
+        "perTarget": true,
+        "resetWhen": {
+          "event": "onDamageTaken"
+        }
+      },
+      "stacksNeedForObjectiv": 6,
+      "maxStacks": 6,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "run",
+      "stackResetCondition": "run_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onHitLanded",
+          "rules": {
+            "all": [
+              {
+                "left": {
+                  "scope": "event",
+                  "path": "hitElements"
+                },
+                "op": "includes",
+                "right": "cold"
+              },
+              {
+                "left": {
+                  "scope": "event",
+                  "path": "secondaryDamage"
+                },
+                "op": "eq",
+                "right": false
+              },
+              {
+                "left": {
+                  "resource": {
+                    "scope": "caster",
+                    "pool": "mana",
+                    "measure": "percent"
+                  }
+                },
+                "op": "gt",
+                "right": 50
+              }
+            ]
+          }
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "cold-winter-tribunal",
+        "name": "Verdict",
+        "maxStacks": [
+          5,
+          8,
+          10,
+          12,
+          15
+        ],
+        "stacksPerObjective": 1
+      }
+    }
+  ]
+}

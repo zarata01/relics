@@ -1,0 +1,35 @@
+{
+  "id": "double-strike",
+  "name": "Double Strike",
+  "description": "Each fourth attack performs an extra attack.",
+  "tags": [
+    "offense",
+    "auto-attack",
+    "counter"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/double-strike.svg",
+  "effects": [
+    {
+      "trigger": "onAutoAttack",
+      "act": "extraAutoAttack",
+      "condition": {
+        "type": "counterModulo",
+        "parameters": {
+          "counter": "autoAttacksPerformedNumber.thisRoom",
+          "divisor": 4,
+          "remainder": 0
+        }
+      },
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "soul-life-sap-relay",
+  "name": "Sap Relay",
+  "description": "Convert a portion of actual healing received into mana. Full mana grants nothing and does not restart the cooldown.",
+  "tags": [
+    "soul",
+    "life",
+    "utility",
+    "healing",
+    "mana",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-sap-relay.svg",
+  "effects": [
+    {
+      "trigger": "onHeal",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        10,
+        15,
+        20,
+        25,
+        35
+      ],
+      "mechanic": {
+        "kind": "gainResourceFromEvent",
+        "resource": "mana",
+        "amount": {
+          "event": "healing",
+          "percentages": [
+            10,
+            15,
+            20,
+            25,
+            35
+          ]
+        },
+        "cooldown": [
+          2,
+          1.75,
+          1.5,
+          1.25,
+          1
+        ]
+      }
+    }
+  ]
+}

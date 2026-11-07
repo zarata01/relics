@@ -1,0 +1,107 @@
+{
+  "id": "cold-stillwinter-beacon",
+  "name": "Stillwinter Beacon",
+  "description": "Every 5 successful ordinary (not echo or relic-triggered) spell casts creates or refreshes a 3-second caster-following Cold aura within 3 m. Each 1-second pulse deals base [2, 3, 4, 5, 6] + 20% Cold Control before normal primary-spell scaling. It uses your existing ailment chances. No Mana cost; refreshing does not stack auras or speed up the pulse clock. Charge progress carries between rooms.",
+  "tier": "legendary",
+  "type": "normal",
+  "image": "/relics/cold-stillwinter-beacon.svg",
+  "tags": [
+    "cold",
+    "control",
+    "counter",
+    "stacking",
+    "trigger"
+  ],
+  "maxLevel": 5,
+  "effects": [],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "cold-stillwinter-beacon-casts",
+      "name": "Beacon Charge",
+      "stacksNeedForObjectiv": 5,
+      "maxStacks": 5,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "run",
+      "stackResetCondition": "run_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onSuccessfulSpellCast",
+          "rules": {
+            "left": {
+              "scope": "event",
+              "path": "castOrigin"
+            },
+            "op": "eq",
+            "right": "ordinary"
+          }
+        }
+      ],
+      "rewardPerObjective": [
+        {
+          "id": "beacon-aura",
+          "kind": "spell",
+          "spell": {
+            "id": "stillwinter-beacon-aura",
+            "name": "Stillwinter Beacon",
+            "type": "aura",
+            "cooldown": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "targeting": {
+              "mode": "self"
+            },
+            "element": "cold",
+            "damage": {
+              "stat": "elements.cold.control",
+              "percentages": [
+                20,
+                20,
+                20,
+                20,
+                20
+              ],
+              "flat": [
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "radius": 3,
+            "distanceUnit": "meters",
+            "center": "caster",
+            "animation": {
+              "id": "stillwinter-halo",
+              "durationMs": 700
+            },
+            "aura": {
+              "durationSeconds": [
+                3,
+                3,
+                3,
+                3,
+                3
+              ],
+              "tickIntervalSeconds": 1,
+              "stacking": "refresh",
+              "pulseAnimation": {
+                "id": "stillwinter-halo",
+                "durationMs": 650
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

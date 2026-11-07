@@ -1,0 +1,52 @@
+{
+  "id": "focus-shrine",
+  "name": "Shrine of Focus",
+  "description": "A quiet reservoir sustains its guardians.",
+  "weight": 1,
+  "blessings": [
+    {
+      "stat": "maxMana",
+      "amountByLevel": [
+        40,
+        56,
+        72,
+        88,
+        104
+      ]
+    },
+    {
+      "stat": "manaRegen",
+      "amountByLevel": [
+        1.2,
+        1.6,
+        2.0,
+        2.4,
+        2.8
+      ]
+    }
+  ],
+  "guardians": {
+    "source": "worldShrineEncounter",
+    "receiveBlessing": true,
+    "monsterOnlyModifiers": [
+      {
+        "stat": "durability",
+        "amountByLevel": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "claim": {
+    "requiresAllGuardiansDefeated": true,
+    "range": 220,
+    "lifetime": "run",
+    "once": true
+  },
+  "tier": "standard",
+  "minLayer": 0
+}

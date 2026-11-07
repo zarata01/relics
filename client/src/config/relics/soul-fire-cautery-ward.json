@@ -1,0 +1,57 @@
+{
+  "id": "soul-fire-cautery-ward",
+  "name": "Cautery Ward",
+  "description": "Mana spent hardens into a short-lived fire barrier. It rewards the amount truly paid, including mana used to protect life.",
+  "tags": [
+    "soul",
+    "fire",
+    "defense",
+    "mana",
+    "barrier",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-cautery-ward.svg",
+  "effects": [
+    {
+      "trigger": "onManaSpent",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        3,
+        2.75,
+        2.5,
+        2,
+        1.5
+      ],
+      "mechanic": {
+        "kind": "grantElementalShield",
+        "element": "fire",
+        "amount": {
+          "event": "manaSpent",
+          "percentages": [
+            20,
+            30,
+            40,
+            50,
+            60
+          ]
+        },
+        "durationSeconds": 4,
+        "cooldown": [
+          3,
+          2.75,
+          2.5,
+          2,
+          1.5
+        ]
+      }
+    }
+  ]
+}

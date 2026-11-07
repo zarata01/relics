@@ -1,0 +1,33 @@
+{
+  "id": "iron-lamella",
+  "name": "Iron Lamella",
+  "description": "Interlocked iron plates shave force from every physical hit. While equipped, grants physical flat damage reduction.",
+  "tags": [
+    "physical",
+    "defense",
+    "flat"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/iron-lamella.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.reduceFlatDamage"
+      },
+      "values": [
+        12,
+        24,
+        36,
+        48,
+        64
+      ]
+    }
+  ]
+}

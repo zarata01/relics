@@ -1,0 +1,8 @@
+{
+  "id": "furnace-bloom",
+  "name": "Furnace Bloom",
+  "type": "radialExplosion",
+  "asset": "/effects/furnace-bloom.svg",
+  "durationMs": 850,
+  "color": "#ff9950"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "soul-lightning-storm-command",
+  "name": "Storm Command",
+  "description": "The central utility root grants Lightning Control Power for control-based spells.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "stat"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-lightning-storm-command.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.control"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "dragon-scale",
+  "name": "Dragon Scale",
+  "type": "instant",
+  "effects": [
+    {
+      "act": "gainShield",
+      "values": [
+        100,
+        120,
+        140,
+        160,
+        200
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": 60
+    }
+  ],
+  "cooldown": 10,
+  "description": "Harden your scales into non-decaying universal shield points, limited to 5 × maximum HP.",
+  "maxRank": 5,
+  "targeting": {
+    "mode": "self"
+  },
+  "ai": {
+    "healthBelowPercent": 75,
+    "requiresEmptyShield": true
+  },
+  "animation": {
+    "id": "pyre-ward",
+    "durationMs": 750
+  },
+  "element": "fire"
+}

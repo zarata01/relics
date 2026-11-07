@@ -1,0 +1,35 @@
+{
+  "id": "hourglass-fang",
+  "name": "Hourglass Fang",
+  "description": "Each auto attack cuts every available ability\u2019s active cooldown by 10% of its base cooldown.",
+  "tags": [
+    "offense",
+    "speed",
+    "utility",
+    "trigger"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/hourglass-fang.svg",
+  "effects": [
+    {
+      "trigger": "onAutoAttack",
+      "act": "reduceCooldown",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "spellTarget": "allSpells",
+        "amountMode": "baseCooldownPercent"
+      },
+      "values": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "soul-life-quick-sap",
+  "name": "Quick Sap",
+  "description": "A restless leaf trades regeneration strength for quicker healing pulses.",
+  "tags": [
+    "soul",
+    "life",
+    "utility",
+    "regen",
+    "health",
+    "cadence"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-quick-sap.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedHpRegen"
+      },
+      "values": [
+        -10,
+        -20,
+        -30,
+        -40,
+        -50
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedHpRegenInterval"
+      },
+      "values": [
+        -10,
+        -20,
+        -30,
+        -40,
+        -50
+      ]
+    }
+  ]
+}

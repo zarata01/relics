@@ -1,0 +1,93 @@
+{
+  "id": "last-stitch",
+  "name": "Last Stitch",
+  "description": "A recovery specialist turns desperate healing into steadier regeneration.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/last-stitch.svg",
+  "tags": [
+    "health",
+    "regen",
+    "stacking"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "parameters": {
+        "statGiven": "hpRegen",
+        "stackId": "last-stitch",
+        "operation": "multiply"
+      },
+      "values": [
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "last-stitch-objective",
+      "name": "Stitch",
+      "objective": {
+        "metric": "amount",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1,
+        "amount": {
+          "scope": "event",
+          "path": "healing"
+        },
+        "windowSeconds": 6
+      },
+      "stacksNeedForObjectiv": 100,
+      "maxStacks": 100,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onHeal",
+          "rules": {
+            "left": {
+              "resource": {
+                "scope": "caster",
+                "pool": "hp",
+                "measure": "percent"
+              }
+            },
+            "op": "lt",
+            "right": 35
+          }
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "last-stitch",
+        "name": "Stitch",
+        "maxStacks": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ],
+        "stacksPerObjective": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

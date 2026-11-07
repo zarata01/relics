@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc"><title id="title">Giant Yeti</title><desc id="desc">A broad white-furred mountain yeti with long powerful arms, icy eyes, heavy knuckles and layered winter fur.</desc><defs><linearGradient id="hide" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#e3efe9"/><stop offset="1" stop-color="#6f9faf"/></linearGradient><radialGradient id="aura"><stop stop-color="#77d7ff" stop-opacity=".14"/><stop offset="1" stop-color="#77d7ff" stop-opacity="0"/></radialGradient><linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#e3efe9"/><stop offset="1" stop-color="#6f9faf"/></linearGradient></defs><rect width="512" height="512" rx="20" fill="#0b1118"/><circle cx="256" cy="257" r="224" fill="url(#aura)"/><circle cx="256" cy="257" r="214" fill="none" stroke="#77d7ff" stroke-opacity=".23"/><ellipse cx="256" cy="443" rx="186" ry="19" fill="#030709"/><g stroke="#283c49" stroke-width="5" stroke-linejoin="round">
+<path d="M177 319 148 393 145 432 208 437 237 382 276 382 305 437 369 432 364 393 333 318" fill="#779cae"/>
+<path d="m146 418 15-18 13 19 13-18 14 20 12-9 8 25-81 2Z M292 430l10-22 15 9 10-16 15 16 12-15 17 31Z" fill="#d1e4e5"/>
+<path d="M181 168 150 179 134 160 126 198 99 198 104 223 73 240 87 262 54 291 64 345 97 366 125 349 140 286 170 266 167 320 197 358 218 346 257 364 293 346 318 358 348 320 344 266 372 286 387 349 415 366 448 345 458 291 425 262 439 240 408 223 413 198 386 198 378 160 362 179 331 168 305 187 258 169 207 187Z" fill="url(#hide)"/>
+<path d="m72 302-6 35 12 22 14-16 11 14 12-17 15-1 8-38-27-15Z M440 302l6 35-12 22-14-16-11 14-12-17-15-1-8-38 27-15Z" fill="#9cb9c4"/>
+<path d="m176 216 12 50 24-25 14 54 30-31 31 31 13-54 24 25 12-50-34-25-26 24-20-18-20 18-26-24Z" fill="#e7f1eb" stroke-width="3"/>
+<path d="m186 117 15-31 11 14 22-32 18 21 20-21 20 28 19-7 18 30 10 48-23 48-18 10-40 35-43-35-20-10-20-47Z" fill="url(#hide)"/>
+<path d="m204 146 29-12 24 13 24-13 28 12-9 42-26 20-18 8-19-8-25-20Z" fill="#577485"/>
+<path d="m209 147 28 9-23 9Z M305 147l-28 9 23 9Z" fill="#89e2ff" stroke-width="3"/>
+<path d="m248 164-13 22 22 10 22-10-12-22" fill="#263d4b"/>
+<path d="m229 206 28 9 29-9-11 26-35 1Z" fill="#152530"/>
+<path d="m234 207 6 16 7-11 M279 208l-6 16-7-11" fill="#e6ede2" stroke-width="2"/>
+<path d="m209 92 17 33 24-22 17 22 22-20 17 17" fill="none" stroke="#edf4ed" stroke-width="7"/>
+<path d="m167 197 15 32 M349 197l-15 32 M183 290l13 32 M329 290l-13 32" fill="none" stroke="#a9d3dc" stroke-width="4"/>
+</g><g fill="none" stroke="#77d7ff" stroke-width="3" opacity=".8"><path d="m210 285 9 14-5 15 M302 285l-9 14 5 15 M251 302l8 13-7 16"/></g></svg>

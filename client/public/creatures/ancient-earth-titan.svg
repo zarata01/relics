@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+<title id="title">Ancient Earth Titan</title><desc id="desc">An immense living-bedrock guardian with terraced shoulders, a ruin crown and green rune seams.</desc>
+<defs>
+<linearGradient id="robe" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7a8561"/><stop offset="1" stop-color="#344b40"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a1b576"/><stop offset="1" stop-color="#58734a"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d8a3"/><stop offset="1" stop-color="#8a754e"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d0dee1"/><stop offset="1" stop-color="#5f7587"/></linearGradient>
+<linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3d7"/><stop offset="1" stop-color="#b0b8b4"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9da58b"/><stop offset="1" stop-color="#58695e"/></linearGradient>
+<linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b7454"/><stop offset="1" stop-color="#4c403a"/></linearGradient>
+<linearGradient id="horn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8c4a1"/><stop offset="1" stop-color="#6c594f"/></linearGradient>
+<linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ecf6ef"/><stop offset="1" stop-color="#89b3c6"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5fbff"/><stop offset="1" stop-color="#558eaf"/></linearGradient>
+<linearGradient id="ember" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e18e59"/><stop offset="1" stop-color="#833b3c"/></linearGradient>
+<linearGradient id="basalt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68525b"/><stop offset="1" stop-color="#252937"/></linearGradient>
+<linearGradient id="straw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0c69a"/><stop offset="1" stop-color="#a48a62"/></linearGradient>
+<linearGradient id="lightcloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee2e0"/><stop offset="1" stop-color="#9c8eae"/></linearGradient>
+<linearGradient id="lightblade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8ce"/><stop offset="1" stop-color="#99bfd2"/></linearGradient>
+<radialGradient id="atmo" cx="50%" cy="42%" r="65%"><stop stop-color="#36443b"/><stop offset=".65" stop-color="#17212a"/><stop offset="1" stop-color="#0b1119"/></radialGradient>
+<linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ed8050"/><stop offset=".58" stop-color="#ffc67b"/><stop offset="1" stop-color="#fff1b8"/></linearGradient>
+<linearGradient id="spectral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ccf7fc" stop-opacity=".92"/><stop offset=".5" stop-color="#79b9d6" stop-opacity=".85"/><stop offset="1" stop-color="#597695" stop-opacity=".25"/></linearGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3e3ff" stop-opacity=".65"/><stop offset=".55" stop-color="#a6a4e0" stop-opacity=".3"/><stop offset="1" stop-color="#e8d0f1" stop-opacity=".08"/></linearGradient>
+</defs>
+<rect width="320" height="320" rx="20" fill="url(#atmo)"/>
+<circle cx="160" cy="151" r="123" fill="none" stroke="#a6b883" stroke-opacity=".13" stroke-width="1"/>
+<path d="M57 71a127 127 0 0 1 209 51M246 245a127 127 0 0 1-184-23" fill="none" stroke="#a6b883" stroke-opacity=".22" stroke-width="2"/>
+<path d="M40 264q55-18 93 2 54-14 138-2" fill="none" stroke="#a6b883" stroke-opacity=".1" stroke-width="2"/>
+<ellipse cx="162" cy="266" rx="83" ry="14" fill="#050b11" fill-opacity=".65"/>
+<g stroke="#172029" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+
+<path d="m89 136-18-31 32-13 23 24m68-1 24-24 35 15-14 30" fill="url(#stone)"/>
+<path d="m90 132 44-22 56 3 44 24-8 87-38 29-60-3-35-26Z" fill="url(#stone)"/>
+<path d="m90 141-40 21-10 56 22 22 41-14 7-45m115-36 45 21 6 58-23 17-36-21-5-45" fill="url(#stone)"/>
+<path d="m126 66 11-33h20l9 18 10-27 19 4 13 50-18 48-45-2-26-28Z" fill="url(#stone)"/>
+<path d="m134 77 24-5 29 6-4 30-24 10-22-12Z" fill="#3d5148"/>
+<path d="m143 86 11 1m16 0 10-2" stroke="#c7ebb0" stroke-width="5"/>
+<path d="m156 96 13 0m-18 12 24 0" stroke="#728c60" stroke-width="3"/>
+<path d="M163 137v76m-16-61 16-15 16 15m-35 21 19 17 20-17m-20 17-17 16m17-16 17 16" fill="none" stroke="#a9d789" stroke-width="4"/>
+<path d="m110 157-7 30 17 20m84-50 8 22-17 34M64 180l16 13-13 25m180-38-12 21 14 16" fill="none" stroke="#4d6457" stroke-width="3"/>
+<path d="m132 225-8 29 26 2 3-28m26 0 5 30 26-3-12-29" fill="#5b6959"/>
+<path d="m76 125 11-18 13 4 7 13-8 14m104-8 11-10 14 6 14-2-5 18M128 68l12-11 19 6-3 10" fill="#507653" stroke="#34563e"/>
+
+</g>
+<g fill="#a6b883" opacity=".55"><circle cx="40" cy="96" r="1.5"/><circle cx="276" cy="209" r="1.4"/><circle cx="78" cy="49" r="1"/><circle cx="241" cy="45" r="1.2"/></g>
+</svg>

@@ -1,0 +1,80 @@
+{
+  "id": "body-tempered-body",
+  "name": "Tempered Body",
+  "description": "",
+  "tags": [
+    "body",
+    "ascension"
+  ],
+  "tier": "common",
+  "type": "tree",
+  "image": "/relics/body-tempered-body.svg",
+  "statLabel": "All Resistance",
+  "upgradeName": "Tempered Body",
+  "bodyLevelRequired": 1,
+  "levelValues": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.physical.resistance"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.fire.resistance"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.resistance"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.light.resistance"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<svg width="96" height="32" viewBox="0 0 96 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="trail" x1="0" y1="16" x2="74" y2="16" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.55" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="core" x1="58" y1="16" x2="92" y2="16" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-80%" width="140%" height="260%">
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#glow)">
+    <path d="M2 16H72" stroke="url(#trail)" stroke-width="3" stroke-linecap="round"/>
+    <path d="M18 11L69 15L18 21L48 16L18 11Z" fill="url(#trail)" opacity=".8"/>
+    <path d="M52 16L82 4L73 16L82 28L52 16Z" fill="url(#core)"/>
+    <path d="M66 16L94 16L79 8L84 16L79 24L94 16Z" fill="white"/>
+  </g>
+</svg>

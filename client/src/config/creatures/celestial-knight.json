@@ -1,0 +1,121 @@
+{
+  "id": "celestial-knight",
+  "name": "Celestial Knight",
+  "description": "A rare armored champion infused with ancient celestial power.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 1900,
+    "hpRegen": 22,
+    "maxMana": 450,
+    "manaRegen": 7,
+    "attackSpeed": 0.8,
+    "moveSpeed": 3.2,
+    "attackDamage": 78,
+    "blockChance": 15,
+    "durability": 30
+  },
+  "elements": {
+    "physical": {
+      "resistance": 40
+    },
+    "fire": {
+      "resistance": 25
+    },
+    "cold": {
+      "resistance": 25
+    },
+    "light": {
+      "resistance": 80
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "dawn-prism",
+      "sunwell-lens",
+      "halo-bastion",
+      "gleaming-buckler",
+      "dawn-conductor",
+      "skyfall-spire",
+      "slipstream-veil",
+      "stormrail-conductor",
+      "orbitspool",
+      "prism-capacitor",
+      "returning-comet",
+      "guardians-pendulum"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "radiant-edge",
+        "radiant-ward",
+        "vital-pulse",
+        "ember-vitality",
+        "mana-weave",
+        "physical-force",
+        "dawn-prism",
+        "sunwell-lens",
+        "halo-bastion",
+        "gleaming-buckler",
+        "dawn-conductor",
+        "skyfall-spire",
+        "slipstream-veil",
+        "stormrail-conductor",
+        "orbitspool",
+        "prism-capacitor",
+        "returning-comet",
+        "guardians-pendulum"
+      ]
+    },
+    "maxHeld": 5,
+    "allowedRelicTags": [
+      "light",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 18,
+  "rarityRole": "Elite",
+  "worlds": [
+    "Luminous Wilds",
+    "Radiant Sanctum"
+  ],
+  "picture": "/creatures/celestial-knight.svg",
+  "spells": {
+    "offensive": [
+      "heavy-strike"
+    ],
+    "defensive": [
+      "barrier"
+    ],
+    "special": [
+      "radiant-smite"
+    ]
+  },
+  "bossWorlds": [
+    "The Luminous Sanctum"
+  ]
+}

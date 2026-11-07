@@ -1,0 +1,58 @@
+{
+  "id": "arcane-strike",
+  "name": "Arcane Strike",
+  "maxRank": 5,
+  "type": "projectile",
+  "damage": [
+    10,
+    12,
+    14,
+    16,
+    20
+  ],
+  "element": "light",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [7.5, 9.5, 12, 15, 18]
+    }
+  ],
+  "cooldown": [4, 3.7, 3.4, 3.1, 2.8],
+  "projectileSpeed": 760,
+  "projectileVisual": "/projectiles/arcane-strike-bolt.svg",
+  "description": "A lightning strike empowered by abundant mana.",
+  "unlockedByDefault": false,
+  "conditionalBonuses": [
+    {
+      "conditions": [
+        {
+          "type": "statIsGreaterThanNumber",
+          "parameters": {
+            "stat": "currentManaPercentage",
+            "number": 50
+          }
+        }
+      ],
+      "values": [
+        10, 12, 15, 18, 22
+      ],
+      "description": "when mana is above 50%"
+    },
+    {
+      "conditions": [
+        {
+          "type": "statIsGreaterThanNumber",
+          "parameters": {
+            "stat": "currentManaPercentage",
+            "number": 70
+          }
+        }
+      ],
+      "values": [
+        10, 12, 15, 18, 22
+      ],
+      "description": "when mana is above 70%"
+    }
+  ],
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] }
+}

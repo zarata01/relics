@@ -1,0 +1,21 @@
+{
+  "format": "readable-relic/v1",
+  "id": "fire-lab-ember-clock",
+  "name": "Fire Lab — Ember Clock",
+  "description": "Add [10, 20, 30, 40, 50]% general DoT tick speed and [15, 30, 45, 60, 75]% Burn-specific tick speed. They add to [25, 50, 75, 100, 125]%; base Burn interval becomes 0.25 / (1 + total/100), with unchanged per-tick damage and duration for a fresh application. More ticks therefore increase total damage. Does not supply Burn chance or Fire damage. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/fire-lab-ember-clock.svg",
+  "tags": [
+    "fire",
+    "speed",
+    "control",
+    "developer",
+    "test"
+  ],
+  "stats": {
+    "dot.tickSpeedPercent": [10, 20, 30, 40, 50],
+    "burn.tickSpeedPercent": [15, 30, 45, 60, 75]
+  }
+}

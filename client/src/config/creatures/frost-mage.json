@@ -1,0 +1,108 @@
+{
+  "id": "frost-mage",
+  "name": "Frost Mage",
+  "description": "A wandering arcanist who shapes ice into blades and freezing spells.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 210,
+    "hpRegen": 2,
+    "maxMana": 300,
+    "manaRegen": 5,
+    "attackSpeed": 0.85,
+    "haste": 10,
+    "moveSpeed": 3.6,
+    "attackDamage": 12
+  },
+  "elements": {
+    "physical": {
+      "resistance": 5
+    },
+    "fire": {
+      "resistance": -10
+    },
+    "cold": {
+      "resistance": 50
+    },
+    "light": {
+      "resistance": 10
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "rime-vortex",
+      "glacier-urn",
+      "winter-mantle",
+      "frostplate-seal",
+      "rime-crown",
+      "rimeheart-censer",
+      "frostbound-seal",
+      "echo-lantern",
+      "mind-over-matter"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "frost-bite",
+        "frost-ward",
+        "vital-pulse",
+        "ember-vitality",
+        "mana-weave",
+        "physical-force",
+        "rime-vortex",
+        "glacier-urn",
+        "winter-mantle",
+        "frostplate-seal",
+        "rime-crown",
+        "rimeheart-censer",
+        "frostbound-seal",
+        "echo-lantern",
+        "mind-over-matter"
+      ]
+    },
+    "maxHeld": 4,
+    "allowedRelicTags": [
+      "cold",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 10,
+  "rarityRole": "Magic",
+  "worlds": [
+    "Frostbound Vale",
+    "Moonlit Tundra"
+  ],
+  "picture": "/creatures/frost-mage.svg",
+  "spells": {
+    "offensive": [
+      "frost-bolt"
+    ],
+    "defensive": [
+      "barrier"
+    ]
+  }
+}

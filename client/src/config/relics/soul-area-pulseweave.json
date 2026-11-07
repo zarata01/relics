@@ -1,0 +1,35 @@
+{
+  "id": "soul-area-pulseweave",
+  "name": "Pulseweave",
+  "description": "Space-folding spells return to readiness sooner.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "area",
+    "spell"
+  ],
+  "image": "/relics/soul-area-pulseweave.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "aoeSpellHaste"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "spellGlobalCooldownMs": 900,
+  "exclusiveSpellIds": [
+    "yeti-ice-hurl",
+    "yeti-avalanche",
+    "yeti-glacial-refuge",
+    "yeti-frostquake",
+    "yeti-permafrost-roar",
+    "yeti-skyfall-spears",
+    "scorpion-volt-sting",
+    "scorpion-royal-tempest",
+    "scorpion-storm-carapace",
+    "scorpion-tempest-swarm",
+    "turtle-stone-spit",
+    "turtle-bedrock-rupture",
+    "turtle-obsidian-bastion"
+  ]
+}

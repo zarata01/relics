@@ -1,0 +1,53 @@
+{
+  "id": "soul-area-aftershock",
+  "name": "Aftershock",
+  "description": "An empowered area strike learns to hit again.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "area",
+    "spell"
+  ],
+  "image": "/relics/soul-area-aftershock.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "additionalAoeSpellHits"
+      },
+      "values": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedAoeSpellDamage"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    }
+  ]
+}

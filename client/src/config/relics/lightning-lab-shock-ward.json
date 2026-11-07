@@ -1,0 +1,84 @@
+{
+  "id": "lightning-lab-shock-ward",
+  "name": "Lightning Lab — Shock Ward",
+  "description": "Being Shocked grants resistance and Haste; this is not a generic Lightning-damage reaction. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-shock-ward.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onAilmentReceived",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantTimedBuff",
+        "id": "shock-ward",
+        "name": "Shock Ward",
+        "durationSeconds": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "maxLevels": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "levelsPerApplication": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stats": [
+          {
+            "stat": "elements.light.resistance",
+            "values": [
+              5,
+              7,
+              9,
+              12,
+              15
+            ]
+          },
+          {
+            "stat": "haste",
+            "values": [
+              5,
+              7,
+              9,
+              12,
+              15
+            ]
+          }
+        ]
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "ailmentId"
+        },
+        "op": "eq",
+        "right": "shock"
+      }
+    }
+  ]
+}

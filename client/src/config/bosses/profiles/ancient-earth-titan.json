@@ -1,0 +1,17 @@
+{
+  "id": "ancient-earth-titan",
+  "element": "physical",
+  "skills": [
+    {
+      "spellId": "barrier",
+      "healthBelowPercent": 75,
+      "requiresEmptyShield": true
+    },
+    {
+      "spellId": "seismic-crush"
+    },
+    {
+      "spellId": "heavy-strike"
+    }
+  ]
+}

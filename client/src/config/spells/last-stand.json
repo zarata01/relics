@@ -1,0 +1,33 @@
+{
+  "id": "last-stand",
+  "name": "Last Stand",
+  "type": "instant",
+  "effects": [
+    {
+      "act": "gainHealth",
+      "condition": {
+        "type": "statIsLessThanNumber",
+        "parameters": {
+          "stat": "currentHpPercentage",
+          "number": 40
+        }
+      },
+      "bonusEffectForCondition": [
+        30, 40, 52, 66, 82
+      ],
+      "values": [
+        30, 40, 52, 66, 82
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [25, 31, 38, 46, 55]
+    }
+  ],
+  "cooldown": [9, 8, 7, 6, 5],
+  "maxRank": 5,
+  "description": "A recovery spell empowered while the caster is below 40% HP.",
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] }
+}

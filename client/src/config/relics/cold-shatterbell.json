@@ -1,0 +1,71 @@
+{
+  "id": "cold-shatterbell",
+  "name": "Shatterbell",
+  "description": "When damage depletes a shield or a temporary/elemental shield naturally expires, trigger a caster-centered primary Cold nova within 3 m for base [6, 9, 12, 15, 18] damage. Base cooldown 2 seconds coalesces simultaneous breaks. Replacement/removal does not qualify. Uses your normal Chill/Freeze chances.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/cold-shatterbell.svg",
+  "tags": [
+    "cold",
+    "defense",
+    "trigger"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onShieldBroken",
+      "act": "castSpell",
+      "parameters": {},
+      "values": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "spell": {
+        "id": "shatterbell-nova",
+        "name": "Shatterbell",
+        "type": "aoe",
+        "cooldown": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "cold",
+        "damage": [
+          6,
+          9,
+          12,
+          15,
+          18
+        ],
+        "radius": 3,
+        "distanceUnit": "meters",
+        "center": "caster",
+        "animation": {
+          "id": "frost-nova",
+          "durationMs": 650
+        }
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "shieldEndReason"
+        },
+        "op": "in",
+        "right": {
+          "list": [
+            "damage",
+            "expiration"
+          ]
+        }
+      }
+    }
+  ]
+}

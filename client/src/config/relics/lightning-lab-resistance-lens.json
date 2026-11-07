@@ -1,0 +1,56 @@
+{
+  "id": "lightning-lab-resistance-lens",
+  "name": "Lightning Lab — Resistance Lens",
+  "description": "Maintain flat Lightning spell damage from total Lightning resistance before the cap. This tests stat formulas, not percentage damage scaling. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-resistance-lens.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "maintainStatFormula",
+        "stat": "elements.light.bonusSpellDamage",
+        "amount": {
+          "calc": "multiply",
+          "values": [
+            {
+              "scope": "caster",
+              "path": "elements.light.totalResistance"
+            },
+            {
+              "calc": "divide",
+              "values": [
+                {
+                  "levels": [
+                    5,
+                    10,
+                    15,
+                    20,
+                    30
+                  ]
+                },
+                100
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

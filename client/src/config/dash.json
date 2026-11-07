@@ -1,0 +1,21 @@
+{
+  "id": "dash",
+  "name": "Dash",
+  "charges": {
+    "maximum": 1,
+    "rechargeSeconds": 5,
+    "hasteScaling": true,
+    "moveSpeedBonusScaling": true
+  },
+  "movement": {
+    "distanceMeters": 4,
+    "durationSeconds": 0.35
+  },
+  "defense": {
+    "effectiveDodgeChance": 100
+  },
+  "visual": {
+    "asset": "/effects/dash-streak.svg",
+    "color": "#98eaff"
+  }
+}

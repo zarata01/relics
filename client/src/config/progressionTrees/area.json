@@ -1,0 +1,111 @@
+{
+  "id": "area",
+  "name": "Area Spells",
+  "description": "Area radius, offensive damage, specialized haste and additional target hits.",
+  "kind": "cluster",
+  "x": 2700,
+  "y": 0,
+  "width": 1000,
+  "height": 1100,
+  "background": "",
+  "backgroundOpacity": 0,
+  "crest": {
+    "x": 500,
+    "y": 220
+  },
+  "nodes": [
+    {
+      "relicId": "soul-area-expanse",
+      "x": 500,
+      "y": 330,
+      "size": 90,
+      "requires": [],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-area-blastcraft",
+      "x": 280,
+      "y": 550,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-area-expanse",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-area-pulseweave",
+      "x": 720,
+      "y": 550,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-area-expanse",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-area-aftershock",
+      "x": 500,
+      "y": 800,
+      "size": 106,
+      "requires": [
+        {
+          "relicId": "soul-area-blastcraft",
+          "level": 1
+        },
+        {
+          "relicId": "soul-area-pulseweave",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "soul-area-expanse",
+      "to": "soul-area-blastcraft"
+    },
+    {
+      "from": "soul-area-expanse",
+      "to": "soul-area-pulseweave"
+    },
+    {
+      "from": "soul-area-blastcraft",
+      "to": "soul-area-aftershock"
+    },
+    {
+      "from": "soul-area-pulseweave",
+      "to": "soul-area-aftershock"
+    }
+  ]
+}

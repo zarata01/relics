@@ -1,0 +1,111 @@
+{
+  "id": "ascendant-cataclysm",
+  "name": "Ascendant Shrine of Cataclysm",
+  "description": "An ascendant crystal promises great power at a lasting cost.",
+  "tier": "ascendant",
+  "minLayer": 4,
+  "playstyle": "Wide, repeated area spells replace projectile specialization; repositioning becomes slower.",
+  "weight": 0.6,
+  "blessings": [
+    {
+      "stat": "increasedAoeSpellRadius",
+      "amountByLevel": [
+        240,
+        320,
+        400,
+        480,
+        560
+      ]
+    },
+    {
+      "stat": "increasedAoeSpellDamage",
+      "amountByLevel": [
+        160,
+        200,
+        240,
+        280,
+        320
+      ]
+    },
+    {
+      "stat": "additionalAoeSpellHits",
+      "amountByLevel": [
+        8,
+        8,
+        8,
+        16,
+        16
+      ]
+    }
+  ],
+  "tradeoffs": [
+    {
+      "stat": "increasedProjectileSpellDamage",
+      "amountByLevel": [
+        -20,
+        -22.5,
+        -25,
+        -27.5,
+        -30
+      ]
+    },
+    {
+      "stat": "increasedMoveSpeed",
+      "amountByLevel": [
+        -5,
+        -6.5,
+        -8,
+        -10,
+        -12
+      ]
+    }
+  ],
+  "guardians": {
+    "source": "worldShrineEncounter",
+    "receiveBlessing": true,
+    "extraLevels": 2,
+    "extraGuardians": 2,
+    "maxGuardians": 9,
+    "extraRelics": 1,
+    "fortification": [
+      {
+        "stat": "increasedMaxHp",
+        "amountByLevel": [
+          360,
+          440,
+          520,
+          600,
+          680
+        ]
+      },
+      {
+        "stat": "increasedAttackSpeed",
+        "amountByLevel": [
+          80,
+          100.0,
+          120,
+          140.0,
+          160
+        ]
+      }
+    ],
+    "monsterOnlyModifiers": [
+      {
+        "stat": "durability",
+        "amountByLevel": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "claim": {
+    "requiresAllGuardiansDefeated": true,
+    "range": 220,
+    "lifetime": "run",
+    "once": true
+  }
+}

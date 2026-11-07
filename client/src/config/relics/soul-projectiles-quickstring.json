@@ -1,0 +1,35 @@
+{
+  "id": "soul-projectiles-quickstring",
+  "name": "Quickstring",
+  "description": "A taut arcane bow renews projectile spells sooner.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "projectiles",
+    "spell"
+  ],
+  "image": "/relics/soul-projectiles-quickstring.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "projectileSpellHaste"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

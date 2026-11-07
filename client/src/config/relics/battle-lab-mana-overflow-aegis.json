@@ -1,0 +1,38 @@
+{
+  "id": "battle-lab-mana-overflow-aegis",
+  "name": "Battle Lab — Mana Overflow Aegis",
+  "description": "Excess mana from any source becomes non-decaying shield points at 1:1. These are the ordinary shield points used by Add Shield in Test Area, capped at 5 × maximum HP. Developer relic; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-mana-overflow-aegis.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "mana",
+    "shield",
+    "overflow"
+  ],
+  "maxLevel": 1,
+  "effects": [
+    {
+      "trigger": "onManaOffered",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResourceByFormula",
+        "resource": "shield",
+        "amount": {
+          "scope": "event",
+          "path": "manaOverflow"
+        },
+        "cooldown": [
+          0
+        ]
+      }
+    }
+  ]
+}

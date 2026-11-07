@@ -1,0 +1,142 @@
+{
+  "id": "soul-cold-absolute-zero",
+  "name": "Absolute Zero",
+  "description": "After taking HP damage and falling below 35% health, consume 40 cold power for an emergency cold barrier and heal. Condition is checked again before casting; no death prevention or resurrection.",
+  "tags": [
+    "soul",
+    "cold",
+    "defense",
+    "conditional",
+    "shield",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-cold-absolute-zero.svg",
+  "effects": [
+    {
+      "trigger": "onHpDamageTaken",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        18,
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        11,
+        10,
+        9
+      ],
+      "spell": {
+        "id": "absolute-zero",
+        "name": "Absolute Zero Refuge",
+        "type": "instant",
+        "cooldown": [
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          11,
+          10,
+          9
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "cold",
+        "rules": {
+          "left": {
+            "scope": "caster",
+            "path": "currentHp"
+          },
+          "op": "lt",
+          "right": {
+            "calc": "multiply",
+            "values": [
+              {
+                "scope": "caster",
+                "path": "maxHp"
+              },
+              0.35
+            ]
+          }
+        },
+        "costs": [
+          {
+            "resource": "absorbedPower:cold",
+            "amount": 40
+          }
+        ],
+        "effects": [
+          {
+            "act": "gainElementShield",
+            "values": [
+              60,
+              80,
+              100,
+              120,
+              140,
+              160,
+              180,
+              200,
+              220,
+              240
+            ],
+            "parameters": {
+              "element": "cold",
+              "durationSeconds": 5
+            }
+          },
+          {
+            "act": "gainHealth",
+            "values": [
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35,
+              40,
+              45,
+              50
+            ]
+          }
+        ],
+        "radius": 0.85,
+        "distanceUnit": "meters",
+        "animation": {
+          "id": "glacial-ward"
+        }
+      },
+      "rules": {
+        "left": {
+          "scope": "caster",
+          "path": "currentHp"
+        },
+        "op": "lt",
+        "right": {
+          "calc": "multiply",
+          "values": [
+            {
+              "scope": "caster",
+              "path": "maxHp"
+            },
+            0.35
+          ]
+        }
+      }
+    }
+  ]
+}

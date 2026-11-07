@@ -1,0 +1,79 @@
+{
+  "id": "battle-lab-deep-well",
+  "name": "Battle Lab — Deep Well",
+  "description": "While at half HP or less, periodically recover a portion of missing mana. Full mana does not store a future reward. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-deep-well.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "resource",
+    "formula"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResourceByFormula",
+        "resource": "mana",
+        "amount": {
+          "calc": "multiply",
+          "values": [
+            {
+              "resource": {
+                "scope": "caster",
+                "pool": "mana",
+                "measure": "missing"
+              }
+            },
+            {
+              "calc": "divide",
+              "values": [
+                {
+                  "levels": [
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ]
+                },
+                100
+              ]
+            }
+          ]
+        },
+        "cooldown": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      "rules": {
+        "left": {
+          "resource": {
+            "scope": "caster",
+            "pool": "hp",
+            "measure": "percent"
+          }
+        },
+        "op": "lte",
+        "right": 50
+      }
+    }
+  ]
+}

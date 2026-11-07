@@ -1,0 +1,53 @@
+{
+  "id": "soul-chaos-gore-harvest",
+  "name": "Gore Harvest",
+  "description": "The final blow restores life from the slain enemy\u2019s maximum HP.",
+  "tags": [
+    "soul",
+    "chaos",
+    "chalice"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-gore-harvest.svg",
+  "effects": [
+    {
+      "trigger": "onKill",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        2,
+        1.75,
+        1.5,
+        1.25,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResource",
+        "resource": "health",
+        "amount": {
+          "context": "targetMaxHp",
+          "percentages": [
+            1,
+            1.5,
+            2,
+            2.5,
+            3
+          ]
+        },
+        "cooldown": [
+          2,
+          1.75,
+          1.5,
+          1.25,
+          1
+        ]
+      }
+    }
+  ]
+}

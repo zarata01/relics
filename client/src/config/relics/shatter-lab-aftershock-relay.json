@@ -1,0 +1,71 @@
+{
+  "format": "readable-relic/v1",
+  "id": "shatter-lab-aftershock-relay",
+  "name": "Shatter Lab — Aftershock Relay",
+  "description": "A landed core Thermal Shatter spell hit queues one NEW primary Fire + Cold projectile toward its surviving victim, with base [1, 2, 3, 4, 5] damage per element and base cooldown 0.25 seconds. Uses normal spell/projectile scaling and owned ailment chances; with Twin Spark it can start another shatter. This stress-lab effect may activate at most 3 times per descendant branch under the shared per-node guard. Siblings have independent budgets; cooldown/pending coalescing can produce fewer casts. Equip last, after the basic shatter test. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/shatter-lab-aftershock-relay.svg",
+  "tags": [
+    "fire",
+    "cold",
+    "trigger",
+    "counter",
+    "developer",
+    "test"
+  ],
+  "spells": {
+    "relayBolt": {
+      "id": "shatter-lab-relay-bolt",
+      "name": "Aftershock Relay",
+      "shape": "projectile",
+      "damageClass": "primary",
+      "element": "fire",
+      "components": [
+        {
+          "element": "fire",
+          "damage": [1, 2, 3, 4, 5]
+        },
+        {
+          "element": "cold",
+          "damage": [1, 2, 3, 4, 5]
+        }
+      ],
+      "cooldownSeconds": 0.25,
+      "target": "eventTarget",
+      "projectile": {
+        "count": 1,
+        "speed": 420,
+        "flight": "directional",
+        "visual": "/projectiles/cold-projectile.svg"
+      }
+    }
+  },
+  "behaviors": [
+    {
+      "id": "trigger-spell",
+      "on": "spell.hit",
+      "when": {
+        "all": [
+          {
+            "event.spellId": "core:thermal-shatter",
+            "event.secondaryDamage": true,
+            "event.hitDamage": true,
+            "event.tags": {
+              "includes": "thermalShatter"
+            }
+          },
+          {
+            "event.landed": true
+          }
+        ]
+      },
+      "cooldownSeconds": 0.25,
+      "action": {
+        "type": "castSpell",
+        "spell": "relayBolt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "id": "ember-bear",
+  "name": "Ember Bear",
+  "description": "Massive shoulders and heavy paws; the most durable animal here, with slower attacks. Warm fissures glow through the fur; bites and claws carry fire.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 510,
+    "hpRegen": 1.5,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 0.85,
+    "moveSpeed": 3.8,
+    "attackDamage": 24,
+    "dodgeChance": 1,
+    "blockChance": 0,
+    "durability": 14
+  },
+  "elements": {
+    "physical": {
+      "resistance": 7
+    },
+    "fire": {
+      "resistance": 35,
+      "flatDamage": 7,
+      "igniteChance": 8
+    },
+    "cold": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "ember-fang",
+      "cinder-ward"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "ember-fang",
+        "cinder-ward"
+      ]
+    },
+    "maxHeld": 3,
+    "allowedRelicTags": [
+      "fire",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Ember Vault"
+  ],
+  "picture": "/creatures/ember-bear.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

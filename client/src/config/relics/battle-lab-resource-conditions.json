@@ -1,0 +1,109 @@
+{
+  "id": "battle-lab-resource-conditions",
+  "name": "Battle Lab — Resource Conditions",
+  "description": "Developer condition example; equip in Test Area. Conditions gate the resource gain, not the action that triggers it.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-resource-conditions.svg",
+  "tags": [
+    "battle",
+    "conditions",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onAutoAttack",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentMana"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "condition": {
+        "type": "rule",
+        "parameters": {
+          "rule": {
+            "all": [
+              {
+                "left": {
+                  "resource": {
+                    "scope": "caster",
+                    "pool": "hp",
+                    "measure": "percent"
+                  }
+                },
+                "op": "lte",
+                "right": 50
+              },
+              {
+                "left": {
+                  "resource": {
+                    "scope": "caster",
+                    "pool": "mana",
+                    "measure": "missing"
+                  }
+                },
+                "op": "gt",
+                "right": 0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "trigger": "onSuccessfulSpellCast",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentShield"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "castOrigin"
+            },
+            "op": "in",
+            "right": {
+              "list": [
+                "ordinary",
+                "relic"
+              ]
+            }
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "castManaPaid"
+            },
+            "op": "gte",
+            "right": {
+              "levels": [
+                10,
+                15,
+                20,
+                25,
+                30
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

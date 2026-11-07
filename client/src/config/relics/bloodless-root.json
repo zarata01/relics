@@ -1,0 +1,33 @@
+{
+  "id": "bloodless-root",
+  "name": "Bloodless Root",
+  "description": "A dead root interrupts the vessel\u2019s natural recovery. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "health",
+    "regen",
+    "percent"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/bloodless-root.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedHpRegen"
+      },
+      "values": [
+        -10,
+        -20,
+        -30,
+        -40,
+        -60
+      ]
+    }
+  ]
+}

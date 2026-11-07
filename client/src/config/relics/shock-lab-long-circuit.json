@@ -1,0 +1,20 @@
+{
+  "format": "readable-relic/v1",
+  "id": "shock-lab-long-circuit",
+  "name": "Shock Lab — Long Circuit",
+  "description": "Add [1, 2, 3, 4, 5] seconds to base Shock duration (normally 3 seconds). No damage or chance is granted: pair with Voltage Dial or an existing Shock Primer. A new application keeps whichever existing/new remaining expiry is longer; changing this item does not rescale a saved Shock immediately. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/shock-lab-long-circuit.svg",
+  "tags": [
+    "light",
+    "control",
+    "utility",
+    "developer",
+    "test"
+  ],
+  "stats": {
+    "shock.extraDurationSeconds": [1, 2, 3, 4, 5]
+  }
+}

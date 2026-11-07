@@ -1,0 +1,17 @@
+{
+  "id": "glacial-wyrm",
+  "element": "cold",
+  "skills": [
+    {
+      "spellId": "barrier",
+      "healthBelowPercent": 75,
+      "requiresEmptyShield": true
+    },
+    {
+      "spellId": "glacial-lance"
+    },
+    {
+      "spellId": "frost-bolt"
+    }
+  ]
+}

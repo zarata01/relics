@@ -1,0 +1,116 @@
+{
+  "id": "dawn-priest",
+  "name": "Dawn Priest",
+  "description": "A battle cleric carrying a radiant relic that bends beams of pure light.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 230,
+    "hpRegen": 4,
+    "maxMana": 280,
+    "manaRegen": 5,
+    "attackSpeed": 0.9,
+    "haste": 7,
+    "moveSpeed": 3.9,
+    "attackDamage": 13
+  },
+  "elements": {
+    "physical": {
+      "resistance": 10
+    },
+    "fire": {
+      "resistance": 5
+    },
+    "cold": {
+      "resistance": 5
+    },
+    "light": {
+      "resistance": 50
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "dawn-prism",
+      "sunwell-lens",
+      "halo-bastion",
+      "gleaming-buckler",
+      "dawn-conductor",
+      "skyfall-spire",
+      "slipstream-veil",
+      "stormrail-conductor",
+      "orbitspool",
+      "prism-capacitor",
+      "echo-lantern",
+      "guardians-pendulum",
+      "mind-over-matter"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "radiant-edge",
+        "radiant-ward",
+        "vital-pulse",
+        "ember-vitality",
+        "mana-weave",
+        "physical-force",
+        "dawn-prism",
+        "sunwell-lens",
+        "halo-bastion",
+        "gleaming-buckler",
+        "dawn-conductor",
+        "skyfall-spire",
+        "slipstream-veil",
+        "stormrail-conductor",
+        "orbitspool",
+        "prism-capacitor",
+        "echo-lantern",
+        "guardians-pendulum",
+        "mind-over-matter"
+      ]
+    },
+    "maxHeld": 4,
+    "allowedRelicTags": [
+      "light",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 10,
+  "rarityRole": "Magic",
+  "worlds": [
+    "Luminous Wilds",
+    "Radiant Sanctum"
+  ],
+  "picture": "/creatures/dawn-priest.svg",
+  "spells": {
+    "offensive": [
+      "lightning-bolt"
+    ],
+    "defensive": [
+      "heal"
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "battle-lab-first-rescue",
+  "name": "Battle Lab — First Rescue",
+  "description": "Prevent fatal death at 1 HP. Equip both rescue examples to observe first-ready processing without consuming the other source. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-first-rescue.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "health"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onBeforeDeath",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "preventDeath",
+        "group": "deathPrevention",
+        "invulnerabilitySeconds": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "cooldown": [
+          60,
+          60,
+          60,
+          60,
+          60
+        ]
+      }
+    }
+  ]
+}

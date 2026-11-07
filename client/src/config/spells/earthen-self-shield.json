@@ -1,0 +1,49 @@
+{
+  "id": "earthen-self-shield",
+  "name": "Earthen Self Shield",
+  "description": "Wrap yourself in non-decaying universal shield points, capped at 5 × maximum HP. Ordinary mana, cooldown and support modifiers apply.",
+  "type": "instant",
+  "element": "physical",
+  "maxRank": 5,
+  "effects": [
+    {
+      "act": "gainShield",
+      "values": [
+        20,
+        30,
+        40,
+        50,
+        72
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [
+        18,
+        24,
+        30,
+        38,
+        46
+      ]
+    }
+  ],
+  "cooldown": [
+    7,
+    6,
+    5,
+    4,
+    3
+  ],
+  "targeting": {
+    "mode": "self"
+  },
+  "ai": {
+    "requiresEmptyShield": true
+  },
+  "animation": {
+    "id": "verdant-ward",
+    "durationMs": 650
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "heavy-strike",
+  "name": "Boulder Breaker",
+  "type": "projectile",
+  "damage": [
+    34,
+    43,
+    54,
+    68,
+    84
+  ],
+  "element": "physical",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [14, 16, 18, 20, 23]
+    }
+  ],
+  "cooldown": [5.2, 4.9, 4.6, 4.3, 4],
+  "projectileSpeed": [480, 500, 520, 540, 560],
+  "projectileScale": [1.35, 1.45, 1.55, 1.65, 1.75],
+  "projectileVisual": "/projectiles/boulder-breaker.svg",
+  "description": "Hurl slow, crushing boulders in a tight fan. Each boulder stops at its first victim, hits nearby enemies with a compact impact, and can shatter a Frozen target.",
+  "unlockedByDefault": false,
+  "maxRank": 5,
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] },
+  "targeting": {
+    "mode": "direction"
+  },
+  "damageClass": "primary",
+  "projectileCount": [2, 2, 3, 4, 5],
+  "projectileSpread": {
+    "mode": "alternating",
+    "stepDegrees": 5
+  },
+  "automaticProjectileOrigins": false,
+  "ailmentChanceBonus": {
+    "bleed": [55, 65, 75, 85, 95]
+  },
+  "frozenShatterChance": [60, 70, 80, 90, 100],
+  "onImpact": {
+    "type": "area",
+    "element": "physical",
+    "damage": [12, 16, 20, 25, 31],
+    "radiusMeters": [0.85, 0.95, 1.05, 1.15, 1.25],
+    "animation": { "id": "boulder-impact", "durationMs": 520 }
+  }
+}

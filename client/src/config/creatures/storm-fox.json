@@ -1,0 +1,74 @@
+{
+  "id": "storm-fox",
+  "name": "Storm Fox",
+  "description": "Small, light-bodied hunter; quick reactions but fragile in a direct fight. Static traces cross the fur; bites and claws carry lightning.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 95,
+    "hpRegen": 0.4,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1.25,
+    "moveSpeed": 6.3,
+    "attackDamage": 5,
+    "dodgeChance": 10,
+    "blockChance": 0,
+    "durability": 1
+  },
+  "elements": {
+    "physical": {
+      "resistance": -15
+    },
+    "light": {
+      "resistance": 35,
+      "flatDamage": 2,
+      "shockChance": 8
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "radiant-edge",
+      "radiant-ward",
+      "velocity-edge"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "radiant-edge",
+        "radiant-ward",
+        "velocity-edge"
+      ]
+    },
+    "maxHeld": 1,
+    "allowedRelicTags": [
+      "light",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Luminous Sanctum"
+  ],
+  "picture": "/creatures/storm-fox.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

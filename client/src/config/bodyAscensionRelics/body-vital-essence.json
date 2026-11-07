@@ -1,0 +1,38 @@
+{
+  "id": "body-vital-essence",
+  "name": "Vital Essence",
+  "description": "",
+  "tags": [
+    "body",
+    "ascension"
+  ],
+  "tier": "common",
+  "type": "tree",
+  "image": "/relics/body-vital-essence.svg",
+  "statLabel": "Healing Power",
+  "upgradeName": "Vital Essence",
+  "bodyLevelRequired": 1,
+  "levelValues": [
+    5,
+    10,
+    15,
+    20,
+    25
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "healingPower"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    }
+  ]
+}

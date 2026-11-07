@@ -1,0 +1,24 @@
+{
+  "format": "readable-relic/v1",
+  "id": "example-winter-token",
+  "name": "Winter Token",
+  "description": "Example only, not registered.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/shatter-lab-twin-spark.svg",
+  "tags": [
+    "cold",
+    "test"
+  ],
+  "stats": {
+    "cold.flatDamage": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "freeze.chance": 20
+  }
+}

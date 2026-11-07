@@ -1,0 +1,35 @@
+{
+  "id": "physical-force",
+  "name": "Stonebound Edge",
+  "description": "A relic that hardens every physical strike and gives it a chance to cause Bleed. Bleed stores damage from the landed Physical hit and drains its pool twice as fast while the victim is moving.",
+  "tags": [
+    "physical",
+    "offense",
+    "damage"
+  ],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/physical-force.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.flatDamage"
+      },
+      "values": [4, 8, 12, 16, 24]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.physical.bleedChance"
+      },
+      "values": [20, 40, 60, 80, 100]
+    }
+  ]
+}

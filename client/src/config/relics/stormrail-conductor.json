@@ -1,0 +1,92 @@
+{
+  "id": "stormrail-conductor",
+  "name": "Stormrail Conductor",
+  "description": "A twin-pronged conductor that braids every elemental flat-damage bonus into fast lightning bolts. Its volleys form circular launch rings, expanding for larger projectile counts.",
+  "tags": [
+    "light",
+    "offense",
+    "speed",
+    "damage",
+    "trigger"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/stormrail-conductor.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "parameters": {},
+      "values": [
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "spell": {
+        "id": "stormrail-volley",
+        "name": "Stormrail Volley",
+        "type": "projectile",
+        "cooldown": [
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "targeting": {
+          "mode": "nearestEnemy"
+        },
+        "element": "light",
+        "damage": {
+          "stat": "totalBonusFlatDamage",
+          "percentages": [
+            30,
+            40,
+            50,
+            60,
+            80
+          ]
+        },
+        "projectileCount": [
+          1,
+          1,
+          2,
+          3,
+          4
+        ],
+        "scatterAngleDegrees": 0,
+        "delivery": {
+          "origin": "caster",
+          "flight": "directional",
+          "speed": 720,
+          "speedScaling": {
+            "stat": "attackSpeed",
+            "percentages": [
+              80,
+              100,
+              120,
+              150,
+              200
+            ]
+          },
+          "visual": "/projectiles/stormrail-bolt.svg"
+        },
+        "launchPattern": {
+          "pattern": "circle",
+          "radius": 32,
+          "baseCircleCapacity": 8
+        },
+        "hits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "costs": []
+      }
+    }
+  ]
+}

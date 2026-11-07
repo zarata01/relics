@@ -1,0 +1,35 @@
+{
+  "id": "soul-springdew",
+  "name": "Springdew",
+  "description": "Fresh dew gathers on each branch and restores health more quickly.",
+  "tags": [
+    "soul",
+    "health",
+    "regen",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-springdew.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "hpRegen"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    }
+  ]
+}

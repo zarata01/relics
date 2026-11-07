@@ -1,0 +1,106 @@
+{
+  "id": "goblin",
+  "name": "Goblin",
+  "description": "A small aggressive creature with light defenses and modest health.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 120,
+    "hpRegen": 1.5,
+    "maxMana": 40,
+    "manaRegen": 0.5,
+    "attackSpeed": 1.1,
+    "moveSpeed": 4.5,
+    "attackDamage": 7,
+    "dodgeChance": 5,
+    "blockChance": 0,
+    "durability": 5
+  },
+  "elements": {
+    "physical": {
+      "resistance": 5
+    },
+    "fire": {
+      "resistance": -10
+    },
+    "cold": {
+      "resistance": 0
+    },
+    "light": {
+      "resistance": 0
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "stone-maw",
+      "basalt-vessel",
+      "granite-aegis",
+      "iron-lamella",
+      "tectonic-scepter",
+      "last-breath-edge",
+      "bloodthorn-quiver"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "physical-force",
+        "ember-vitality",
+        "vital-pulse",
+        "mana-weave",
+        "ember-fang",
+        "frost-bite",
+        "stone-maw",
+        "basalt-vessel",
+        "granite-aegis",
+        "iron-lamella",
+        "tectonic-scepter",
+        "last-breath-edge",
+        "bloodthorn-quiver"
+      ]
+    },
+    "maxHeld": 5,
+    "allowedRelicTags": [
+      "physical",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 3,
+  "rarityRole": "Common",
+  "worlds": [
+    "Ashen Marches",
+    "Greenwild Verge"
+  ],
+  "picture": "/creatures/goblin.svg",
+  "spells": {
+    "offensive": [
+      "heavy-strike"
+    ],
+    "defensive": [
+      "second-wind"
+    ]
+  }
+}

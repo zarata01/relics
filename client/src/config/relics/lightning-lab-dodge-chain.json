@@ -1,0 +1,48 @@
+{
+  "id": "lightning-lab-dodge-chain",
+  "name": "Lightning Lab — Dodge Chain",
+  "description": "Five dodges prepare one bouncing auto-attack. Use a multi-enemy campaign room to observe bounces. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-dodge-chain.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onDodge",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "armAutoChain",
+        "charges": 5,
+        "bounces": 3,
+        "rangeMeters": 4
+      }
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "dodgeChance"
+      },
+      "values": [
+        10,
+        15,
+        20,
+        25,
+        30
+      ]
+    }
+  ]
+}

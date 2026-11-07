@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc"><title id="title">Rime Boar</title><desc id="desc">A wild boar with low shoulders, coarse bristles, blunt snout and curved tusks; Rime coats the fur and paws; bites and claws carry cold.</desc>
+<defs><radialGradient id="bg"><stop stop-color="#11212c"/><stop offset="1" stop-color="#0c1115"/></radialGradient><linearGradient id="fur" x2=".2" y2="1"><stop stop-color="#cedfe0"/><stop offset="1" stop-color="#6d879d"/></linearGradient><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#6d879d"/><stop offset="1" stop-color="#253036"/></linearGradient><linearGradient id="pale" x2="0" y2="1"><stop stop-color="#eff5e5"/><stop offset="1" stop-color="#cedfe0"/></linearGradient><linearGradient id="mane" x2="0" y2="1"><stop stop-color="#6b8197"/><stop offset="1" stop-color="#20262c"/></linearGradient></defs>
+<rect width="320" height="320" rx="16" fill="url(#bg)"/><circle cx="161" cy="164" r="122" stroke="#88e7ff" stroke-opacity=".15" fill="none"/><path d="M30 272Q152 249 289 267" stroke="#88e7ff" stroke-opacity=".25" fill="none"/><ellipse cx="159" cy="256" rx="118" ry="11" fill="#050a0d" opacity=".6"/>
+<g stroke="#17232a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M72 188Q42 174 42 195Q40 212 56 210" fill="none" stroke-width="6"/>
+<path d="M86 205L81 252L112 252L115 211M165 208L166 252L195 252L197 207" fill="url(#shade)"/>
+<path d="M59 178Q66 132 121 123L131 111L140 124L152 111L161 128L174 116L183 133Q222 141 229 190L210 221L118 228L68 209Z" fill="url(#fur)"/>
+<path d="M100 212L99 251L129 251L135 218M195 204L194 253L226 253L222 213" fill="url(#fur)"/>
+<path d="M198 151L220 118L231 151L250 162L277 175L274 201L243 209L213 190L199 179Z" fill="url(#fur)"/>
+<path d="M219 124L218 154L230 152" fill="url(#shade)"/>
+<path d="M251 169L278 175L284 198L271 208L248 202Z" fill="url(#pale)"/>
+<path d="M230 193Q253 187 248 165Q268 187 245 204Z" fill="#f6ead0" stroke-width="1.5"/>
+<path d="M239 162L249 163L244 170Z" fill="#15222a"/><path d="M241 166L246 166" stroke="#88e7ff" stroke-width="3"/>
+<g fill="#1b2024" stroke="none"><ellipse cx="272" cy="190" rx="3" ry="5"/><ellipse cx="281" cy="192" rx="2" ry="4"/></g>
+<path d="M85 159L119 145M113 184L146 142M156 192L173 150" fill="none" stroke="#cedfe0" stroke-opacity=".65"/>
+<path d="M101 244L126 244M195 246L223 246" stroke="#20242a" stroke-width="9"/></g>
+<g stroke="#88e7ff" fill="none" stroke-width="2.2" stroke-linejoin="round" opacity=".8"><path d="M108 174l8 10-2 19M145 165l-9 18 8 9M191 192l9-15"/></g>
+<g fill="#88e7ff" opacity=".5"><circle cx="73" cy="87" r="2"/><circle cx="273" cy="111" r="1.4"/><circle cx="144" cy="75" r="1"/></g></svg>

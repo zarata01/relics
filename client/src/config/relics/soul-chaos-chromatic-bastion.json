@@ -1,0 +1,42 @@
+{
+  "id": "soul-chaos-chromatic-bastion",
+  "name": "Chromatic Bastion",
+  "description": "A prism trapped in a shield drinks the elemental force of a blocked hit. Its effective absorption belongs to that hit alone; your normal absorption stats are untouched.",
+  "tags": [
+    "soul",
+    "chaos",
+    "block"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-chromatic-bastion.svg",
+  "effects": [
+    {
+      "trigger": "onBlock",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        40,
+        60,
+        80,
+        100,
+        150
+      ],
+      "mechanic": {
+        "kind": "absorbHitDamage",
+        "percentages": [
+          40,
+          60,
+          80,
+          100,
+          150
+        ]
+      }
+    }
+  ]
+}

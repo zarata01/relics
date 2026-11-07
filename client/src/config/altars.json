@@ -1,0 +1,357 @@
+{
+  "version": 3,
+  "variants": [
+    {
+      "id": "blood",
+      "name": "Blood Covenant",
+      "weight": 9,
+      "resource": "health"
+    },
+    {
+      "id": "mana",
+      "name": "Arcane Covenant",
+      "weight": 1,
+      "resource": "mana"
+    }
+  ],
+  "phasePercentages": [
+    25,
+    50,
+    75,
+    95,
+    95
+  ],
+  "minimumSecondsBetweenPhases": 3,
+  "phases": [
+    {
+      "loot": {
+        "rolls": 1,
+        "choices": [
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "maxHp",
+                "amount": {
+                  "base": 12,
+                  "perLayer": 1,
+                  "perPhase": 0,
+                  "precision": 0
+                }
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "maxMana",
+                "amount": {
+                  "base": 10,
+                  "perLayer": 1,
+                  "perPhase": 0,
+                  "precision": 0
+                }
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "hpRegen",
+                "amount": 0.3
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "manaRegen",
+                "amount": 0.3
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "attackDamage",
+                "amount": {
+                  "base": 2,
+                  "perLayer": 0.2,
+                  "perPhase": 0,
+                  "precision": 0
+                }
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "moveSpeed",
+                "amount": 0.15
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "loot": {
+        "rolls": 2,
+        "choices": [
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "maxHp",
+                "amount": {
+                  "base": 20,
+                  "perLayer": 2,
+                  "perPhase": 0,
+                  "precision": 0
+                }
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "maxMana",
+                "amount": {
+                  "base": 18,
+                  "perLayer": 2,
+                  "perPhase": 0,
+                  "precision": 0
+                }
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "hpRegen",
+                "amount": 0.6
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "manaRegen",
+                "amount": 0.6
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "attackDamage",
+                "amount": {
+                  "base": 4,
+                  "perLayer": 0.3,
+                  "perPhase": 0,
+                  "precision": 0
+                }
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "haste",
+                "amount": 8
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "loot": {
+        "rolls": 2,
+        "choices": [
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "increasedMaxHp",
+                "amount": 12
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "increasedMaxMana",
+                "amount": 12
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "increasedSpellDamage",
+                "amount": 14
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "increasedAttackSpeed",
+                "amount": 12
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "healingPower",
+                "amount": 15
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "elements.fire.control",
+                "amount": 25
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "elements.cold.control",
+                "amount": 25
+              }
+            ]
+          },
+          {
+            "weight": 1,
+            "rewards": [
+              {
+                "kind": "stat",
+                "stat": "elements.light.control",
+                "amount": 25
+              }
+            ]
+          }
+        ],
+        "guaranteed": [
+          {
+            "kind": "currency",
+            "currency": "bloodShards",
+            "amount": {
+              "base": 1,
+              "perLayer": 0.1,
+              "perPhase": 0,
+              "precision": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "loot": {
+        "guaranteed": [
+          {
+            "kind": "stat",
+            "stat": "maxHp",
+            "amount": {
+              "base": 30,
+              "perLayer": 2,
+              "perPhase": 0,
+              "precision": 0
+            }
+          },
+          {
+            "kind": "relic",
+            "tiers": [
+              "rare",
+              "epic"
+            ],
+            "count": 1
+          }
+        ]
+      }
+    },
+    {
+      "loot": {
+        "guaranteed": [
+          {
+            "kind": "stat",
+            "stat": "increasedSpellDamage",
+            "amount": 20
+          },
+          {
+            "kind": "currency",
+            "currency": "bloodShards",
+            "amount": {
+              "base": 3,
+              "perLayer": 0.15,
+              "perPhase": 0,
+              "precision": 0
+            }
+          },
+          {
+            "kind": "relic",
+            "tiers": [
+              "legendary"
+            ],
+            "count": 1
+          }
+        ]
+      }
+    }
+  ],
+  "waves": {
+    "firstAfterSeconds": 45,
+    "intervalSeconds": 20,
+    "baseCount": 4,
+    "extraCountEveryWaves": 1,
+    "maxCount": 12,
+    "maxLivingEnemies": 20,
+    "levelIncreasePerWave": 2,
+    "relicCountMultiplierPerWave": 2,
+    "eliteEveryWaves": 3
+  },
+  "healthOffering": {
+    "currentHpPerSecondPercent": 25,
+    "minimumHpPercent": 5
+  }
+}

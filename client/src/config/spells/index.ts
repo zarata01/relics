@@ -1,0 +1,57 @@
+import { loadOrderedJsonCatalog } from "@/config/loadOrderedJsonCatalog";
+
+export const SPELL_IDS = [
+  "elemental-hit",
+  "heal",
+  "barrier",
+  "last-stand",
+  "blood-pact",
+  "second-wind",
+  "fire-bolt",
+  "frost-bolt",
+  "heavy-strike",
+  "lightning-bolt",
+  "arcane-strike",
+  "inferno-crush",
+  "glacial-lance",
+  "radiant-smite",
+  "seismic-crush",
+  "dragon-breath",
+  "dragon-scale",
+  "yeti-ice-hurl",
+  "yeti-avalanche",
+  "yeti-glacial-refuge",
+  "yeti-frostquake",
+  "yeti-permafrost-roar",
+  "yeti-skyfall-spears",
+  "scorpion-volt-sting",
+  "scorpion-royal-tempest",
+  "scorpion-storm-carapace",
+  "scorpion-tempest-swarm",
+  "turtle-stone-spit",
+  "turtle-bedrock-rupture",
+  "turtle-obsidian-bastion",
+  "fireball",
+  "arc-of-light",
+  "ice-storm",
+  "fire-ring",
+  "charging-rush",
+  "canopy-renewal",
+  "small-curse",
+  "multi-curse",
+  "earthen-self-shield",
+  "scorpion-lightning-spears",
+  "energy-absorption",
+  "dash-step",
+  "alpha-strike",
+  "wuju-style",
+  "meditate",
+  "summon-wolves",
+  "lair-summon-wolves",
+] as const;
+
+type SpellId = (typeof SPELL_IDS)[number];
+type SpellDefinition = Record<string, any>;
+const modules = import.meta.glob<SpellDefinition>("./*.json", { eager: true, import: "default" });
+const spellDefinitions = loadOrderedJsonCatalog(modules, SPELL_IDS, "spell") as Record<SpellId, SpellDefinition>;
+export default spellDefinitions;

@@ -1,0 +1,77 @@
+{
+  "id": "bloodthorn-quiver",
+  "name": "Bloodthorn Quiver",
+  "description": "A living quiver bound in dark brass. It distills your vitality into thorn-like bolts and fans them toward the nearest foe.",
+  "tags": [
+    "physical",
+    "health",
+    "offense",
+    "trigger",
+    "damage"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/bloodthorn-quiver.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "parameters": {},
+      "values": [
+        5,
+        4.5,
+        4,
+        3.5,
+        2
+      ],
+      "spell": {
+        "id": "bloodthorn-volley",
+        "name": "Bloodthorn Volley",
+        "type": "projectile",
+        "cooldown": [
+          5,
+          4.5,
+          4,
+          3.5,
+          2
+        ],
+        "targeting": {
+          "mode": "nearestEnemy"
+        },
+        "delivery": {
+          "origin": "caster",
+          "flight": "directional",
+          "speed": 850,
+          "visual": "/projectiles/bloodthorn-bolt.svg"
+        },
+        "projectileCount": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "scatterAngleDegrees": 20,
+        "element": "physical",
+        "damage": {
+          "stat": "maxHp",
+          "percentages": [
+            18,
+            22,
+            24,
+            26,
+            30
+          ]
+        },
+        "hits": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "costs": []
+      }
+    }
+  ]
+}

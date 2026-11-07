@@ -1,0 +1,33 @@
+{
+  "id": "cinder-brand",
+  "name": "Cinder Brand",
+  "description": "A smoldering brand lowers resistance to fire. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "fire",
+    "defense",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/cinder-brand.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.fire.resistance"
+      },
+      "values": [
+        -5,
+        -10,
+        -15,
+        -20,
+        -30
+      ]
+    }
+  ]
+}

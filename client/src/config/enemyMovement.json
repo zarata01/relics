@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "unitsPerMoveSpeed": 32,
+  "maxUnitsPerSecond": 300,
+  "separationRadius": 80,
+  "separationWeight": 0.8,
+  "profiles": {
+    "standard": {
+      "stopDistance": 300,
+      "attackRange": 650,
+      "spellRange": 850
+    },
+    "boss": {
+      "stopDistance": 270,
+      "attackRange": 650,
+      "spellRange": 900
+    }
+  }
+}

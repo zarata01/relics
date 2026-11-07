@@ -1,0 +1,34 @@
+{
+  "id": "soul-cold-rime-root",
+  "name": "Rime Root",
+  "description": "The left defense root grants Cold Resistance.",
+  "tags": [
+    "soul",
+    "cold",
+    "stat"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-cold-rime-root.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.cold.resistance"
+      },
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        24
+      ]
+    }
+  ]
+}

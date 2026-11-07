@@ -1,0 +1,68 @@
+{
+  "id": "practiced-edge",
+  "name": "Practiced Edge",
+  "description": "Earn Practiced Edge stacks by completing this relic’s objective. While equipped, its bonus follows your completed stack count. Incomplete progress may reset; owned stacks persist for this run and leave with the relic.",
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/physical-force.svg",
+  "tags": [
+    "physical",
+    "offense",
+    "auto-attack",
+    "damage",
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "statGiven": "attackDamage",
+        "stackId": "practiced-edge-owned",
+        "operation": "multiply"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "practiced-edge-stacks",
+      "name": "Attack Practice",
+      "stacksNeedForObjectiv": 10,
+      "maxStacks": 10,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "stackConsumeMode": "threshold",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 20,
+      "generators": [
+        {
+          "event": "onAutoAttack"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "practiced-edge-owned",
+        "name": "Practiced Edge stacks",
+        "maxStacks": 20,
+        "stacksPerObjective": 1
+      }
+    }
+  ]
+}

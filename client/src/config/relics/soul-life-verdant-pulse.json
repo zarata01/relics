@@ -1,0 +1,92 @@
+{
+  "id": "soul-life-verdant-pulse",
+  "name": "Verdant Pulse",
+  "description": "Spend 20 mana for a healing aura on yourself. Pulse once per second; new casts refresh the aura without stacking or accelerating its pulse clock. Healing can activate other heal relics.",
+  "tags": [
+    "soul",
+    "life",
+    "utility",
+    "healing",
+    "aura",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-verdant-pulse.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        14,
+        13,
+        12,
+        11,
+        10
+      ],
+      "spell": {
+        "id": "verdant-pulse",
+        "name": "Verdant Pulse",
+        "type": "aura",
+        "cooldown": [
+          14,
+          13,
+          12,
+          11,
+          10
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "physical",
+        "costs": [
+          {
+            "resource": "mana",
+            "amount": 20
+          }
+        ],
+        "center": "caster",
+        "radius": [
+          2,
+          2.5,
+          3,
+          3.5,
+          4
+        ],
+        "distanceUnit": "meters",
+        "aura": {
+          "durationSeconds": [
+            4,
+            4,
+            5,
+            5,
+            6
+          ],
+          "tickIntervalSeconds": 1,
+          "stacking": "refresh",
+          "pulseEffects": [
+            {
+              "act": "gainHealth",
+              "values": [
+                4,
+                6,
+                8,
+                10,
+                14
+              ]
+            }
+          ],
+          "pulseAnimation": {
+            "id": "lifebloom-pulse"
+          }
+        }
+      }
+    }
+  ]
+}

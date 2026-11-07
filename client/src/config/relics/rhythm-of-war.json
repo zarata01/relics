@@ -1,0 +1,73 @@
+{
+  "id": "rhythm-of-war",
+  "name": "Rhythm of War",
+  "description": "Earn Rhythm of War stacks by completing this relic’s objective. While equipped, its bonus follows your completed stack count. Incomplete progress may reset; owned stacks persist for this run and leave with the relic.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/physical-force.svg",
+  "tags": [
+    "physical",
+    "offense",
+    "auto-attack",
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "statGiven": "attackDamage",
+        "stackId": "rhythm-of-war-owned",
+        "operation": "multiply"
+      },
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "war-rhythm",
+      "name": "War Rhythm",
+      "stacksNeedForObjectiv": [
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "maxStacks": 10,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "stackConsumeMode": "threshold",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 100,
+      "generators": [
+        {
+          "event": "onAutoAttack"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "rhythm-of-war-owned",
+        "name": "Rhythm of War stacks",
+        "maxStacks": 100,
+        "stacksPerObjective": 1
+      }
+    }
+  ]
+}

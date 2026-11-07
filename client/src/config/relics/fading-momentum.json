@@ -1,0 +1,52 @@
+{
+  "id": "fading-momentum",
+  "name": "Fading Momentum",
+  "description": "Attacks build momentum within ten-second combat windows. Its speed fades when the window resets.",
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/the-relentless-storm.svg",
+  "tags": [
+    "speed",
+    "auto-attack",
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "momentum",
+      "name": "Momentum",
+      "stacksNeedForObjectiv": 5,
+      "maxStacks": 20,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "relic",
+      "stackResetCondition": "timer",
+      "stackOverflowMode": "discard_excess",
+      "stackRewardMode": "continuous",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 4,
+      "generators": [
+        {
+          "event": "onAutoAttack"
+        }
+      ],
+      "rewardPerObjective": [
+        {
+          "id": "momentum-speed",
+          "kind": "stat",
+          "stat": "attackSpeed",
+          "values": [
+            0.05,
+            0.065,
+            0.08,
+            0.1,
+            0.12
+          ]
+        }
+      ],
+      "timerResetSeconds": 10
+    }
+  ]
+}

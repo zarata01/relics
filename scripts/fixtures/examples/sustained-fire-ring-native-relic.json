@@ -1,0 +1,112 @@
+{
+  "id": "example-sustained-fire-ring-relic",
+  "name": "Sustained Fire Ring \u2014 authoring example",
+  "description": "Unregistered native authoring example. Activates a single Fire Ring on an auto attack; subsequent triggers cannot reset upkeep. No new catalog drop.",
+  "tags": [
+    "fire",
+    "aura",
+    "example"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "maxLevel": 5,
+  "image": "/spells/fire-ring.svg",
+  "effects": [
+    {
+      "trigger": "onAutoAttack",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "spell": {
+        "id": "example-sustained-fire-ring",
+        "name": "Fire Ring",
+        "description": "Activate one rotating Fire Ring with no upfront cost. It lasts until a scheduled mana payment fails. Costs 2/3/3/4/5 base mana each fixed second. A momentary empty mana pool does not stop it before the next payment. Levels train through active seconds, not casts.",
+        "type": "aura",
+        "damageClass": "primary",
+        "element": "fire",
+        "cooldown": 2,
+        "targeting": {
+          "mode": "self"
+        },
+        "center": "caster",
+        "radius": [
+          2,
+          2.5,
+          3,
+          3.5,
+          4
+        ],
+        "distanceUnit": "meters",
+        "aura": {
+          "tickIntervalSeconds": 0.1,
+          "stacking": "refresh",
+          "periodicDamage": {
+            "element": "fire",
+            "amountPerSecond": {
+              "stat": "maxHp",
+              "percentages": [
+                3,
+                4,
+                5,
+                7,
+                10
+              ],
+              "flat": [
+                8,
+                12,
+                18,
+                24,
+                30
+              ]
+            }
+          },
+          "visual": {
+            "asset": "/effects/fire-ring-aura.svg",
+            "rotationSeconds": 5,
+            "breathing": {
+              "outerDegreesPerSecond": [
+                72,
+                90
+              ],
+              "innerDegreesPerSecond": [
+                90,
+                108
+              ],
+              "periodSeconds": 6,
+              "innerScale": 0.64,
+              "sizePulsePercent": 10,
+              "glowOpacity": [
+                0.08,
+                0.2
+              ]
+            }
+          },
+          "durationMode": "indefinite",
+          "uniqueGroup": "fire-ring",
+          "upkeep": {
+            "resource": "mana",
+            "amount": [
+              2,
+              3,
+              3,
+              4,
+              5
+            ],
+            "intervalSeconds": 1
+          }
+        },
+        "costs": []
+      }
+    }
+  ]
+}

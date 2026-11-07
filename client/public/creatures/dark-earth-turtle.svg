@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc"><title id="title">Dark Earth Turtle</title><desc id="desc">A broad low turtle with a segmented black-basalt shell, four thick legs, a beaked head and warm mineral seams; no separate dark element.</desc><defs><linearGradient id="hide" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#7b8876"/><stop offset="1" stop-color="#2d3d41"/></linearGradient><radialGradient id="aura"><stop stop-color="#c6ae70" stop-opacity=".14"/><stop offset="1" stop-color="#c6ae70" stop-opacity="0"/></radialGradient><linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7b8876"/><stop offset="1" stop-color="#2d3d41"/></linearGradient></defs><rect width="512" height="512" rx="20" fill="#0b1118"/><circle cx="256" cy="257" r="224" fill="url(#aura)"/><circle cx="256" cy="257" r="214" fill="none" stroke="#c6ae70" stroke-opacity=".23"/><ellipse cx="256" cy="443" rx="186" ry="19" fill="#030709"/><g stroke="#202d32" stroke-width="6" stroke-linejoin="round">
+<path d="m151 305-56 14-13 29 54 20 40-21 M295 307l44 5 20 28-43 25-34-18" fill="#536257"/>
+<path d="m94 365-26 14-12 24 35 10 36-14 M200 368l-18 36 16 33 42-5 11-44 M300 365l13 38 51 13 22-23-35-39 M146 348l-33 45-10 35 46 11 33-25 13-43" fill="#5c6756"/>
+<path d="m315 297 61 0 29 26 40 5 32 27-10 28-46 12-36-14-39-19" fill="url(#hide)"/>
+<path d="m435 329 34 18 9 20-17 14-44-6-16-18 13-20Z" fill="#9da389"/>
+<path d="m443 348 14 3-8 8Z" fill="#e1b46a"/>
+<path d="m431 376 32-4" stroke="#283a3b" stroke-width="5"/>
+<path d="m88 327-36 12 21 12 29-2" fill="#616853"/>
+<path d="M94 349c-11-50 15-120 69-157 41-28 119-42 171-11 57 34 69 91 49 159l-34 30-79 11-98-6-56-11Z" fill="#262f31"/>
+<path d="M105 327 108 279 141 226 200 190 266 179 324 195 360 235 383 285 368 332 312 354 237 365 170 355Z" fill="url(#hide)"/>
+<path d="m170 236 57-31 58 3 39 37-22 56-59 23-65-26Z" fill="#485453"/>
+<path d="m200 190 27 15-57 31-40 8 11-18Z M266 179l58 16 36 40-36 10-39-37Z M383 285l-15 47-56 22-10-53 22-56 36-10Z M312 354l-75 11-67-10 8-57 65 26 59-23Z M105 327l3-48 22-35 40-8 8 62-8 57Z" fill="none" stroke="#111f26" stroke-width="8"/>
+<path d="m108 279 23 17-26 31 M141 226l13 19 M324 195l-8 18 M368 332l-30-10" fill="none" stroke="#7b8066" stroke-width="4"/>
+<path d="m205 237 24 11-10 25 34 13-17 28 M285 233l-8 20 20 12-12 21" fill="none" stroke="#ceb077" stroke-width="4"/>
+<path d="m112 420 9-18 M133 429l6-20 M206 426l1-17 M229 424l-2-17 M340 405l-4-18 M363 403l-7-20" fill="none" stroke="#c9c6a3" stroke-width="4"/>
+</g></svg>

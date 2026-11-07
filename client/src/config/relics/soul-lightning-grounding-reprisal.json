@@ -1,0 +1,100 @@
+{
+  "id": "soul-lightning-grounding-reprisal",
+  "name": "Grounding Reprisal",
+  "description": "After surviving HP damage from a hit containing Lightning, spend 12 mana for a Lightning nova and short barrier.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "defense",
+    "reactive",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-lightning-grounding-reprisal.svg",
+  "effects": [
+    {
+      "trigger": "onHpDamageTaken",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        12,
+        10,
+        9,
+        8,
+        6
+      ],
+      "spell": {
+        "id": "grounding-reprisal",
+        "name": "Grounding Nova",
+        "type": "aoe",
+        "cooldown": [
+          12,
+          10,
+          9,
+          8,
+          6
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "center": "caster",
+        "element": "light",
+        "damage": [
+          20,
+          30,
+          45,
+          60,
+          85
+        ],
+        "radius": [
+          2,
+          2.5,
+          3,
+          3.5,
+          4
+        ],
+        "distanceUnit": "meters",
+        "costs": [
+          {
+            "resource": "mana",
+            "amount": 12
+          }
+        ],
+        "effects": [
+          {
+            "act": "gainElementShield",
+            "values": [
+              15,
+              25,
+              35,
+              50,
+              75
+            ],
+            "parameters": {
+              "element": "light",
+              "durationSeconds": 4
+            }
+          }
+        ],
+        "animation": {
+          "id": "thunder-nova"
+        }
+      },
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "elements"
+        },
+        "op": "includes",
+        "right": "light"
+      }
+    }
+  ]
+}

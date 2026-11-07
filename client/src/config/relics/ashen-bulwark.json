@@ -1,0 +1,33 @@
+{
+  "id": "ashen-bulwark",
+  "name": "Ashen Bulwark",
+  "description": "A charred bulwark breaks the strength of hostile flames. While equipped, grants fire % damage reduction.",
+  "tags": [
+    "fire",
+    "defense",
+    "percent"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/ashen-bulwark.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.fire.reducePercentDamage"
+      },
+      "values": [
+        8,
+        16,
+        24,
+        36,
+        52
+      ]
+    }
+  ]
+}

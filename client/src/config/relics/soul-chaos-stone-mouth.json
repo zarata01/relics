@@ -1,0 +1,52 @@
+{
+  "id": "soul-chaos-stone-mouth",
+  "name": "Stone Mouth",
+  "description": "A stone maw absorbs a portion of incoming Physical damage and stores the absorbed power.",
+  "tags": [
+    "soul",
+    "chaos",
+    "mouth"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-stone-mouth.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.absorbFlat"
+      },
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        18
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.absorbPercent"
+      },
+      "values": [
+        3,
+        6,
+        9,
+        12,
+        18
+      ]
+    }
+  ]
+}

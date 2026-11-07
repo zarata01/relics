@@ -1,0 +1,34 @@
+{
+  "id": "soul-chaos-thrift-sigil",
+  "name": "Thrift Sigil",
+  "description": "A broken seal stretches each point of mana further.",
+  "tags": [
+    "soul",
+    "chaos",
+    "seal"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-thrift-sigil.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "manaEfficiency"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    }
+  ]
+}

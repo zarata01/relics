@@ -1,0 +1,73 @@
+{
+  "id": "elite-ember-crown",
+  "name": "Elite Ember Crown",
+  "description": "Elite kills kindle a powerful bolt. The spell needs a living enemy when its reward is cast.",
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/ember-fang.svg",
+  "tags": [
+    "fire",
+    "offense",
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "elite-embers",
+      "name": "Elite Embers",
+      "stacksNeedForObjectiv": 3,
+      "maxStacks": 3,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "run",
+      "stackResetCondition": "run_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "stackConsumeMode": "threshold",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 100,
+      "generators": [
+        {
+          "event": "onEliteKill"
+        }
+      ],
+      "rewardPerObjective": [
+        {
+          "id": "crown-bolt",
+          "kind": "spell",
+          "spell": {
+            "id": "elite-crown-bolt",
+            "name": "Crown Bolt",
+            "type": "projectile",
+            "cooldown": [
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            "targeting": {
+              "mode": "nearestEnemy"
+            },
+            "delivery": {
+              "origin": "caster",
+              "speed": 560,
+              "flight": "directional"
+            },
+            "element": "fire",
+            "damage": [
+              90,
+              110,
+              130,
+              155,
+              180
+            ],
+            "costs": []
+          }
+        }
+      ]
+    }
+  ]
+}

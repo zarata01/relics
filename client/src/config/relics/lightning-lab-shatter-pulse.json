@@ -1,0 +1,77 @@
+{
+  "id": "lightning-lab-shatter-pulse",
+  "name": "Lightning Lab — Shatter Pulse",
+  "description": "Each shield depleted by damage or naturally expired casts its own Lightning pulse. Removal and replacement do not trigger it. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-shatter-pulse.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onShieldBroken",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "castFormulaSpell",
+        "amount": {
+          "levels": [
+            10,
+            15,
+            20,
+            25,
+            30
+          ]
+        },
+        "spell": {
+          "id": "shatter-pulse",
+          "name": "Shatter Pulse",
+          "type": "aoe",
+          "cooldown": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "targeting": {
+            "mode": "self"
+          },
+          "element": "light",
+          "damage": [
+            10,
+            15,
+            20,
+            25,
+            30
+          ],
+          "radius": 4,
+          "distanceUnit": "meters",
+          "center": "caster",
+          "animation": {
+            "id": "light-burst",
+            "durationMs": 400
+          }
+        },
+        "cooldown": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

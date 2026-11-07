@@ -1,0 +1,102 @@
+{
+  "id": "pyre-sorcerer",
+  "name": "Pyre Sorcerer",
+  "description": "A fire-wielding mystic who channels burning magic through a cracked ember staff.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 240,
+    "hpRegen": 2,
+    "maxMana": 260,
+    "manaRegen": 4,
+    "attackSpeed": 0.9,
+    "haste": 8,
+    "moveSpeed": 3.8,
+    "attackDamage": 14
+  },
+  "elements": {
+    "physical": {
+      "resistance": 5
+    },
+    "fire": {
+      "resistance": 40
+    },
+    "cold": {
+      "resistance": -5
+    },
+    "light": {
+      "resistance": 10
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "cinder-chalice",
+      "ember-crucible",
+      "ashen-bulwark",
+      "coalguard-plate",
+      "pyre-diadem",
+      "mind-over-matter"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "ember-fang",
+        "cinder-ward",
+        "ember-vitality",
+        "mana-weave",
+        "physical-force",
+        "frost-bite",
+        "cinder-chalice",
+        "ember-crucible",
+        "ashen-bulwark",
+        "coalguard-plate",
+        "pyre-diadem",
+        "mind-over-matter"
+      ]
+    },
+    "maxHeld": 4,
+    "allowedRelicTags": [
+      "fire",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 10,
+  "rarityRole": "Magic",
+  "worlds": [
+    "Ember Wastes",
+    "Cinder Hollows"
+  ],
+  "picture": "/creatures/pyre-sorcerer.svg",
+  "spells": {
+    "offensive": [
+      "fire-bolt"
+    ],
+    "defensive": [
+      "barrier"
+    ]
+  }
+}

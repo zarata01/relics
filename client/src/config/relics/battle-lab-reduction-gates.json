@@ -1,0 +1,78 @@
+{
+  "id": "battle-lab-reduction-gates",
+  "name": "Battle Lab \u2014 Reduction Gates",
+  "description": "Developer example: 20% and 10 flat Fire reduction. After reduction prevents damage and you survive, restore mana only when reduction itself prevented more than 10% of your maximum HP.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-reduction-gates.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.fire.reducePercentDamage"
+      },
+      "values": [
+        20,
+        20,
+        20,
+        20,
+        20
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.fire.reduceFlatDamage"
+      },
+      "values": [
+        10,
+        10,
+        10,
+        10,
+        10
+      ]
+    },
+    {
+      "trigger": "onDamageReduced",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentMana"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rules": {
+        "damage": {
+          "kind": "compare",
+          "amount": {
+            "metric": "reducedDamage",
+            "selection": {
+              "element": "any",
+              "nature": "any"
+            }
+          },
+          "op": "gt",
+          "threshold": {
+            "kind": "percent",
+            "value": 10,
+            "of": {
+              "stat": "ownerMaxHp"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

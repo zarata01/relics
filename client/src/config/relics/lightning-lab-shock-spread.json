@@ -1,0 +1,34 @@
+{
+  "id": "lightning-lab-shock-spread",
+  "name": "Lightning Lab — Shock Spread",
+  "description": "A Shocked enemy’s death spreads its saved strength and full duration to up to two nearest enemies. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-shock-spread.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onKill",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "spreadDamageStatus",
+        "statusId": "shock",
+        "rangeMeters": 4,
+        "targets": 2
+      }
+    }
+  ]
+}

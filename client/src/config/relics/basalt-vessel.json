@@ -1,0 +1,33 @@
+{
+  "id": "basalt-vessel",
+  "name": "Basalt Vessel",
+  "description": "A heavy basalt vessel catches fragments of violent impact. While equipped, grants physical flat absorption.",
+  "tags": [
+    "physical",
+    "defense",
+    "flat"
+  ],
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/basalt-vessel.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.absorbFlat"
+      },
+      "values": [
+        9,
+        18,
+        27,
+        36,
+        54
+      ]
+    }
+  ]
+}

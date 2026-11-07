@@ -1,0 +1,33 @@
+{
+  "id": "granite-aegis",
+  "name": "Granite Aegis",
+  "description": "A granite shield turns crushing blows into fading echoes. While equipped, grants physical % damage reduction.",
+  "tags": [
+    "physical",
+    "defense",
+    "percent"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/granite-aegis.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.reducePercentDamage"
+      },
+      "values": [
+        8,
+        16,
+        24,
+        36,
+        52
+      ]
+    }
+  ]
+}

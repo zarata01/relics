@@ -1,0 +1,106 @@
+{
+  "id": "frostbound-seal",
+  "name": "Frostbound Seal",
+  "description": "A suspended snowflake seals a fractured ring of ice. Landed Cold spell hits leave four-second Chill Marks. Three marks are consumed for a Cold explosion around that enemy. Its own explosion cannot apply its marks.",
+  "tags": [
+    "cold",
+    "control",
+    "offense",
+    "trigger"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/frostbound-seal.svg",
+  "effects": [
+    {
+      "trigger": "onSpellHit",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        20,
+        30,
+        40,
+        55,
+        80
+      ],
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "landed"
+            },
+            "op": "eq",
+            "right": true
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "kind"
+            },
+            "op": "eq",
+            "right": "spell"
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "elements"
+            },
+            "op": "includes",
+            "right": "cold"
+          }
+        ]
+      },
+      "mechanic": {
+        "kind": "addStatus",
+        "status": {
+          "id": "chill-mark",
+          "name": "Chill Mark",
+          "element": "cold",
+          "durationSeconds": 4,
+          "stacksPerHit": 1,
+          "threshold": 3,
+          "consume": 3
+        },
+        "onThreshold": {
+          "id": "frostbound-burst",
+          "name": "Frostbound Burst",
+          "type": "aoe",
+          "cooldown": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "targeting": {
+            "mode": "eventTarget"
+          },
+          "center": "target",
+          "element": "cold",
+          "damage": [
+            20,
+            30,
+            40,
+            55,
+            80
+          ],
+          "radius": [
+            2,
+            2.5,
+            3,
+            3.5,
+            4
+          ],
+          "distanceUnit": "meters",
+          "animation": {
+            "id": "frost-nova",
+            "durationMs": 650
+          },
+          "costs": []
+        },
+        "maxDepth": 8
+      }
+    }
+  ]
+}

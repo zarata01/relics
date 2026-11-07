@@ -1,0 +1,83 @@
+{
+  "id": "battle-lab-twin-mana-ward",
+  "name": "Battle Lab — Twin Mana Ward",
+  "description": "Normal mana regeneration grants a temporary shield; non-regeneration mana gains grant a different-sized shield. Both use accepted mana, not the offer. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-twin-mana-ward.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "health"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onManaRegenerated",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantTemporaryShield",
+        "amount": {
+          "event": "manaGained",
+          "percentages": [
+            10,
+            20,
+            30,
+            40,
+            50
+          ]
+        },
+        "durationSeconds": 3,
+        "cooldown": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "trigger": "onManaGainedNonRegen",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantTemporaryShield",
+        "amount": {
+          "event": "manaGained",
+          "percentages": [
+            5,
+            10,
+            15,
+            20,
+            25
+          ]
+        },
+        "durationSeconds": 3,
+        "cooldown": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

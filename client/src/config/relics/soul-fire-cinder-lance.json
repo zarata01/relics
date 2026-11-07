@@ -1,0 +1,70 @@
+{
+  "id": "soul-fire-cinder-lance",
+  "name": "Cinder Lance",
+  "description": "Automatically cast a creature-owned fire projectile spell toward the nearest enemy. Damage, cooldown, range and projectile count use shared spell modifiers.",
+  "tags": [
+    "soul",
+    "fire",
+    "spell",
+    "offense"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-cinder-lance.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        7,
+        6,
+        5,
+        4,
+        3
+      ],
+      "spell": {
+        "id": "cinder-lance",
+        "name": "Cinder Lance",
+        "type": "projectile",
+        "cooldown": [
+          7,
+          6,
+          5,
+          4,
+          3
+        ],
+        "targeting": {
+          "mode": "nearestEnemy"
+        },
+        "element": "fire",
+        "damage": [
+          25,
+          40,
+          55,
+          70,
+          100
+        ],
+        "projectileCount": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ],
+        "scatterAngleDegrees": 12,
+        "delivery": {
+          "origin": "caster",
+          "speed": 780,
+          "flight": "directional"
+        },
+        "costs": []
+      }
+    }
+  ]
+}

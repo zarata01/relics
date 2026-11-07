@@ -1,0 +1,32 @@
+{
+  "id": "iron-ward",
+  "name": "Iron Ward",
+  "description": "A dense ward that reinforces physical resistance.",
+  "tags": [
+    "physical",
+    "defense"
+  ],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/iron-ward.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.resistance"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

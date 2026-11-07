@@ -1,0 +1,48 @@
+{
+  "id": "returning-comet",
+  "name": "Returning Comet",
+  "description": "A silver comet circles an amber heart. Projectile spells turn back after their first landed hit or maximum outward travel. Each enemy can be struck once per phase; return damage is a fraction of the resolved outward damage.",
+  "tags": [
+    "utility",
+    "offense",
+    "trigger"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/returning-comet.svg",
+  "effects": [
+    {
+      "trigger": "onSpellCast",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        20,
+        30,
+        40,
+        50,
+        70
+      ],
+      "rules": {
+        "left": {
+          "scope": "event",
+          "path": "projectile"
+        },
+        "op": "eq",
+        "right": true
+      },
+      "mechanic": {
+        "kind": "modifyProjectiles",
+        "returning": {
+          "percentages": [
+            20,
+            30,
+            40,
+            50,
+            70
+          ],
+          "maxTravelSeconds": 1.2
+        }
+      }
+    }
+  ]
+}

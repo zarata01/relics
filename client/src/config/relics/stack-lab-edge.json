@@ -1,0 +1,76 @@
+{
+  "id": "stack-lab-edge",
+  "name": "Stack Lab \u2014 Edge",
+  "description": "Developer stacking example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/stack-lab-edge.svg",
+  "tags": [
+    "stacking",
+    "counter"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "parameters": {
+        "statGiven": "elements.physical.flatDamage",
+        "stackId": "edge",
+        "operation": "multiply"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "edge-objective",
+      "name": "Edge",
+      "objective": {
+        "metric": "count",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1
+      },
+      "stacksNeedForObjectiv": 10,
+      "maxStacks": 10,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "room",
+      "stackResetCondition": "room_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onAutoAttack"
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "edge",
+        "name": "Edge",
+        "maxStacks": [
+          20,
+          40,
+          60,
+          80,
+          120
+        ],
+        "stacksPerObjective": [
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    }
+  ]
+}

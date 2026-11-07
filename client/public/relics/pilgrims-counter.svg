@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+<title id="title">Pilgrim&#x27;s Counter</title><desc id="desc">An embossed pilgrim sandal follows a looping counterattack path with two bright stepping stones.</desc>
+<defs>
+<radialGradient id="bg"><stop stop-color="#457e79"/><stop offset=".64" stop-color="#171c30"/><stop offset="1" stop-color="#090e19"/></radialGradient>
+<linearGradient id="metal" x1=".15" y1="0" x2=".8" y2="1"><stop stop-color="#fff4d5"/><stop offset=".3" stop-color="#acb6cc"/><stop offset=".53" stop-color="#eff8ff"/><stop offset="1" stop-color="#5d526c"/></linearGradient>
+<linearGradient id="gem" x1=".2" y1="0" x2=".85" y2="1"><stop stop-color="#f2d9a1"/><stop offset=".38" stop-color="#457e79"/><stop offset=".72" stop-color="#20223f"/><stop offset="1" stop-color="#f2d9a1"/></linearGradient>
+<linearGradient id="hot" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff9d2"/><stop offset=".45" stop-color="#f2d9a1"/><stop offset="1" stop-color="#457e79"/></linearGradient>
+<filter id="glow" x="-.6" y="-.6" width="2.2" height="2.2"><feGaussianBlur stdDeviation="4"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<circle cx="128" cy="128" r="116" fill="url(#bg)" stroke="#f2d9a1" stroke-width="2.5"/>
+<circle cx="128" cy="128" r="108" fill="none" stroke="#e2d4b3" stroke-width="1" opacity=".6"/>
+<circle cx="128" cy="128" r="99" fill="none" stroke="#f2d9a1" stroke-dasharray="14 10 3 13" opacity=".3"/>
+<g fill="none" stroke="#f2d9a1" stroke-width="2" opacity=".65"><path d="M128 24 V38" transform="rotate(0 128 128)"/><path d="M128 24 V32" transform="rotate(30 128 128)"/><path d="M128 24 V32" transform="rotate(60 128 128)"/><path d="M128 24 V38" transform="rotate(90 128 128)"/><path d="M128 24 V32" transform="rotate(120 128 128)"/><path d="M128 24 V32" transform="rotate(150 128 128)"/><path d="M128 24 V38" transform="rotate(180 128 128)"/><path d="M128 24 V32" transform="rotate(210 128 128)"/><path d="M128 24 V32" transform="rotate(240 128 128)"/><path d="M128 24 V38" transform="rotate(270 128 128)"/><path d="M128 24 V32" transform="rotate(300 128 128)"/><path d="M128 24 V32" transform="rotate(330 128 128)"/></g>
+<ellipse cx="128" cy="196" rx="56" ry="10" fill="#040813" opacity=".6"/>
+
+<g transform="rotate(28 124 126)"><path d="M114 61 Q142 58 152 83 L153 154 Q143 178 141 190 Q130 206 111 191 L99 152 L98 91 Q98 70 114 61Z" fill="url(#metal)" stroke="#fff1cd" stroke-width="3"/>
+<path d="M105 90 L144 92 L139 122 L109 121Z M111 147 L140 147 L136 178 L115 181Z" fill="url(#gem)" stroke="#c7ffe6" stroke-width="3"/>
+<path d="M106 99 L142 114 M142 97 L108 113 M113 157 L137 168" stroke="#e9f4c1" stroke-width="4"/>
+</g><path d="M65 170 C30 116 69 69 94 72 M186 89 C228 132 182 198 158 195" fill="none" stroke="url(#hot)" stroke-width="6" stroke-linecap="round"/>
+<path d="M93 59 L99 77 L79 82 M168 181 L152 196 L170 207" fill="none" stroke="#fff5ce" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="64" cy="185" r="9" fill="url(#gem)" stroke="#f7e8bd" stroke-width="2"/><circle cx="190" cy="65" r="9" fill="url(#gem)" stroke="#f7e8bd" stroke-width="2"/>
+
+<g fill="#fff2cb" opacity=".9"><circle cx="212.8" cy="151.5" r="2.5"/><circle cx="169.5" cy="205.6" r="1.7"/><circle cx="99.6" cy="211.3" r="2.5"/><circle cx="47.7" cy="164.0" r="1.7"/><circle cx="53.4" cy="81.4" r="2.5"/><circle cx="109.4" cy="42.0" r="1.7"/><circle cx="178.2" cy="55.8" r="2.5"/><path d="M59 49 L63 60 L74 64 L63 68 L59 79 L55 68 L44 64 L55 60Z"/></g>
+<path d="M191 179 L194 185 L201 188 L194 190 L191 197 L188 190 L181 188 L188 185Z" fill="#f2d9a1"/>
+</svg>

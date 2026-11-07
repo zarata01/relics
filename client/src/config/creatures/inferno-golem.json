@@ -1,0 +1,107 @@
+{
+  "id": "inferno-golem",
+  "name": "Inferno Golem",
+  "description": "A rare molten guardian formed around a blazing volcanic core.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 1800,
+    "hpRegen": 18,
+    "maxMana": 350,
+    "manaRegen": 5,
+    "attackSpeed": 0.55,
+    "moveSpeed": 2.2,
+    "attackDamage": 65,
+    "blockChance": 12,
+    "durability": 25
+  },
+  "elements": {
+    "physical": {
+      "resistance": 35
+    },
+    "fire": {
+      "resistance": 70
+    },
+    "cold": {
+      "resistance": 20
+    },
+    "light": {
+      "resistance": 25
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "mana-weave",
+      "physical-force",
+      "ember-fang",
+      "frost-bite",
+      "radiant-edge",
+      "mana-thread",
+      "arcane-current",
+      "vital-pulse",
+      "verdant-rhythm",
+      "iron-ward",
+      "cinder-ward",
+      "frost-ward",
+      "radiant-ward",
+      "vital-core",
+      "velocity-edge",
+      "hourglass-fang",
+      "echo-of-evasion",
+      "hollow-storm",
+      "cinder-chalice",
+      "ember-crucible",
+      "ashen-bulwark",
+      "coalguard-plate",
+      "pyre-diadem"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "ember-fang",
+        "cinder-ward",
+        "ember-vitality",
+        "mana-weave",
+        "physical-force",
+        "frost-bite",
+        "cinder-chalice",
+        "ember-crucible",
+        "ashen-bulwark",
+        "coalguard-plate",
+        "pyre-diadem"
+      ]
+    },
+    "maxHeld": 5,
+    "allowedRelicTags": [
+      "fire",
+      "hp",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 18,
+  "rarityRole": "Elite",
+  "worlds": [
+    "Ember Wastes",
+    "Volcanic Depths"
+  ],
+  "picture": "/creatures/inferno-golem.svg",
+  "spells": {
+    "offensive": [
+      "fire-bolt"
+    ],
+    "defensive": [
+      "barrier"
+    ],
+    "special": [
+      "inferno-crush"
+    ]
+  },
+  "bossWorlds": [
+    "The Ember Vault"
+  ]
+}

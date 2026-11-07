@@ -1,0 +1,109 @@
+{
+  "id": "lightning-lab-reshock-burst",
+  "name": "Lightning Lab — Re-Shock Burst",
+  "description": "Reapplying Shock casts a new Lightning explosion at that enemy. Fixed damage plus 5% of that enemy’s max HP. One-second internal cooldown. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-reshock-burst.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onAilmentApplied",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "castFormulaSpell",
+        "amount": {
+          "calc": "add",
+          "values": [
+            {
+              "levels": [
+                10,
+                20,
+                30,
+                40,
+                50
+              ]
+            },
+            {
+              "calc": "multiply",
+              "values": [
+                {
+                  "resource": {
+                    "scope": "target",
+                    "pool": "hp",
+                    "measure": "maximum"
+                  }
+                },
+                0.05
+              ]
+            }
+          ]
+        },
+        "spell": {
+          "id": "reshock-burst",
+          "name": "Re-Shock Burst",
+          "type": "aoe",
+          "cooldown": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "targeting": {
+            "mode": "eventTarget"
+          },
+          "element": "light",
+          "damage": 0,
+          "radius": 4,
+          "distanceUnit": "meters",
+          "center": "target",
+          "animation": {
+            "id": "light-burst",
+            "durationMs": 400
+          }
+        },
+        "cooldown": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "ailmentId"
+            },
+            "op": "eq",
+            "right": "shock"
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "newApplication"
+            },
+            "op": "eq",
+            "right": 0
+          }
+        ]
+      }
+    }
+  ]
+}

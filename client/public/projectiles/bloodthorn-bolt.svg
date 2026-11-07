@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40">
+<defs><linearGradient id="trail"><stop stop-color="#ff4560" stop-opacity="0"/><stop offset=".72" stop-color="#f78579" stop-opacity=".6"/><stop offset="1" stop-color="#ffe0bc"/></linearGradient><linearGradient id="bone"><stop stop-color="#947762"/><stop offset=".5" stop-color="#e4caae"/><stop offset="1" stop-color="#fff8e5"/></linearGradient></defs>
+<path d="M0 20 59 9l37 11-37 11Z" fill="url(#trail)"/>
+<path d="m45 15 28 5-28 5" fill="none" stroke="#ffbdab" stroke-width="2" opacity=".7"/>
+<path d="M65 17h44v6H65Z" fill="#c49168"/>
+<path d="m93 9 18 9 38 2-38 2-18 9 8-11Z" fill="url(#bone)" stroke="#ffe3bf" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M104 20h37M112 17l10 3-10 3" fill="none" stroke="#f6ada2" stroke-width="1.2"/>
+<path d="m67 14-9 6 9 6" fill="none" stroke="#d2a774" stroke-width="2"/>
+</svg>

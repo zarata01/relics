@@ -1,0 +1,88 @@
+{
+  "id": "dev-overcharged-vitality",
+  "name": "Overcharged Vitality",
+  "description": "A developer relic that floods the creature with an absurd reserve of life and mana.",
+  "tags": [
+    "hp",
+    "mana",
+    "regen",
+    "test"
+  ],
+  "tier": "ultimate",
+  "type": "test",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxHp"
+      },
+      "values": [
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "hpRegen"
+      },
+      "values": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxMana"
+      },
+      "values": [
+        4000,
+        4000,
+        4000,
+        4000,
+        4000
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "manaRegen"
+      },
+      "values": [
+        500,
+        500,
+        500,
+        500,
+        500
+      ]
+    }
+  ],
+  "image": "/relics/dev-overcharged-vitality.svg"
+}

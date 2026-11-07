@@ -1,0 +1,2308 @@
+/* Global developer test area */
+.test-area-shell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 28px clamp(18px, 4vw, 56px) 40px;
+  background: #0b0c0b;
+  color: var(--bone);
+}
+
+.test-area-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(1600px, 100%);
+  margin: 0 auto;
+}
+
+.test-area-header h1 {
+  margin: 4px 0 5px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  line-height: 0.95;
+}
+
+.test-area-header p:last-child {
+  margin: 0;
+  color: var(--bone-dim);
+  font-size: 0.76rem;
+}
+
+.test-area-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgb(230 223 207 / 16%);
+  background: rgb(10 10 9 / 35%);
+  color: var(--bone-dim);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.test-area-back:hover {
+  border-color: rgb(181 138 74 / 48%);
+  color: var(--bone);
+}
+
+.test-canvas-frame {
+  position: relative;
+  flex: 1;
+  width: min(1600px, 100%);
+  min-height: 420px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid rgb(230 223 207 / 13%);
+  background: #080908;
+  box-shadow: inset 0 0 0 1px rgb(181 138 74 / 3%);
+}
+
+.test-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+}
+
+.test-canvas-controls {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.test-action {
+  min-height: 42px;
+  border-color: rgb(230 223 207 / 17%);
+  background: rgb(12 12 11 / 88%);
+  color: var(--bone-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.test-action:hover,
+.test-action.active {
+  border-color: rgb(181 138 74 / 55%);
+  color: var(--bone);
+  background: rgb(181 138 74 / 10%);
+}
+
+@media (max-width: 700px) {
+  .test-area-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .test-area-back {
+    align-self: flex-start;
+  }
+
+  .test-canvas-frame,
+  .test-canvas {
+    min-height: 60svh;
+  }
+
+  .test-canvas-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ritual-action-test {
+  border-top-color: rgb(230 223 207 / 24%);
+}
+
+.ritual-action-test .action-glyph {
+  color: rgb(230 223 207 / 66%);
+  border-color: rgb(230 223 207 / 28%);
+}
+
+/* Test area placeholder combat actors and side stat inspectors */
+.test-placeholder {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  width: 118px;
+  padding: 12px 10px;
+  border: 1px solid rgb(230 223 207 / 20%);
+  background: rgb(10 10 9 / 86%);
+  color: var(--bone);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition:
+    border-color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+}
+
+.test-placeholder:hover {
+  border-color: rgb(181 138 74 / 65%);
+  box-shadow: 0 0 28px rgb(181 138 74 / 16%);
+  transform: translateY(calc(-50% - 3px));
+}
+
+.test-placeholder-player {
+  right: 8%;
+}
+.test-placeholder-enemy {
+  left: 8%;
+}
+
+.test-placeholder-glyph {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgb(230 223 207 / 22%);
+  border-radius: 10px;
+  background: rgb(230 223 207 / 3%);
+}
+
+.test-placeholder strong {
+  font-size: 0.67rem;
+  letter-spacing: 0.18em;
+}
+
+.test-placeholder small {
+  color: var(--bone-dim);
+  font-size: 0.55rem;
+  letter-spacing: 0.06em;
+}
+
+.test-stats-panel {
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  z-index: 5;
+  width: min(330px, 30%);
+  padding: 22px 20px;
+  border: 1px solid rgb(230 223 207 / 15%);
+  background: rgb(9 10 9 / 96%);
+  box-shadow: 0 18px 50px rgb(0 0 0 / 38%);
+  backdrop-filter: blur(8px);
+  animation: test-panel-in 180ms var(--ease-out);
+}
+
+.test-stats-panel-left {
+  left: 18px;
+}
+.test-stats-panel-right {
+  right: 18px;
+}
+
+.test-stats-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgb(230 223 207 / 14%);
+  background: transparent;
+  color: var(--bone-dim);
+}
+
+.test-stats-panel h2 {
+  margin: 4px 0 12px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.test-stat-list {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid rgb(230 223 207 / 10%);
+}
+
+.test-stat-list span {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgb(230 223 207 / 8%);
+  color: var(--bone-dim);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.test-stat-list strong {
+  color: var(--bone);
+}
+
+.test-stats-panel > small {
+  display: block;
+  margin-top: 22px;
+  color: rgb(230 223 207 / 38%);
+  font-size: 0.62rem;
+  line-height: 1.5;
+}
+
+@keyframes test-panel-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.test-stats-panel-left {
+  animation-name: test-panel-in-left;
+}
+@keyframes test-panel-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 700px) {
+  .test-placeholder-player {
+    right: 4%;
+  }
+  .test-placeholder-enemy {
+    left: 4%;
+  }
+  .test-placeholder {
+    width: 96px;
+  }
+  .test-stats-panel {
+    width: min(290px, 72%);
+  }
+}
+
+/* Creature inspector tabs */
+.creature-stats-tabs {
+  gap: 9px;
+  min-height: 0;
+}
+.creature-tabs-list {
+  width: 100%;
+  height: 32px;
+  border: 1px solid rgb(230 223 207 / 10%);
+  background: rgb(230 223 207 / 3%);
+  border-radius: 0;
+}
+.creature-tabs-list button {
+  border-radius: 0;
+  color: var(--bone-dim);
+  font-size: 0.54rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.creature-tabs-list button[data-state="active"] {
+  background: rgb(181 138 74 / 12%);
+  color: var(--bone);
+}
+.creature-tab-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(100vh - 190px);
+  padding-right: 7px;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(181 138 74 / 70%) rgb(230 223 207 / 5%);
+}
+.creature-tab-content::-webkit-scrollbar {
+  width: 7px;
+}
+.creature-tab-content::-webkit-scrollbar-track {
+  margin: 2px 0;
+  border-radius: 999px;
+  background: rgb(230 223 207 / 5%);
+}
+.creature-tab-content::-webkit-scrollbar-thumb {
+  border: 1px solid rgb(9 10 9 / 80%);
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--brass-soft), var(--brass));
+}
+.creature-tab-content::-webkit-scrollbar-thumb:hover {
+  background: var(--brass-soft);
+}
+.creature-elements-content {
+  padding-right: 7px;
+}
+.creature-element-block {
+  margin-bottom: 11px;
+}
+.creature-element-block h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 4px;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bone);
+}
+.element-title-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid currentColor;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 3%);
+}
+.creature-element-block .test-stat-list span {
+  padding: 5px 2px;
+  font-size: 0.53rem;
+  line-height: 1.1;
+}
+.stat-row-label {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 6px;
+}
+.stat-row-label em {
+  overflow: hidden;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stat-row strong {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  color: var(--bone);
+  font-variant-numeric: tabular-nums;
+}
+.stat-row-hp svg {
+  color: #5ed17a;
+}
+.stat-row-hp em {
+  color: #83dc98;
+}
+.stat-row-mana svg {
+  color: #55a9ff;
+}
+.stat-row-mana em {
+  color: #79baff;
+}
+.stat-row-attack svg,
+.stat-row-flat-damage svg {
+  color: #e17b68;
+}
+.stat-row-attack em,
+.stat-row-flat-damage em {
+  color: #e28d7d;
+}
+.stat-row-attack-speed svg,
+.stat-row-haste svg {
+  color: #e2bd68;
+}
+.stat-row-attack-speed em,
+.stat-row-haste em {
+  color: #dfc47f;
+}
+.stat-row-move-speed svg {
+  color: #9bd2a7;
+}
+.stat-row-move-speed em {
+  color: #addbb7;
+}
+.stat-row-dodge svg {
+  color: #b79cff;
+}
+.stat-row-dodge em {
+  color: #c2aefc;
+}
+.stat-row-block svg,
+.stat-row-durability svg,
+.stat-row-resistance svg,
+.stat-row-reduce-flat svg,
+.stat-row-reduce-percent svg {
+  color: #c5a96c;
+}
+.stat-row-block em,
+.stat-row-durability em,
+.stat-row-resistance em,
+.stat-row-reduce-flat em,
+.stat-row-reduce-percent em {
+  color: #c8b991;
+}
+.stat-row-absorbed svg,
+.stat-row-bonus-absorbed svg,
+.stat-row-absorb-percent svg,
+.stat-row-absorb-flat svg {
+  color: #c98cff;
+}
+.stat-row-absorbed em,
+.stat-row-bonus-absorbed em,
+.stat-row-absorb-percent em,
+.stat-row-absorb-flat em {
+  color: #cba2ef;
+}
+.stat-row-control svg,
+.stat-row-control em {
+  color: #8ec7ff;
+}
+.element-physical .element-title-icon {
+  color: #c7b9a0;
+}
+.element-fire .element-title-icon {
+  color: #ff704f;
+  text-shadow: 0 0 10px rgb(255 112 79 / 35%);
+}
+.element-cold .element-title-icon {
+  color: #6ecbff;
+  text-shadow: 0 0 10px rgb(110 203 255 / 35%);
+}
+.element-light .element-title-icon {
+  color: #ffe27a;
+  text-shadow: 0 0 10px rgb(255 226 122 / 35%);
+}
+
+/* Compact creature inspector refinement */
+.creature-tab-content {
+  scrollbar-gutter: stable;
+}
+
+.creature-tab-content .stat-row-label em {
+  text-decoration: none;
+  border-bottom: 0;
+  box-shadow: none;
+}
+
+.creature-tab-content .test-stat-list span {
+  min-height: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 2px 2px;
+  align-items: center;
+}
+
+.creature-tab-content .stat-row-label {
+  gap: 6px;
+}
+
+.creature-tab-content .stat-row-label svg {
+  filter: drop-shadow(0 0 5px currentColor);
+}
+
+.creature-tab-content .stat-row-label em,
+.creature-tab-content .stat-row strong {
+  text-shadow: 0 0 9px rgb(255 255 255 / 10%);
+}
+
+.stat-row-hp svg,
+.stat-row-hp em {
+  text-shadow: 0 0 8px rgb(94 209 122 / 45%);
+}
+.stat-row-mana svg,
+.stat-row-mana em {
+  text-shadow: 0 0 8px rgb(85 169 255 / 48%);
+}
+.stat-row-attack svg,
+.stat-row-attack em,
+.stat-row-flat-damage svg,
+.stat-row-flat-damage em {
+  text-shadow: 0 0 8px rgb(225 123 104 / 45%);
+}
+.stat-row-attack-speed svg,
+.stat-row-attack-speed em,
+.stat-row-haste svg,
+.stat-row-haste em {
+  text-shadow: 0 0 8px rgb(226 189 104 / 45%);
+}
+.stat-row-dodge svg,
+.stat-row-dodge em {
+  text-shadow: 0 0 8px rgb(183 156 255 / 45%);
+}
+.stat-row-control svg,
+.stat-row-control em {
+  text-shadow: 0 0 8px rgb(142 199 255 / 45%);
+}
+.stat-row-absorbed svg,
+.stat-row-absorbed em,
+.stat-row-bonus-absorbed svg,
+.stat-row-bonus-absorbed em,
+.stat-row-absorb-percent svg,
+.stat-row-absorb-percent em,
+.stat-row-absorb-flat svg,
+.stat-row-absorb-flat em {
+  text-shadow: 0 0 9px rgb(201 140 255 / 48%);
+}
+
+.creature-element-slide {
+  position: relative;
+  min-height: 100%;
+  margin: 0;
+  padding: 7px 7px 9px;
+  border: 1px solid rgb(230 223 207 / 12%);
+  overflow: hidden;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease;
+}
+
+.creature-element-slide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    rgb(255 255 255 / 4%),
+    transparent 38%,
+    rgb(0 0 0 / 10%)
+  );
+}
+
+.element-slide-header {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.element-slide-header h3 {
+  justify-content: center;
+  min-width: 0;
+  margin: 0;
+  font-size: 0.61rem;
+}
+
+.element-slide-header h3 small {
+  margin-left: auto;
+  color: rgb(230 223 207 / 45%);
+  font-size: 0.46rem;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+}
+
+.element-slide-arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgb(230 223 207 / 16%);
+  background: rgb(0 0 0 / 16%);
+  color: var(--bone-dim);
+  cursor: pointer;
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.element-slide-arrow:hover {
+  border-color: rgb(181 138 74 / 60%);
+  background: rgb(181 138 74 / 10%);
+  color: var(--bone);
+  box-shadow: 0 0 14px rgb(181 138 74 / 13%);
+}
+
+.creature-element-slide .test-stat-list {
+  position: relative;
+  z-index: 1;
+}
+
+.creature-element-slide.element-physical {
+  background: linear-gradient(
+    145deg,
+    rgb(150 150 150 / 15%),
+    rgb(80 80 80 / 6%)
+  );
+}
+.creature-element-slide.element-fire {
+  background: linear-gradient(
+    145deg,
+    rgb(190 105 65 / 19%),
+    rgb(100 70 55 / 6%)
+  );
+}
+.creature-element-slide.element-cold {
+  background: linear-gradient(
+    145deg,
+    rgb(85 145 190 / 18%),
+    rgb(55 85 105 / 6%)
+  );
+}
+.creature-element-slide.element-light {
+  background: linear-gradient(
+    145deg,
+    rgb(190 165 85 / 19%),
+    rgb(105 95 55 / 6%)
+  );
+}
+.creature-element-slide.element-generic {
+  background: linear-gradient(
+    145deg,
+    rgb(145 145 145 / 13%),
+    rgb(70 70 70 / 6%)
+  );
+}
+
+/* Flexible creature resource bars */
+.creature-resource-bars {
+  width: 100%;
+  display: grid;
+  gap: 3px;
+  margin-top: 2px;
+}
+.creature-resource-bar {
+  width: 100%;
+}
+/* Independent shield pools: timed amounts have no durable-capacity denominator. */
+.creature-resource-bar-content strong {
+  letter-spacing: 0;
+}
+.creature-resource-bar-shield .creature-resource-bar-track,
+.creature-resource-bar-temporary .creature-resource-bar-track {
+  height: 18px;
+}
+.creature-resource-bars
+  .creature-resource-bar-shield
+  .creature-resource-bar-content
+  strong,
+.creature-resource-bars
+  .creature-resource-bar-temporary
+  .creature-resource-bar-content
+  strong {
+  font-size: 14px !important;
+  text-transform: none;
+}
+.creature-resource-bar-temporary .creature-resource-bar-fill {
+  background: repeating-linear-gradient(
+    135deg,
+    #536487 0 6px,
+    #39455f 6px 12px
+  );
+}
+.creature-resource-bar-temporary .creature-resource-bar-content svg {
+  color: #d5dcff;
+}
+
+.creature-resource-bar-track {
+  position: relative;
+  height: 10px;
+  overflow: hidden;
+  border: 1px solid rgb(230 223 207 / 16%);
+  background: rgb(0 0 0 / 65%);
+  box-shadow: inset 0 0 5px rgb(0 0 0 / 60%);
+}
+.creature-resource-bar-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  display: block;
+  min-width: 0;
+  transition: width 180ms ease;
+}
+.creature-resource-bar-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 22%),
+    transparent 48%,
+    rgb(0 0 0 / 18%)
+  );
+}
+.creature-resource-bar-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: white;
+  font-size: 7px;
+  line-height: 1;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 95%);
+}
+.creature-resource-bar-content strong {
+  font-variant-numeric: tabular-nums;
+}
+.creature-resource-bar-hp .creature-resource-bar-fill {
+  background: linear-gradient(90deg, #238a45, #55df75);
+  box-shadow: 0 0 9px rgb(75 220 112 / 55%);
+}
+.creature-resource-bar-hp .creature-resource-bar-content svg {
+  color: #8dffa8;
+}
+.creature-resource-bar-mana .creature-resource-bar-fill {
+  background: linear-gradient(90deg, #176bb5, #55b8ff);
+  box-shadow: 0 0 9px rgb(70 174 255 / 55%);
+}
+.creature-resource-bar-mana .creature-resource-bar-content svg {
+  color: #a9dcff;
+}
+.creature-resource-bar-shield .creature-resource-bar-fill {
+  background: linear-gradient(90deg, #80651d, #e2bf52);
+  box-shadow: 0 0 9px rgb(226 191 82 / 55%);
+}
+.creature-resource-bar-shield .creature-resource-bar-content svg {
+  color: #ffe994;
+}
+
+/* Keep inspectors beside, rather than over, their creature. */
+.test-placeholder-player {
+  right: 24%;
+}
+.test-placeholder-enemy {
+  left: 24%;
+}
+.test-stats-panel {
+  width: min(310px, calc(24% + 40px));
+  padding: 18px 16px;
+}
+.test-stats-panel-left {
+  left: 18px;
+}
+.test-stats-panel-right {
+  right: 18px;
+}
+
+@media (max-width: 900px) {
+  .test-placeholder-player {
+    right: 7%;
+  }
+  .test-placeholder-enemy {
+    left: 7%;
+  }
+  .test-stats-panel {
+    width: min(310px, calc(30% + 40px));
+  }
+}
+
+.test-creature-actor {
+  position: absolute;
+  top: 50%;
+  width: 118px;
+  transform: translateY(-50%);
+}
+.test-creature-actor-player {
+  right: 24%;
+}
+.test-creature-actor-enemy {
+  left: 24%;
+}
+.test-creature-actor .test-placeholder {
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+  width: 100%;
+  transform: none;
+}
+.test-creature-actor .test-placeholder:hover {
+  transform: translateY(-3px);
+}
+.test-creature-actor .creature-resource-bars {
+  margin-top: 6px;
+}
+
+@media (max-width: 900px) {
+  .test-creature-actor-player {
+    right: 7%;
+  }
+  .test-creature-actor-enemy {
+    left: 7%;
+  }
+}
+
+/* Test area: twelve developer actions in a compact six-by-two grid. */
+.test-canvas-controls {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+.test-action {
+  min-height: 36px;
+  font-size: 0.68rem;
+}
+@media (max-width: 900px) {
+  .test-canvas-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .test-canvas-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Relics gallery */
+.relic-gallery-shell {
+  min-height: 100svh;
+  padding: 30px clamp(18px, 4vw, 60px) 40px;
+  background:
+    radial-gradient(circle at 72% 20%, rgb(181 138 74 / 7%), transparent 28rem),
+    linear-gradient(135deg, #0c0c0b 0%, #151513 55%, #0d0d0c 100%);
+  color: var(--bone);
+}
+.relic-gallery-header,
+.relic-filter-plate,
+.relic-gallery-stage,
+.relic-gallery-footer {
+  width: min(1500px, 100%);
+  margin: 0 auto;
+}
+.relic-gallery-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgb(230 223 207 / 12%);
+}
+.relic-gallery-header h1 {
+  margin: 7px 0 3px;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(2.2rem, 4vw, 4rem);
+  line-height: 0.95;
+}
+.relic-gallery-header p:last-child {
+  margin: 0;
+  color: var(--bone-dim);
+  font-size: 0.78rem;
+}
+.relic-gallery-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid rgb(230 223 207 / 16%);
+  background: rgb(10 10 9 / 35%);
+  color: var(--bone-dim);
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.relic-gallery-back:hover {
+  border-color: rgb(181 138 74 / 50%);
+  color: var(--bone);
+}
+.relic-filter-plate {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid rgb(230 223 207 / 13%);
+  background: rgb(20 20 18 / 76%);
+}
+.relic-filter-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--brass-soft);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.relic-filter-heading small {
+  margin-left: auto;
+  color: var(--bone-dim);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+}
+.relic-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 11px;
+}
+.relic-tag-filter,
+.relic-clear-filters {
+  padding: 5px 9px;
+  border: 1px solid rgb(230 223 207 / 13%);
+  background: rgb(9 9 8 / 70%);
+  color: var(--bone-dim);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.relic-tag-filter:hover,
+.relic-tag-filter.active {
+  color: var(--bone);
+  border-color: rgb(181 138 74 / 58%);
+  background: rgb(181 138 74 / 12%);
+  box-shadow: 0 0 12px rgb(181 138 74 / 10%);
+}
+.relic-clear-filters {
+  color: var(--brass-soft);
+}
+.relic-gallery-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+.relic-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(300px, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+.relic-card {
+  position: relative;
+  min-width: 0;
+  min-height: 300px;
+  padding: 15px;
+  overflow: hidden;
+  border: 1px solid rgb(230 223 207 / 13%);
+  background: linear-gradient(145deg, rgb(31 31 28 / 94%), rgb(15 15 14 / 97%));
+  box-shadow:
+    inset 0 0 0 1px rgb(181 138 74 / 3%),
+    0 12px 30px rgb(0 0 0 / 18%);
+}
+.relic-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 20% 0%,
+    rgb(255 255 255 / 4%),
+    transparent 34%
+  );
+}
+.relic-card-topline {
+  position: relative;
+  display: flex;
+  gap: 11px;
+}
+.relic-image-placeholder {
+  display: grid;
+  place-items: center;
+  flex: 0 0 76px;
+  height: 76px;
+  border: 1px solid rgb(181 138 74 / 30%);
+  background: radial-gradient(circle, #342919, #10100f 68%);
+  color: var(--brass-soft);
+  box-shadow: 0 0 18px rgb(181 138 74 / 10%);
+}
+.relic-image-placeholder span {
+  font-size: 0.46rem;
+  letter-spacing: 0.14em;
+}
+.relic-heading {
+  min-width: 0;
+  padding-top: 4px;
+}
+.relic-heading h2 {
+  margin: 0 0 5px;
+  color: var(--bone);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.28rem;
+  line-height: 1;
+}
+.relic-rarity {
+  font-size: 0.57rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brass-soft);
+}
+.relic-rarity-epic .relic-rarity {
+  color: #cf9aff;
+}
+.relic-rarity-rare .relic-rarity {
+  color: #6cc7ff;
+}
+.relic-rarity-uncommon .relic-rarity {
+  color: #79d68d;
+}
+.relic-description {
+  position: relative;
+  margin: 12px 0 10px;
+  color: var(--bone-dim);
+  font-size: 0.7rem;
+  line-height: 1.55;
+}
+.relic-effect-placeholder {
+  position: relative;
+  padding: 9px 10px;
+  border-left: 2px solid rgb(181 138 74 / 70%);
+  background: rgb(181 138 74 / 6%);
+}
+.relic-effect-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--brass-soft);
+  font-size: 0.58rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.relic-effect-placeholder strong {
+  display: block;
+  margin-top: 5px;
+  color: var(--bone);
+  font-size: 0.67rem;
+}
+.relic-effect-placeholder small {
+  display: block;
+  margin-top: 3px;
+  color: var(--bone-dim);
+  font-size: 0.57rem;
+}
+.relic-level-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 10px;
+}
+.relic-level-values span {
+  padding: 3px 5px;
+  border: 1px solid rgb(230 223 207 / 9%);
+  background: rgb(0 0 0 / 18%);
+  color: var(--bone-dim);
+  font-size: 0.55rem;
+}
+.relic-level-values .relic-value-trigger {
+  width: 100%;
+  color: var(--brass-soft);
+  border-color: rgb(181 138 74 / 18%);
+}
+.relic-tags {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.relic-tags span {
+  color: rgb(230 223 207 / 48%);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.relic-edit-button {
+  position: absolute;
+  right: 12px;
+  bottom: 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 7px;
+  border: 1px solid rgb(181 138 74 / 30%);
+  background: rgb(181 138 74 / 7%);
+  color: var(--brass-soft);
+  font-size: 0.57rem;
+}
+.relic-edit-button:hover {
+  background: rgb(181 138 74 / 14%);
+}
+.relic-queue-button {
+  display: none;
+}
+.relic-page-arrow {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(230 223 207 / 13%);
+  background: rgb(16 16 14 / 80%);
+  color: var(--bone-dim);
+}
+.relic-page-arrow:hover:not(:disabled) {
+  color: var(--bone);
+  border-color: rgb(181 138 74 / 55%);
+  box-shadow: 0 0 14px rgb(181 138 74 / 10%);
+}
+.relic-page-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.relic-empty {
+  grid-column: 1/-1;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 7px;
+  border: 1px dashed rgb(230 223 207 / 13%);
+  color: var(--bone-dim);
+}
+.relic-empty strong {
+  color: var(--bone);
+  font-size: 0.8rem;
+}
+.relic-empty span {
+  font-size: 0.65rem;
+}
+.relic-gallery-footer {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  color: var(--bone-dim);
+  font-size: 0.58rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+@media (max-width: 980px) {
+  .relic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .relic-gallery-header {
+    flex-direction: column;
+  }
+  .relic-grid {
+    grid-template-columns: 1fr;
+  }
+  .relic-page-arrow {
+    flex-basis: 30px;
+    width: 30px;
+  }
+  .relic-gallery-footer {
+    gap: 12px;
+    flex-direction: column;
+  }
+}
+
+/* Creature sustain stats */
+.stat-row-omnivamp svg,
+.stat-row-omnivamp em {
+  color: #ff75b8;
+  text-shadow: 0 0 9px rgb(255 117 184 / 52%);
+}
+.stat-row-lifesteal svg,
+.stat-row-lifesteal em {
+  color: #ff5e67;
+  text-shadow: 0 0 9px rgb(255 94 103 / 52%);
+}
+
+/* Shared creature auto-attack projectile system visuals */
+.test-projectile {
+  position: absolute;
+  z-index: 8;
+  width: 92px;
+  height: 32px;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+}
+.test-projectile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 7px rgb(255 255 255 / 75%));
+}
+.test-projectile-physical img {
+  filter: grayscale(1) brightness(1.8)
+    drop-shadow(0 0 8px rgb(255 255 255 / 85%));
+}
+.test-projectile-fire img {
+  filter: sepia(1) saturate(8) hue-rotate(320deg) brightness(1.25)
+    drop-shadow(0 0 10px rgb(255 92 55 / 90%));
+}
+.test-projectile-cold img {
+  filter: sepia(1) saturate(5) hue-rotate(165deg) brightness(1.35)
+    drop-shadow(0 0 10px rgb(90 200 255 / 90%));
+}
+.test-projectile-light img {
+  filter: sepia(1) saturate(5) hue-rotate(355deg) brightness(1.35)
+    drop-shadow(0 0 10px rgb(255 220 100 / 90%));
+}
+.test-projectile-multi img {
+  filter: sepia(1) saturate(7) hue-rotate(265deg) brightness(1.3)
+    drop-shadow(0 0 12px rgb(190 100 255 / 95%));
+  animation: projectile-spectrum 260ms linear infinite alternate;
+}
+@keyframes projectile-spectrum {
+  from {
+    filter: sepia(1) saturate(7) hue-rotate(250deg) brightness(1.2)
+      drop-shadow(0 0 9px rgb(100 180 255 / 90%));
+  }
+  to {
+    filter: sepia(1) saturate(8) hue-rotate(330deg) brightness(1.35)
+      drop-shadow(0 0 12px rgb(255 105 90 / 95%));
+  }
+}
+.test-projectile-impact {
+  position: absolute;
+  z-index: 9;
+  width: 84px;
+  height: 84px;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  animation: projectile-impact 420ms var(--ease-out) forwards;
+}
+.test-projectile-impact-ring {
+  position: absolute;
+  inset: 8px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  box-shadow:
+    0 0 18px currentColor,
+    inset 0 0 12px currentColor;
+  animation: projectile-ring 420ms ease-out forwards;
+}
+.test-projectile-impact strong {
+  position: relative;
+  z-index: 1;
+  font-size: 1.1rem;
+  color: white;
+  text-shadow:
+    0 0 8px currentColor,
+    0 2px 5px #000;
+}
+.test-projectile-impact small {
+  position: absolute;
+  top: 54px;
+  z-index: 1;
+  font-size: 0.48rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: white;
+  text-shadow: 0 1px 4px #000;
+}
+.impact-physical {
+  color: #e8e4dc;
+}
+.impact-fire {
+  color: #ff6548;
+}
+.impact-cold {
+  color: #63c9ff;
+}
+.impact-light {
+  color: #ffe275;
+}
+.impact-multi {
+  color: #c891ff;
+}
+@keyframes projectile-impact {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes projectile-ring {
+  from {
+    transform: scale(0.55);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+/* Layered damage feedback: each damage type keeps its own vivid combat color. */
+.test-projectile-impact-values {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.test-projectile-impact .impact-number {
+  position: relative;
+  z-index: 2;
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: currentColor;
+  text-shadow:
+    0 0 9px currentColor,
+    0 2px 5px #000;
+}
+.impact-number-physical {
+  color: #f1ece1 !important;
+}
+.impact-number-fire {
+  color: #ff6848 !important;
+}
+.impact-number-cold {
+  color: #65cfff !important;
+}
+.impact-number-light {
+  color: #ffe274 !important;
+}
+.impact-dodged {
+  color: #b8b8c0;
+}
+.impact-dodged strong {
+  color: #d5d5df;
+  text-shadow:
+    0 0 10px rgb(190 190 205 / 70%),
+    0 2px 5px #000;
+}
+
+/* v13 Test Area: use almost the entire viewport and keep the back control pinned left. */
+.test-area-shell {
+  position: relative;
+  min-height: 100svh;
+  width: 100%;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  background: #0b0c0b;
+}
+.test-area-back {
+  position: fixed;
+  top: 2.5vh;
+  left: 2.5vw;
+  z-index: 30;
+  padding: 8px 12px;
+  background: rgb(10 10 9 / 78%);
+  backdrop-filter: blur(8px);
+}
+.test-canvas-frame {
+  width: 95vw;
+  height: 95vh;
+  min-height: 0;
+  margin: 2.5vh auto;
+  overflow: hidden;
+  border-color: rgb(230 223 207 / 16%);
+}
+.test-canvas-controls {
+  left: 2%;
+  right: 2%;
+  bottom: 2%;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 7px;
+}
+.test-action {
+  min-width: 0;
+  min-height: 36px;
+  padding: 6px 8px;
+  white-space: normal;
+  line-height: 1.15;
+}
+.test-projectile-hidden {
+  opacity: 0;
+}
+.test-projectile-ready {
+  opacity: 1;
+  transition: opacity 60ms ease-out;
+}
+
+/* Fast, luminous healing feedback. Particle count/size is supplied by the amount healed. */
+.test-heal-burst {
+  position: absolute;
+  z-index: 10;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  color: #71ff8d;
+  filter: drop-shadow(0 0 7px rgb(87 255 118 / 90%));
+}
+.test-heal-particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--particle-size);
+  height: var(--particle-size);
+  border-radius: 50%;
+  background: #9affad;
+  box-shadow:
+    0 0 6px #55ff76,
+    0 0 13px rgb(74 255 105 / 80%);
+  animation: test-heal-particle 480ms var(--ease-out) var(--particle-delay)
+    forwards;
+  opacity: 0;
+}
+@keyframes test-heal-particle {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(calc(0.7 * var(--heal-scale, 1)));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(-50% + var(--particle-x)),
+        calc(-50% + var(--particle-y))
+      )
+      scale(calc(1.2 * var(--heal-scale, 1)));
+  }
+}
+
+@media (max-width: 900px) {
+  .test-canvas-frame {
+    width: 95vw;
+    height: 95vh;
+  }
+  .test-canvas-controls {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .test-canvas-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .test-area-back {
+    top: 1.5vh;
+    left: 2.5vw;
+  }
+}
+
+/* Shared creature resource feedback: mana/health gain and mana consumption */
+.test-resource-feedback {
+  position: absolute;
+  z-index: 9;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  animation: resource-feedback-float var(--feedback-duration) ease-out forwards;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-shadow:
+    0 0 8px currentColor,
+    0 2px 7px rgb(0 0 0 / 75%);
+}
+
+.test-resource-feedback-health {
+  color: #62f58a;
+}
+.test-resource-feedback-mana-gain,
+.test-resource-feedback-mana-spent {
+  color: #57b8ff;
+}
+.test-resource-feedback-mana-gain {
+  animation-name: mana-feedback-float;
+}
+.test-resource-feedback-mana-spent {
+  animation-name: mana-spent-float;
+}
+
+.test-mana-particles {
+  position: absolute;
+  inset: 50%;
+  width: 4px;
+  height: 4px;
+}
+
+.test-mana-particles i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #69c6ff;
+  box-shadow:
+    0 0 8px #69c6ff,
+    0 0 14px rgb(86 184 255 / 70%);
+  animation: mana-particle-rise var(--feedback-duration) ease-out
+    var(--mana-delay) forwards;
+}
+
+@keyframes resource-feedback-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -35%) scale(0.78);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, -55%) scale(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translate(-50%, -135%) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -175%) scale(0.92);
+  }
+}
+
+@keyframes mana-feedback-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -35%) scale(0.75);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -55%) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -130%) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -175%) scale(0.92);
+  }
+}
+
+@keyframes mana-spent-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -35%) scale(0.82);
+  }
+  14% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(-50%, -105%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -145%) scale(0.9);
+  }
+}
+
+@keyframes mana-particle-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  16% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 0.9;
+    transform: translate(var(--mana-x), var(--mana-y)) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--mana-x), calc(var(--mana-y) - 18px)) scale(0.25);
+  }
+}
+
+.test-projectile.projectile-spell img {
+  width: 38px;
+  height: 38px;
+  filter: drop-shadow(0 0 8px rgb(112 202 255 / 85%));
+}
+
+/* v15: elemental spell projectiles keep the same vivid elemental identity as auto attacks. */
+.test-projectile.projectile-spell.projectile-physical img {
+  filter: grayscale(1) brightness(1.8)
+    drop-shadow(0 0 9px rgb(255 255 255 / 95%));
+}
+.test-projectile.projectile-spell.projectile-fire img {
+  filter: sepia(1) saturate(10) hue-rotate(320deg) brightness(1.3)
+    drop-shadow(0 0 12px rgb(255 82 42 / 95%));
+}
+.test-projectile.projectile-spell.projectile-cold img {
+  filter: sepia(1) saturate(7) hue-rotate(165deg) brightness(1.45)
+    drop-shadow(0 0 12px rgb(75 200 255 / 98%));
+}
+.test-projectile.projectile-spell.projectile-light img {
+  filter: sepia(1) saturate(7) hue-rotate(355deg) brightness(1.45)
+    drop-shadow(0 0 13px rgb(255 220 90 / 98%));
+}
+.test-projectile.projectile-spell.projectile-multi img {
+  filter: sepia(1) saturate(8) hue-rotate(265deg) brightness(1.4)
+    drop-shadow(0 0 14px rgb(205 115 255 / 98%));
+}
+
+/* v15: compact, actor-separated controls — 5 enemy actions + 5 player actions in a 10-column / 2-row board. */
+.test-canvas-controls {
+  left: 1.2%;
+  right: 1.2%;
+  bottom: 1.2%;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(30px, auto));
+  gap: 5px;
+  align-items: stretch;
+}
+.test-controls-side {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+}
+.test-controls-enemy {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+}
+.test-controls-player {
+  grid-column: 6 / span 5;
+  grid-row: 2;
+}
+.test-controls-side-label {
+  display: none;
+}
+.test-action {
+  min-width: 0;
+  min-height: 30px;
+  height: 32px;
+  padding: 3px 5px;
+  gap: 4px;
+  border-radius: 5px;
+  font-size: 0.54rem;
+  line-height: 1;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.test-action svg {
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 4px currentColor);
+}
+.test-action.enemy-attack {
+  color: #ff655a;
+  border-color: rgb(255 92 75 / 38%);
+}
+.test-action.enemy-spell {
+  color: #d78cff;
+  border-color: rgb(190 110 255 / 38%);
+}
+.test-action.enemy-shield {
+  color: #ffca5c;
+  border-color: rgb(255 196 70 / 38%);
+}
+.test-action.enemy-heal {
+  color: #6dff91;
+  border-color: rgb(83 255 120 / 35%);
+}
+.test-action.enemy-mana {
+  color: #61bfff;
+  border-color: rgb(78 177 255 / 35%);
+}
+.test-action.player-attack {
+  color: #72cfff;
+  border-color: rgb(72 191 255 / 40%);
+}
+.test-action.player-spell {
+  color: #b48cff;
+  border-color: rgb(147 106 255 / 42%);
+}
+.test-action.player-shield {
+  color: #ffe276;
+  border-color: rgb(255 213 92 / 42%);
+}
+.test-action.player-heal {
+  color: #76ff9c;
+  border-color: rgb(90 255 126 / 38%);
+}
+.test-action.player-mana {
+  color: #5ebdff;
+  border-color: rgb(68 176 255 / 38%);
+}
+.test-action:hover,
+.test-action.active {
+  box-shadow: 0 0 12px color-mix(in srgb, currentColor 24%, transparent);
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+@media (max-width: 900px) {
+  .test-canvas-controls {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .test-controls-enemy {
+    grid-column: 1 / span 5;
+  }
+  .test-controls-player {
+    grid-column: 1 / span 5;
+  }
+  .test-action {
+    height: 32px;
+    font-size: 0.52rem;
+  }
+}
+@media (max-width: 600px) {
+  .test-canvas-controls {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    max-height: 32%;
+    overflow-y: auto;
+  }
+  .test-controls-side {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .test-action {
+    height: 30px;
+    font-size: 0.48rem;
+  }
+}
+
+/* v16: resource feedback for full shield/health/mana — effect still plays while the numeric gain stays +0. */
+.test-resource-feedback-shield-gain {
+  color: #ffe27a;
+}
+.test-shield-particles {
+  position: absolute;
+  inset: 50%;
+  width: 4px;
+  height: 4px;
+}
+.test-shield-particles i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: #fff0a6;
+  box-shadow:
+    0 0 7px #ffd85a,
+    0 0 13px rgb(255 210 75 / 75%);
+  animation: shield-particle-rise 620ms ease-out var(--shield-delay) forwards;
+  opacity: 0;
+}
+@keyframes shield-particle-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(45deg) scale(0.45);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--shield-x), var(--shield-y)) rotate(160deg)
+      scale(0.2);
+  }
+}
+
+/* v16: the player actor is a movable canvas entity; its inline left/top coordinates own placement. */
+.test-creature-actor-player {
+  right: auto !important;
+  bottom: auto !important;
+}
+
+/* v17: relic tiers and data-driven effect presentation */
+.relic-image-placeholder img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.relic-tier-common {
+  --relic-tier: #f2f2f2;
+}
+.relic-tier-uncommon {
+  --relic-tier: #59df77;
+}
+.relic-tier-rare {
+  --relic-tier: #56a9ff;
+}
+.relic-tier-epic {
+  --relic-tier: #c178ff;
+}
+.relic-tier-legendary {
+  --relic-tier: #ff9b45;
+}
+.relic-tier-mythique {
+  --relic-tier: #ff4545;
+}
+.relic-tier-ultimate {
+  --relic-tier: #080808;
+}
+.relic-card[class*="relic-tier-"] {
+  border-color: color-mix(in srgb, var(--relic-tier) 52%, transparent);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--relic-tier) 16%, #171812),
+    #11120f 72%
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--relic-tier) 16%, transparent),
+    0 12px 30px rgb(0 0 0 / 18%),
+    0 0 22px color-mix(in srgb, var(--relic-tier) 13%, transparent);
+}
+.relic-rarity {
+  color: var(--relic-tier) !important;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--relic-tier) 70%, transparent);
+}
+.relic-type-label {
+  display: block;
+  color: var(--bone-dim);
+  font-size: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-top: 2px;
+}
+.relic-effect-placeholder strong {
+  color: var(--relic-tier, var(--bone));
+}
+
+/* v18: compact developer relic toggles */
+.test-relic-controls {
+  position: absolute;
+  left: 50%;
+  bottom: 78px;
+  transform: translateX(-50%);
+  z-index: 18;
+  width: min(520px, 42vw);
+  padding: 6px 8px;
+  border: 1px solid rgb(230 223 207 / 12%);
+  background: rgb(10 11 10 / 78%);
+  backdrop-filter: blur(8px);
+}
+.test-relic-controls .test-controls-side-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--bone-dim);
+  font-size: 0.5rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.test-relic-list {
+  display: flex;
+  gap: 5px;
+}
+.test-relic-toggle {
+  flex: 1;
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 6px;
+  border: 1px solid rgb(230 223 207 / 14%);
+  background: rgb(255 255 255 / 3%);
+  color: var(--bone-dim);
+  font-size: 0.53rem;
+  cursor: pointer;
+}
+.test-relic-toggle:hover {
+  border-color: rgb(181 138 74 / 48%);
+  color: var(--bone);
+}
+.test-relic-toggle.equipped {
+  border-color: rgb(110 240 125 / 55%);
+  color: #7dff9a;
+  box-shadow: 0 0 12px rgb(90 255 120 / 12%);
+}
+.test-relic-toggle small {
+  display: block;
+  margin-top: 2px;
+  opacity: 0.65;
+  font-size: 0.42rem;
+}
+@media (max-width: 700px) {
+  .test-relic-controls {
+    width: 90vw;
+    bottom: 68px;
+  }
+  .test-relic-list {
+    flex-direction: column;
+  }
+  .test-relic-toggle {
+    min-height: 28px;
+  }
+}
+
+/* v20: centered relic tray + drag/drop creature equipment */
+.test-relic-tray {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 28;
+  pointer-events: auto;
+}
+.test-relic-tray-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 86px;
+  justify-content: center;
+  height: 34px;
+  padding: 5px 10px;
+  border: 1px solid rgb(218 180 95 / 42%);
+  background: rgb(13 14 13 / 88%);
+  color: #f2d58a;
+  border-radius: 7px;
+  cursor: pointer;
+  box-shadow:
+    0 0 16px rgb(210 165 70 / 14%),
+    inset 0 0 10px rgb(255 255 255 / 3%);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.test-relic-tray-button:hover {
+  box-shadow: 0 0 22px rgb(235 191 90 / 28%);
+  color: #fff0bd;
+}
+.test-relic-tray-popover {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translateX(-50%);
+  width: min(430px, 55vw);
+  padding: 8px;
+  border: 1px solid rgb(220 185 105 / 24%);
+  background: rgb(9 10 9 / 94%);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 40%);
+}
+.test-relic-tray-grid {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+.test-relic-icon {
+  width: 36px;
+  height: 36px;
+  padding: 3px;
+  border-radius: 5px;
+  border: 1px solid rgb(230 223 207 / 16%);
+  background: rgb(255 255 255 / 4%);
+  cursor: grab;
+  display: grid;
+  place-items: center;
+}
+.test-relic-icon:active {
+  cursor: grabbing;
+}
+.test-relic-icon:hover {
+  border-color: rgb(231 190 88 / 70%);
+  box-shadow: 0 0 12px rgb(231 190 88 / 20%);
+  transform: translateY(-1px);
+}
+
+.test-relic-icon img,
+.test-equipped-relic img,
+.test-creature-relic-list img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.test-relic-hover-card {
+  margin-top: 7px;
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 5px 8px;
+  padding: 7px;
+  border-top: 1px solid rgb(230 223 207 / 10%);
+  color: var(--bone-dim);
+  font-size: 0.56rem;
+}
+.test-relic-hover-image {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgb(230 223 207 / 15%);
+  border-radius: 5px;
+  overflow: hidden;
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+}
+.test-relic-hover-card strong {
+  color: var(--bone);
+  display: block;
+  font-size: 0.65rem;
+}
+.test-relic-hover-rarity {
+  color: #f2d58a;
+  text-transform: uppercase;
+  font-size: 0.44rem;
+  letter-spacing: 0.1em;
+}
+.test-relic-hover-card p {
+  grid-column: 1 / -1;
+  margin: 0;
+  line-height: 1.35;
+}
+.test-relic-hover-effect {
+  grid-column: 1 / -1;
+  color: #d9bf79;
+}
+.test-relic-hover-tags {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.test-relic-hover-tags span {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: rgb(255 255 255 / 6%);
+  font-size: 0.43rem;
+}
+.test-creature-relics {
+  position: absolute;
+  top: 100%;
+  margin-top: 5px;
+  display: flex;
+  gap: 4px;
+  z-index: 20;
+  min-height: 24px;
+}
+.test-creature-relics-enemy {
+  left: 0;
+}
+.test-creature-relics-player {
+  right: 0;
+}
+.test-equipped-relic {
+  width: 25px;
+  height: 25px;
+  padding: 2px;
+  border: 1px solid rgb(224 190 104 / 45%);
+  border-radius: 4px;
+  background: rgb(12 13 12 / 88%);
+  cursor: pointer;
+  box-shadow: 0 0 9px rgb(226 181 77 / 12%);
+}
+.test-equipped-relic:hover {
+  border-color: #ff8a78;
+  box-shadow: 0 0 12px rgb(255 90 70 / 28%);
+  transform: translateY(-1px);
+}
+.test-creature-actor:has(.test-creature-relics),
+.test-creature-actor:has(.test-hovered-creature-relics) {
+  overflow: visible;
+}
+.test-hovered-creature-relics {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: 0;
+  display: flex;
+  gap: 4px;
+  z-index: 32;
+  padding: 4px;
+  border: 1px solid rgb(230 223 207 / 14%);
+  border-radius: 5px;
+  background: rgb(9 10 9 / 92%);
+  box-shadow: 0 10px 22px rgb(0 0 0 / 28%);
+}
+.test-hovered-creature-relics .test-equipped-relic {
+  flex: 0 0 auto;
+}
+@media (max-width: 700px) {
+  .test-relic-tray-popover {
+    width: 90vw;
+  }
+  .test-relic-tray-grid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+/* v22: Test Area interaction polish */
+.test-area-shell,
+.test-area-shell * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Keep relic preview stable while the icon is draggable. */
+.test-relic-icon {
+  position: relative;
+  -webkit-user-drag: element;
+  touch-action: none;
+}
+.test-relic-hover-card {
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 0;
+  width: min(300px, 42vw);
+  margin: 0;
+  z-index: 100;
+  pointer-events: none;
+  border: 1px solid rgb(220 185 105 / 32%);
+  border-radius: 7px;
+  background: rgb(9 10 9 / 97%);
+  box-shadow:
+    0 16px 36px rgb(0 0 0 / 48%),
+    0 0 18px rgb(220 185 105 / 10%);
+}
+
+/* v22: gallery navigation arrows are tall, wide and intentionally luminous. */
+.relic-gallery-stage {
+  align-items: stretch;
+  min-height: 62vh;
+}
+.relic-page-arrow {
+  flex: 0 0 52px;
+  width: 52px;
+  height: auto;
+  min-height: 100%;
+  align-self: stretch;
+  border: 1px solid rgb(244 222 159 / 62%);
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 10%),
+    rgb(181 138 74 / 12%) 50%,
+    rgb(255 255 255 / 7%)
+  );
+  color: #fff6d4;
+  box-shadow:
+    inset 0 0 18px rgb(255 255 255 / 5%),
+    0 0 16px rgb(230 190 90 / 18%);
+}
+.relic-page-arrow svg {
+  width: 30px;
+  height: 30px;
+  filter: drop-shadow(0 0 7px rgb(255 245 196 / 80%));
+}
+.relic-page-arrow:hover:not(:disabled) {
+  color: #ffffff;
+  border-color: rgb(255 246 199 / 94%);
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 18%),
+    rgb(220 174 72 / 22%) 50%,
+    rgb(255 255 255 / 12%)
+  );
+  box-shadow:
+    inset 0 0 22px rgb(255 255 255 / 9%),
+    0 0 28px rgb(238 196 91 / 35%);
+  filter: brightness(1.18);
+}
+.relic-page-arrow:disabled {
+  opacity: 0.38;
+}
+
+/* Shared relic effect printer: gallery and Test Area use the same visual language. */
+.relic-effect-display {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  color: var(--bone);
+  font-size: 0.67rem;
+}
+.relic-effect-display.compact {
+  min-height: 20px;
+  font-size: 0.61rem;
+  gap: 4px;
+}
+.relic-effect-icon {
+  width: 18px;
+  height: 18px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 900;
+  background: rgb(255 255 255 / 8%);
+  box-shadow: 0 0 9px currentColor;
+}
+.relic-effect-display strong {
+  font-weight: 800;
+  color: inherit;
+}
+.relic-effect-grant {
+  color: var(--bone-dim);
+}
+.relic-effect-stat {
+  font-weight: 800;
+  text-transform: lowercase;
+}
+.relic-effect-display.stat-hp {
+  color: #6cff86;
+}
+.relic-effect-display.stat-mana {
+  color: #66bfff;
+}
+.relic-effect-display.stat-hp-regen {
+  color: #73e88b;
+}
+.relic-effect-display.stat-mana-regen {
+  color: #8bceff;
+}
+.relic-effect-display.stat-attack {
+  color: #ff766d;
+}
+.relic-effect-display.stat-generic {
+  color: #f2d58a;
+}
+.test-relic-hover-effect {
+  grid-column: 1 / -1;
+  padding: 2px 0;
+}
+
+/* Relic effect lists can contain any number of effects; keep each effect self-contained. */
+.relic-effects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.relic-effect-placeholder .relic-level-values {
+  margin-top: 5px;
+}
+.test-relic-hover-effects {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  grid-column: 1 / -1;
+}
+.test-relic-hover-effect-item {
+  padding: 3px 0;
+  border-top: 1px solid rgb(255 255 255 / 6%);
+}
+.test-relic-hover-effect-item:first-child {
+  border-top: 0;
+}
+.test-relic-hover-effect-item .relic-level-values {
+  margin-top: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+/* v27: equipped relic hover information */
+.test-creature-relic-hover-card {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 0;
+  width: min(300px, 30vw);
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 5px 8px;
+  padding: 8px;
+  z-index: 80;
+  pointer-events: auto;
+  border: 1px solid rgb(220 185 105 / 32%);
+  border-radius: 7px;
+  background: rgb(9 10 9 / 97%);
+  box-shadow:
+    0 16px 36px rgb(0 0 0 / 48%),
+    0 0 18px rgb(220 185 105 / 10%);
+  color: var(--bone-dim);
+  font-size: 0.56rem;
+}
+.test-creature-relic-hover-card-enemy {
+  right: auto;
+  left: calc(100% + 10px);
+}
+.test-creature-relic-hover-card strong {
+  color: var(--bone);
+  display: block;
+  font-size: 0.65rem;
+}
+.test-creature-relic-hover-card p {
+  grid-column: 1 / -1;
+  margin: 0;
+  line-height: 1.35;
+}
+.test-creature-relic-hover-card .test-relic-hover-effects {
+  grid-column: 1 / -1;
+}
+@media (max-width: 700px) {
+  .test-creature-relic-hover-card {
+    width: 260px;
+  }
+}
+

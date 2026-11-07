@@ -1,0 +1,80 @@
+{
+  "id": "cold-whiteout-hunt",
+  "name": "Whiteout Hunt",
+  "description": "Every 5 successful Freeze applications or refreshes grants 1 Whiteout for the current run, capped at [5, 8, 10, 12, 15]. Each adds [1, 2, 3, 4, 5] Cold Control. Failed rolls, immune targets and thermal shatter replacements do not count.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/cold-whiteout-hunt.svg",
+  "tags": [
+    "cold",
+    "control",
+    "counter",
+    "stacking"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "giveStatsBasedOnStack",
+      "parameters": {
+        "stackId": "cold-whiteout-hunt",
+        "statGiven": "elements.cold.control",
+        "operation": "multiply"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "stacking": [
+    {
+      "enabled": true,
+      "stackNameOrID": "cold-whiteout-hunt-objective",
+      "name": "Whiteout",
+      "objective": {
+        "metric": "count",
+        "retainExtraProgress": true,
+        "progressBarLimit": -1
+      },
+      "stacksNeedForObjectiv": 5,
+      "maxStacks": 5,
+      "stacksPerTrigger": 1,
+      "currentStackScope": "run",
+      "stackResetCondition": "run_start",
+      "stackOverflowMode": "carry",
+      "stackRewardMode": "repeat",
+      "rewardResetCondition": "run_start",
+      "maxRewards": 1000000,
+      "generators": [
+        {
+          "event": "onAilmentApplied",
+          "rules": {
+            "left": {
+              "scope": "event",
+              "path": "ailmentId"
+            },
+            "op": "eq",
+            "right": "freeze"
+          }
+        }
+      ],
+      "rewardPerObjective": [],
+      "completedStack": {
+        "id": "cold-whiteout-hunt",
+        "name": "Whiteout",
+        "maxStacks": [
+          5,
+          8,
+          10,
+          12,
+          15
+        ],
+        "stacksPerObjective": 1
+      }
+    }
+  ]
+}

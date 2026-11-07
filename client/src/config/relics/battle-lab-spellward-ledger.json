@@ -1,0 +1,65 @@
+{
+  "id": "battle-lab-spellward-ledger",
+  "name": "Battle Lab — Spellward Ledger",
+  "description": "Actual mana spending builds fractional spell-shield charges. Spell payments and mana used against damage count; enemy drains do not. A full charge counters a spell. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-spellward-ledger.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "resource",
+    "spell-shield"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "maxSpellShields"
+      },
+      "values": [
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "trigger": "onManaSpent",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResourceFromEvent",
+        "resource": "spellShields",
+        "amount": {
+          "event": "manaSpent",
+          "percentages": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "cooldown": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ]
+}

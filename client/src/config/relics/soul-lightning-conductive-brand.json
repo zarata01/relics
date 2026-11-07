@@ -1,0 +1,109 @@
+{
+  "id": "soul-lightning-conductive-brand",
+  "name": "Conductive Brand",
+  "description": "Landed Lightning spell hits on effectively Shocked enemies apply Conductive marks for 6 seconds. At 3 marks consume 3 and trigger a target-centered Lightning explosion. Its own burst cannot add its own marks.",
+  "tags": [
+    "soul",
+    "light",
+    "lightning",
+    "offense",
+    "shock",
+    "status",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-lightning-conductive-brand.svg",
+  "effects": [
+    {
+      "trigger": "onSpellHit",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        30,
+        45,
+        60,
+        80,
+        110
+      ],
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "elements"
+            },
+            "op": "includes",
+            "right": "light"
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "targetStatuses.shock.effectPercent"
+            },
+            "op": "gt",
+            "right": 0
+          },
+          {
+            "left": {
+              "scope": "event",
+              "path": "landed"
+            },
+            "op": "eq",
+            "right": true
+          }
+        ]
+      },
+      "mechanic": {
+        "kind": "addStatus",
+        "status": {
+          "id": "conductive",
+          "name": "Conductive",
+          "element": "light",
+          "durationSeconds": 6,
+          "stacksPerHit": 1,
+          "threshold": 3,
+          "consume": 3
+        },
+        "maxDepth": 5,
+        "onThreshold": {
+          "id": "conductive-burst",
+          "name": "Conductive Burst",
+          "type": "aoe",
+          "cooldown": [
+            0
+          ],
+          "targeting": {
+            "mode": "eventTarget"
+          },
+          "center": "target",
+          "element": "light",
+          "damage": [
+            30,
+            45,
+            60,
+            80,
+            110
+          ],
+          "radius": [
+            1.5,
+            1.8,
+            2.2,
+            2.6,
+            3
+          ],
+          "distanceUnit": "meters",
+          "costs": [],
+          "animation": {
+            "id": "thunder-nova"
+          }
+        }
+      }
+    }
+  ]
+}

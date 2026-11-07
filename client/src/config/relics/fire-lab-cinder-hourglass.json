@@ -1,0 +1,60 @@
+{
+  "format": "readable-relic/v1",
+  "id": "fire-lab-cinder-hourglass",
+  "name": "Fire Lab — Cinder Hourglass",
+  "description": "Add [25, 50, 75, 100, 125]% Burn duration. Every 4 actual Burn applications/refreshes triggers a 2 m secondary Fire burst for [2, 4, 6, 8, 10] damage, base spell-reward cooldown 0.5 seconds. Burn ticks and uncommitted thermal-shatter Burn candidates do not fill this objective; the burst cannot create Burn. Progress carries between rooms. Pair with Burn Primer. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/fire-lab-cinder-hourglass.svg",
+  "tags": [
+    "fire",
+    "control",
+    "stacking",
+    "trigger",
+    "developer",
+    "test"
+  ],
+  "stats": {
+    "burn.durationPercent": [25, 50, 75, 100, 125]
+  },
+  "spells": {
+    "cinderBurst": {
+      "id": "fire-lab-cinder-receipt-burst",
+      "name": "Cinder Receipt",
+      "shape": "aoe",
+      "damageClass": "secondary",
+      "element": "fire",
+      "damage": [2, 4, 6, 8, 10],
+      "cooldownSeconds": 0.5,
+      "target": "eventTarget",
+      "area": {
+        "radiusMeters": 2,
+        "center": "target"
+      },
+      "animation": {
+        "id": "furnace-bloom",
+        "durationMs": 650
+      }
+    }
+  },
+  "objectives": [
+    {
+      "id": "fire-lab-cinder-hourglass-applications",
+      "name": "Cinder Receipts",
+      "on": "ailment.applied",
+      "when": {
+        "event.ailmentId": "ignite"
+      },
+      "every": 4,
+      "reset": "run",
+      "rewards": [
+        {
+          "id": "cinder-receipt",
+          "type": "castSpell",
+          "spell": "cinderBurst"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "last-breath-edge",
+  "name": "Last-Breath Edge",
+  "description": "A fractured blade awakens at the edge of death. Below 25% maximum health, doubles your bonus flat physical damage without counting its own amplification.",
+  "tags": [
+    "physical",
+    "offense",
+    "health",
+    "flat",
+    "damage"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/last-breath-edge.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "giveStatsBasedOnStat",
+      "condition": {
+        "type": "statIsLessThanNumber",
+        "parameters": {
+          "stat": "currentHpPercentage",
+          "number": 25
+        }
+      },
+      "parameters": {
+        "statGiven": "elements.physical.flatDamage",
+        "statBased": "elements.physical.flatDamage",
+        "operation": "multiply",
+        "operationParameter": 1
+      },
+      "values": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    }
+  ]
+}

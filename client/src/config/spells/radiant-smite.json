@@ -1,0 +1,45 @@
+{
+  "id": "radiant-smite",
+  "name": "Solar Judgment",
+  "type": "instant",
+  "damage": [
+    30,
+    38,
+    47,
+    58,
+    72
+  ],
+  "element": "light",
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [16, 19, 22, 26, 30]
+    }
+  ],
+  "cooldown": [4.8, 4.5, 4.2, 3.9, 3.6],
+  "description": "Call down solar judgments on nearby enemies. Each direct, dodgeable strike applies a powerful Shock and strikes much harder against enemies already Shocked.",
+  "maxRank": 5,
+  "rankProgression": { "castsRequiredPerRank": [100, 200, 300, 400] },
+  "targeting": { "mode": "auto" },
+  "damageClass": "primary",
+  "ailmentChanceBonus": {
+    "shock": [65, 75, 85, 95, 100]
+  },
+  "ailmentEffectBonus": {
+    "shock": [18, 23, 28, 34, 40]
+  },
+  "targetStatusDamageBonus": {
+    "shock": [35, 45, 55, 65, 80]
+  },
+  "spatialProgram": {
+    "type": "targetedStrikes",
+    "targetCount": [1, 1, 2, 2, 3],
+    "rangeMeters": [8, 9, 10, 11, 12],
+    "channelMs": 500,
+    "movementSpeedMultiplier": 0.7,
+    "targetLockMs": 180,
+    "selection": "uniqueBeforeRepeats",
+    "targetAnimation": { "id": "light-burst", "durationMs": 220 },
+    "animation": { "id": "solar-judgment", "durationMs": 300 }
+  }
+}

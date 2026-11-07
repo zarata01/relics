@@ -1,0 +1,76 @@
+{
+  "id": "lightning-lab-spell-momentum",
+  "name": "Lightning Lab — Spell Momentum",
+  "description": "Successful spells build a short-lived movement and Lightning Control buff. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-spell-momentum.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onSuccessfulSpellCast",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantTimedBuff",
+        "id": "spell-momentum",
+        "name": "Spell Momentum",
+        "durationSeconds": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "maxLevels": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "levelsPerApplication": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stats": [
+          {
+            "stat": "increasedMoveSpeed",
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          },
+          {
+            "stat": "elements.light.increasedControl",
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

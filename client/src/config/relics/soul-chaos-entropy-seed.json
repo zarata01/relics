@@ -1,0 +1,52 @@
+{
+  "id": "soul-chaos-entropy-seed",
+  "name": "Entropy Seed",
+  "description": "A fractured seed anchors the tangled Chaos web. Strengthens body and mind.",
+  "tags": [
+    "soul",
+    "chaos",
+    "seed"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-entropy-seed.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxHp"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "maxMana"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    }
+  ]
+}

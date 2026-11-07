@@ -1,0 +1,33 @@
+{
+  "id": "gleaming-buckler",
+  "name": "Gleaming Buckler",
+  "description": "A polished buckler pares power from each radiant hit. While equipped, grants light flat damage reduction.",
+  "tags": [
+    "light",
+    "defense",
+    "flat"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/gleaming-buckler.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.reduceFlatDamage"
+      },
+      "values": [
+        12,
+        24,
+        36,
+        48,
+        64
+      ]
+    }
+  ]
+}

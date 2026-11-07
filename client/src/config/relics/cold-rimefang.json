@@ -1,0 +1,45 @@
+{
+  "id": "cold-rimefang",
+  "name": "Rimefang",
+  "description": "Add [2, 3, 4, 5, 6] Cold damage to auto-attacks and [20, 25, 30, 35, 40] percentage points of Chill chance to positive actual Cold hits. Native avoidance and immunity still apply.",
+  "tier": "uncommon",
+  "type": "normal",
+  "image": "/relics/cold-rimefang.svg",
+  "tags": [
+    "cold",
+    "offense",
+    "auto-attack",
+    "control"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.flatDamage"
+      },
+      "values": [
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.chillChance"
+      },
+      "values": [
+        20,
+        25,
+        30,
+        35,
+        40
+      ]
+    }
+  ]
+}

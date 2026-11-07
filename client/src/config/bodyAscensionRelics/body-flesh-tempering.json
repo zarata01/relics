@@ -1,0 +1,38 @@
+{
+  "id": "body-flesh-tempering",
+  "name": "Flesh Tempering",
+  "description": "",
+  "tags": [
+    "body",
+    "ascension"
+  ],
+  "tier": "common",
+  "type": "tree",
+  "image": "/relics/body-flesh-tempering.svg",
+  "statLabel": "Flat Physical Damage",
+  "upgradeName": "Flesh Tempering",
+  "bodyLevelRequired": 1,
+  "levelValues": [
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.physical.flatDamage"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "soul-area-expanse",
+  "name": "Expanse",
+  "description": "A small circle of power grows beyond its old boundary.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "area",
+    "spell"
+  ],
+  "image": "/relics/soul-area-expanse.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "additionalAoeSpellRadius"
+      },
+      "values": [
+        0.25,
+        0.5,
+        0.75,
+        1,
+        1.5
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedAoeSpellRadius"
+      },
+      "values": [
+        5,
+        10,
+        15,
+        20,
+        30
+      ]
+    }
+  ]
+}

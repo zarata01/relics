@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc"><title id="title">Frostbound Seal</title><desc id="desc">A fractured frozen signet ring with a snowflake suspended inside.</desc>
+<defs>
+<radialGradient id="bg" cx="50%" cy="40%" r="68%"><stop stop-color="#467a99"/><stop offset=".58" stop-color="#173340"/><stop offset="1" stop-color="#111820"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c2"/><stop offset=".4" stop-color="#d1b879"/><stop offset=".75" stop-color="#8b754a"/><stop offset="1" stop-color="#d9c394"/></linearGradient>
+<linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9f2df"/><stop offset=".45" stop-color="#b5c4da"/><stop offset="1" stop-color="#65788e"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcfbff"/><stop offset=".42" stop-color="#90d3e3"/><stop offset="1" stop-color="#457b9a"/></linearGradient>
+<radialGradient id="gem"><stop stop-color="#ece9ff"/><stop offset=".42" stop-color="#b4a7e5"/><stop offset="1" stop-color="#625786"/></radialGradient>
+<radialGradient id="amber"><stop stop-color="#fff0a6"/><stop offset=".5" stop-color="#ecad50"/><stop offset="1" stop-color="#9b5930"/></radialGradient>
+</defs>
+<circle cx="64" cy="64" r="59" fill="url(#bg)" stroke="#929883" stroke-width="2"/>
+<circle cx="64" cy="64" r="53" fill="none" stroke="#ddc797" stroke-opacity=".4" stroke-dasharray="15 5 2 5"/>
+<path d="M57 22 33 34 20 57l6 28 19 17 27 6 27-15 10-24-7-26-23-19-13 7 11 9 17 12 7 20-11 18-20 9-21-5-14-14-3-19 10-17 15-6Z" fill="url(#ice)" stroke="#d0f6ff" stroke-width="2"/>
+<path d="m57 22 4 14-10 9M27 81l12-3 4 13M90 91l-8-10 14-7M96 42l-12 7 7 13" fill="none" stroke="#37637c" stroke-width="2"/>
+<circle cx="65" cy="65" r="23" fill="#081e32" stroke="#71b5ce" stroke-opacity=".6"/>
+<g stroke="#dcfcff" stroke-linecap="round" fill="none"><path d="M65 45v40M48 55l34 20M48 75l34-20" stroke-width="3"/><path d="m60 48 5 5 5-5m-10 34 5-5 5 5M49 60l7-2-2-7m22 28-2-7 7-2m-32 0 7 2-2 7m22-28-2 7 7 2" stroke-width="1.6"/></g>
+<g fill="#cbf6ff"><path d="m32 25 4 5-4 6-4-6Z"/><path d="m103 99 4 5-4 6-4-6Z"/></g>
+<g stroke="#f6e9c9" stroke-width="1.1" stroke-linecap="round"><path d="M26 23h8m-4-4v8M96 105h8m-4-4v8"/></g>
+</svg>

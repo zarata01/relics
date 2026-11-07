@@ -1,0 +1,103 @@
+{
+  "id": "battle-lab-damage-type-gates",
+  "name": "Battle Lab \u2014 Damage Type Gates",
+  "description": "Developer conditions: Fire damage actually dealt; Fire-only hit composition; and true HP damage. Resources still obey their normal caps.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-damage-type-gates.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onDamageDealt",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentMana"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rules": {
+        "damage": {
+          "kind": "compare",
+          "amount": {
+            "metric": "damageDealt",
+            "selection": {
+              "element": "fire",
+              "nature": "any"
+            }
+          },
+          "op": "gte",
+          "threshold": {
+            "kind": "flat",
+            "value": 50
+          }
+        }
+      }
+    },
+    {
+      "trigger": "onSpellHit",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentShield"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "rules": {
+        "damage": {
+          "kind": "composition",
+          "metric": "hitDamage",
+          "selection": {
+            "element": "fire",
+            "nature": "any"
+          },
+          "mode": "only"
+        }
+      }
+    },
+    {
+      "trigger": "onDamageDealt",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentMana"
+      },
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "rules": {
+        "damage": {
+          "kind": "compare",
+          "amount": {
+            "metric": "hpDamage",
+            "selection": {
+              "element": "any",
+              "nature": "true"
+            }
+          },
+          "op": "gt",
+          "threshold": {
+            "kind": "flat",
+            "value": 0
+          }
+        }
+      }
+    }
+  ]
+}

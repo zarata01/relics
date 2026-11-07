@@ -1,0 +1,78 @@
+{
+  "id": "cold-highwinter-charm",
+  "name": "Highwinter Charm",
+  "description": "While above 90% HP at impact, Cold-tagged spell hits add Cold damage equal to [10, 15, 20, 25, 30]% of the whole empowered hit before target amplification and defenses. Mixed Cold spells qualify; secondary packets do not.",
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/cold-highwinter-charm.svg",
+  "tags": [
+    "cold",
+    "offense",
+    "health"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onSpellCast",
+      "act": "addHitDamageMark",
+      "parameters": {},
+      "values": [
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "hitDamage": {
+        "id": "highwinter-bonus",
+        "appliesTo": "spell",
+        "element": "cold",
+        "damageType": "normal",
+        "formula": {
+          "calc": "multiply",
+          "values": [
+            {
+              "scope": "event",
+              "path": "originalDamage"
+            },
+            {
+              "calc": "divide",
+              "values": [
+                {
+                  "scope": "event",
+                  "path": "markValue"
+                },
+                100
+              ]
+            }
+          ]
+        },
+        "valueUnit": "percent",
+        "amountDescription": "extra Cold damage copied from whole hit power before target mitigation"
+      },
+      "rules": {
+        "all": [
+          {
+            "left": {
+              "scope": "event",
+              "path": "spellElements"
+            },
+            "op": "includes",
+            "right": "cold"
+          },
+          {
+            "left": {
+              "resource": {
+                "scope": "caster",
+                "pool": "hp",
+                "measure": "percent"
+              }
+            },
+            "op": "gt",
+            "right": 90
+          }
+        ]
+      }
+    }
+  ]
+}

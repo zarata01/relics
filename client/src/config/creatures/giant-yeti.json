@@ -1,0 +1,103 @@
+{
+  "id": "giant-yeti",
+  "name": "Giant Yeti",
+  "description": "A towering white-furred mountain brute. Thick winter hide softens physical blows; heavy ice volleys punish players who stand still.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 3600,
+    "hpRegen": 12,
+    "maxMana": 500,
+    "manaRegen": 10,
+    "attackSpeed": 0.7,
+    "haste": 0,
+    "moveSpeed": 3.2,
+    "attackDamage": 80,
+    "dodgeChance": 2,
+    "blockChance": 5,
+    "durability": 24
+  },
+  "elements": {
+    "physical": {
+      "resistance": 25,
+      "reducePercentDamage": 12
+    },
+    "cold": {
+      "resistance": 65,
+      "flatDamage": 18
+    },
+    "fire": {
+      "resistance": -20
+    },
+    "light": {
+      "resistance": 10
+    }
+  },
+  "relics": {
+    "allowed": [
+      "frost-bite",
+      "frost-ward",
+      "winter-mantle",
+      "frostplate-seal",
+      "rime-crown",
+      "rimeheart-censer",
+      "glacier-urn",
+      "vital-core",
+      "physical-force",
+      "mana-weave",
+      "vital-pulse",
+      "iron-ward"
+    ],
+    "starting": [],
+    "maxHeld": 5,
+    "allowedRelicTags": [
+      "cold",
+      "hp",
+      "health",
+      "mana",
+      "offense",
+      "defense",
+      "regen"
+    ],
+    "roomSpawn": {
+      "min": 2,
+      "max": 4,
+      "pool": [
+        "frost-bite",
+        "frost-ward",
+        "winter-mantle",
+        "frostplate-seal",
+        "rime-crown",
+        "rimeheart-censer",
+        "glacier-urn",
+        "vital-core",
+        "physical-force",
+        "mana-weave",
+        "vital-pulse",
+        "iron-ward"
+      ]
+    }
+  },
+  "level": 0,
+  "spellRankByLevel": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5],
+  "rarityRole": "Boss",
+  "worlds": [
+    "The Frost Reliquary"
+  ],
+  "bossWorlds": [
+    "The Frost Reliquary"
+  ],
+  "picture": "/creatures/giant-yeti.svg",
+  "spells": {
+    "offensive": [
+      "yeti-ice-hurl",
+      "yeti-avalanche",
+      "yeti-frostquake",
+      "yeti-skyfall-spears"
+    ],
+    "defensive": [
+      "yeti-glacial-refuge"
+    ],
+    "special": ["yeti-permafrost-roar"],
+    "boss": []
+  }
+}

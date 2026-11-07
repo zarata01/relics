@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc">
+<title id="title">Spark Fairy</title><desc id="desc">A luminous fae with four translucent wings, a star crown and tiny arcs of living lightning.</desc>
+<defs>
+<linearGradient id="robe" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0e7cf"/><stop offset="1" stop-color="#b0a499"/></linearGradient>
+<linearGradient id="skin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ecd7b6"/><stop offset="1" stop-color="#b9a27f"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0d8a3"/><stop offset="1" stop-color="#8a754e"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d0dee1"/><stop offset="1" stop-color="#5f7587"/></linearGradient>
+<linearGradient id="ivory" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3d7"/><stop offset="1" stop-color="#b0b8b4"/></linearGradient>
+<linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9da58b"/><stop offset="1" stop-color="#58695e"/></linearGradient>
+<linearGradient id="leather" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9b7454"/><stop offset="1" stop-color="#4c403a"/></linearGradient>
+<linearGradient id="horn" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8c4a1"/><stop offset="1" stop-color="#6c594f"/></linearGradient>
+<linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ecf6ef"/><stop offset="1" stop-color="#89b3c6"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d5fbff"/><stop offset="1" stop-color="#558eaf"/></linearGradient>
+<linearGradient id="ember" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e18e59"/><stop offset="1" stop-color="#833b3c"/></linearGradient>
+<linearGradient id="basalt" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#68525b"/><stop offset="1" stop-color="#252937"/></linearGradient>
+<linearGradient id="straw" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0c69a"/><stop offset="1" stop-color="#a48a62"/></linearGradient>
+<linearGradient id="lightcloth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eee2e0"/><stop offset="1" stop-color="#9c8eae"/></linearGradient>
+<linearGradient id="lightblade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff8ce"/><stop offset="1" stop-color="#99bfd2"/></linearGradient>
+<radialGradient id="atmo" cx="50%" cy="42%" r="65%"><stop stop-color="#484153"/><stop offset=".65" stop-color="#17212a"/><stop offset="1" stop-color="#0b1119"/></radialGradient>
+<linearGradient id="flame" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#ed8050"/><stop offset=".58" stop-color="#ffc67b"/><stop offset="1" stop-color="#fff1b8"/></linearGradient>
+<linearGradient id="spectral" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ccf7fc" stop-opacity=".92"/><stop offset=".5" stop-color="#79b9d6" stop-opacity=".85"/><stop offset="1" stop-color="#597695" stop-opacity=".25"/></linearGradient>
+<linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f3e3ff" stop-opacity=".65"/><stop offset=".55" stop-color="#a6a4e0" stop-opacity=".3"/><stop offset="1" stop-color="#e8d0f1" stop-opacity=".08"/></linearGradient>
+</defs>
+<rect width="320" height="320" rx="20" fill="url(#atmo)"/>
+<circle cx="160" cy="151" r="123" fill="none" stroke="#efd99f" stroke-opacity=".13" stroke-width="1"/>
+<path d="M57 71a127 127 0 0 1 209 51M246 245a127 127 0 0 1-184-23" fill="none" stroke="#efd99f" stroke-opacity=".22" stroke-width="2"/>
+<path d="M40 264q55-18 93 2 54-14 138-2" fill="none" stroke="#efd99f" stroke-opacity=".1" stroke-width="2"/>
+<ellipse cx="162" cy="266" rx="83" ry="14" fill="#050b11" fill-opacity=".65"/>
+<g stroke="#172029" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+
+<path d="M139 140Q49 138 58 63q56 0 93 62m27 15q86-14 78-83-59 8-89 65" fill="url(#wing)" stroke="#d7caff" stroke-width="2"/>
+<path d="M143 157q-75-10-86 52 51 25 95-33m21-19q76-8 90 48-54 27-89-29" fill="url(#wing)" stroke="#dbcaff" stroke-width="2"/>
+<path d="M63 70q64 65 78 67M250 68q-59 64-76 72M61 205l79-47m113 44-78-44" fill="none" stroke="#f3e8ff" stroke-opacity=".6" stroke-width="2"/>
+<path d="m143 141 34 0 13 41-28 31-28-30Z" fill="url(#lightcloth)"/>
+<path d="m149 192-10 49 11 7 15-43m6-6 17 42 12-6-18-46" fill="#dacdb2"/>
+<path d="m143 147-30 21-21-11m83-11 25 21 27-13" fill="none" stroke="#f3dcbd" stroke-width="8"/>
+<path d="M139 110q-4-29 22-32 29 0 29 30l-8 24-21 14-18-14Z" fill="#e9cdb0"/>
+<path d="M139 110q-13-27 11-40 33-13 49 20l-13 34-9-23-15-18-19 28Z" fill="#d5bddd"/>
+<path d="m144 113 11 0m15 0 10-2" stroke="#77577e" stroke-width="3"/>
+<path d="m154 129 12 0" stroke="#af8b8d" stroke-width="2"/>
+<path d="m144 79-4-17 17 9 5-21 8 20 18-11-5 24Z" fill="url(#gold)"/>
+<path d="m162 153 7 12-7 13-8-13Z" fill="#fff4b4" stroke="#fff6df"/>
+<path d="m81 149-10-12 9-12-18-8m178 32 11-13-5-10 15-10" fill="none" stroke="#f3e49a" stroke-width="3"/>
+<g fill="#f8edba" stroke="none"><circle cx="95" cy="232" r="3"/><circle cx="226" cy="241" r="3"/><circle cx="215" cy="44" r="2"/></g>
+
+</g>
+<g fill="#efd99f" opacity=".55"><circle cx="40" cy="96" r="1.5"/><circle cx="276" cy="209" r="1.4"/><circle cx="78" cy="49" r="1"/><circle cx="241" cy="45" r="1.2"/></g>
+</svg>

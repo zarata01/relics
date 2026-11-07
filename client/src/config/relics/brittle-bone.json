@@ -1,0 +1,33 @@
+{
+  "id": "brittle-bone",
+  "name": "Brittle Bone",
+  "description": "A cracked bone charm lowers physical resistance. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "physical",
+    "defense",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/brittle-bone.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.physical.resistance"
+      },
+      "values": [
+        -5,
+        -10,
+        -15,
+        -20,
+        -30
+      ]
+    }
+  ]
+}

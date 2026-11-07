@@ -1,0 +1,8 @@
+{
+  "id": "molten-ward",
+  "name": "Molten Ward",
+  "type": "pulse",
+  "asset": "/effects/molten-ward.svg",
+  "durationMs": 700,
+  "color": "#ffb971"
+}

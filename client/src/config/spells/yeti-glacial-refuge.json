@@ -1,0 +1,57 @@
+{
+  "id": "yeti-glacial-refuge",
+  "name": "Glacial Refuge",
+  "type": "instant",
+  "effects": [
+    {
+      "act": "gainTemporaryShield",
+      "amount": {
+        "stat": "maxHp",
+        "percentages": [
+          8,
+          10,
+          12,
+          14,
+          16
+        ]
+      },
+      "parameters": {
+        "durationSeconds": 10
+      }
+    },
+    {
+      "act": "gainHealth",
+      "amount": {
+        "stat": "maxHp",
+        "percentages": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    }
+  ],
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": [90, 96, 104, 114, 126]
+    }
+  ],
+  "cooldown": [22, 20, 18, 16, 14],
+  "description": "Wrap in a glacial ward: gain a temporary universal shield and restore health. Every rank increases both recovery and casting frequency.",
+  "maxRank": 5,
+  "targeting": {
+    "mode": "self"
+  },
+  "ai": {
+    "healthBelowPercent": 55,
+    "requiresEmptyShield": true
+  },
+  "animation": {
+    "id": "glacial-ward",
+    "durationMs": 750
+  },
+  "element": "cold"
+}

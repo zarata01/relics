@@ -1,0 +1,70 @@
+{
+  "id": "stonehide-boar",
+  "name": "Stonehide Boar",
+  "description": "Thick hide and curved tusks; less evasive but tougher than the lighter predators. Mineral plates reinforce the hide without changing the animal anatomy.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 315,
+    "hpRegen": 1.1,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1,
+    "moveSpeed": 4.3,
+    "attackDamage": 17,
+    "dodgeChance": 2,
+    "blockChance": 0,
+    "durability": 13
+  },
+  "elements": {
+    "physical": {
+      "resistance": 35,
+      "flatDamage": 5
+    },
+    "light": {
+      "resistance": -15
+    }
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward"
+      ]
+    },
+    "maxHeld": 2,
+    "allowedRelicTags": [
+      "physical",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Stonehollow Reliquary"
+  ],
+  "picture": "/creatures/stonehide-boar.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": [],
+    "special": [
+      "charging-rush"
+    ]
+  }
+}

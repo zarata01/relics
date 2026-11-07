@@ -1,0 +1,33 @@
+{
+  "id": "ember-fang",
+  "name": "Ember Fang",
+  "description": "A relic that feeds destructive fire into every attack.",
+  "tags": [
+    "fire",
+    "offense",
+    "damage"
+  ],
+  "tier": "common",
+  "type": "normal",
+  "image": "/relics/ember-fang.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.fire.flatDamage"
+      },
+      "values": [
+        4,
+        8,
+        12,
+        16,
+        24
+      ]
+    }
+  ]
+}

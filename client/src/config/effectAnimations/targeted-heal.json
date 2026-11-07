@@ -1,0 +1,8 @@
+{
+  "id": "targeted-heal",
+  "name": "Descending Renewal",
+  "type": "targetedHeal",
+  "asset": "/effects/targeted-heal.svg",
+  "durationMs": 650,
+  "color": "#78ffc0"
+}

@@ -1,0 +1,207 @@
+{
+  "version": 1,
+  "soulExperiencePerBodyExperience": 0.25,
+  "checkpointIntervalMs": 1000,
+  "metrics": [
+    {
+      "key": "damageDealt",
+      "label": "Damage dealt",
+      "unit": ""
+    },
+    {
+      "key": "damageTaken",
+      "label": "Damage taken",
+      "unit": ""
+    },
+    {
+      "key": "hpDamageTaken",
+      "label": "HP damage taken",
+      "unit": ""
+    },
+    {
+      "key": "shieldDamageTaken",
+      "label": "Shield damage taken",
+      "unit": ""
+    },
+    {
+      "key": "manaDamagePrevented",
+      "label": "Damage redirected to mana",
+      "unit": ""
+    },
+    {
+      "key": "healing",
+      "label": "HP restored",
+      "unit": ""
+    },
+    {
+      "key": "overheal",
+      "label": "Overhealing",
+      "unit": ""
+    },
+    {
+      "key": "suppressedHealing",
+      "label": "Healing prevented",
+      "unit": ""
+    },
+    {
+      "key": "autoAttacks",
+      "label": "Auto attacks performed",
+      "unit": ""
+    },
+    {
+      "key": "spellsCast",
+      "label": "Successful ordinary spells",
+      "unit": ""
+    },
+    {
+      "key": "relicSpellsCast",
+      "label": "Successful relic spells",
+      "unit": ""
+    },
+    {
+      "key": "kills",
+      "label": "Enemies killed",
+      "unit": ""
+    },
+    {
+      "key": "hitsLanded",
+      "label": "Hits landed",
+      "unit": ""
+    },
+    {
+      "key": "hitsReceived",
+      "label": "Hits received",
+      "unit": ""
+    },
+    {
+      "key": "dodges",
+      "label": "Hits dodged",
+      "unit": ""
+    },
+    {
+      "key": "blocks",
+      "label": "Hits blocked",
+      "unit": ""
+    },
+    {
+      "key": "spellCounters",
+      "label": "Spells countered",
+      "unit": ""
+    },
+    {
+      "key": "manaSpent",
+      "label": "Mana spent",
+      "unit": ""
+    },
+    {
+      "key": "manaGained",
+      "label": "Mana restored",
+      "unit": ""
+    },
+    {
+      "key": "shieldGained",
+      "label": "Universal shield gained",
+      "unit": ""
+    },
+    {
+      "key": "elementalShieldGained",
+      "label": "Elemental barrier gained",
+      "unit": ""
+    },
+    {
+      "key": "spellShieldsGained",
+      "label": "Spell-counter charges gained",
+      "unit": ""
+    },
+    {
+      "key": "hpLost",
+      "label": "HP lost, all causes",
+      "unit": ""
+    },
+    {
+      "key": "absorbedDamage",
+      "label": "Damage absorbed",
+      "unit": ""
+    },
+    {
+      "key": "mitigatedDamage",
+      "label": "Damage mitigated",
+      "unit": ""
+    },
+    {
+      "key": "hazardDamageTaken",
+      "label": "Hazard damage taken",
+      "unit": ""
+    },
+    {
+      "key": "hazardPulses",
+      "label": "Hazard pulses received",
+      "unit": ""
+    },
+    {
+      "key": "environmentInteractions",
+      "label": "Environment interactions",
+      "unit": ""
+    },
+    {
+      "key": "relicsPicked",
+      "label": "Relics collected",
+      "unit": ""
+    },
+    {
+      "key": "combatSeconds",
+      "label": "Active combat time",
+      "unit": "s"
+    },
+    {
+      "key": "hpDamageDealt",
+      "label": "HP damage dealt",
+      "unit": ""
+    },
+    {
+      "key": "shieldDamageDealt",
+      "label": "Shield damage dealt",
+      "unit": ""
+    },
+    {
+      "key": "manaDamageDealt",
+      "label": "Damage dealt via mana redirection",
+      "unit": ""
+    },
+    {
+      "key": "hitAttempts",
+      "label": "Outgoing hit attempts",
+      "unit": ""
+    },
+    {
+      "key": "enemyAvoidances",
+      "label": "Outgoing hits dodged or blocked",
+      "unit": ""
+    },
+    {
+      "key": "cachesOpened",
+      "label": "Caches opened",
+      "unit": ""
+    },
+    {
+      "key": "altarOfferings",
+      "label": "Altar offerings",
+      "unit": ""
+    },
+    {
+      "key": "shrineBlessings",
+      "label": "Shrine blessings taken",
+      "unit": ""
+    },
+    {
+      "key": "altarWavesSpawned",
+      "label": "Altar waves spawned",
+      "unit": ""
+    },
+    {
+      "key": "deathsPrevented",
+      "label": "Deaths prevented by relics",
+      "unit": ""
+    }
+  ]
+}

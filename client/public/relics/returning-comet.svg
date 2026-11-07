@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc"><title id="title">Returning Comet</title><desc id="desc">A curved silver comet returning around an amber heart.</desc>
+<defs>
+<radialGradient id="bg" cx="50%" cy="40%" r="68%"><stop stop-color="#585775"/><stop offset=".58" stop-color="#2b2b3d"/><stop offset="1" stop-color="#111820"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c2"/><stop offset=".4" stop-color="#d1b879"/><stop offset=".75" stop-color="#8b754a"/><stop offset="1" stop-color="#d9c394"/></linearGradient>
+<linearGradient id="silver" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9f2df"/><stop offset=".45" stop-color="#b5c4da"/><stop offset="1" stop-color="#65788e"/></linearGradient>
+<linearGradient id="ice" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcfbff"/><stop offset=".42" stop-color="#90d3e3"/><stop offset="1" stop-color="#457b9a"/></linearGradient>
+<radialGradient id="gem"><stop stop-color="#ece9ff"/><stop offset=".42" stop-color="#b4a7e5"/><stop offset="1" stop-color="#625786"/></radialGradient>
+<radialGradient id="amber"><stop stop-color="#fff0a6"/><stop offset=".5" stop-color="#ecad50"/><stop offset="1" stop-color="#9b5930"/></radialGradient>
+</defs>
+<circle cx="64" cy="64" r="59" fill="url(#bg)" stroke="#929883" stroke-width="2"/>
+<circle cx="64" cy="64" r="53" fill="none" stroke="#ddc797" stroke-opacity=".4" stroke-dasharray="15 5 2 5"/>
+<path d="M99 36Q42 10 29 52 19 88 58 97 35 83 48 65 66 43 99 36Z" fill="url(#silver)" stroke="#f4ecd7" stroke-width="2"/>
+<path d="M96 38Q50 35 42 58 35 77 55 89" fill="none" stroke="#8898b6" stroke-width="2"/>
+<path d="M88 92q-15 17-33 13 31-1 29-29-8-24-30-24 25-13 42 5 17 19-8 35Z" fill="url(#silver)" stroke="#e5dabb" stroke-width="1.5"/>
+<path d="m78 75 8 20 12-15" fill="none" stroke="#fff0c9" stroke-width="2" stroke-linejoin="round"/>
+<path d="m63 42 17 18-5 24-24-2-8-21Z" fill="url(#amber)" stroke="#ffe6a5" stroke-width="2"/>
+<path d="m63 44-8 17 9 19 5-19Z" fill="#ffeda6" opacity=".65"/>
+<path d="m93 25 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#f4e5bb"/>
+<path d="M15 77h9M18 73v8M106 61h7" stroke="#e7dcc4" stroke-width="1.2"/>
+<g stroke="#f6e9c9" stroke-width="1.1" stroke-linecap="round"><path d="M26 23h8m-4-4v8M96 105h8m-4-4v8"/></g>
+</svg>

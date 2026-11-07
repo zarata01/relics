@@ -1,0 +1,57 @@
+{
+  "id": "soul-fire-ember-communion",
+  "name": "Ember Communion",
+  "description": "Life restored feeds the inner furnace: actual healing creates stored fire power. Excess and prevented healing are not counted.",
+  "tags": [
+    "soul",
+    "fire",
+    "utility",
+    "health",
+    "healing",
+    "absorption",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-fire-ember-communion.svg",
+  "effects": [
+    {
+      "trigger": "onHeal",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        3,
+        2.5,
+        2,
+        1.5,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResourceFromEvent",
+        "resource": "absorbedPower:fire",
+        "amount": {
+          "event": "healing",
+          "percentages": [
+            40,
+            55,
+            70,
+            85,
+            100
+          ]
+        },
+        "cooldown": [
+          3,
+          2.5,
+          2,
+          1.5,
+          1
+        ]
+      }
+    }
+  ]
+}

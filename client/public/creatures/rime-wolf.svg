@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title desc"><title id="title">Rime Wolf</title><desc id="desc">A wild wolf with long muzzle, erect ears and a lean muscular frame; Rime coats the fur and paws; bites and claws carry cold.</desc>
+<defs><radialGradient id="bg"><stop stop-color="#11212c"/><stop offset="1" stop-color="#0c1115"/></radialGradient><linearGradient id="fur" x2=".2" y2="1"><stop stop-color="#cedfe0"/><stop offset="1" stop-color="#6d879d"/></linearGradient><linearGradient id="shade" x2="0" y2="1"><stop stop-color="#6d879d"/><stop offset="1" stop-color="#253036"/></linearGradient><linearGradient id="pale" x2="0" y2="1"><stop stop-color="#eff5e5"/><stop offset="1" stop-color="#cedfe0"/></linearGradient><linearGradient id="mane" x2="0" y2="1"><stop stop-color="#6b8197"/><stop offset="1" stop-color="#20262c"/></linearGradient></defs>
+<rect width="320" height="320" rx="16" fill="url(#bg)"/><circle cx="161" cy="164" r="122" stroke="#88e7ff" stroke-opacity=".15" fill="none"/><path d="M30 272Q152 249 289 267" stroke="#88e7ff" stroke-opacity=".25" fill="none"/><ellipse cx="159" cy="256" rx="118" ry="11" fill="#050a0d" opacity=".6"/>
+<g stroke="#17232a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M81 178Q33 173 28 205Q63 208 93 192" fill="url(#shade)"/>
+<path d="M86 193L82 250L108 250L111 193M155 205L152 253L177 253L178 208" fill="url(#shade)"/>
+<path d="M75 168Q102 148 148 157L175 137L195 124L220 169L202 215Q148 229 83 211L73 196Z" fill="url(#fur)"/>
+<path d="M107 193L111 225L103 250L133 250L137 204M188 188L180 233L179 251L208 251L202 213L218 180" fill="url(#fur)"/>
+<path d="M179 139L184 86L205 112L230 87L235 126L272 150L253 173L226 169L208 189L190 173L174 179Z" fill="url(#fur)"/>
+<path d="M188 92L190 126L202 114M229 94L218 123L233 126" fill="url(#shade)"/>
+<path d="M211 150L230 145L267 150L251 172L225 174L212 184L204 171Z" fill="url(#pale)"/>
+<path d="M263 144L278 150L269 157L257 156Z" fill="#171f25"/>
+<path d="M210 135L227 137L220 144Z" fill="#15222c"/><path d="M215 139L223 139" stroke="#88e7ff" stroke-width="3"/><path d="M250 163L230 166" fill="none"/><path d="M240 164L239 174L246 165" fill="#e9e9df"/>
+<path d="M178 145L163 172L176 169L161 191L183 187L175 205L194 191" fill="url(#pale)"/></g>
+<g stroke="#88e7ff" fill="none" stroke-width="2.2" stroke-linejoin="round" opacity=".8"><path d="M108 174l8 10-2 19M145 165l-9 18 8 9M191 192l9-15"/></g>
+<g fill="#88e7ff" opacity=".5"><circle cx="73" cy="87" r="2"/><circle cx="273" cy="111" r="1.4"/><circle cx="144" cy="75" r="1"/></g></svg>

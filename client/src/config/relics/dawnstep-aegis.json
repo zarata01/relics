@@ -1,0 +1,51 @@
+{
+  "id": "dawnstep-aegis",
+  "name": "Dawnstep Aegis",
+  "description": "After a successful dodge, restore shield points. The recovery has a short cooldown.",
+  "tier": "rare",
+  "type": "normal",
+  "maxLevel": 5,
+  "image": "/relics/dawnstep-aegis.svg",
+  "tags": [
+    "dawn",
+    "defense",
+    "shield",
+    "dodge"
+  ],
+  "effects": [
+    {
+      "trigger": "onDodge",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResource",
+        "resource": "shield",
+        "amount": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "cooldown": [
+          6,
+          5.5,
+          5,
+          4.5,
+          4
+        ]
+      }
+    }
+  ]
+}

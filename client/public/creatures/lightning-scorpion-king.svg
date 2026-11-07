@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc"><title id="title">Lightning Scorpion King</title><desc id="desc">An enormous gold-and-charcoal scorpion with eight jointed legs, two heavy pincers and a high segmented tail carrying blue electrical cracks.</desc><defs><linearGradient id="hide" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#c4a76a"/><stop offset="1" stop-color="#5a6054"/></linearGradient><radialGradient id="aura"><stop stop-color="#78dfff" stop-opacity=".14"/><stop offset="1" stop-color="#78dfff" stop-opacity="0"/></radialGradient><linearGradient id="plate" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c4a76a"/><stop offset="1" stop-color="#5a6054"/></linearGradient></defs><rect width="512" height="512" rx="20" fill="#0b1118"/><circle cx="256" cy="257" r="224" fill="url(#aura)"/><circle cx="256" cy="257" r="214" fill="none" stroke="#78dfff" stroke-opacity=".23"/><ellipse cx="256" cy="443" rx="186" ry="19" fill="#030709"/><g stroke="#212e37" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<g fill="none" stroke="#8d744d" stroke-width="16"><path d="M206 285 126 261 73 230 M196 309 121 305 53 287 M196 335 125 351 62 365 M211 361 163 399 112 420 M306 285 386 261 439 230 M316 309 391 305 459 287 M316 335 387 351 450 365 M301 361 349 399 400 420"/></g>
+<g fill="none" stroke="#273a45" stroke-width="5"><path d="M206 285 126 261 73 230 M196 309 121 305 53 287 M196 335 125 351 62 365 M211 361 163 399 112 420 M306 285 386 261 439 230 M316 309 391 305 459 287 M316 335 387 351 450 365 M301 361 349 399 400 420"/></g>
+<path d="M273 260c70-64 59-145-5-175-51-24-104-1-120 42" fill="none" stroke="#314954" stroke-width="42"/>
+<path d="M273 260c70-64 59-145-5-175-51-24-104-1-120 42" fill="none" stroke="#b6975b" stroke-width="32"/>
+<path d="m146 106-36 8-19 35 42 15 25-31Z" fill="url(#hide)"/>
+<path d="m122 150-33 47-5-48 11-17" fill="#abd8df"/>
+<path d="m298 209 35 9 M306 165l35-5 M289 122l24-26 M247 95l8-29 M203 98l-12-27 M166 118l-25-20" fill="none" stroke="#4c5760" stroke-width="9"/>
+<path d="M196 258 216 236 255 230 295 239 316 266 325 321 309 372 285 396 256 410 223 394 203 369 187 320Z" fill="url(#hide)"/>
+<path d="m212 252 43-12 43 13 10 23-52 12-52-13Z M203 286l52 13 58-13 3 28-59 14-59-14Z M200 328l58 11 53-10-10 30-44 13-45-16Z M220 370l37 11 36-11-38 30Z" fill="#886f45" stroke-width="4"/>
+<path d="m215 386-43 5-32-26-36 14 11 42 49 29 44-9 31-32 M297 386l43 5 32-26 36 14-11 42-49 29-44-9-31-32" fill="url(#hide)"/>
+<path d="m131 364-48-13-30 16-11 31 31 8 29-20 16 26 25 5-3-37Z M381 364l48-13 30 16 11 31-31 8-29-20-16 26-25 5 3-37Z" fill="url(#hide)"/>
+<path d="m63 372 18 16 20-13 M449 372l-18 16-20-13" fill="none" stroke="#cee8de" stroke-width="5"/>
+<path d="m235 391 21-8 20 8-6 13-28 0Z" fill="#263a40"/>
+<path d="m224 371 15 3 M288 371l-15 3" stroke="#89e9ff" stroke-width="7"/>
+</g><g fill="none" stroke="#8aeaff" stroke-width="4"><path d="m251 248-12 21 17-1-5 22 M256 307l-13 17 22-3-9 29 M283 158l-7 13 16-3-10 23 M219 98l-13 17 20-2"/></g></svg>

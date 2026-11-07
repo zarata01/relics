@@ -1,0 +1,84 @@
+{
+  "id": "soul-cold-thaw-wellspring",
+  "name": "Thaw Wellspring",
+  "description": "Convert 20 stored cold power into mana and health. If power is unavailable, remain ready and wait without resetting the cooldown.",
+  "tags": [
+    "soul",
+    "cold",
+    "utility",
+    "mana",
+    "health",
+    "spell"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-cold-thaw-wellspring.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "spell": {
+        "id": "thaw-wellspring",
+        "name": "Thaw Recovery",
+        "type": "instant",
+        "cooldown": [
+          8,
+          7,
+          6,
+          5,
+          4
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "cold",
+        "costs": [
+          {
+            "resource": "absorbedPower:cold",
+            "amount": 20
+          }
+        ],
+        "effects": [
+          {
+            "act": "gainMana",
+            "values": [
+              6,
+              12,
+              18,
+              24,
+              30
+            ]
+          },
+          {
+            "act": "gainHealth",
+            "values": [
+              3,
+              6,
+              9,
+              12,
+              15
+            ]
+          }
+        ],
+        "radius": 0.65,
+        "distanceUnit": "meters",
+        "animation": {
+          "id": "thaw-recovery"
+        }
+      }
+    }
+  ]
+}

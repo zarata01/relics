@@ -1,0 +1,35 @@
+{
+  "id": "soul-support-lasting-grace",
+  "name": "Lasting Grace",
+  "description": "Recovery auras and timed spell shields hold their promise longer.",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 5,
+  "tags": [
+    "soul",
+    "specialization",
+    "support",
+    "spell"
+  ],
+  "image": "/relics/soul-support-lasting-grace.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedSupportSpellDuration"
+      },
+      "values": [
+        10,
+        20,
+        30,
+        40,
+        60
+      ]
+    }
+  ]
+}

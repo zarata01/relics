@@ -1,0 +1,675 @@
+{
+  "id": "fire",
+  "name": "Tree of Fire",
+  "description": "Twenty-six Fire soul relics: layered offense, defense and utility linking fire power to life, mana, shields, healing offers and Burn. Righteous Fire grants an always-active aura with unavoidable periodic self-hits.",
+  "x": 3000,
+  "y": -3000,
+  "width": 2000,
+  "height": 2000,
+  "background": "/images/progressiontree/fire_ele.png",
+  "backgroundOpacity": 0.32,
+  "crest": {
+    "x": 1000,
+    "y": 1850
+  },
+  "nodes": [
+    {
+      "relicId": "soul-fire-kindled-fang",
+      "x": 500,
+      "y": 1710,
+      "size": 80,
+      "requires": [],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-fire-ember-command",
+      "x": 1000,
+      "y": 1710,
+      "size": 80,
+      "requires": [],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-fire-ash-root",
+      "x": 1500,
+      "y": 1710,
+      "size": 80,
+      "requires": [],
+      "costs": [
+        5,
+        10,
+        15,
+        20,
+        25
+      ]
+    },
+    {
+      "relicId": "soul-fire-flame-script",
+      "x": 280,
+      "y": 1400,
+      "size": 88,
+      "requires": [
+        {
+          "relicId": "soul-fire-kindled-fang",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-fire-furnace-heart",
+      "x": 620,
+      "y": 1400,
+      "size": 88,
+      "requires": [
+        {
+          "relicId": "soul-fire-kindled-fang",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-fire-coal-vessel",
+      "x": 870,
+      "y": 1400,
+      "size": 88,
+      "requires": [
+        {
+          "relicId": "soul-fire-ember-command",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-fire-ember-sieve",
+      "x": 1130,
+      "y": 1400,
+      "size": 88,
+      "requires": [
+        {
+          "relicId": "soul-fire-ember-command",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-fire-cinder-lamella",
+      "x": 1380,
+      "y": 1400,
+      "size": 88,
+      "requires": [
+        {
+          "relicId": "soul-fire-ash-root",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-fire-smoke-mantle",
+      "x": 1720,
+      "y": 1400,
+      "size": 88,
+      "requires": [
+        {
+          "relicId": "soul-fire-ash-root",
+          "level": 1
+        }
+      ],
+      "costs": [
+        10,
+        20,
+        30,
+        40,
+        50
+      ]
+    },
+    {
+      "relicId": "soul-fire-pyre-carapace",
+      "x": 420,
+      "y": 1020,
+      "size": 108,
+      "requires": [
+        {
+          "relicId": "soul-fire-cinder-lamella",
+          "level": 1
+        },
+        {
+          "relicId": "soul-fire-smoke-mantle",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-fire-ember-wellspring",
+      "x": 1000,
+      "y": 1020,
+      "size": 108,
+      "requires": [
+        {
+          "relicId": "soul-fire-coal-vessel",
+          "level": 1
+        },
+        {
+          "relicId": "soul-fire-ember-sieve",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-fire-cinder-lance",
+      "x": 1420,
+      "y": 1020,
+      "size": 108,
+      "requires": [
+        {
+          "relicId": "soul-fire-flame-script",
+          "level": 1
+        },
+        {
+          "relicId": "soul-fire-furnace-heart",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-fire-smoldering-brand",
+      "x": 1790,
+      "y": 1020,
+      "size": 108,
+      "requires": [
+        {
+          "relicId": "soul-fire-flame-script",
+          "level": 1
+        },
+        {
+          "relicId": "soul-fire-furnace-heart",
+          "level": 1
+        }
+      ],
+      "costs": [
+        20,
+        40,
+        60,
+        80,
+        100
+      ]
+    },
+    {
+      "relicId": "soul-fire-cautery-ward",
+      "x": 350,
+      "y": 760,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-fire-pyre-carapace",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-fire-ember-communion",
+      "x": 800,
+      "y": 760,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-fire-ember-wellspring",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-fire-hollow-furnace",
+      "x": 1200,
+      "y": 760,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-fire-ember-wellspring",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-fire-bloodfire-edge",
+      "x": 1650,
+      "y": 760,
+      "size": 96,
+      "requires": [
+        {
+          "relicId": "soul-fire-cinder-lance",
+          "level": 1
+        },
+        {
+          "relicId": "soul-fire-smoldering-brand",
+          "level": 1
+        }
+      ],
+      "costs": [
+        30,
+        60,
+        90,
+        120,
+        150
+      ]
+    },
+    {
+      "relicId": "soul-fire-cinder-rebound",
+      "x": 350,
+      "y": 480,
+      "size": 104,
+      "requires": [
+        {
+          "relicId": "soul-fire-cautery-ward",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200
+      ]
+    },
+    {
+      "relicId": "soul-fire-mercy-furnace",
+      "x": 800,
+      "y": 480,
+      "size": 104,
+      "requires": [
+        {
+          "relicId": "soul-fire-ember-communion",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200
+      ]
+    },
+    {
+      "relicId": "soul-fire-pyromantic-ledger",
+      "x": 1200,
+      "y": 480,
+      "size": 104,
+      "requires": [
+        {
+          "relicId": "soul-fire-hollow-furnace",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200
+      ]
+    },
+    {
+      "relicId": "soul-fire-crucible-lance",
+      "x": 1650,
+      "y": 480,
+      "size": 104,
+      "requires": [
+        {
+          "relicId": "soul-fire-bloodfire-edge",
+          "level": 1
+        }
+      ],
+      "costs": [
+        40,
+        80,
+        120,
+        160,
+        200
+      ]
+    },
+    {
+      "relicId": "soul-fire-living-kiln",
+      "x": 350,
+      "y": 200,
+      "size": 114,
+      "requires": [
+        {
+          "relicId": "soul-fire-cinder-rebound",
+          "level": 1
+        },
+        {
+          "relicId": "soul-fire-mercy-furnace",
+          "level": 1
+        }
+      ],
+      "costs": [
+        55,
+        110,
+        165,
+        220,
+        275
+      ]
+    },
+    {
+      "relicId": "soul-fire-sanguine-foundry",
+      "x": 800,
+      "y": 200,
+      "size": 114,
+      "requires": [
+        {
+          "relicId": "soul-fire-mercy-furnace",
+          "level": 1
+        },
+        {
+          "relicId": "soul-fire-cautery-ward",
+          "level": 1
+        }
+      ],
+      "costs": [
+        55,
+        110,
+        165,
+        220,
+        275
+      ]
+    },
+    {
+      "relicId": "soul-fire-phoenix-reservoir",
+      "x": 1200,
+      "y": 200,
+      "size": 114,
+      "requires": [
+        {
+          "relicId": "soul-fire-pyromantic-ledger",
+          "level": 1
+        },
+        {
+          "relicId": "soul-fire-ember-communion",
+          "level": 1
+        }
+      ],
+      "costs": [
+        55,
+        110,
+        165,
+        220,
+        275
+      ]
+    },
+    {
+      "relicId": "soul-fire-sunscar-covenant",
+      "x": 1650,
+      "y": 200,
+      "size": 114,
+      "requires": [
+        {
+          "relicId": "soul-fire-crucible-lance",
+          "level": 1
+        },
+        {
+          "relicId": "soul-fire-pyromantic-ledger",
+          "level": 1
+        }
+      ],
+      "costs": [
+        55,
+        110,
+        165,
+        220,
+        275
+      ]
+    },
+    {
+      "relicId": "soul-fire-righteous-fire",
+      "x": 1000,
+      "y": 65,
+      "size": 110,
+      "requiredSoulLevel": 20,
+      "requires": [
+        {
+          "relicId": "soul-fire-phoenix-reservoir",
+          "level": 1
+        }
+      ],
+      "costs": [
+        100,
+        200,
+        300,
+        450,
+        600
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "crest",
+      "to": "soul-fire-kindled-fang"
+    },
+    {
+      "from": "crest",
+      "to": "soul-fire-ember-command"
+    },
+    {
+      "from": "crest",
+      "to": "soul-fire-ash-root"
+    },
+    {
+      "from": "soul-fire-kindled-fang",
+      "to": "soul-fire-flame-script"
+    },
+    {
+      "from": "soul-fire-kindled-fang",
+      "to": "soul-fire-furnace-heart"
+    },
+    {
+      "from": "soul-fire-ember-command",
+      "to": "soul-fire-coal-vessel"
+    },
+    {
+      "from": "soul-fire-ember-command",
+      "to": "soul-fire-ember-sieve"
+    },
+    {
+      "from": "soul-fire-ash-root",
+      "to": "soul-fire-cinder-lamella"
+    },
+    {
+      "from": "soul-fire-ash-root",
+      "to": "soul-fire-smoke-mantle"
+    },
+    {
+      "from": "soul-fire-cinder-lamella",
+      "to": "soul-fire-pyre-carapace"
+    },
+    {
+      "from": "soul-fire-smoke-mantle",
+      "to": "soul-fire-pyre-carapace"
+    },
+    {
+      "from": "soul-fire-coal-vessel",
+      "to": "soul-fire-ember-wellspring"
+    },
+    {
+      "from": "soul-fire-ember-sieve",
+      "to": "soul-fire-ember-wellspring"
+    },
+    {
+      "from": "soul-fire-flame-script",
+      "to": "soul-fire-cinder-lance"
+    },
+    {
+      "from": "soul-fire-furnace-heart",
+      "to": "soul-fire-cinder-lance"
+    },
+    {
+      "from": "soul-fire-flame-script",
+      "to": "soul-fire-smoldering-brand"
+    },
+    {
+      "from": "soul-fire-furnace-heart",
+      "to": "soul-fire-smoldering-brand"
+    },
+    {
+      "from": "soul-fire-pyre-carapace",
+      "to": "soul-fire-cautery-ward"
+    },
+    {
+      "from": "soul-fire-ember-wellspring",
+      "to": "soul-fire-ember-communion"
+    },
+    {
+      "from": "soul-fire-ember-wellspring",
+      "to": "soul-fire-hollow-furnace"
+    },
+    {
+      "from": "soul-fire-cinder-lance",
+      "to": "soul-fire-bloodfire-edge"
+    },
+    {
+      "from": "soul-fire-smoldering-brand",
+      "to": "soul-fire-bloodfire-edge"
+    },
+    {
+      "from": "soul-fire-cautery-ward",
+      "to": "soul-fire-cinder-rebound"
+    },
+    {
+      "from": "soul-fire-ember-communion",
+      "to": "soul-fire-mercy-furnace"
+    },
+    {
+      "from": "soul-fire-hollow-furnace",
+      "to": "soul-fire-pyromantic-ledger"
+    },
+    {
+      "from": "soul-fire-bloodfire-edge",
+      "to": "soul-fire-crucible-lance"
+    },
+    {
+      "from": "soul-fire-cinder-rebound",
+      "to": "soul-fire-living-kiln"
+    },
+    {
+      "from": "soul-fire-mercy-furnace",
+      "to": "soul-fire-living-kiln"
+    },
+    {
+      "from": "soul-fire-mercy-furnace",
+      "to": "soul-fire-sanguine-foundry"
+    },
+    {
+      "from": "soul-fire-cautery-ward",
+      "to": "soul-fire-sanguine-foundry"
+    },
+    {
+      "from": "soul-fire-pyromantic-ledger",
+      "to": "soul-fire-phoenix-reservoir"
+    },
+    {
+      "from": "soul-fire-ember-communion",
+      "to": "soul-fire-phoenix-reservoir"
+    },
+    {
+      "from": "soul-fire-crucible-lance",
+      "to": "soul-fire-sunscar-covenant"
+    },
+    {
+      "from": "soul-fire-pyromantic-ledger",
+      "to": "soul-fire-sunscar-covenant"
+    },
+    {
+      "from": "soul-fire-phoenix-reservoir",
+      "to": "soul-fire-righteous-fire"
+    }
+  ]
+}

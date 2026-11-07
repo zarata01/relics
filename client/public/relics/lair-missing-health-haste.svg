@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Lair's Fading Pulse</title><desc id="desc">A cracked stone lair core pulsing with green wind rings.</desc>
+  <defs><radialGradient id="g"><stop stop-color="#d8ff9a"/><stop offset=".45" stop-color="#5fbf72"/><stop offset="1" stop-color="#172b2a"/></radialGradient></defs>
+  <circle cx="64" cy="64" r="55" fill="#101b20" stroke="#87d98a" stroke-width="4"/>
+  <path d="M25 87 34 38l30-15 30 15 9 49-39 20z" fill="url(#g)" stroke="#c8f6ac" stroke-width="3"/>
+  <path d="M44 68c8-19 32-19 40 0M36 78c16-30 40-30 56 0" fill="none" stroke="#e2ffd0" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+  <path d="m64 39 6 18 18 7-18 7-6 18-6-18-18-7 18-7z" fill="#f4ffdf"/>
+</svg>

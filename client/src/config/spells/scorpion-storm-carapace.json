@@ -1,0 +1,54 @@
+{
+  "id": "scorpion-storm-carapace",
+  "name": "Storm Carapace",
+  "type": "instant",
+  "effects": [
+    {
+      "act": "gainTemporaryShield",
+      "amount": {
+        "stat": "maxHp",
+        "percentages": [
+          6,
+          8,
+          10,
+          12,
+          14
+        ]
+      },
+      "parameters": {
+        "durationSeconds": 8
+      }
+    },
+    {
+      "act": "gainSpellShields",
+      "values": [
+        1,
+        1,
+        2,
+        2,
+        3
+      ]
+    }
+  ],
+  "costs": [
+    {
+      "resource": "mana",
+      "amount": 100
+    }
+  ],
+  "cooldown": 20,
+  "description": "Gain a temporary universal shield lasting 8 base seconds and spell-counter charges, up to charge capacity.",
+  "maxRank": 5,
+  "targeting": {
+    "mode": "self"
+  },
+  "ai": {
+    "healthBelowPercent": 65,
+    "requiresEmptyShield": true
+  },
+  "animation": {
+    "id": "faraday-ward",
+    "durationMs": 750
+  },
+  "element": "light"
+}

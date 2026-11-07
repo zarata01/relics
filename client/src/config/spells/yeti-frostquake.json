@@ -1,0 +1,8 @@
+{
+  "id": "yeti-frostquake", "name": "Frostquake Barrage", "type": "projectile", "damage": [82, 98, 116, 138, 166], "element": "cold",
+  "costs": [{ "resource": "mana", "amount": [105, 116, 128, 142, 158] }], "cooldown": [18, 17, 16, 15, 13],
+  "projectileSpeed": [185, 200, 220, 240, 265], "projectileAcceleration": [250, 280, 315, 350, 390], "projectileDirectionChangeDegreesPerSecond": [-10, -12, -14, -16, -18], "projectileScale": [1.55, 1.72, 1.9, 2.08, 2.3],
+  "projectileVisual": "/projectiles/boss-yeti-frostquake.svg", "projectileCount": [4, 5, 6, 7, 8], "scatterAngleDegrees": [14, 16, 18, 21, 24], "projectileWaves": { "count": [1, 1, 2, 2, 2], "intervalMs": [0, 0, 650, 600, 550] },
+  "onImpact": { "type": "area", "element": "cold", "damage": [42, 52, 64, 78, 96], "radiusMeters": [1.35, 1.5, 1.65, 1.8, 2], "animation": { "id": "frost-nova", "durationMs": 720 } },
+  "description": "The Yeti pounds a moving fault through the arena. Heavy accelerating ice spikes arrive in escalating waves and erupt into Frost Novas.", "maxRank": 5, "targeting": { "mode": "direction" }, "damageClass": "primary", "ailmentChanceBonus": { "chill": [8, 12, 16, 20, 25] }
+}

@@ -1,0 +1,20 @@
+{
+  "format": "readable-relic/v1",
+  "id": "shatter-lab-reaction-lens",
+  "name": "Shatter Lab — Reaction Lens",
+  "description": "Add [25, 50, 75, 100, 150]% explicit Thermal Shatter damage. This scales the combined reaction budget once, affecting its central Fire explosion and four Cold projectiles. Does not scale radius, projectile count or speed; ordinary offensive bonuses are still not reapplied. Pair with Twin Spark. Test-only; balance values are illustrative.",
+  "tier": "uncommon",
+  "type": "test",
+  "maxLevel": 5,
+  "image": "/relics/shatter-lab-reaction-lens.svg",
+  "tags": [
+    "fire",
+    "cold",
+    "offense",
+    "developer",
+    "test"
+  ],
+  "stats": {
+    "thermalShatter.damagePercent": [25, 50, 75, 100, 150]
+  }
+}

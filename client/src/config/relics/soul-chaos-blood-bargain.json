@@ -1,0 +1,121 @@
+{
+  "id": "soul-chaos-blood-bargain",
+  "name": "Blood Bargain",
+  "description": "Give up maximum HP for greatly increased spell damage, and periodically sacrifice life to unleash a violent elemental blast. The sacrifice refuses to take your last point of HP.",
+  "tags": [
+    "soul",
+    "chaos",
+    "random"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-blood-bargain.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedMaxHp"
+      },
+      "values": [
+        -5,
+        -10,
+        -15,
+        -20,
+        -25
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedSpellDamage"
+      },
+      "values": [
+        20,
+        35,
+        50,
+        70,
+        100
+      ]
+    },
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        12,
+        10,
+        8,
+        7,
+        5
+      ],
+      "spell": {
+        "id": "blood-offering",
+        "name": "Blood Offering",
+        "type": "aoe",
+        "cooldown": [
+          12,
+          10,
+          8,
+          7,
+          5
+        ],
+        "targeting": {
+          "mode": "nearestEnemy"
+        },
+        "element": "random",
+        "damage": {
+          "context": "consumedResource",
+          "percentages": [
+            400,
+            500,
+            600,
+            750,
+            1000
+          ]
+        },
+        "costs": [
+          {
+            "resource": "health",
+            "amount": {
+              "stat": "maxHp",
+              "percentages": [
+                8,
+                8,
+                8,
+                8,
+                8
+              ]
+            }
+          }
+        ],
+        "center": "target",
+        "radius": [
+          2.5,
+          3,
+          3.5,
+          4,
+          5
+        ],
+        "distanceUnit": "meters",
+        "animation": {
+          "id": "chaos-fracture"
+        }
+      }
+    }
+  ]
+}

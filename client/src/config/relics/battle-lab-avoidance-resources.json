@@ -1,0 +1,44 @@
+{
+  "id": "battle-lab-avoidance-resources",
+  "name": "Battle Lab \u2014 Block and Dodge",
+  "description": "Developer example: block restores mana; dodge restores shield. Requires actual completed avoidance rolls.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-avoidance-resources.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onBlock",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentMana"
+      },
+      "values": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ]
+    },
+    {
+      "trigger": "onDodge",
+      "act": "gainFlatAmountStat",
+      "parameters": {
+        "stat": "currentShield"
+      },
+      "values": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ]
+}

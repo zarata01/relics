@@ -1,0 +1,58 @@
+{
+  "id": "cold-lab-chill-primer",
+  "name": "Cold Lab \u2014 Chill Primer",
+  "description": "Developer example. Add Cold damage to auto-attacks and give positive actual Cold hits 100% Chill chance before target avoidance. Chill slows movement, attacks and spell haste; strongest effect wins, capped at 60%.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/cold-lab-chill-primer.svg",
+  "tags": [
+    "cold",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.flatDamage"
+      },
+      "values": [
+        4,
+        6,
+        8,
+        10,
+        12
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.chillChance"
+      },
+      "values": [
+        100,
+        100,
+        100,
+        100,
+        100
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "parameters": {
+        "stat": "elements.cold.additionalChillEffect"
+      },
+      "values": [
+        0,
+        10,
+        20,
+        30,
+        45
+      ]
+    }
+  ]
+}

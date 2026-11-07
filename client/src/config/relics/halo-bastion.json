@@ -1,0 +1,33 @@
+{
+  "id": "halo-bastion",
+  "name": "Halo Bastion",
+  "description": "A radiant bastion dims the force of blinding strikes. While equipped, grants light % damage reduction.",
+  "tags": [
+    "light",
+    "defense",
+    "percent"
+  ],
+  "tier": "epic",
+  "type": "normal",
+  "image": "/relics/halo-bastion.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.reducePercentDamage"
+      },
+      "values": [
+        8,
+        16,
+        24,
+        36,
+        52
+      ]
+    }
+  ]
+}

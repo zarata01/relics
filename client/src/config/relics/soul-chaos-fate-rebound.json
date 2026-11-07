@@ -1,0 +1,77 @@
+{
+  "id": "soul-chaos-fate-rebound",
+  "name": "Fate Rebound",
+  "description": "A successful dodge rolls an element and fires a retaliation at the attacker, using the avoided hit\u2019s original damage as its source.",
+  "tags": [
+    "soul",
+    "chaos",
+    "random"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-chaos-fate-rebound.svg",
+  "effects": [
+    {
+      "trigger": "onDodge",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        8,
+        7,
+        6,
+        5,
+        4
+      ],
+      "spell": {
+        "id": "fate-rebound",
+        "name": "Fate Rebound",
+        "type": "projectile",
+        "cooldown": [
+          8,
+          7,
+          6,
+          5,
+          4
+        ],
+        "targeting": {
+          "mode": "eventTarget"
+        },
+        "element": "random",
+        "damage": {
+          "context": "incomingDamage",
+          "percentages": [
+            20,
+            30,
+            40,
+            50,
+            70
+          ]
+        },
+        "costs": [],
+        "projectileCount": [
+          1,
+          1,
+          1,
+          2,
+          2
+        ],
+        "scatterAngleDegrees": 0,
+        "delivery": {
+          "origin": "caster",
+          "speed": 1000,
+          "flight": "targeted"
+        },
+        "launchPattern": {
+          "pattern": "circle",
+          "radius": 0.8,
+          "baseCircleCapacity": 8
+        }
+      }
+    }
+  ]
+}

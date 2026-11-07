@@ -1,0 +1,57 @@
+{
+  "id": "battle-lab-low-tide-guard",
+  "name": "Battle Lab — Low Tide Guard",
+  "description": "At 20% HP or less, periodically become invulnerable. If still low after the cooldown, protection can activate again without crossing the threshold. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-low-tide-guard.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "health"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantInvulnerability",
+        "durationSeconds": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "cooldown": [
+          10,
+          10,
+          10,
+          10,
+          10
+        ]
+      },
+      "rules": {
+        "left": {
+          "resource": {
+            "scope": "caster",
+            "pool": "hp",
+            "measure": "percent"
+          }
+        },
+        "op": "lte",
+        "right": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "chaos-fracture",
+  "name": "Chaos Fracture",
+  "type": "radialExplosion",
+  "asset": "/effects/chaos-fracture.svg",
+  "durationMs": 750,
+  "color": "#c598f2"
+}

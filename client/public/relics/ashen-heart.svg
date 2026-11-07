@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Ashen Heart relic icon</title>
+  <desc id="desc">A dark heart-shaped ember relic surrounded by brass ribs and fire.</desc>
+  <defs>
+    <radialGradient id="ember" cx="50%" cy="42%" r="60%">
+      <stop offset="0" stop-color="#ffd28a"/>
+      <stop offset="0.45" stop-color="#e65f2a"/>
+      <stop offset="1" stop-color="#2b0d0b"/>
+    </radialGradient>
+    <linearGradient id="brass" x1="20" x2="108" y1="16" y2="118">
+      <stop stop-color="#f4d28a"/>
+      <stop offset="1" stop-color="#8d5b28"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="56" fill="#120b0a" stroke="url(#brass)" stroke-width="5"/>
+  <path d="M64 105C45 88 28 73 28 51c0-13 9-23 22-23 7 0 12 3 14 8 3-5 8-8 15-8 13 0 22 10 22 23 0 22-18 37-37 54Z" fill="url(#ember)" stroke="#ffd08a" stroke-width="3"/>
+  <path d="M23 65h22M83 65h22M64 16v23M64 89v23" stroke="#c7914c" stroke-width="6" stroke-linecap="round"/>
+  <path d="M49 55c8 5 13 4 22-7-2 13 1 20 11 27-12-2-21 1-29 12 3-13 1-22-4-32Z" fill="#fff0b8" opacity="0.72"/>
+</svg>

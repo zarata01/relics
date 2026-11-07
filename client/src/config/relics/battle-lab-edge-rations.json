@@ -1,0 +1,63 @@
+{
+  "id": "battle-lab-edge-rations",
+  "name": "Battle Lab — Edge Rations",
+  "description": "Each performed auto-attack offers healing based on shared Edge stacks, capped at 10 base HP per action. Equip Stack Lab — Edge to build them. Healing modifiers still apply. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-edge-rations.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "resource",
+    "formula"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onAutoAttack",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "gainResourceByFormula",
+        "resource": "health",
+        "amount": {
+          "calc": "min",
+          "values": [
+            10,
+            {
+              "calc": "multiply",
+              "values": [
+                {
+                  "stacks": {
+                    "scope": "caster",
+                    "id": "edge"
+                  }
+                },
+                {
+                  "levels": [
+                    0.1,
+                    0.2,
+                    0.3,
+                    0.4,
+                    0.5
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "cooldown": [
+          0
+        ]
+      }
+    }
+  ]
+}

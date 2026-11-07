@@ -1,0 +1,55 @@
+{
+  "id": "soul-life-deep-reservoir",
+  "name": "Deep Reservoir",
+  "description": "Still water stores a greater tide of mana between slower replenishments.",
+  "tags": [
+    "soul",
+    "life",
+    "utility",
+    "regen",
+    "mana",
+    "cadence"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-deep-reservoir.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedManaRegen"
+      },
+      "values": [
+        50,
+        100,
+        150,
+        225,
+        300
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedManaRegenInterval"
+      },
+      "values": [
+        50,
+        100,
+        150,
+        225,
+        300
+      ]
+    }
+  ]
+}

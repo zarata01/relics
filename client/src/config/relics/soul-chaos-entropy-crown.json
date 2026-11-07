@@ -1,0 +1,128 @@
+{
+  "id": "soul-chaos-entropy-crown",
+  "name": "Entropy Crown",
+  "description": "A many-pointed crown periodically refills counterspell charges and rewards ordinary blocks with extra shielding.",
+  "tags": [
+    "soul",
+    "chaos",
+    "crown"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 10,
+  "image": "/relics/soul-chaos-entropy-crown.svg",
+  "effects": [
+    {
+      "trigger": "periodically",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        20,
+        19,
+        18,
+        17,
+        16,
+        15,
+        14,
+        13,
+        12,
+        10
+      ],
+      "spell": {
+        "id": "chaos-entropy-refill",
+        "name": "Entropy Refill",
+        "type": "instant",
+        "cooldown": [
+          20,
+          19,
+          18,
+          17,
+          16,
+          15,
+          14,
+          13,
+          12,
+          10
+        ],
+        "targeting": {
+          "mode": "self"
+        },
+        "element": "physical",
+        "costs": [],
+        "effects": [
+          {
+            "act": "gainSpellShields",
+            "values": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              2,
+              3,
+              3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "trigger": "onBlock",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        10,
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        30
+      ],
+      "mechanic": {
+        "kind": "grantTemporaryShield",
+        "amount": {
+          "event": "incomingDamage",
+          "percentages": [
+            10,
+            12,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            30
+          ]
+        },
+        "durationSeconds": 4,
+        "cooldown": [
+          8,
+          7.5,
+          7,
+          6.5,
+          6,
+          5.5,
+          5,
+          4.5,
+          4,
+          3
+        ]
+      }
+    }
+  ]
+}

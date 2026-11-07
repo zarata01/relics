@@ -1,0 +1,33 @@
+{
+  "id": "eclipsed-eye",
+  "name": "Eclipsed Eye",
+  "description": "A veiled eye denies protection against light and lightning. Permanent until removed; stacks with other relic modifiers.",
+  "tags": [
+    "light",
+    "defense",
+    "flat"
+  ],
+  "tier": "common",
+  "type": "curse",
+  "image": "/curses/eclipsed-eye.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.light.resistance"
+      },
+      "values": [
+        -5,
+        -10,
+        -15,
+        -20,
+        -30
+      ]
+    }
+  ]
+}

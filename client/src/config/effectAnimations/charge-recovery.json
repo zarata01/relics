@@ -1,0 +1,8 @@
+{
+  "id": "charge-recovery",
+  "name": "Charge Recovery",
+  "type": "pulse",
+  "asset": "/effects/charge-recovery.svg",
+  "durationMs": 750,
+  "color": "#ffe48c"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "volley-shrine",
+  "name": "Shrine of the Arrow",
+  "description": "A clear current carries spells onward.",
+  "weight": 1,
+  "blessings": [
+    {
+      "stat": "increasedProjectileSpellDamage",
+      "amountByLevel": [
+        24,
+        32,
+        40,
+        48,
+        56
+      ]
+    },
+    {
+      "stat": "increasedProjectileSpellSpeed",
+      "amountByLevel": [
+        16,
+        24,
+        32,
+        40,
+        48
+      ]
+    }
+  ],
+  "guardians": {
+    "source": "worldShrineEncounter",
+    "receiveBlessing": true,
+    "monsterOnlyModifiers": [
+      {
+        "stat": "durability",
+        "amountByLevel": [
+          10,
+          15,
+          20,
+          25,
+          30
+        ]
+      }
+    ]
+  },
+  "claim": {
+    "requiresAllGuardiansDefeated": true,
+    "range": 220,
+    "lifetime": "run",
+    "once": true
+  },
+  "tier": "standard",
+  "minLayer": 0
+}

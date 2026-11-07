@@ -1,0 +1,73 @@
+{
+  "id": "small-lightning-scorpion",
+  "name": "Small Lightning Scorpion",
+  "description": "A small, fragile Lightning skirmisher. Its raised tail fires three fast, low-damage Lightning spears: center, five degrees left and five degrees right. Casting briefly accelerates its legs. Small stable body; ordinary dodge, block, shields and ailments still apply.",
+  "kind": "monster",
+  "level": 0,
+  "rarityRole": "Common",
+  "worlds": [
+    "The Luminous Sanctum"
+  ],
+  "picture": "/creatures/small-lightning-scorpion.svg",
+  "combatBody": {
+    "scale": 0.7
+  },
+  "baseStats": {
+    "maxHp": 70,
+    "hpRegen": 0.15,
+    "maxMana": 60,
+    "manaRegen": 1.5,
+    "attackSpeed": 1.1,
+    "moveSpeed": 6,
+    "attackDamage": 3
+  },
+  "elements": {
+    "light": {
+      "resistance": 15
+    },
+    "cold": {
+      "resistance": -10
+    }
+  },
+  "autoAttack": {
+    "projectileSpeed": 820,
+    "visual": "/projectiles/scorpion-lightning-spear.svg"
+  },
+  "spells": {
+    "offensive": [
+      "scorpion-lightning-spears"
+    ],
+    "defensive": []
+  },
+  "relics": {
+    "allowed": [
+      "static-glands",
+      "skitter-coil",
+      "radiant-ward",
+      "mana-weave"
+    ],
+    "starting": [
+      "static-glands",
+      "skitter-coil"
+    ],
+    "maxHeld": 2,
+    "roomSpawn": {
+      "min": 0,
+      "max": 1,
+      "pool": [
+        "static-glands",
+        "skitter-coil",
+        "radiant-ward",
+        "mana-weave"
+      ]
+    },
+    "allowedRelicTags": [
+      "light",
+      "speed",
+      "offense",
+      "defense",
+      "mana",
+      "buff"
+    ]
+  }
+}

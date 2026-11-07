@@ -1,0 +1,36 @@
+{
+  "id": "battle-lab-slow-spell-step",
+  "name": "Battle Lab — Slow Spell Step",
+  "description": "Avoid an incoming travelling spell only when its observed projectile speed is below half your movement speed. Direct spells, attacks and damage-over-time are not this condition. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-slow-spell-step.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "conditions",
+    "avoidance"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onIncomingHit",
+      "act": "dodgeHit",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "condition": {
+        "type": "spellProjectileSpeedBelowMoveSpeedRatio",
+        "parameters": {
+          "speedRatio": 0.5
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "battle-lab-overflow-ward",
+  "name": "Battle Lab — Overflow Ward",
+  "description": "Convert the same genuine overhealing independently into a temporary shield; Overflow Well does not consume its input. Developer example; equip in Test Area.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/battle-lab-overflow-ward.svg",
+  "tags": [
+    "battle",
+    "developer",
+    "test",
+    "health"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onOverheal",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantTemporaryShield",
+        "amount": {
+          "event": "overheal",
+          "percentages": [
+            10,
+            15,
+            20,
+            25,
+            30
+          ]
+        },
+        "durationSeconds": 5,
+        "cooldown": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

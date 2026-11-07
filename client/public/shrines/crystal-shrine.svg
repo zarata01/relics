@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="680" viewBox="0 0 520 680" role="img" aria-label="Stone shrine with a glowing blue crystal">
+<defs>
+ <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#788381"/><stop offset=".45" stop-color="#3c494c"/><stop offset="1" stop-color="#19262d"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a5b1a2"/><stop offset="1" stop-color="#4d666c"/></linearGradient>
+ <linearGradient id="crystal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ecffff"/><stop offset=".3" stop-color="#86edff"/><stop offset=".7" stop-color="#279aff"/><stop offset="1" stop-color="#142e96"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#69d9ff" stop-opacity=".55"/><stop offset=".5" stop-color="#347aff" stop-opacity=".15"/><stop offset="1" stop-color="#347aff" stop-opacity="0"/></radialGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<ellipse cx="260" cy="413" rx="188" ry="215" fill="url(#aura)"/>
+<ellipse cx="260" cy="624" rx="240" ry="35" fill="#050f1b" opacity=".5"/>
+<!-- weathered columns and heavy lintel -->
+<path d="M92 116 133 102 153 148 143 533 104 552 75 526Z" fill="url(#stone)" stroke="#85938d" stroke-width="2"/>
+<path d="m92 116 14 15-3 391-28 4Z" fill="#162c36"/><path d="m133 102 20 46-10 385-13-26 3-369Z" fill="#73867f" opacity=".55"/>
+<path d="M388 110 433 117 446 524 419 552 379 531 373 144Z" fill="url(#stone)" stroke="#82918d" stroke-width="2"/>
+<path d="m388 110 8 24-4 380-13 17-6-387Z" fill="#162b34"/><path d="m433 117 13 407-17 7-4-383Z" fill="#6b827e" opacity=".6"/>
+<path d="m65 76 60-17 81 7 54-8 95 16 99-5 12 42-38 18-118-9-51 6-115-12-62 11-18-23Z" fill="url(#stone)" stroke="#87948c" stroke-width="2"/>
+<path d="m65 76 60-17 81 7 54-8 95 16 99-5-3 13-99 4-91-15-55 6-79-8-56 21Z" fill="url(#edge)"/>
+<path d="m117 83 22 23-7 20m207-46-8 26 7 17M103 280l19 14-12 26m291 76 16-18-12-17M93 420l19 14-6 35" fill="none" stroke="#101f2a" stroke-width="4"/>
+<!-- hanging indigo pennants -->
+<path d="M153 130h32v286l-11-14-21 20Z" fill="#162d4f" stroke="#536e86"/><path d="M335 132h32v284l-15-15-17 19Z" fill="#162d4f" stroke="#536e86"/>
+<g fill="none" stroke="#8aacd0" stroke-width="2" opacity=".8"><ellipse cx="169" cy="247" rx="11" ry="23"/><path d="M169 214v66m-13-33h26m179-29-10 17 10 21-10 20m0 13v26"/><circle cx="351" cy="290" r="10"/></g>
+<!-- the central crystal and its orbiting current -->
+<path d="M261 128v409M238 148c110 87-107 71 1 155s-84 100 5 159" stroke="#4ba4ff" stroke-width="8" fill="none" filter="url(#glow)"/>
+<path d="M261 128v405M238 148c110 87-107 71 1 155s-84 100 5 159" stroke="#99e9ff" stroke-width="1.5" fill="none" opacity=".8"/>
+<path d="m260 271 42 70-12 99-30 53-36-60-8-90Z" fill="#2999ff" filter="url(#glow)"/>
+<path d="m260 271 42 70-12 99-30 53-36-60-8-90Z" fill="url(#crystal)" stroke="#b9f8ff" stroke-width="2"/>
+<path d="m260 271-13 90-31-18 44-72m-13 90 55-20-12 99-43-79m0 0 13 132-36-60Z" fill="#2c58c2" fill-opacity=".55" stroke="#92eaff" stroke-width="1.5"/>
+<path d="m247 361 13 132 12-93 30-59Z" fill="#a5fbff" fill-opacity=".25"/>
+<path d="M232 320c-104 23-71 96 63 86s110 78-36 111" fill="none" stroke="#3b8aff" stroke-width="9" filter="url(#glow)"/>
+<path d="M232 320c-104 23-71 96 63 86s110 78-36 111" fill="none" stroke="#8de4ff" stroke-width="2"/>
+<!-- stepped altar and rune seals -->
+<path d="m156 495 99-9 110 10-14 23-184 2Z" fill="url(#edge)" stroke="#a8b8aa"/>
+<path d="M176 519h169v81H175Z" fill="url(#stone)" stroke="#68817e" stroke-width="2"/>
+<path d="m135 596 231-1 22 20-270 2Zm-25 23 287-1 24 22-334 1Z" fill="url(#stone)" stroke="#7d9390" stroke-width="2"/>
+<g fill="none" stroke="#65cfff" stroke-width="2"><circle cx="260" cy="94" r="25"/><circle cx="260" cy="94" r="13"/><path d="M260 58v73m-38-37h76"/><circle cx="259" cy="556" r="26"/><circle cx="259" cy="556" r="14"/><path d="M259 519v74m-39-37h78"/><ellipse cx="260" cy="647" rx="131" ry="18"/><path d="m95 647 25-8m271 4 26 8M247 628l13-5 13 5"/></g>
+<!-- moss and candlelight -->
+<g fill="#536b3c"><path d="m83 96 12-8 8 14 15-8 9 14-19 13-5-13-17 6Zm-6 424 15-11 11 10 13-5 15 16-21 9-10-11-15 8ZM414 97l17-11 14 9-6 20-13-6-9 14-13-14Zm-22 409 13-10 10 12 19 6-12 18-16-7-5-13-13 5Z"/></g>
+<g fill="#ddc39a"><rect x="140" y="478" width="9" height="25" rx="2"/><rect x="157" y="484" width="7" height="17" rx="2"/><rect x="373" y="478" width="9" height="25" rx="2"/><rect x="359" y="485" width="7" height="17" rx="2"/></g>
+<g fill="#ffde88"><path d="m144 461-5 13 5 5 5-5Zm235 0-5 13 5 5 5-5Zm-218 8-4 10 4 5 4-5Zm202 1-4 10 4 5 4-5Z"/></g>
+<g fill="#a1edff"><circle cx="211" cy="238" r="2"/><circle cx="318" cy="286" r="2"/><circle cx="183" cy="413" r="2"/><circle cx="309" cy="479" r="2"/><circle cx="244" cy="530" r="2"/></g>
+</svg>

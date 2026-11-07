@@ -1,0 +1,8 @@
+{
+  "id": "frost-nova",
+  "name": "Frost Nova Explosion",
+  "type": "radialExplosion",
+  "asset": "/effects/frost-nova.svg",
+  "durationMs": 750,
+  "color": "#8eeaff"
+}

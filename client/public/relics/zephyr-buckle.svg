@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">Zephyr Buckle</title><desc id="desc">A gold belt buckle circled by swift teal wind.</desc>
+  <defs><radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop stop-color="#a9fff3"/><stop offset=".55" stop-color="#167886"/><stop offset="1" stop-color="#091a28"/></radialGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff3a9"/><stop offset=".45" stop-color="#e7a642"/><stop offset="1" stop-color="#92531d"/></linearGradient></defs>
+  <circle cx="64" cy="64" r="58" fill="url(#bg)" stroke="#bffff4" stroke-width="4"/><rect x="25" y="43" width="78" height="42" rx="11" fill="url(#gold)" stroke="#fff4bd" stroke-width="4"/><rect x="48" y="53" width="32" height="22" rx="5" fill="#164a5c" stroke="#fff4bd" stroke-width="3"/>
+  <path d="M18 39c18-18 37-14 31 0-5 11-26 4-23-8M110 89C92 107 73 103 79 89c5-11 26-4 23 8" fill="none" stroke="#b9fff4" stroke-width="4" stroke-linecap="round"/><path d="M34 30 23 31l5-10M94 98l11-1-5 10" fill="#b9fff4"/>
+</svg>

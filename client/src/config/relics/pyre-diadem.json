@@ -1,0 +1,34 @@
+{
+  "id": "pyre-diadem",
+  "name": "Pyre Diadem",
+  "description": "A blazing diadem strengthens its bearer\u2019s command of flame. While equipped, grants fire control power.",
+  "tags": [
+    "fire",
+    "control",
+    "offense",
+    "flat"
+  ],
+  "tier": "rare",
+  "type": "normal",
+  "image": "/relics/pyre-diadem.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "elements.fire.control"
+      },
+      "values": [
+        20,
+        40,
+        60,
+        80,
+        120
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "dragon",
+  "element": "fire",
+  "skills": [
+    {
+      "spellId": "dragon-scale",
+      "healthBelowPercent": 75,
+      "requiresEmptyShield": true
+    },
+    {
+      "spellId": "dragon-breath",
+      "castWhenReady": true
+    },
+    {
+      "spellId": "fire-bolt",
+      "castWhenReady": true
+    }
+  ]
+}

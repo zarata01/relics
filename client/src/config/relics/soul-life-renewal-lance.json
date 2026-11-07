@@ -1,0 +1,84 @@
+{
+  "id": "soul-life-renewal-lance",
+  "name": "Renewal Lance",
+  "description": "When you regain HP, launch one Physical thorn at the nearest enemy. Damage snapshots the actual HP restored by that heal, never its overheal. Waits ready for an enemy while keeping that first heal receipt.",
+  "tags": [
+    "soul",
+    "life",
+    "offense",
+    "physical",
+    "healing",
+    "spell",
+    "trigger"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-renewal-lance.svg",
+  "effects": [
+    {
+      "trigger": "onHeal",
+      "act": "castSpell",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        5,
+        4.5,
+        4,
+        3.5,
+        3
+      ],
+      "spell": {
+        "id": "renewal-lance",
+        "name": "Renewal Lance",
+        "type": "projectile",
+        "cooldown": [
+          5,
+          4.5,
+          4,
+          3.5,
+          3
+        ],
+        "targeting": {
+          "mode": "nearestEnemy"
+        },
+        "element": "physical",
+        "costs": [],
+        "damage": {
+          "context": "healing",
+          "percentages": [
+            80,
+            100,
+            120,
+            140,
+            180
+          ],
+          "flat": [
+            6,
+            8,
+            10,
+            12,
+            18
+          ]
+        },
+        "projectileCount": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "scatterAngleDegrees": 0,
+        "delivery": {
+          "origin": "caster",
+          "speed": 780,
+          "flight": "directional",
+          "visual": "/projectiles/life-thorn.svg"
+        }
+      }
+    }
+  ]
+}

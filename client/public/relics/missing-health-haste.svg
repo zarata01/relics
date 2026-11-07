@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Bloodied Quickening</title>
+  <desc id="desc">A cracked crimson heart turns faster as a brass current circles it.</desc>
+  <defs>
+    <radialGradient id="bg">
+      <stop stop-color="#542c30" stop-opacity=".78"/>
+      <stop offset="1" stop-color="#110d14"/>
+    </radialGradient>
+    <linearGradient id="heart" x1=".15" y1="0" x2=".8" y2="1">
+      <stop stop-color="#d47764"/>
+      <stop offset=".56" stop-color="#8d3d43"/>
+      <stop offset="1" stop-color="#42232d"/>
+    </linearGradient>
+  </defs>
+  <circle cx="48" cy="48" r="44" fill="url(#bg)" stroke="#d3a45e" stroke-width="2"/>
+  <circle cx="48" cy="48" r="39" fill="none" stroke="#d3a45e" stroke-opacity=".28"/>
+  <path d="M23 34c0-9 12-13 19-4l6 7 6-7c8-9 20-5 20 5 0 13-14 23-26 34C36 58 23 48 23 34Z" fill="url(#heart)" stroke="#e7c280" stroke-width="2" stroke-linejoin="round"/>
+  <path d="m49 31-5 14 9 3-7 16 14-20-9-2 6-11" fill="none" stroke="#f1d89d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M17 56a34 34 0 0 1 49-34" fill="none" stroke="#e2b562" stroke-width="3" stroke-linecap="round"/>
+  <path d="m63 16 5 6-8 1M79 41a34 34 0 0 1-47 34" fill="none" stroke="#e2b562" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m34 81-5-6 8-1" fill="none" stroke="#e2b562" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12 47h7m58 0h7M48 11v6m0 62v6" stroke="#f0cf8c" stroke-width="2" stroke-linecap="round" opacity=".76"/>
+</svg>

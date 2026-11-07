@@ -1,0 +1,71 @@
+{
+  "id": "counterweight-tempo",
+  "name": "Counterweight Tempo",
+  "description": "After a successful block, gain 2 seconds of increased attack speed. Further blocks refresh the effect instead of stacking it.",
+  "tier": "rare",
+  "type": "normal",
+  "maxLevel": 5,
+  "image": "/relics/counterweight-tempo.svg",
+  "tags": [
+    "metal",
+    "defense",
+    "attack-speed",
+    "block"
+  ],
+  "effects": [
+    {
+      "trigger": "onBlock",
+      "act": "structured",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "grantTimedBuff",
+        "id": "counterweight-tempo",
+        "name": "Counterweight Tempo",
+        "durationSeconds": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "maxLevels": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "levelsPerApplication": [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stats": [
+          {
+            "stat": "increasedAttackSpeed",
+            "values": [
+              8,
+              10,
+              12,
+              14,
+              16
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

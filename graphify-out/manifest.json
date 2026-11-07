@@ -1,0 +1,1100 @@
+{
+  "client/src/lib/absorbedPowerSystem.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403177,
+    "ast_hash": "bfb5bdea09a5b6d29a0685925fc4e329",
+    "semantic_hash": "bfb5bdea09a5b6d29a0685925fc4e329"
+  },
+  "client/src/lib/actionControl.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640324,
+    "ast_hash": "331b5fc2aff7c40683d5bad5a79743ac",
+    "semantic_hash": "331b5fc2aff7c40683d5bad5a79743ac"
+  },
+  "client/src/lib/ailmentDefenses.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403275,
+    "ast_hash": "230b4c26392f4db0e099370bf2a1b696",
+    "semantic_hash": "230b4c26392f4db0e099370bf2a1b696"
+  },
+  "client/src/lib/ailmentSystem.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403291,
+    "ast_hash": "cea5bddb419f7dc1e137f1cfbf1dc082",
+    "semantic_hash": "cea5bddb419f7dc1e137f1cfbf1dc082"
+  },
+  "client/src/lib/altarSystem.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640331,
+    "ast_hash": "86f91fbac9f943930ab97da2bdba30f5",
+    "semantic_hash": "86f91fbac9f943930ab97da2bdba30f5"
+  },
+  "client/src/lib/auraVisualMotion.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403325,
+    "ast_hash": "8dc15d00c5903c57f9931fc485c1650d",
+    "semantic_hash": "8dc15d00c5903c57f9931fc485c1650d"
+  },
+  "client/src/lib/autoAttackController.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403346,
+    "ast_hash": "a7cdb9197eb339f34a9eb6e9666cccce",
+    "semantic_hash": "a7cdb9197eb339f34a9eb6e9666cccce"
+  },
+  "client/src/lib/autoAttackProjectile.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403358,
+    "ast_hash": "cf705c4d30738e6df5f86d1e3f74f14d",
+    "semantic_hash": "cf705c4d30738e6df5f86d1e3f74f14d"
+  },
+  "client/src/lib/autoChain.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640338,
+    "ast_hash": "1080fcef205285d2818211f643537ca1",
+    "semantic_hash": "1080fcef205285d2818211f643537ca1"
+  },
+  "client/src/lib/battleProtection.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403394,
+    "ast_hash": "938a5fd1f4ce2956af98687b8a71ccb6",
+    "semantic_hash": "938a5fd1f4ce2956af98687b8a71ccb6"
+  },
+  "client/src/lib/bestiaryProgress.ts": {
+    "mtime": 1793231931.3884199,
+    "seen": 1793298927.640341,
+    "ast_hash": "8e6ebbfdbc9cae8b2fe3e298a02c89b2",
+    "semantic_hash": "8e6ebbfdbc9cae8b2fe3e298a02c89b2"
+  },
+  "client/src/lib/bodyAscension.ts": {
+    "mtime": 1793113174.0,
+    "seen": 1793298927.6403427,
+    "ast_hash": "07a7a1712967a4065edb62f8064aa9a7",
+    "semantic_hash": "07a7a1712967a4065edb62f8064aa9a7"
+  },
+  "client/src/lib/bossPrinter.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403444,
+    "ast_hash": "af1a40a7b4844be719288b76d10526e1",
+    "semantic_hash": "af1a40a7b4844be719288b76d10526e1"
+  },
+  "client/src/lib/bossSystem.ts": {
+    "mtime": 1793113174.0,
+    "seen": 1793298927.6403458,
+    "ast_hash": "ebd27fe67a1a30bf313502758fa5a237",
+    "semantic_hash": "ebd27fe67a1a30bf313502758fa5a237"
+  },
+  "client/src/lib/bossTransition.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403472,
+    "ast_hash": "cea2f6f1bb3a29e616373362ef6d9b8b",
+    "semantic_hash": "cea2f6f1bb3a29e616373362ef6d9b8b"
+  },
+  "client/src/lib/cacheSystem.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403487,
+    "ast_hash": "2370c7b993e9421d7fc9ace4e4f7b7f7",
+    "semantic_hash": "2370c7b993e9421d7fc9ace4e4f7b7f7"
+  },
+  "client/src/lib/campaignProjectiles.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403506,
+    "ast_hash": "720b9d4f2fec014861519e7686b401cf",
+    "semantic_hash": "720b9d4f2fec014861519e7686b401cf"
+  },
+  "client/src/lib/casting.ts": {
+    "mtime": 1793221786.6445508,
+    "seen": 1793298927.6403518,
+    "ast_hash": "02b541cfe5e451998ac58084daef0004",
+    "semantic_hash": "02b541cfe5e451998ac58084daef0004"
+  },
+  "client/src/lib/coldEffects.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403532,
+    "ast_hash": "28ae9fa019f44e59484eed2e645fb1db",
+    "semantic_hash": "28ae9fa019f44e59484eed2e645fb1db"
+  },
+  "client/src/lib/coldHitEffects.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403546,
+    "ast_hash": "69ebdd30e2257d17930367a875739bb3",
+    "semantic_hash": "69ebdd30e2257d17930367a875739bb3"
+  },
+  "client/src/lib/combatFramePresentation.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640356,
+    "ast_hash": "a2f56ba57546793c17eeee45fd3e6b29",
+    "semantic_hash": "a2f56ba57546793c17eeee45fd3e6b29"
+  },
+  "client/src/lib/combatParticleRequests.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403577,
+    "ast_hash": "9f6b2dc07bb9d6278ec38af353b039bc",
+    "semantic_hash": "9f6b2dc07bb9d6278ec38af353b039bc"
+  },
+  "client/src/lib/combatParticleSettings.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403596,
+    "ast_hash": "2898f7303f0311aa05f615875d6f3d72",
+    "semantic_hash": "2898f7303f0311aa05f615875d6f3d72"
+  },
+  "client/src/lib/combatPickups.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640361,
+    "ast_hash": "2954c4ce6e206c6a2322d75b83fa7d76",
+    "semantic_hash": "2954c4ce6e206c6a2322d75b83fa7d76"
+  },
+  "client/src/lib/combatRoster.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403627,
+    "ast_hash": "bb8f11710ec1662ceb832e12a899fd06",
+    "semantic_hash": "bb8f11710ec1662ceb832e12a899fd06"
+  },
+  "client/src/lib/combatRules.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403642,
+    "ast_hash": "7a3dd3d193470221cd4da0d995affb87",
+    "semantic_hash": "7a3dd3d193470221cd4da0d995affb87"
+  },
+  "client/src/lib/combatTelemetry.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403658,
+    "ast_hash": "db2ab967656d7b7307fbfc75f867b8e5",
+    "semantic_hash": "db2ab967656d7b7307fbfc75f867b8e5"
+  },
+  "client/src/lib/consume.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640367,
+    "ast_hash": "ec6330bb714b47f191fc0cef22a0b083",
+    "semantic_hash": "ec6330bb714b47f191fc0cef22a0b083"
+  },
+  "client/src/lib/counters.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403685,
+    "ast_hash": "560b12f3bfc443fcfbe11cc7f1c65582",
+    "semantic_hash": "560b12f3bfc443fcfbe11cc7f1c65582"
+  },
+  "client/src/lib/creature.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.64037,
+    "ast_hash": "9e9202b11372bb3a79f5e89018c20f4c",
+    "semantic_hash": "9e9202b11372bb3a79f5e89018c20f4c"
+  },
+  "client/src/lib/creatureBody.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403716,
+    "ast_hash": "66214d6baf7f5592bf2aef5fddb2b616",
+    "semantic_hash": "66214d6baf7f5592bf2aef5fddb2b616"
+  },
+  "client/src/lib/creatureDeath.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403728,
+    "ast_hash": "2558903c335d5933ea2832eff0918971",
+    "semantic_hash": "2558903c335d5933ea2832eff0918971"
+  },
+  "client/src/lib/creatureHitbox.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403742,
+    "ast_hash": "805ed5b8752b7af0fc5d92a1bee5140c",
+    "semantic_hash": "805ed5b8752b7af0fc5d92a1bee5140c"
+  },
+  "client/src/lib/creatureRegenSystem.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403759,
+    "ast_hash": "e2556e17f2dbbc1b4197eb42e664fe1c",
+    "semantic_hash": "e2556e17f2dbbc1b4197eb42e664fe1c"
+  },
+  "client/src/lib/creatures/index.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640377,
+    "ast_hash": "03cad3e696d1560cfd87160819e558e1",
+    "semantic_hash": "03cad3e696d1560cfd87160819e558e1"
+  },
+  "client/src/lib/creatures/types.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403787,
+    "ast_hash": "f3c124346a48b74446ef6a96b18dec20",
+    "semantic_hash": "f3c124346a48b74446ef6a96b18dec20"
+  },
+  "client/src/lib/damageFeedback.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.64038,
+    "ast_hash": "1de90fc68c566a95759f0d2f9e5ac5eb",
+    "semantic_hash": "1de90fc68c566a95759f0d2f9e5ac5eb"
+  },
+  "client/src/lib/damageStatusSystem.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403813,
+    "ast_hash": "d90c71ca39de5f13066bac311b2681e6",
+    "semantic_hash": "d90c71ca39de5f13066bac311b2681e6"
+  },
+  "client/src/lib/damage/absorb.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640383,
+    "ast_hash": "efed60713365e82b403ab949ff4a3251",
+    "semantic_hash": "efed60713365e82b403ab949ff4a3251"
+  },
+  "client/src/lib/damage/alignment.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403844,
+    "ast_hash": "e3e5e21193be741d71c821e8fffd1f56",
+    "semantic_hash": "e3e5e21193be741d71c821e8fffd1f56"
+  },
+  "client/src/lib/damage/applyDamage.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403859,
+    "ast_hash": "d36a4c1a8bbfc132ff7d72699fb46ca7",
+    "semantic_hash": "d36a4c1a8bbfc132ff7d72699fb46ca7"
+  },
+  "client/src/lib/damage/block.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403873,
+    "ast_hash": "aefe2c2b7d5c01b8d23bf2f63ec87afb",
+    "semantic_hash": "aefe2c2b7d5c01b8d23bf2f63ec87afb"
+  },
+  "client/src/lib/damage/damageAmplification.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640389,
+    "ast_hash": "8b72183c376c282c23c10a0b5280d869",
+    "semantic_hash": "8b72183c376c282c23c10a0b5280d869"
+  },
+  "client/src/lib/damage/dodge.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403909,
+    "ast_hash": "85dbab8499923f63cd8390e7c29c2205",
+    "semantic_hash": "85dbab8499923f63cd8390e7c29c2205"
+  },
+  "client/src/lib/damage/durability.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403923,
+    "ast_hash": "336d99e3fc37e19a51b673a2c12dc806",
+    "semantic_hash": "336d99e3fc37e19a51b673a2c12dc806"
+  },
+  "client/src/lib/damage/facts.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403937,
+    "ast_hash": "9351f370ec7a163e099722ac6a51d031",
+    "semantic_hash": "9351f370ec7a163e099722ac6a51d031"
+  },
+  "client/src/lib/damage/index.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403952,
+    "ast_hash": "398f41c8541332eb2d216680aea11d7c",
+    "semantic_hash": "398f41c8541332eb2d216680aea11d7c"
+  },
+  "client/src/lib/damage/lifesteal.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403966,
+    "ast_hash": "f0f512d2f5414e9f0976eddb510a77b7",
+    "semantic_hash": "f0f512d2f5414e9f0976eddb510a77b7"
+  },
+  "client/src/lib/damage/manaBeforeLife.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640398,
+    "ast_hash": "2be23e16b48eb0115457ac93dbf3d725",
+    "semantic_hash": "2be23e16b48eb0115457ac93dbf3d725"
+  },
+  "client/src/lib/damage/moreDamage.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6403997,
+    "ast_hash": "bcedbb8218f70f4abe633e2f50f44d04",
+    "semantic_hash": "bcedbb8218f70f4abe633e2f50f44d04"
+  },
+  "client/src/lib/damage/reduce.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640401,
+    "ast_hash": "6af11059855093fbf740aa11c01fb6b2",
+    "semantic_hash": "6af11059855093fbf740aa11c01fb6b2"
+  },
+  "client/src/lib/damage/resistance.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640402,
+    "ast_hash": "f3ad6a8838856912d7265543c60c11de",
+    "semantic_hash": "f3ad6a8838856912d7265543c60c11de"
+  },
+  "client/src/lib/damage/resolveHit.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404037,
+    "ast_hash": "1cd6e92e3fa10db52af9730b60871c77",
+    "semantic_hash": "1cd6e92e3fa10db52af9730b60871c77"
+  },
+  "client/src/lib/damage/spellShield.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640405,
+    "ast_hash": "0b852e8912dca97d50ae1a0059fd1fe1",
+    "semantic_hash": "0b852e8912dca97d50ae1a0059fd1fe1"
+  },
+  "client/src/lib/damage/types.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404066,
+    "ast_hash": "12e4c67779a20c61f8a479b379a0882d",
+    "semantic_hash": "12e4c67779a20c61f8a479b379a0882d"
+  },
+  "client/src/lib/dashSystem.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640408,
+    "ast_hash": "569f4e805c8c1b92493d62740863f0cc",
+    "semantic_hash": "569f4e805c8c1b92493d62740863f0cc"
+  },
+  "client/src/lib/deferredPersistence.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404092,
+    "ast_hash": "3bba0b9539ff69d118f560ad147d612a",
+    "semantic_hash": "3bba0b9539ff69d118f560ad147d612a"
+  },
+  "client/src/lib/descriptions/formatters.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640411,
+    "ast_hash": "198ae99f3b7d802e4968211da27ba164",
+    "semantic_hash": "198ae99f3b7d802e4968211da27ba164"
+  },
+  "client/src/lib/descriptions/mechanics.ts": {
+    "mtime": 1793133298.414765,
+    "seen": 1793298927.640412,
+    "ast_hash": "9041d1f00f196c62d21e0c8b1073f6eb",
+    "semantic_hash": "9041d1f00f196c62d21e0c8b1073f6eb"
+  },
+  "client/src/lib/effectAnimations.ts": {
+    "mtime": 1793221150.7815292,
+    "seen": 1793298927.6404138,
+    "ast_hash": "5d9f1ca780047dd3277f294eb520d183",
+    "semantic_hash": "5d9f1ca780047dd3277f294eb520d183"
+  },
+  "client/src/lib/effectLineage.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404152,
+    "ast_hash": "acf0bf47d21d31e09dfa69019d735a75",
+    "semantic_hash": "acf0bf47d21d31e09dfa69019d735a75"
+  },
+  "client/src/lib/elementalControl.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404166,
+    "ast_hash": "c9f90a56cd89550c477e6d89d774c290",
+    "semantic_hash": "c9f90a56cd89550c477e6d89d774c290"
+  },
+  "client/src/lib/elementalShields.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404223,
+    "ast_hash": "c551e6a87c94f4447d2200f0f1b3ad09",
+    "semantic_hash": "c551e6a87c94f4447d2200f0f1b3ad09"
+  },
+  "client/src/lib/enemyIntent.ts": {
+    "mtime": 1793113174.0,
+    "seen": 1793298927.640424,
+    "ast_hash": "245781584376ce6fe97b1e3401fae0dc",
+    "semantic_hash": "245781584376ce6fe97b1e3401fae0dc"
+  },
+  "client/src/lib/enemyMovement.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404252,
+    "ast_hash": "068831d04768d40ef40a33285b9b87c8",
+    "semantic_hash": "068831d04768d40ef40a33285b9b87c8"
+  },
+  "client/src/lib/gameClock.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404266,
+    "ast_hash": "bba970b979a0f6da3e4dfdac8e5fcf85",
+    "semantic_hash": "bba970b979a0f6da3e4dfdac8e5fcf85"
+  },
+  "client/src/lib/gameStorage.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640428,
+    "ast_hash": "a40ab3c89a461207b798b5be3a3746ab",
+    "semantic_hash": "a40ab3c89a461207b798b5be3a3746ab"
+  },
+  "client/src/lib/healingEvents.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404295,
+    "ast_hash": "06a61ddc8105d60125d0f5bf8760ba6c",
+    "semantic_hash": "06a61ddc8105d60125d0f5bf8760ba6c"
+  },
+  "client/src/lib/hitDamageMarkTypes.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404312,
+    "ast_hash": "b478b18d162ca19d64a0e609111db021",
+    "semantic_hash": "b478b18d162ca19d64a0e609111db021"
+  },
+  "client/src/lib/hitDamageMarks.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404324,
+    "ast_hash": "715981b0f85b28408f1542e4ca72b81b",
+    "semantic_hash": "715981b0f85b28408f1542e4ca72b81b"
+  },
+  "client/src/lib/hitFeedback.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640434,
+    "ast_hash": "f84b259d7b3cb197fa87f9dd56cc3deb",
+    "semantic_hash": "f84b259d7b3cb197fa87f9dd56cc3deb"
+  },
+  "client/src/lib/manaSpending.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404355,
+    "ast_hash": "023562dbe3b3095c7e2fb1ec45bd4352",
+    "semantic_hash": "023562dbe3b3095c7e2fb1ec45bd4352"
+  },
+  "client/src/lib/monsterBalance.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404366,
+    "ast_hash": "cc0cfbf2ac06b3812c24fb47c3aa5bac",
+    "semantic_hash": "cc0cfbf2ac06b3812c24fb47c3aa5bac"
+  },
+  "client/src/lib/monsterSpellCatalog.ts": {
+    "mtime": 1793220638.6052005,
+    "seen": 1793298927.6404383,
+    "ast_hash": "33d6bda972067869f5f3b36ae80089d6",
+    "semantic_hash": "33d6bda972067869f5f3b36ae80089d6"
+  },
+  "client/src/lib/periodicAuras.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404397,
+    "ast_hash": "46b3af0d4878b13f135fdcc6e39b4d2a",
+    "semantic_hash": "46b3af0d4878b13f135fdcc6e39b4d2a"
+  },
+  "client/src/lib/progressionNotices.ts": {
+    "mtime": 1793232663.9425366,
+    "seen": 1793298927.6404412,
+    "ast_hash": "15a20d63b9598881a73b1f23c0264f52",
+    "semantic_hash": "15a20d63b9598881a73b1f23c0264f52"
+  },
+  "client/src/lib/progressionTree.ts": {
+    "mtime": 1793113174.0,
+    "seen": 1793298927.6404426,
+    "ast_hash": "699947f39c64832cd08ec3202ba56ee8",
+    "semantic_hash": "699947f39c64832cd08ec3202ba56ee8"
+  },
+  "client/src/lib/projectileHoming.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404438,
+    "ast_hash": "46ac036e13fb86e62be7f74891ccc691",
+    "semantic_hash": "46ac036e13fb86e62be7f74891ccc691"
+  },
+  "client/src/lib/projectilePhases.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404455,
+    "ast_hash": "a5bea15f2f414dfc914ef7e405c5499d",
+    "semantic_hash": "a5bea15f2f414dfc914ef7e405c5499d"
+  },
+  "client/src/lib/projectilePresentation.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640447,
+    "ast_hash": "e546a7cc820e2fac6431b5fffc52fbb1",
+    "semantic_hash": "e546a7cc820e2fac6431b5fffc52fbb1"
+  },
+  "client/src/lib/relicDataBootstrap.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404486,
+    "ast_hash": "c21761d376c8fdb912deab3f937bffd6",
+    "semantic_hash": "c21761d376c8fdb912deab3f937bffd6"
+  },
+  "client/src/lib/relicEffects/acts.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404498,
+    "ast_hash": "4f196cbf32a75fc9bf1266e0af4f5dc1",
+    "semantic_hash": "4f196cbf32a75fc9bf1266e0af4f5dc1"
+  },
+  "client/src/lib/relicEffects/addFlatStat/lifecycle.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404517,
+    "ast_hash": "4d84925dc6d6df5a4c57a95dc94dd382",
+    "semantic_hash": "4d84925dc6d6df5a4c57a95dc94dd382"
+  },
+  "client/src/lib/relicEffects/addFlatStat/onActivate.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640453,
+    "ast_hash": "41af56c41066af37899df3e7a0228ee1",
+    "semantic_hash": "41af56c41066af37899df3e7a0228ee1"
+  },
+  "client/src/lib/relicEffects/addFlatStat/onDelete.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404543,
+    "ast_hash": "4b121a290b2b26327019eb7b3f2f7b3e",
+    "semantic_hash": "4b121a290b2b26327019eb7b3f2f7b3e"
+  },
+  "client/src/lib/relicEffects/addFlatStat/onDestroy.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640456,
+    "ast_hash": "d7ca16cc25d9e54b88f4135a6b6cd36f",
+    "semantic_hash": "d7ca16cc25d9e54b88f4135a6b6cd36f"
+  },
+  "client/src/lib/relicEffects/addFlatStat/onDisactivate.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404586,
+    "ast_hash": "63b533e244c24b5804645e459b251d90",
+    "semantic_hash": "63b533e244c24b5804645e459b251d90"
+  },
+  "client/src/lib/relicEffects/addFlatStat/onEquipe.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.64046,
+    "ast_hash": "38fb5d3ec16e861136266280636aed3c",
+    "semantic_hash": "38fb5d3ec16e861136266280636aed3c"
+  },
+  "client/src/lib/relicEffects/addFlatStat/onUpgrade.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640462,
+    "ast_hash": "340a9738ff3da931880ab28b9945892b",
+    "semantic_hash": "340a9738ff3da931880ab28b9945892b"
+  },
+  "client/src/lib/relicEffects/addFlatStat/periodically.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640463,
+    "ast_hash": "918db887eaa3118b4219638023210fd4",
+    "semantic_hash": "918db887eaa3118b4219638023210fd4"
+  },
+  "client/src/lib/relicEffects/addFlatStat/types.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404648,
+    "ast_hash": "5f6b419b6bf2fa8f7273f616d6499039",
+    "semantic_hash": "5f6b419b6bf2fa8f7273f616d6499039"
+  },
+  "client/src/lib/relicEffects/completedResources.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404665,
+    "ast_hash": "c65960ecba228c7b2a4512eb8f73d2d1",
+    "semantic_hash": "c65960ecba228c7b2a4512eb8f73d2d1"
+  },
+  "client/src/lib/relicEffects/conditions.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640468,
+    "ast_hash": "dccfd2a2d72819b1e610a64b2034a2df",
+    "semantic_hash": "dccfd2a2d72819b1e610a64b2034a2df"
+  },
+  "client/src/lib/relicEffects/counterConditions.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404696,
+    "ast_hash": "5829d85f86d9ed6dd182de31abedf463",
+    "semantic_hash": "5829d85f86d9ed6dd182de31abedf463"
+  },
+  "client/src/lib/relicEffects/formulaResources.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640471,
+    "ast_hash": "988735e1e6de806625a8af21d9b0c013",
+    "semantic_hash": "988735e1e6de806625a8af21d9b0c013"
+  },
+  "client/src/lib/relicEffects/gainFlatAmountStat/lifecycle.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640473,
+    "ast_hash": "0a1eefbf4ff467f1c6c72fce0637fed3",
+    "semantic_hash": "0a1eefbf4ff467f1c6c72fce0637fed3"
+  },
+  "client/src/lib/relicEffects/gainFlatAmountStat/onAutoAttack.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404748,
+    "ast_hash": "8f2e2d7af485e7fe7cf7d7237390a2af",
+    "semantic_hash": "8f2e2d7af485e7fe7cf7d7237390a2af"
+  },
+  "client/src/lib/relicEffects/gainFlatAmountStat/types.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404767,
+    "ast_hash": "6279c23c55154a96c28995ed04f5315b",
+    "semantic_hash": "6279c23c55154a96c28995ed04f5315b"
+  },
+  "client/src/lib/relicEffects/giveStatsBasedOnStat.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404784,
+    "ast_hash": "b74c2f91b1710d8ae7b5d9a07019b6eb",
+    "semantic_hash": "b74c2f91b1710d8ae7b5d9a07019b6eb"
+  },
+  "client/src/lib/relicEffects/periodic.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404803,
+    "ast_hash": "14779be9959c50a23c2e6ad309ef7e7d",
+    "semantic_hash": "14779be9959c50a23c2e6ad309ef7e7d"
+  },
+  "client/src/lib/relicEffects/printer.ts": {
+    "mtime": 1793228298.827274,
+    "seen": 1793298927.6404817,
+    "ast_hash": "9051973309db9603061162584b7bb1c9",
+    "semantic_hash": "9051973309db9603061162584b7bb1c9"
+  },
+  "client/src/lib/relicEffects/reduceCooldown.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404834,
+    "ast_hash": "7f7db308b6ff4b5a2338d591505de832",
+    "semantic_hash": "7f7db308b6ff4b5a2338d591505de832"
+  },
+  "client/src/lib/relicEffects/refundManaCost.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404848,
+    "ast_hash": "e0912bf6643720e1f239c05b32a04526",
+    "semantic_hash": "e0912bf6643720e1f239c05b32a04526"
+  },
+  "client/src/lib/relicEffects/registry.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404865,
+    "ast_hash": "4b56b4841e9a1090d37e0707a3556ceb",
+    "semantic_hash": "4b56b4841e9a1090d37e0707a3556ceb"
+  },
+  "client/src/lib/relicEffects/runtime.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404881,
+    "ast_hash": "79ed809fd24b07a23cc970ac590dfcbe",
+    "semantic_hash": "79ed809fd24b07a23cc970ac590dfcbe"
+  },
+  "client/src/lib/relicEffects/triggers.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.64049,
+    "ast_hash": "c6061b1e23db58c6086853eee0557656",
+    "semantic_hash": "c6061b1e23db58c6086853eee0557656"
+  },
+  "client/src/lib/relicProcEvents.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404917,
+    "ast_hash": "9f4859633cb6e8e50c0085ceed52d936",
+    "semantic_hash": "9f4859633cb6e8e50c0085ceed52d936"
+  },
+  "client/src/lib/relicRoomRewards.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404939,
+    "ast_hash": "521766d1dd8c56b05614a3aaaf8aad3b",
+    "semantic_hash": "521766d1dd8c56b05614a3aaaf8aad3b"
+  },
+  "client/src/lib/relicSpellPrinter.ts": {
+    "mtime": 1793133321.0532706,
+    "seen": 1793298927.640495,
+    "ast_hash": "2d0a8391c65d25249a834e60ff3b5afe",
+    "semantic_hash": "2d0a8391c65d25249a834e60ff3b5afe"
+  },
+  "client/src/lib/relicSpellSystem.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404967,
+    "ast_hash": "f6038ad9c31b702235f85e6a8eaa2bd2",
+    "semantic_hash": "f6038ad9c31b702235f85e6a8eaa2bd2"
+  },
+  "client/src/lib/relicSpellTypes.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404982,
+    "ast_hash": "38f12c9fad94ff5d8f45e7b14cfe1661",
+    "semantic_hash": "38f12c9fad94ff5d8f45e7b14cfe1661"
+  },
+  "client/src/lib/relicStacking.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6404998,
+    "ast_hash": "7f050b12eace0fb89a46d544db342036",
+    "semantic_hash": "7f050b12eace0fb89a46d544db342036"
+  },
+  "client/src/lib/relicStackingPrinter.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640501,
+    "ast_hash": "6847c54733462c3ce188d0a23d960d49",
+    "semantic_hash": "6847c54733462c3ce188d0a23d960d49"
+  },
+  "client/src/lib/relicStackingTypes.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405025,
+    "ast_hash": "8031964bd818eeb0822b7b1a35c92935",
+    "semantic_hash": "8031964bd818eeb0822b7b1a35c92935"
+  },
+  "client/src/lib/relicTransientEffects.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405044,
+    "ast_hash": "630a26b887a1a2273df7814bcac53884",
+    "semantic_hash": "630a26b887a1a2273df7814bcac53884"
+  },
+  "client/src/lib/relicTypes.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405056,
+    "ast_hash": "2070575f3c7663bff833b0fff44c9ee1",
+    "semantic_hash": "2070575f3c7663bff833b0fff44c9ee1"
+  },
+  "client/src/lib/relics.ts": {
+    "mtime": 1793132637.4229152,
+    "seen": 1793298927.6405072,
+    "ast_hash": "2f1ddadcb8b50f2789432602110d133a",
+    "semantic_hash": "2f1ddadcb8b50f2789432602110d133a"
+  },
+  "client/src/lib/resourceBarMotion.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405087,
+    "ast_hash": "e3a82ab162950b47a300ef10a5c8d549",
+    "semantic_hash": "e3a82ab162950b47a300ef10a5c8d549"
+  },
+  "client/src/lib/resourceBarScheduler.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405103,
+    "ast_hash": "5a7eb96d4dd38a7b5f1f82d533c002e0",
+    "semantic_hash": "5a7eb96d4dd38a7b5f1f82d533c002e0"
+  },
+  "client/src/lib/resourceEvents.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405115,
+    "ast_hash": "fdac19a9c2399d9a00221cc60633fabe",
+    "semantic_hash": "fdac19a9c2399d9a00221cc60633fabe"
+  },
+  "client/src/lib/roomCheckpoint.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640513,
+    "ast_hash": "c67c78dec2a8ce26b7d3b826bfe08224",
+    "semantic_hash": "c67c78dec2a8ce26b7d3b826bfe08224"
+  },
+  "client/src/lib/roomDeparture.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405146,
+    "ast_hash": "7616fccf1588bf2db48ecf9b4c7c1f0e",
+    "semantic_hash": "7616fccf1588bf2db48ecf9b4c7c1f0e"
+  },
+  "client/src/lib/roomEnvironment.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640516,
+    "ast_hash": "042141f1b7536986166a105de35f9a7a",
+    "semantic_hash": "042141f1b7536986166a105de35f9a7a"
+  },
+  "client/src/lib/roomPressure.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405175,
+    "ast_hash": "19bb744784db4dbd72fbbf9acf25322f",
+    "semantic_hash": "19bb744784db4dbd72fbbf9acf25322f"
+  },
+  "client/src/lib/roomRewards.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640519,
+    "ast_hash": "2eb81cd057fc2134606f4887b88e6a0f",
+    "semantic_hash": "2eb81cd057fc2134606f4887b88e6a0f"
+  },
+  "client/src/lib/roomWaves.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.64052,
+    "ast_hash": "cfc59022b0a8efc7bb66f9181c6fdb9a",
+    "semantic_hash": "cfc59022b0a8efc7bb66f9181c6fdb9a"
+  },
+  "client/src/lib/rooms/altarSystem.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405218,
+    "ast_hash": "f5baddd5a33c7e55b2f01864b690834b",
+    "semantic_hash": "f5baddd5a33c7e55b2f01864b690834b"
+  },
+  "client/src/lib/rooms/index.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405232,
+    "ast_hash": "8a58f6f8e329a0bd507bae59b119b088",
+    "semantic_hash": "8a58f6f8e329a0bd507bae59b119b088"
+  },
+  "client/src/lib/rooms/shrineSystem.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405249,
+    "ast_hash": "752a3e45718f6f650fa11b146340c868",
+    "semantic_hash": "752a3e45718f6f650fa11b146340c868"
+  },
+  "client/src/lib/rooms/types.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640526,
+    "ast_hash": "518f008835481c107d6ee7dcc27355e7",
+    "semantic_hash": "518f008835481c107d6ee7dcc27355e7"
+  },
+  "client/src/lib/runMasterProgress.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405277,
+    "ast_hash": "f6e5c93d038f9576eb11f926122c555b",
+    "semantic_hash": "f6e5c93d038f9576eb11f926122c555b"
+  },
+  "client/src/lib/runOutcome.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640529,
+    "ast_hash": "3d3dd360c7c78d2a932d703096ae3c63",
+    "semantic_hash": "3d3dd360c7c78d2a932d703096ae3c63"
+  },
+  "client/src/lib/runPlayerSnapshot.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405303,
+    "ast_hash": "b2ff09188f6ed9e6c97dad1e6e7c84d0",
+    "semantic_hash": "b2ff09188f6ed9e6c97dad1e6e7c84d0"
+  },
+  "client/src/lib/runPlayerStart.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640532,
+    "ast_hash": "8fb6fff37473ac2c9a95d964973a80f9",
+    "semantic_hash": "8fb6fff37473ac2c9a95d964973a80f9"
+  },
+  "client/src/lib/runStatistics.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405334,
+    "ast_hash": "c848cdf58bc37136588cff69b5873cfa",
+    "semantic_hash": "c848cdf58bc37136588cff69b5873cfa"
+  },
+  "client/src/lib/runStorage.ts": {
+    "mtime": 1793224993.1869643,
+    "seen": 1793298927.6405349,
+    "ast_hash": "c7032c0a1b4a62548e5051d56fa1e15b",
+    "semantic_hash": "c7032c0a1b4a62548e5051d56fa1e15b"
+  },
+  "client/src/lib/sacrificeRewards.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405363,
+    "ast_hash": "cec04ca3bfd1fb1f38cdfa6b616a2c0d",
+    "semantic_hash": "cec04ca3bfd1fb1f38cdfa6b616a2c0d"
+  },
+  "client/src/lib/secondaryDamage.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405377,
+    "ast_hash": "b48f4b96054b36757f52c3b3e32125e8",
+    "semantic_hash": "b48f4b96054b36757f52c3b3e32125e8"
+  },
+  "client/src/lib/separationGrid.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405392,
+    "ast_hash": "e991edcc195dc94560a40f69ba3e595b",
+    "semantic_hash": "e991edcc195dc94560a40f69ba3e595b"
+  },
+  "client/src/lib/serverPersistence.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405406,
+    "ast_hash": "e05a280ed933913180bb547ca7b6731c",
+    "semantic_hash": "e05a280ed933913180bb547ca7b6731c"
+  },
+  "client/src/lib/shieldEvents.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405423,
+    "ast_hash": "0a121ead71557e93beb1280da9abe850",
+    "semantic_hash": "0a121ead71557e93beb1280da9abe850"
+  },
+  "client/src/lib/shrineSystem.ts": {
+    "mtime": 1793113174.0,
+    "seen": 1793298927.6405435,
+    "ast_hash": "34a891cbcef36242cd68ff88db3d0c82",
+    "semantic_hash": "34a891cbcef36242cd68ff88db3d0c82"
+  },
+  "client/src/lib/sounds/arcOfLight.ts": {
+    "mtime": 1793294427.1970382,
+    "seen": 1793298927.6405451,
+    "ast_hash": "c35e5367ba5c13f619da8184c155b034",
+    "semantic_hash": "c35e5367ba5c13f619da8184c155b034"
+  },
+  "client/src/lib/sounds/audioContext.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405463,
+    "ast_hash": "a6cdb4b92ba78eec08145cc3949f3ebd",
+    "semantic_hash": "a6cdb4b92ba78eec08145cc3949f3ebd"
+  },
+  "client/src/lib/sounds/gainHealth.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405478,
+    "ast_hash": "40a539eb822821fa4faaec0a62c223ae",
+    "semantic_hash": "40a539eb822821fa4faaec0a62c223ae"
+  },
+  "client/src/lib/sounds/gainMana.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405494,
+    "ast_hash": "9b0d60acd5542b08a5b57b4cc87e6f3d",
+    "semantic_hash": "9b0d60acd5542b08a5b57b4cc87e6f3d"
+  },
+  "client/src/lib/sounds/gainResource.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405506,
+    "ast_hash": "c85b70799135379ab9ff905ac0ea0791",
+    "semantic_hash": "c85b70799135379ab9ff905ac0ea0791"
+  },
+  "client/src/lib/sounds/hitFeedback.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405523,
+    "ast_hash": "539cd7c068f6ff061f92fa05f2e95322",
+    "semantic_hash": "539cd7c068f6ff061f92fa05f2e95322"
+  },
+  "client/src/lib/sounds/hurt.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405535,
+    "ast_hash": "8ebf4d4ebe8a13e43e202dd41d04ebf2",
+    "semantic_hash": "8ebf4d4ebe8a13e43e202dd41d04ebf2"
+  },
+  "client/src/lib/sounds/index.ts": {
+    "mtime": 1793294427.199538,
+    "seen": 1793298927.640555,
+    "ast_hash": "524f9c624df4d0fb612a78b9de7555bc",
+    "semantic_hash": "524f9c624df4d0fb612a78b9de7555bc"
+  },
+  "client/src/lib/sounds/insufficientMana.ts": {
+    "mtime": 1793216248.2760065,
+    "seen": 1793298927.6405566,
+    "ast_hash": "d9ac62988680a1d73ef07796857d0aef",
+    "semantic_hash": "d9ac62988680a1d73ef07796857d0aef"
+  },
+  "client/src/lib/sounds/manaFlush.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.640558,
+    "ast_hash": "5d077573a54c767b66394fdd3ff48b4d",
+    "semantic_hash": "5d077573a54c767b66394fdd3ff48b4d"
+  },
+  "client/src/lib/sounds/relicPickup.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405597,
+    "ast_hash": "1ec0b88484db46050fc7ef7861cca12b",
+    "semantic_hash": "1ec0b88484db46050fc7ef7861cca12b"
+  },
+  "client/src/lib/sounds/sendSpell.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405609,
+    "ast_hash": "079fa7238aa81c21dc32ac31c05d21e7",
+    "semantic_hash": "079fa7238aa81c21dc32ac31c05d21e7"
+  },
+  "client/src/lib/sounds/shieldHit.ts": {
+    "mtime": 1793112761.0,
+    "seen": 1793298927.6405625,
+    "ast_hash": "0ea68f242d5788949f0c2078dacf79f6",
+    "semantic_hash": "0ea68f242d5788949f0c2078dacf79f6"
+  },
+  "client/src/lib/sounds/takeDamage.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.640564,
+    "ast_hash": "c34a248bca62f44667bcc7dbb161cc51",
+    "semantic_hash": "c34a248bca62f44667bcc7dbb161cc51"
+  },
+  "client/src/lib/sounds/takeHit.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405654,
+    "ast_hash": "11cab365ad1e2c6689adfc7bbd22b858",
+    "semantic_hash": "11cab365ad1e2c6689adfc7bbd22b858"
+  },
+  "client/src/lib/spatialSkills.ts": {
+    "mtime": 1793222091.5377836,
+    "seen": 1793298927.6405668,
+    "ast_hash": "0ae7689d7b74f7b072732e5d6d09c018",
+    "semantic_hash": "0ae7689d7b74f7b072732e5d6d09c018"
+  },
+  "client/src/lib/spellActionRuntime.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405685,
+    "ast_hash": "facc7a8f3a10d4e0c48ac7f974c299e6",
+    "semantic_hash": "facc7a8f3a10d4e0c48ac7f974c299e6"
+  },
+  "client/src/lib/spellAnimations.ts": {
+    "mtime": 1793294427.2005568,
+    "seen": 1793298927.64057,
+    "ast_hash": "3cda825fa82c3f8954de042eecb96b99",
+    "semantic_hash": "3cda825fa82c3f8954de042eecb96b99"
+  },
+  "client/src/lib/spellCastReceipt.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405714,
+    "ast_hash": "f8d8a27723da4bced5c8845d02016910",
+    "semantic_hash": "f8d8a27723da4bced5c8845d02016910"
+  },
+  "client/src/lib/spellCategories.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.640573,
+    "ast_hash": "8f3d57e83d90aec90101786a784c8a22",
+    "semantic_hash": "8f3d57e83d90aec90101786a784c8a22"
+  },
+  "client/src/lib/spellCosts.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405742,
+    "ast_hash": "f812a910fe09f72af20cc150f255df13",
+    "semantic_hash": "f812a910fe09f72af20cc150f255df13"
+  },
+  "client/src/lib/spellImpactEvents.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405756,
+    "ast_hash": "cac3575891d67af13fa04468ed105f05",
+    "semantic_hash": "cac3575891d67af13fa04468ed105f05"
+  },
+  "client/src/lib/spellLoadout.ts": {
+    "mtime": 1793232664.098365,
+    "seen": 1793298927.640577,
+    "ast_hash": "d2ca011144cf16b750484a4f00130fe7",
+    "semantic_hash": "d2ca011144cf16b750484a4f00130fe7"
+  },
+  "client/src/lib/spellModifiers.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405785,
+    "ast_hash": "29cbddb2d137747af877e90629ce1b43",
+    "semantic_hash": "29cbddb2d137747af877e90629ce1b43"
+  },
+  "client/src/lib/spellPrinter.tsx": {
+    "mtime": 1793293467.438964,
+    "seen": 1793298927.6405802,
+    "ast_hash": "7f4217a14f33066d7c203c830d32d5d1",
+    "semantic_hash": "7f4217a14f33066d7c203c830d32d5d1"
+  },
+  "client/src/lib/spellPrograms.ts": {
+    "mtime": 1793294906.7682278,
+    "seen": 1793298927.6405814,
+    "ast_hash": "b2890e0b39cf8bdeb1c1a9ec0287db07",
+    "semantic_hash": "b2890e0b39cf8bdeb1c1a9ec0287db07"
+  },
+  "client/src/lib/spellRanks.ts": {
+    "mtime": 1793232664.2023232,
+    "seen": 1793298927.6405828,
+    "ast_hash": "7a86f0e7b30117c3c024222de4534f91",
+    "semantic_hash": "7a86f0e7b30117c3c024222de4534f91"
+  },
+  "client/src/lib/spellScaling.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405845,
+    "ast_hash": "83b9cd36133ef6f9222ea10b069d57fa",
+    "semantic_hash": "83b9cd36133ef6f9222ea10b069d57fa"
+  },
+  "client/src/lib/spellStatBuffs.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.640586,
+    "ast_hash": "15f6f0c6a225f14210d0146c0094d926",
+    "semantic_hash": "15f6f0c6a225f14210d0146c0094d926"
+  },
+  "client/src/lib/spellSystem.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.640589,
+    "ast_hash": "1046da7fd6349a3991844e91f065c5a2",
+    "semantic_hash": "1046da7fd6349a3991844e91f065c5a2"
+  },
+  "client/src/lib/spellVolley.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405907,
+    "ast_hash": "73520c56363ab9e22c80ff1b581442d0",
+    "semantic_hash": "73520c56363ab9e22c80ff1b581442d0"
+  },
+  "client/src/lib/stackingRoomTransitions.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.640592,
+    "ast_hash": "c3bf91388859fd6f520c3fb0d364727d",
+    "semantic_hash": "c3bf91388859fd6f520c3fb0d364727d"
+  },
+  "client/src/lib/statSystem.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405938,
+    "ast_hash": "9b567626f9fd4fafe6e5ba31b81812a1",
+    "semantic_hash": "9b567626f9fd4fafe6e5ba31b81812a1"
+  },
+  "client/src/lib/structuredRelicTypes.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405952,
+    "ast_hash": "7089b81065ad33f089a5c96496c906da",
+    "semantic_hash": "7089b81065ad33f089a5c96496c906da"
+  },
+  "client/src/lib/structuredRelics.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405964,
+    "ast_hash": "72ebbc0d1d7bbcf4466c8adc888401d7",
+    "semantic_hash": "72ebbc0d1d7bbcf4466c8adc888401d7"
+  },
+  "client/src/lib/temporaryShields.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.640598,
+    "ast_hash": "fdbd9e9ce593ec4da9873597f5449898",
+    "semantic_hash": "fdbd9e9ce593ec4da9873597f5449898"
+  },
+  "client/src/lib/testAreaPlayer.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6405993,
+    "ast_hash": "66a82ef38022a745b3535fe8d163b28e",
+    "semantic_hash": "66a82ef38022a745b3535fe8d163b28e"
+  },
+  "client/src/lib/testCombatActors.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.640601,
+    "ast_hash": "9996849451e31403a7116cc4e0b3bef3",
+    "semantic_hash": "9996849451e31403a7116cc4e0b3bef3"
+  },
+  "client/src/lib/utils.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6406024,
+    "ast_hash": "d9837f38cc05303254571985e3164050",
+    "semantic_hash": "d9837f38cc05303254571985e3164050"
+  },
+  "client/src/lib/worlds/index.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6406035,
+    "ast_hash": "07fac27be2e49a49353a0deb3930f0f0",
+    "semantic_hash": "07fac27be2e49a49353a0deb3930f0f0"
+  },
+  "client/src/lib/worlds/types.ts": {
+    "mtime": 1793112762.0,
+    "seen": 1793298927.6406052,
+    "ast_hash": "d2953a6a1bc5bf145e7f49e743d756d2",
+    "semantic_hash": "d2953a6a1bc5bf145e7f49e743d756d2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "nearMiss": {
+    "enabled": true,
+    "projectilePaddingWorldUnits": 6,
+    "arcExtraWorldUnits": 6
+  },
+  "enemyIntent": {
+    "enabled": true,
+    "autoWindupMs": 350,
+    "spellWindupMs": 650,
+    "bossSpellWindupMs": 900,
+    "selfSpellWindupMs": 400,
+    "minimumWindupMs": 180,
+    "failedReleaseRetryMs": 300,
+    "directionPreviewWorldUnits": 650,
+    "directionHalfWidthWorldUnits": 12
+  }
+}

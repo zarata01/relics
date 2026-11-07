@@ -1,0 +1,81 @@
+{
+  "id": "ember-wolf",
+  "name": "Ember Wolf",
+  "description": "Larger jaws and a stronger frame than a fox or lynx; balanced attack pressure. Warm fissures glow through the fur; bites and claws carry fire.",
+  "kind": "monster",
+  "baseStats": {
+    "maxHp": 225,
+    "hpRegen": 0.9,
+    "maxMana": 80,
+    "manaRegen": 1,
+    "attackSpeed": 1.3,
+    "moveSpeed": 5.8,
+    "attackDamage": 12,
+    "dodgeChance": 7,
+    "blockChance": 0,
+    "durability": 5
+  },
+  "elements": {
+    "physical": {
+      "resistance": 2
+    },
+    "fire": {
+      "resistance": 35,
+      "flatDamage": 4,
+      "igniteChance": 8
+    },
+    "cold": {
+      "resistance": -15
+    }
+  },
+  "autoAttack": {
+    "projectileSpeed": 520,
+    "visual": "/projectiles/ember-wolf-fang.svg"
+  },
+  "relics": {
+    "allowed": [
+      "ember-vitality",
+      "vital-pulse",
+      "vital-core",
+      "physical-force",
+      "iron-ward",
+      "ember-fang",
+      "cinder-ward",
+      "velocity-edge"
+    ],
+    "starting": [],
+    "roomSpawn": {
+      "min": 0,
+      "max": 2,
+      "pool": [
+        "ember-vitality",
+        "vital-pulse",
+        "vital-core",
+        "physical-force",
+        "iron-ward",
+        "ember-fang",
+        "cinder-ward",
+        "velocity-edge"
+      ]
+    },
+    "maxHeld": 2,
+    "allowedRelicTags": [
+      "fire",
+      "physical",
+      "hp",
+      "offense",
+      "defense",
+      "regen"
+    ]
+  },
+  "level": 0,
+  "rarityRole": "Normal",
+  "worlds": [
+    "The Ember Vault"
+  ],
+  "picture": "/creatures/ember-wolf.svg",
+  "spells": {
+    "offensive": [],
+    "defensive": []
+  }
+}

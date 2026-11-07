@@ -1,0 +1,31 @@
+{
+  "id": "lightning-lab-first-step",
+  "name": "Lightning Lab — First Step",
+  "description": "The first eligible incoming hit each room gets 100% effective dodge chance, without changing your Dodge stat. Developer example; tuning is illustrative, not final balance.",
+  "tier": "uncommon",
+  "type": "test",
+  "image": "/relics/lightning-lab-first-step.svg",
+  "tags": [
+    "light",
+    "developer",
+    "test"
+  ],
+  "maxLevel": 5,
+  "effects": [
+    {
+      "trigger": "onIncomingHit",
+      "act": "structured",
+      "parameters": {},
+      "values": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mechanic": {
+        "kind": "firstHitDodge"
+      }
+    }
+  ]
+}

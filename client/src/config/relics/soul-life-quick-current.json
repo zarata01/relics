@@ -1,0 +1,55 @@
+{
+  "id": "soul-life-quick-current",
+  "name": "Quick Current",
+  "description": "A silver-blue stream renews mana more often, at a reduced regeneration rate.",
+  "tags": [
+    "soul",
+    "life",
+    "utility",
+    "regen",
+    "mana",
+    "cadence"
+  ],
+  "tier": "common",
+  "type": "soul",
+  "maxLevel": 5,
+  "image": "/relics/soul-life-quick-current.svg",
+  "effects": [
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedManaRegen"
+      },
+      "values": [
+        -10,
+        -20,
+        -30,
+        -40,
+        -50
+      ]
+    },
+    {
+      "trigger": "onEquipe",
+      "act": "addFlatStat",
+      "condition": {
+        "type": "always",
+        "parameters": {}
+      },
+      "parameters": {
+        "stat": "increasedManaRegenInterval"
+      },
+      "values": [
+        -10,
+        -20,
+        -30,
+        -40,
+        -50
+      ]
+    }
+  ]
+}
