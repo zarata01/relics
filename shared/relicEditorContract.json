@@ -260,6 +260,7 @@
     "onUpgrade",
     "onAutoAttack",
     "onDodge",
+    "onDash",
     "onBlock",
     "onKill",
     "onIncomingHit",

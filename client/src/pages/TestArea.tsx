@@ -5,7 +5,7 @@ import {publishCombatFrame} from "@/lib/combatFramePresentation";
 import {requestActionInterruption} from "@/lib/actionControl";
 import {clearSpellStatBuffs} from "@/lib/spellStatBuffs";
 import {SpellActionHud} from "@/components/SpellActionHud";
-import {tryStartDash} from "@/lib/dashSystem";
+import {tryStartDash, subscribeDashStarted} from "@/lib/dashSystem";
 import {DashHud} from "@/components/DashHud";
 import {beginSpellAchievementBatch} from "@/lib/spellLoadout";
 import {requestResourceParticles} from "@/lib/combatParticleRequests";
@@ -695,6 +695,24 @@ function TestAreaScene({multiTarget,onReset,roomLabEncounter}:{multiTarget:boole
     }
     if (owner.stats.currentMana > beforeMana) addResourceFeedback(owner, owner.stats.currentMana - beforeMana, "mana-gain");
   }, [player, activePlayerRelics, activeEnemyRelics, applyCooldownAction, addResourceFeedback]);
+
+  useEffect(
+    () =>
+      subscribeDashStarted((creature) => {
+        if (creature !== player) return;
+        const ownedRelics = playerEquipment.current;
+        const beforeMana = player.stats.currentMana;
+        for (const result of triggerRelicEffects(player, ownedRelics, "onDash")) {
+          if (result.kind === "reduceCooldown") applyCooldownAction(player, result);
+        }
+        const manaGained = player.stats.currentMana - beforeMana;
+        if (manaGained > 0) {
+          addResourceFeedback(player, manaGained, "mana-gain");
+          setResourceRevision((revision) => revision + 1);
+        }
+      }),
+    [player, applyCooldownAction, addResourceFeedback]
+  );
 
   const processAutoAttackRelicEffects = useCallback((attacker: Creature, target: Creature, relicMap: Record<string, ActiveRelicState>, aimPoint?: { x: number; y: number }) => {
     // The counter is updated at the exact point the auto attack is performed.

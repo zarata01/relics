@@ -13,7 +13,7 @@ export type RelicType = typeof RELIC_TYPES[number];
 
 /** Independent event vocabulary: triggers answer WHEN an effect runs. */
 export const TRIGGERS = [
-  "onEquipe", "onDelete", "onDisactivate", "onDestroy", "onActivate", "onUpgrade", "onAutoAttack", "onDodge", "onBlock", "onKill", "onIncomingHit", "onBeforeDeath", "onDeath", "onShieldPointsLost", "onSpellCast", "onSuccessfulSpellCast", "onSpellHit", "onDamageDealt", "onDamageAbsorbed", "onDamageReduced", "onShieldDamageTaken", "onShieldBroken", "onHpDamageTaken", "onDamageTaken", "onHpLost", "onManaOffered", "onManaGained", "onManaRegenerated", "onManaGainedNonRegen", "onManaSpent", "onAilmentApplied", "onAilmentReceived", "onHealingAttempt", "onHeal", "onOverheal", "periodically",
+  "onEquipe", "onDelete", "onDisactivate", "onDestroy", "onActivate", "onUpgrade", "onAutoAttack", "onDodge", "onDash", "onBlock", "onKill", "onIncomingHit", "onBeforeDeath", "onDeath", "onShieldPointsLost", "onSpellCast", "onSuccessfulSpellCast", "onSpellHit", "onDamageDealt", "onDamageAbsorbed", "onDamageReduced", "onShieldDamageTaken", "onShieldBroken", "onHpDamageTaken", "onDamageTaken", "onHpLost", "onManaOffered", "onManaGained", "onManaRegenerated", "onManaGainedNonRegen", "onManaSpent", "onAilmentApplied", "onAilmentReceived", "onHealingAttempt", "onHeal", "onOverheal", "periodically",
 ] as const;
 export type RelicTrigger = typeof TRIGGERS[number];
 

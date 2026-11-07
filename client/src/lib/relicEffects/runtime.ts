@@ -178,13 +178,13 @@ export function updateConditionalRelicEffects(creature: Creature, activeRelics: 
   return stackChanged || entries.some(({ entry }, index) => Math.abs((entry.periodicState?.lastApplied ?? 0) - previous[index]) > 0.0001);
 }
 
-export function triggerRelicEffects(creature: Creature, activeRelics: Record<string, ActiveRelicState>, trigger: "onAutoAttack" | "onDodge", level = 1): RelicTriggerResult[] {
+export function triggerRelicEffects(creature: Creature, activeRelics: Record<string, ActiveRelicState>, trigger: "onAutoAttack" | "onDodge" | "onDash", level = 1): RelicTriggerResult[] {
   const results: RelicTriggerResult[] = [];
   for (const active of Object.values(activeRelics)) {
     for (const entry of active.effects) {
       if (entry.effect.trigger !== trigger || entry.effect.mechanic?.kind === "gainResourceByFormula" || ["giveStatsBasedOnStack","grantStacks"].includes(entry.effect.act) || isCompletedResourceGain(entry.effect)) continue; // centrally dispatched once, including extra attacks
       if (entry.effect.act === "castSpell") {
-        if (trigger === "onDodge") continue; // queued centrally by notifyAvoidedHit
+        if (trigger === "onDodge" || trigger === "onDash") continue; // queued centrally by notifyAvoidedHit
         if (conditionIsMet(creature, entry.effect,undefined,active.level)) {
           entry.spellState ??= { readyAt: 0, auras: [] };
           entry.spellState.pending = true;

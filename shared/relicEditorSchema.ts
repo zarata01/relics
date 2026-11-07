@@ -152,7 +152,7 @@ const effect = z.object({ trigger:choice(vocabulary.triggers),act:choice(vocabul
   const live = v.trigger==="periodically" && (["addFlatStat","giveStatsBasedOnStat","castSpell"].includes(v.act) || (v.act==="structured" && ["gainResourceByFormula","grantInvulnerability","maintainStatFormula","modifyEnemyReward"].includes(v.mechanic?.kind??"")));
   const stack = v.act==="giveStatsBasedOnStack" || v.act==="grantStacks" || v.act==="modifyHealingBasedOnStack";
   const completed = isCompletedBattleTrigger(v.trigger) && ["gainFlatAmountStat","castSpell","structured"].includes(v.act) && (v.act!=="gainFlatAmountStat" || !!resourceGainStat(v.parameters.stat));
-  const legacy = ["onAutoAttack","onDodge","onIncomingHit"].includes(v.trigger);
+  const legacy = ["onAutoAttack","onDodge","onIncomingHit","onDash"].includes(v.trigger);
   const marked = v.act==="addHitDamageMark" && ["onAutoAttack","onSpellCast"].includes(v.trigger);
   const rescue = v.trigger==="onBeforeDeath" && v.act==="structured" && v.mechanic?.kind==="preventDeath";
   if(!(live || stack || completed || legacy || marked || rescue))ctx.addIssue({code:"custom",path:["condition"],message:"This new rule condition requires a real condition reader. Use periodic tracked modifiers rather than conditional one-time equip writes; lifecycle cleanup must remain unconditional."});

@@ -50,6 +50,7 @@ export const triggerHandlers: Record<RelicTrigger, (context: TriggerContext) => 
   onAutoAttack: ({ creature, entry, level }) => conditionIsMet(creature, entry.effect,undefined,level),
   onIncomingHit: ({ creature, entry, incomingHit, level }) => !!incomingHit && conditionIsMet(creature, entry.effect, incomingHit, level),
   onDodge: ({ creature, entry, level }) => conditionIsMet(creature, entry.effect,undefined,level),
+  onDash: ({ creature, entry, level }) => conditionIsMet(creature, entry.effect,undefined,level),
   periodically: () => true,
 };
 

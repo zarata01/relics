@@ -20105,6 +20105,37 @@
     ]
   },
   {
+    "id": "swift-mana-stride",
+    "name": "Swift Mana Stride",
+    "description": "Each dash restores mana, rewarding mobile fighters who weave movement into combat.",
+    "tier": "common",
+    "type": "normal",
+    "image": "/relics/swift-mana-stride.svg",
+    "tags": [
+      "mana",
+      "speed",
+      "utility",
+      "trigger"
+    ],
+    "maxLevel": 5,
+    "effects": [
+      {
+        "trigger": "onDash",
+        "act": "gainFlatAmountStat",
+        "parameters": {
+          "stat": "currentMana"
+        },
+        "values": [
+          5,
+          7,
+          9,
+          11,
+          13
+        ]
+      }
+    ]
+  },
+  {
     "id": "tectonic-scepter",
     "name": "Tectonic Scepter",
     "description": "A stone-crowned scepter bends the weight of earth to its bearer. While equipped, grants physical control power.",

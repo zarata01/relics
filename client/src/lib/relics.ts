@@ -152,6 +152,7 @@ import hourglassFang from "@/config/relics/hourglass-fang.json";
 import echoOfEvasion from "@/config/relics/echo-of-evasion.json";
 import galeStepSigil from "@/config/relics/gale-step-sigil.json";
 import dawnstepAegis from "@/config/relics/dawnstep-aegis.json";
+import swiftManaStride from "@/config/relics/swift-mana-stride.json";
 import stonechimeReserve from "@/config/relics/stonechime-reserve.json";
 import counterweightTempo from "@/config/relics/counterweight-tempo.json";
 import hollowStorm from "@/config/relics/hollow-storm.json";
@@ -280,6 +281,7 @@ export const ALL_RELICS = [
   echoOfEvasion,
   galeStepSigil,
   dawnstepAegis,
+  swiftManaStride,
   stonechimeReserve,
   counterweightTempo,
   hollowStorm,

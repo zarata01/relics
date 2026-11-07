@@ -40,7 +40,7 @@ When a Master level is earned, the progress strip emits a brief cosmetic particl
 
 Player dashes emit a cosmetic start event to `SpatialSkillLayer`, which creates timed world-position streak and silhouette segments as the player crosses the dash path. The segments persist briefly after dash motion ends, use the dash visual color, and remain presentation-only. Reduced-motion removes the fade animation but keeps the static trail visible so dash direction remains readable.
 
-A successful player dash also plays the locally synthesized `playDashWhooshSound` cue. Failed dash attempts and cooldown inputs do not play it; the audio cue is rate-limited and must never affect dash commitment or combat timing.
+A successful player dash also plays the locally synthesized `playDashWhooshSound` cue and fires `onDash` relic effects via `subscribeDashStarted`. Failed dash attempts and cooldown inputs do not play it or trigger effects; the audio cue is rate-limited and must never affect dash commitment or combat timing.
 
 ## Change checklist
 

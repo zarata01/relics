@@ -25,7 +25,7 @@ export const TRIGGER_DESCRIPTIONS: Record<RelicTrigger,string> = {
   onManaGainedNonRegen:"When you actually gain mana other than regeneration",
   onDamageAbsorbed:"After you absorb incoming damage and survive",
   onDamageReduced:"After flat or percentage reduction prevents damage and you survive",
-  onEquipe:"While equipped",onDelete:"When removed",onDisactivate:"When deactivated",onDestroy:"When destroyed",onActivate:"When activated",onUpgrade:"When upgraded",onAutoAttack:"When you perform an auto attack",onDodge:"When you dodge a hit",onBlock:"When you block a hit",onKill:"When you kill an enemy",onIncomingHit:"For an incoming hit",onSpellCast:"On an emitted offensive spell volley",onSuccessfulSpellCast:"After you successfully cast a spell (including echoes)",onSpellHit:"When an offensive spell hit resolves",onDamageDealt:"When you deal actual damage (including ailment ticks)",onShieldDamageTaken:"After surviving a hit that removes shield",onShieldBroken:"When one of your shields is depleted by damage or expires",onHpDamageTaken:"After surviving a hit that removes HP",onManaSpent:"When you actually spend mana",onAilmentApplied:"When you apply or refresh Burn or Shock",onAilmentReceived:"When Shock is applied or refreshed on you",onHealingAttempt:"When you receive a healing offer (even if HP restoration is blocked)",onHeal:"When you actually regain HP",onOverheal:"When a heal exceeds full HP",periodically:"Periodically",
+  onEquipe:"While equipped",onDelete:"When removed",onDisactivate:"When deactivated",onDestroy:"When destroyed",onActivate:"When activated",onUpgrade:"When upgraded",onAutoAttack:"When you perform an auto attack",onDodge:"When you dodge a hit",onDash:"When you perform a dash",onBlock:"When you block a hit",onKill:"When you kill an enemy",onIncomingHit:"For an incoming hit",onSpellCast:"On an emitted offensive spell volley",onSuccessfulSpellCast:"After you successfully cast a spell (including echoes)",onSpellHit:"When an offensive spell hit resolves",onDamageDealt:"When you deal actual damage (including ailment ticks)",onShieldDamageTaken:"After surviving a hit that removes shield",onShieldBroken:"When one of your shields is depleted by damage or expires",onHpDamageTaken:"After surviving a hit that removes HP",onManaSpent:"When you actually spend mana",onAilmentApplied:"When you apply or refresh Burn or Shock",onAilmentReceived:"When Shock is applied or refreshed on you",onHealingAttempt:"When you receive a healing offer (even if HP restoration is blocked)",onHeal:"When you actually regain HP",onOverheal:"When a heal exceeds full HP",periodically:"Periodically",
 };
 function primary(c: PrintContext,unit="",transform=(n:number)=>n) { return formatPrimary(c.effect.values,c.options,unit,transform); }
 function ordinal(n:number) { const a=Math.abs(Math.floor(n)),m=a%100;return `${a}${m>=11&&m<=13?"th":a%10===1?"st":a%10===2?"nd":a%10===3?"rd":"th"}`; }
@@ -406,12 +406,12 @@ export function describeRelicEffect(effect:RelicEffect,input:DescriptionContext 
   if(effect.act==="castSpell"&&!effect.spell)warnings.push("castSpell requires an embedded spell JSON definition.");
   const supportedPaths:Record<RelicAct,readonly RelicTrigger[]> = {
     addFlatStat:["onEquipe","onDelete","onAutoAttack","onDodge","onIncomingHit","periodically"],
-    gainFlatAmountStat:["onAutoAttack","onDodge","onIncomingHit","onEquipe",...COMPLETED_BATTLE_TRIGGERS],
+    gainFlatAmountStat:["onAutoAttack","onDodge","onDash","onIncomingHit","onEquipe",...COMPLETED_BATTLE_TRIGGERS],
     extraAutoAttack:["onAutoAttack"],giveStatsBasedOnStat:["periodically"],
     grantStacks:[...STACK_BASED_RESOURCE_TRIGGERS],
     modifyHealingBasedOnStack:["onHealingAttempt"],
     giveStatsBasedOnStack:["onEquipe",...STACK_BASED_RESOURCE_TRIGGERS],
-    reduceCooldown:["onAutoAttack","onDodge"],dodgeHit:["onIncomingHit"],
+    reduceCooldown:["onAutoAttack","onDodge","onDash"],dodgeHit:["onIncomingHit"],
     castSpell:["periodically","onAutoAttack","onDodge","onIncomingHit",...structuredTriggers],
     structured:["maintainStatFormula","modifyEnemyReward"].includes(effect.mechanic?.kind??"")?["periodically"]:effect.mechanic?.kind==="firstHitDodge"?["onIncomingHit"]:effect.mechanic?.kind==="preventDeath"?["onBeforeDeath"]:effect.mechanic?.kind==="grantInvulnerability"?[...structuredTriggers,"periodically"]:effect.mechanic?.kind==="gainResourceByFormula"?[...structuredTriggers,"onAutoAttack","periodically"]:[...structuredTriggers],addHitDamageMark:["onAutoAttack","onSpellCast"],
   };

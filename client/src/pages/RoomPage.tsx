@@ -9,7 +9,7 @@ import { requestActionInterruption } from "@/lib/actionControl";
 import { nativeSpellOrigin } from "@/lib/spellActionRuntime";
 import { clearSpellStatBuffs } from "@/lib/spellStatBuffs";
 import { SpellActionHud } from "@/components/SpellActionHud";
-import { tryStartDash } from "@/lib/dashSystem";
+import { tryStartDash, subscribeDashStarted } from "@/lib/dashSystem";
 import { DashHud } from "@/components/DashHud";
 import { CampaignProjectileLayer } from "@/components/CampaignProjectileLayer";
 import { CampaignProjectileStore } from "@/lib/campaignProjectiles";
@@ -1757,6 +1757,23 @@ function RoomCombat({
       applyCooldownAction,
       addResourceFeedback,
     ]
+  );
+
+  // Fire onDash relic effects whenever the player successfully starts a dash.
+  useEffect(
+    () =>
+      subscribeDashStarted((creature) => {
+        if (creature !== player || !combatEnabledRef.current) return;
+        const ownedRelics = activePlayerRelicsRef.current;
+        const beforeMana = player.stats.currentMana;
+        for (const result of triggerRelicEffects(player, ownedRelics, "onDash")) {
+          if (result.kind === "reduceCooldown")
+            applyCooldownAction(player, result);
+        }
+        const manaGained = player.stats.currentMana - beforeMana;
+        if (manaGained > 0) addResourceFeedback(player, manaGained, "mana-gain");
+      }),
+    [player, applyCooldownAction, addResourceFeedback]
   );
 
   const processAutoAttackRelics = useCallback(
