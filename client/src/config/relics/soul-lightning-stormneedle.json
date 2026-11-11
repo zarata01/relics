@@ -4,7 +4,6 @@
   "description": "Strengthens Shock effect and Lightning flat damage while equipped, and automatically launches a Lightning spell volley at the nearest enemy.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "offense",
     "shock",
@@ -23,7 +22,7 @@
         "parameters": {}
       },
       "parameters": {
-        "stat": "elements.light.increasedShockEffect"
+        "stat": "increasedShockEffect"
       },
       "values": [
         20,

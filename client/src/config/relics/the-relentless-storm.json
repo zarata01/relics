@@ -3,7 +3,6 @@
   "name": "The Relentless Storm",
   "description": "For each auto attack performed in the last 4 seconds, add Lightning damage to your auto attacks.",
   "tags": [
-    "light",
     "lightning",
     "auto-attack",
     "periodic",

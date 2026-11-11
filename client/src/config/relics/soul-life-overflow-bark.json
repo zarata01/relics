@@ -4,7 +4,7 @@
   "description": "Convert otherwise wasted healing beyond full HP into temporary bark armor. It does not restore HP or retrigger healing by itself. By default, scheduled regeneration skips full HP; a separate full-health regeneration permission can enable those excess-healing events.",
   "tags": [
     "soul",
-    "life",
+    "health",
     "defense",
     "healing",
     "overheal",

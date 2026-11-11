@@ -22,7 +22,7 @@ export function applyHitColdEffects(p:AutoAttackProjectile,target:AutoAttackProj
   if(p.damageClass==="secondary"||p.hitCategory==="damageOverTime"||result.status!=="hit"||!p.attacker.isAlive()||!target.isAlive())return;
   const actual=Number((result.context.data.actualResourceDamageByElement as Record<string,number>|undefined)?.cold??0);
   const burn=prepareHitBurn(p,target,result);
-  const roll=(id:"chill"|"freeze")=>{const chance=Math.min(100,Math.max(0,read(p.attacker,`elements.cold.${id}Chance`)+(p.ailmentChanceBonus?.[id] ?? 0)));return actual>0&&chance>0&&(chance>=100||Math.random()*100<chance)?prepareColdEffect(p.attacker,target,id,actual):undefined;};
+  const roll=(id:"chill"|"freeze")=>{const chance=Math.min(100,Math.max(0,read(p.attacker,`${id}Chance`)+(p.ailmentChanceBonus?.[id] ?? 0)));return actual>0&&chance>0&&(chance>=100||Math.random()*100<chance)?prepareColdEffect(p.attacker,target,id,actual):undefined;};
   const chill=roll("chill"),freeze=roll("freeze");
   // Atomic replacement: no transient Burn, Freeze, instant tick or application event leaks.
   if(burn&&freeze&&!isFrozen(target)&&getRemainingBurnDamage(target)<=1e-9){

@@ -4,11 +4,9 @@
   "description": "When you inflict Shock on a previously unshocked enemy, gain stored Light power based on its effective Shock percentage. Refreshing an active Shock cannot farm this reward.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "utility",
     "shock",
-    "power",
     "trigger"
   ],
   "tier": "common",

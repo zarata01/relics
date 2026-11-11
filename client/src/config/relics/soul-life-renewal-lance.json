@@ -4,7 +4,7 @@
   "description": "When you regain HP, launch one Physical thorn at the nearest enemy. Damage snapshots the actual HP restored by that heal, never its overheal. Waits ready for an enemy while keeping that first heal receipt.",
   "tags": [
     "soul",
-    "life",
+    "health",
     "offense",
     "physical",
     "healing",

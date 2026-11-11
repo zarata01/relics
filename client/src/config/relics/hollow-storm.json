@@ -3,7 +3,7 @@
   "name": "Hollow Storm",
   "description": "Gain 10 flat Light control for every full 100 missing mana. The bonus is recalculated from current missing mana, replacing its previous contribution instead of accumulating.",
   "tags": [
-    "light",
+    "lightning",
     "mana",
     "control",
     "offense"

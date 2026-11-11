@@ -4,7 +4,6 @@
   "description": "After surviving HP damage from a hit containing Lightning, spend 12 mana for a Lightning nova and short barrier.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "defense",
     "reactive",

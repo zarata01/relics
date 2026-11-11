@@ -25,9 +25,14 @@ The client is a single-page React 19 application built with TypeScript, Tailwind
   - `/rooms` -> [RoomsPage.tsx](file:///client/src/pages/RoomsPage.tsx)
   - `/progression-tree` -> [ProgressionTreePage.tsx](file:///client/src/pages/ProgressionTreePage.tsx)
   - `/body-ascension` -> [BodyAscensionPage.tsx](file:///client/src/pages/BodyAscensionPage.tsx)
+
+`RelicsGalleryPage.tsx` keeps its rarity and tag filters in local React state. Selected tags intersect (a card must have all selected tags), while selected rarity values match the card's single tier; both filter groups must match. Gallery cards, rarity filters, and tag filters share tier/tag CSS variables. Basic tags with an existing Lucide icon render that decorative icon beside their retained text label.
+
+`/developer/effect-creator` renders `client/src/developerAuthoring/EffectCreatorPage.tsx`, a Developer Mode-gated template editor. It calls the guarded `/api/developer/effect-templates` API, displays schema diagnostics, and previews the same generated effect/stack text used elsewhere in the client. The nearby pages file is a compatibility re-export only, keeping the removable developer-authoring implementation separate from ordinary game pages.
 - **Developer & Sandbox Tools:**
   - `/test-area` & `/test-area/multi` -> [TestArea.tsx](file:///client/src/pages/TestArea.tsx) (combat dummy arena)
   - `/developer/relics` -> [RelicEditorPage.tsx](file:///client/src/pages/RelicEditorPage.tsx) (relic workshop)
+  - `/developer/effect-creator` -> `client/src/developerAuthoring/EffectCreatorPage.tsx` (developer-only reusable effect-template authoring; the pages entry point is a compatibility re-export)
   - `/developer/room-lab` -> [RoomLabPage.tsx](file:///client/src/pages/RoomLabPage.tsx) & [DeveloperRoomFightPage.tsx](file:///client/src/pages/DeveloperRoomFightPage.tsx)
 
 ---

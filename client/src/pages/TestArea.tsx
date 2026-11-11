@@ -66,10 +66,11 @@ import { applyAutoAttackLifesteal } from "@/lib/damage/lifesteal";
 import damageConfig from "@/config/damage.json";
 import { startCreatureRegen } from "@/lib/creatureRegenSystem";
 import { reduceSkillCooldowns, type ReduceCooldownResult } from "@/lib/relicEffects/reduceCooldown";
+import { isReduceCooldownAction, subscribeRelicActionResults } from "@/lib/relicEffects/actionEvents";
 import { getBaseSpellCooldown, castSpell, getSpellCooldown, type SpellId } from "@/lib/casting";
 import spellDefinitions from "@/config/spells/index";
 import { PLACEHOLDER_RELICS, ALL_RELICS, CURSES } from "@/lib/relics";
-import { deleteRelic, equipRelic, upgradeRelic, triggerRelicEffects, updateConditionalRelicEffects, updatePeriodicResourceActions, updatePeriodicRelicEffects, type ActiveRelicState } from "@/lib/relicEffects/runtime";
+import { deleteRelic, equipRelic, upgradeRelic, triggerRelicEffects, updateConditionalRelicEffects, updateTimedPeriodicRelicEffects, updatePeriodicResourceActions, updatePeriodicRelicEffects, type ActiveRelicState } from "@/lib/relicEffects/runtime";
 import { CONDITIONAL_STAT_INTERVAL_MS } from "@/lib/relicEffects/periodic";
 import { RelicEffectDisplay } from "@/components/RelicEffectDisplay";
 import { RelicStackingDisplay } from "@/components/RelicStackingDisplay";
@@ -685,6 +686,10 @@ function TestAreaScene({multiTarget,onReset,roomLabEncounter}:{multiTarget:boole
     }
   }, [player, activePlayerRelics, activeEnemyRelics]);
 
+  useEffect(() => subscribeRelicActionResults(({ creature, result }) => {
+    if (isReduceCooldownAction(result)) applyCooldownAction(creature, result);
+  }), [applyCooldownAction]);
+
   const processDodgeRelics = useCallback((owner: Creature, projectileId: string) => {
     const eventId = `${owner.id}:${projectileId}`;
     if (dodgeEventsHandled.current.has(eventId)) return;
@@ -848,8 +853,8 @@ function TestAreaScene({multiTarget,onReset,roomLabEncounter}:{multiTarget:boole
         } };
         const casts = combatCreatures.flatMap(owner => updateRelicSpells(owner, owner === player ? activePlayerRelics : owner===enemy ? activeEnemyRelics : extraEquipment.current[owner.id]??{}, combat, key => { lastUsedSkillKey.current[owner.id] = key; setResourceRevision(revision => revision + 1); }));
         if (casts.length) { setActiveProjectiles(current => [...current, ...casts]); setResourceRevision(revision => revision + 1); }
-        const playerChanged = updateConditionalRelicEffects(player, activePlayerRelics);
-        const enemyChanged = updateConditionalRelicEffects(enemy, activeEnemyRelics);
+        const playerChanged = updateConditionalRelicEffects(player, activePlayerRelics) || updateTimedPeriodicRelicEffects(player, activePlayerRelics, time);
+        const enemyChanged = updateConditionalRelicEffects(enemy, activeEnemyRelics) || updateTimedPeriodicRelicEffects(enemy, activeEnemyRelics, time);
         if (playerChanged || enemyChanged) setResourceRevision((revision) => revision + 1);
       }
       accumulator += time - last;

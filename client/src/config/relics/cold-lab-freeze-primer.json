@@ -6,9 +6,7 @@
   "type": "test",
   "image": "/relics/cold-lab-freeze-primer.svg",
   "tags": [
-    "cold",
-    "developer",
-    "test"
+    "cold"
   ],
   "maxLevel": 5,
   "effects": [
@@ -30,7 +28,7 @@
       "trigger": "onEquipe",
       "act": "addFlatStat",
       "parameters": {
-        "stat": "elements.cold.freezeChance"
+        "stat": "freezeChance"
       },
       "values": [
         100,

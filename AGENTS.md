@@ -1,22 +1,27 @@
 # Agent entry point
 
-Read `README.md` for the project overview, `docs/systems/README.md` for the current system map, and `docs/technical/README.md` for the deep technical reference guides. The docs are organized by system, not release history. Treat current source and tests as authoritative; archived material is not a current specification. Trace owners and callers before edits, preserve IDs and save keys, validate content, regenerate relic-editor data when relic definitions change, and update the relevant system guide when current behavior changes.
+## Context-loading protocol
 
-## Documentation Maintenance Rule
+1. Start with [`docs/CORE_CONTEXT.md`](docs/CORE_CONTEXT.md) only. Do **not** read the entire codebase, every system guide, or the technical suite by default.
+2. Classify the request, then use [`docs/README.md`](docs/README.md) to select only relevant Layer 2 system guides. Use `rg` to find source owners, callers, types, and focused tests before opening large files.
+3. Read a Layer 3 technical guide only when its matching system change needs its detailed pipeline, schema, or extension recipe. Do not reread documentation already available in this session unless it changed or a precise detail is needed.
+4. Treat current source and executable tests as authoritative. Historical archives, unregistered drafts, UI labels, and JSON shape alone are not proof that a behavior is implemented.
 
-The technical documentation must always stay synchronized with the actual codebase.
+Trace owners and callers before edits. Preserve IDs and save keys, validate content, regenerate relic-editor data when relic definitions or supported vocabulary changes, and avoid unrelated exploration. The current system map is [`docs/systems/README.md`](docs/systems/README.md); deep references are [`docs/technical/README.md`](docs/technical/README.md).
 
-Whenever you make changes to the project that affect its architecture, core systems, data flow, file structure, conventions, or implementation details, you MUST update the relevant technical Markdown files accordingly.
+## Documentation maintenance
 
-This applies to all future changes, not just the initial documentation task.
+Documentation is part of the implementation. When a change affects architecture, ownership, data flow, file structure, conventions, save shape, or behavior, update the smallest relevant Layer 2/Layer 3 guide and its index link if needed. Update `CORE_CONTEXT.md` only when its compact cross-project facts change. Do not copy the same explanation into multiple layers; link to the owning guide instead. Follow the status vocabulary in `docs/README.md`: never present Partial, Planned, Idea, or Deprecated work as implemented.
 
-### Rules:
-- Never leave documentation outdated after implementing a change.
-- Update existing documentation instead of creating duplicate or conflicting explanations.
-- If you introduce a new system, document its purpose, structure, dependencies, and integration points.
-- If you remove or replace a system, update or remove its outdated documentation.
-- Keep the main documentation index updated whenever files are added, renamed, or removed.
-- Ensure all documented file paths, functions, variables, and references match the actual codebase.
+Use [`docs/systems/development-and-ai-workflow.md`](docs/systems/development-and-ai-workflow.md) for validation and the full documentation-update checklist.
 
-Treat maintaining technical documentation as a mandatory part of every relevant development task, not an optional extra.
+## Relic scaling and modifier immunity
 
+Keep **relic-rank scaling** separate from **creature modifier scaling**. An authored value may use a rank array for damage, cooldown, projectile count, duration, radius, targets, costs, stacks, or another supported scalable field even when it is immune to creature modifiers.
+
+Every modifier-sensitive authorable field must declare a policy:
+
+- **Affected** (default): resolve rank first, then apply normal eligible creature modifiers.
+- **Fixed/immune:** resolve rank first, then skip the named modifier category.
+
+Equal rank values do not prove a field is fixed. Implement and validate immunity at the value-resolution owner. When adding or changing a modifier-sensitive relic/effect/spell field, update the typed schema, validator, runtime resolver, printer, editor contract, and developer authoring metadata together. The authoring UI must derive its choices and implementation-status warnings from those shared registrations. Do not expose a fixed/immune toggle until runtime and printer support exist.

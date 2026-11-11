@@ -4,7 +4,7 @@
   "description": "A single heal restoring at least 5% of your maximum HP at the time of healing detonates a Physical bloom around you, restores mana and cleanses Shock. Damage keeps that exact healing receipt. Healing Power affects whether the threshold is reached.",
   "tags": [
     "soul",
-    "life",
+    "health",
     "offense",
     "utility",
     "healing",

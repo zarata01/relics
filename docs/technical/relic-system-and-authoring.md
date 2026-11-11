@@ -35,7 +35,17 @@ All relic definitions must pass the Zod validation schema prior to runtime loadi
 
 ## 3. The Relic Execution Engine ([relicEffects/runtime.ts](file:///client/src/lib/relicEffects/runtime.ts))
 
+### Rank scaling and creature modifier policy
+
+`RelicSpellDefinition.modifierPolicy` is per field, not a relic-wide switch. Its supported fields are `cooldown` and `projectileCount`, each with `"affected"` (default) or `"fixed"`. Rank arrays always resolve first. A fixed cooldown ignores haste, flat cooldown reduction, and reduced-cooldown stats; a fixed projectile count ignores additional and increased spell-projectile stats. `resolveRelicSpellCooldown` in `spellScaling.ts` and `createSpellVolley` in `spellVolley.ts` enforce the behavior, while `relicSpellPrinter.ts` explains it. Extend schema, runtime, printer, and generated editor contract together before exposing a future fixed field to authors.
+
+`RelicEffect.periodicIntervalSeconds` is a trigger-specific rank array, currently implemented for periodic `gainFlatAmountStat` resource restoration. `resolvePeriodicTriggerInterval` applies general Haste but never spell cooldown-reduction stats unless `periodicIntervalPolicy` is `"fixed"`, in which case it leaves the rank-resolved interval unchanged. `updateTimedPeriodicRelicEffects` owns its 100 ms-ready check and is called by both Room and Test Area combat loops. This must remain separate from the existing live-modifier refresh, embedded spell cooldown, aura tick, and structured-mechanic timer paths.
+
 When a creature equips a relic, its effects are registered on the target's active relic state.
+
+`deleteRelic` is the sole removal owner; `onDelete` is an internal cleanup dispatch, never an authorable trigger. It reverses only tracked state: equipped stat deltas, periodic registrations, source-owned temporary/transient effects, queued work, and stack grants. A completed stack track stores the visible total plus its source-attributed external contributions. Removing a grantor removes only that contribution, leaving recipient-earned stacks and contributions from other relics intact; this attribution is included in the stacking snapshot so restoration can rebuild the source cleanup index. Do not attempt to reverse completed one-shot outcomes such as damage, resource restoration, casts, or rewards.
+
+Repeatable committed-event effects may set internalCooldownSeconds with an affected or fixed policy. The active effect entry reserves that cooldown before a direct action can synchronously publish another event, then rolls it back if no result is applied. Affected cooldowns use normal cooldown resolution; fixed cooldowns use the rank-resolved authored seconds. This is separate from periodic trigger intervals, embedded spell cooldowns, and structured-mechanic cooldowns, which keep their existing owners.
 
 ```
 Combat Event (Cast, Hit, Damage, Dash, Death)
@@ -52,9 +62,11 @@ Combat Event (Cast, Hit, Damage, Dash, Death)
                    │ (Condition Met)
                    ▼
 ┌──────────────────────────────────────────────┐
-│ 3. Action Execution (Act Dispatch)           │──> addFlatStat, castSpell, structured
+│ 3. Effect Execution (Effect Registry)        │──> addFlatStat, castSpell, structured
 └──────────────────────────────────────────────┘
 ```
+
+`client/src/lib/relicEffects/registry.ts` is the public composition point. It exports independent `triggers` and `effects` registries (with `acts` retained as a compatibility alias). `triggers.ts` owns eligibility/timing and `acts.ts` owns action execution; neither registry contains trigger×effect combinations. A producer publishes a committed event, matching entries run their trigger predicate, then execute their configured effect. Effects that require special event facts remain compatible only with producers that supply those facts. A successful dash additionally publishes `onDash` to the shared structured/stack dispatcher, so it can feed normal effects and stacking without a bespoke dash-stack path.
 
 ### Supported Event Triggers:
 - **Lifecycle & Continuous:** `onEquipe`, `periodically`.
@@ -84,7 +96,11 @@ Structured mechanics provide complex, stateful behaviors without embedding execu
 | :--- | :--- |
 | `firstHitDodge` | Forces a 100% guaranteed dodge on the first incoming hit per room. Requires `onIncomingHit`. |
 | `maintainStatFormula` | Dynamically recalculates a stat bonus each tick using math expressions. Cannot write current pools. |
-| `preventDeath` | Intercepts lethal damage in `onBeforeDeath`. Restores % HP, grants brief invulnerability, and sets cooldown. |
+| `preventDeath` | Intercepts lethal damage in `onBeforeDeath`. It can revive at an authored % HP, restore mana, grant brief invulnerability, and sets cooldown. |
+| `grantAlliesResource` | On finalized death, immediately restores an authored resource to nearby living allies. |
+| `grantAlliesTimedBuff` | On finalized death, grants a source-owned timed stat buff to nearby living allies. |
+| `curseKiller` | On finalized death, applies Shock to the living killer; it never queues a dead-caster spell. |
+| `sequence` | Runs 1–8 schema-validated child mechanics in declaration order with the same event context. Steps can have rules and can nest to four levels; on-death leaves are limited to ally grants/buffs and killer curses. |
 | `grantInvulnerability` | Grants complete damage immunity for an authored duration with an internal cooldown. |
 | `gainResourceByFormula` | Awards resources based on dynamic expressions (e.g. absorbed power scaling). |
 | `refundManaCost` | Refunds a percentage of paid spell mana upon `onSuccessfulSpellCast`. |
@@ -127,6 +143,9 @@ The Express server exposes endpoints for local development and balance tuning:
 - `GET /api/developer/relics`: Guarded endpoint returning full catalog definitions merged with local overrides.
 - `POST /api/developer/relics/:id`: Guarded endpoint validating and saving an override to `data/relics/overrides.json`.
 - `DELETE /api/developer/relics/:id`: Guarded endpoint reverting a relic to its bundled source baseline.
+- `GET|POST|PUT|DELETE /api/developer/effect-templates`: The separate developer-authoring router stores reusable validated effect templates in `data/developer-authoring/effect-templates.json`.
+- `POST /api/developer/effect-templates/:templateId/instantiate`: Creates an independent, validated Soul Relic snapshot in `data/developer-authoring/generated-soul-relics.json`; it uses a server UUID identity and the common Soul Relic placeholder asset.
+- `GET /api/developer/soul-relics` and `PUT /api/developer/soul-relics/:id`: Read or edit generated copies. Tree authoring must reference these copies, never the original template, so template deletion has no runtime side effect.
 
 ### Atomic Persistence Workflow:
 1. Writes new state to a temporary file (`.${uuid}.tmp`).

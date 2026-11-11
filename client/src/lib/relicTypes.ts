@@ -4,6 +4,7 @@ import type { HitDamageDefinition } from "@/lib/hitDamageMarkTypes";
 import type { CombatRule } from "@/lib/combatRules";
 import type { StructuredRelicMechanic } from "@/lib/structuredRelicTypes";
 import type { RelicSpellDefinition } from "@/lib/relicSpellTypes";
+import type { RuleValue } from "@/lib/combatRules";
 
 export const RELIC_TIERS = ["common", "uncommon", "rare", "epic", "legendary", "mythique", "ultimate"] as const;
 export type RelicTier = typeof RELIC_TIERS[number];
@@ -21,7 +22,7 @@ export type RelicTrigger = typeof TRIGGERS[number];
 export const ACTS = ["addFlatStat", "gainFlatAmountStat", "extraAutoAttack", "giveStatsBasedOnStat", "giveStatsBasedOnStack", "modifyHealingBasedOnStack", "grantStacks", "reduceCooldown", "castSpell", "dodgeHit", "structured", "addHitDamageMark"] as const;
 export type RelicAct = typeof ACTS[number];
 /** New stack-based action: event destinations are consumable pools, not unowned flat grants. */
-export const STACK_BASED_RESOURCE_TRIGGERS = ["onAutoAttack", "onDodge", "onBlock", "onKill", "onSpellCast", "onSuccessfulSpellCast", "onSpellHit", "onDamageDealt", "onDamageAbsorbed", "onDamageReduced", "onShieldDamageTaken", "onShieldBroken", "onHpDamageTaken", "onDamageTaken", "onHpLost", "onManaOffered", "onManaGained", "onManaRegenerated", "onManaGainedNonRegen", "onManaSpent", "onAilmentApplied", "onAilmentReceived", "onHealingAttempt", "onHeal", "onOverheal"] as const;
+export const STACK_BASED_RESOURCE_TRIGGERS = ["onAutoAttack", "onDodge", "onDash", "onBlock", "onKill", "onSpellCast", "onSuccessfulSpellCast", "onSpellHit", "onDamageDealt", "onDamageAbsorbed", "onDamageReduced", "onShieldDamageTaken", "onShieldBroken", "onHpDamageTaken", "onDamageTaken", "onHpLost", "onManaOffered", "onManaGained", "onManaRegenerated", "onManaGainedNonRegen", "onManaSpent", "onAilmentApplied", "onAilmentReceived", "onHealingAttempt", "onHeal", "onOverheal"] as const;
 export const STACK_BASED_RESOURCE_STATS = ["currentHp", "currentMana", "currentShield", "currentSpellShields"] as const;
 
 export const CONDITIONS = ["rule", "always", "counterModulo", "statIsLessThanNumber", "statComparison", "spellProjectileSpeedBelowMoveSpeedRatio", "spellProjectileSpeedBelowMoveSpeedFormula"] as const;
@@ -36,9 +37,20 @@ export type RelicConditionalBonus = { condition: RelicCondition; values: number[
 export type RelicEffect = {
   trigger: RelicTrigger;
   act: RelicAct;
+  /** Trigger-owned timer for periodic resource actions. Rank scaling resolves
+   * before the explicit haste-only/fixed interval policy. */
+  periodicIntervalSeconds?: number[];
+  periodicIntervalPolicy?: "affected" | "fixed";
+  /** Optional per-effect cooldown for repeatable committed events. Unlike a
+   * periodic interval, this starts only after the effect successfully runs. */
+  internalCooldownSeconds?: number[];
+  internalCooldownPolicy?: "affected" | "fixed";
   condition?: RelicCondition;
   parameters: { healingMode?: "increase" | "absorb"; stat?: string; statGiven?: string; statBased?: string; stackId?: string; stackRelicId?: string; operation?: string; operationParameter?: number | string; spellTarget?: "allSpells" | "lastSpellUsed" | "specificSpell"; spell?: string; step?: number; amountMode?: "milliseconds" | "baseCooldownPercent" };
   values: number[];
+  /** Optional safe formula for direct actions. It replaces `values` as the
+   * action amount and may read the current trigger's event facts. */
+  amount?: RuleValue;
   hitDamage?: HitDamageDefinition;
   spell?: RelicSpellDefinition;
   rules?: CombatRule;

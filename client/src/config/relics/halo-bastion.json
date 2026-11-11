@@ -3,7 +3,7 @@
   "name": "Halo Bastion",
   "description": "A radiant bastion dims the force of blinding strikes. While equipped, grants light % damage reduction.",
   "tags": [
-    "light",
+    "lightning",
     "defense",
     "percent"
   ],

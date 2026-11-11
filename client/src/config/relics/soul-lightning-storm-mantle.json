@@ -4,7 +4,6 @@
   "description": "Reduce incoming Lightning damage by a percentage.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "stat"
   ],

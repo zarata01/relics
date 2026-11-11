@@ -28,7 +28,7 @@
       ]
     },
     {
-      "stat": "elements.fire.igniteChance",
+      "stat": "burnChance",
       "amountByLevel": [
         80,
         100.0,

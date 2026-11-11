@@ -59,6 +59,7 @@ const spellEffect = z.object({ act:choice(vocabulary.spellActs), values:ranks, a
 const spellBonus = z.object({ conditions:z.array(condition).max(64), values:ranks, description:text.optional() }).strict();
 export const relicSpellSchema: z.ZodType<any> = z.lazy(() => z.object({
  id:path, name:text.min(1), description:text.optional(), damageClass:z.enum(["primary","secondary"]).optional(), secondaryScaling:z.object({radius:amount.optional(),range:amount.optional(),speed:amount.optional(),projectileCount:amount.optional()}).strict().optional(), type:choice(vocabulary.spellTypes), cooldown:positiveRanks,
+ modifierPolicy:z.object({cooldown:z.enum(["affected","fixed"]).optional(),projectileCount:z.enum(["affected","fixed"]).optional()}).strict().optional(),
  targeting:z.object({ mode:choice(vocabulary.targetingModes), range:positive.optional(), rules:rule.optional() }).strict(),
  delivery:z.object({ origin:z.enum(["caster","aboveTarget"]).optional(),height:positive.optional(),speed:positive.optional(),speedScaling:z.object({stat:path,percentages:ranks}).strict().optional(),visual:text.optional(),flight:z.enum(["targeted","directional"]).optional() }).strict().optional(),
  resourceSelection:z.object({prefix:path,strategy:z.literal("largest"),minimum:positive}).strict().optional(), rules:rule.optional(),
@@ -102,6 +103,8 @@ export const relicSpellSchema: z.ZodType<any> = z.lazy(() => z.object({
 const eventAmount = z.object({event:choice(vocabulary.eventAmounts),percentages:ranks}).strict();
 const mechanic: z.ZodType<any> = z.lazy(() => z.union([
  z.object({kind:z.literal("grantAlliesResource"),resource:z.enum(["health","mana","shield","spellShields"]),amount,rangeMeters:number.nonnegative(),includeSelf:z.boolean(),animation:z.object({id:path,durationMs:number.positive().optional()}).strict().optional()}).strict(),
+ z.object({kind:z.literal("grantAlliesTimedBuff"),id:path,name:text.min(1),durationSeconds:positiveRanks,maxLevels:z.array(number.int().positive()).min(1).max(100),levelsPerApplication:z.array(number.int().positive()).min(1).max(100),stats:z.array(z.object({stat:choice(vocabulary.statPaths),values:ranks}).strict()).min(1).max(16),rangeMeters:number.nonnegative(),includeSelf:z.boolean()}).strict(),
+ z.object({kind:z.literal("curseKiller"),statusId:z.literal("shock"),effectPercent:positiveRanks.optional(),durationSeconds:positiveRanks.optional()}).strict(),
  z.object({kind:z.literal("consumeStacksAndCast"),stackId:path,spell:relicSpellSchema}).strict(),
  z.object({kind:z.literal("firstHitDodge")}).strict(),
  z.object({kind:z.literal("grantTimedBuff"),id:path,name:text.min(1),durationSeconds:z.array(number.positive()).min(1).max(100),maxLevels:z.array(number.int().positive()).min(1).max(100),levelsPerApplication:z.array(number.int().positive()).min(1).max(100),stats:z.array(z.object({stat:choice(vocabulary.statPaths),values:ranks}).strict()).min(1).max(16)}).strict(),
@@ -112,7 +115,7 @@ const mechanic: z.ZodType<any> = z.lazy(() => z.union([
  z.object({kind:z.literal("armAutoChain"),charges:number.int().positive(),bounces:number.int().min(1).max(100),rangeMeters:number.positive()}).strict(),
  z.object({kind:z.literal("gainRoomReward"),currency:z.enum(["soulShards","bloodShards"]),amount:ruleValue}).strict(),
  z.object({kind:z.literal("modifyEnemyReward"),currency:z.enum(["soulShards","bloodShards"]),percentages:positiveRanks}).strict(),
- z.object({kind:z.literal("preventDeath"),group:z.literal("deathPrevention"),invulnerabilitySeconds:positiveRanks,cooldown:positiveRanks}).strict(),
+ z.object({kind:z.literal("preventDeath"),group:z.literal("deathPrevention"),invulnerabilitySeconds:positiveRanks,cooldown:positiveRanks,healthPercent:positiveRanks.optional(),manaPercent:positiveRanks.optional()}).strict(),
  z.object({kind:z.literal("grantInvulnerability"),durationSeconds:z.array(number.positive()).min(1).max(100),cooldown:positiveRanks}).strict(),
  z.object({kind:z.literal("gainResourceByFormula"),resource:z.enum(RESOURCE_ACTION_POOLS),element:choice(vocabulary.elements).optional(),amount:ruleValue,cooldown:positiveRanks}).strict().superRefine((v,ctx)=>{
   if(v.resource==="absorbedPower" && !v.element)ctx.addIssue({code:"custom",path:["element"],message:"Absorbed power needs an explicit registered element"});
@@ -128,6 +131,7 @@ const mechanic: z.ZodType<any> = z.lazy(() => z.union([
  z.object({kind:z.literal("gainResourceFromEvent"),resource:path,amount:eventAmount,cooldown:positiveRanks}).strict(),
  z.object({kind:z.literal("accumulateEvent"),event:choice(vocabulary.eventAmounts),threshold:amount,onThreshold:relicSpellSchema,cooldown:positiveRanks,maxDepth:positive.optional()}).strict(),
  z.object({kind:z.literal("modifyProjectiles"),returning:z.object({percentages:ranks,maxTravelSeconds:number.positive()}).strict()}).strict(),
+ z.object({kind:z.literal("sequence"),steps:z.array(z.object({id:path,rules:rule.optional(),mechanic}).strict()).min(1).max(8)}).strict(),
 ]));
 /** Action and condition parameters are different schemas; they never merge. */
 const relicCondition = z.discriminatedUnion("type",[
@@ -142,16 +146,24 @@ const relicCondition = z.discriminatedUnion("type",[
 const parameters = z.object({
  healingMode:z.enum(["increase","absorb"]).optional(),stat:path.optional(),statGiven:path.optional(),statBased:path.optional(),stackId:path.optional(),stackRelicId:path.optional(),operation:z.enum(["multiply","perMissingStatStep"]).optional(),operationParameter:z.union([number,path]).optional(),spellTarget:z.enum(["allSpells","lastSpellUsed","specificSpell"]).optional(),spell:path.optional(),step:number.positive().optional(),amountMode:z.enum(["milliseconds","baseCooldownPercent"]).optional(),
 }).strict();
-const effect = z.object({ trigger:choice(vocabulary.triggers),act:choice(vocabulary.acts),condition:relicCondition.optional(),parameters,values:ranks,
+const effect = z.object({ trigger:choice(vocabulary.triggers),act:choice(vocabulary.acts),periodicIntervalSeconds:positiveRanks.optional(),periodicIntervalPolicy:z.enum(["affected","fixed"]).optional(),internalCooldownSeconds:positiveRanks.optional(),internalCooldownPolicy:z.enum(["affected","fixed"]).optional(),condition:relicCondition.optional(),parameters,values:ranks,amount:ruleValue.optional(),
  spell:relicSpellSchema.optional(),rules:rule.optional(),mechanic:mechanic.optional(),
  hitDamage:z.object({id:path,appliesTo:z.enum(["auto-attack","spell","any"]),element:choice(vocabulary.elements),damageType:z.enum(["normal","true"]),formula:ruleValue,rules:rule.optional(),counter:z.object({key:path,scope:z.enum(["sameTarget","anyTarget"]),divisor:number.int().positive(),remainder:number.optional()}).strict().optional(),valueUnit:z.enum(["percent","flat"]).optional(),amountDescription:text.optional()}).strict().optional(),
  conditionalBonuses:z.array(z.object({condition:relicCondition,values:ranks}).strict()).max(64).optional(),meta:z.record(z.string(),z.unknown()).optional(),
 }).strict().superRefine((v,ctx)=>{
+ if((v.periodicIntervalSeconds || v.periodicIntervalPolicy) && v.trigger!=="periodically")ctx.addIssue({code:"custom",path:["periodicIntervalSeconds"],message:"A periodic interval belongs only to the periodically trigger."});
+ if(v.periodicIntervalPolicy && !v.periodicIntervalSeconds)ctx.addIssue({code:"custom",path:["periodicIntervalPolicy"],message:"Choose an interval before setting its modifier policy."});
+ if(v.periodicIntervalSeconds && !["gainFlatAmountStat","reduceCooldown"].includes(v.act))ctx.addIssue({code:"custom",path:["periodicIntervalSeconds"],message:"Ranked trigger intervals currently execute periodic resource gains or cooldown-reduction actions. Spell casts use spell.cooldown; live modifiers and auras own their existing refresh/pulse timing."});
+ if(v.periodicIntervalSeconds && v.act==="gainFlatAmountStat" && !resourceGainStat(v.parameters.stat))ctx.addIssue({code:"custom",path:["parameters","stat"],message:"A timed periodic gain action must restore HP, mana, shield, or spell shields."});
+ if(v.internalCooldownPolicy && !v.internalCooldownSeconds)ctx.addIssue({code:"custom",path:["internalCooldownPolicy"],message:"Choose an internal cooldown before setting its modifier policy."});
+ const repeatableEvent = (isCompletedBattleTrigger(v.trigger) && v.trigger!=="onDeath") || ["onAutoAttack","onDash","onIncomingHit"].includes(v.trigger);
+ if(v.internalCooldownSeconds && !repeatableEvent)ctx.addIssue({code:"custom",path:["internalCooldownSeconds"],message:"Effect internal cooldowns require a repeatable committed event, not lifecycle, periodic, or finalized-death triggers."});
+ if(v.internalCooldownSeconds && ["castSpell","addHitDamageMark"].includes(v.act))ctx.addIssue({code:"custom",path:["internalCooldownSeconds"],message:"This action owns its own timing; do not add a second effect cooldown."});
   if(v.spell?.aura?.persistent&&(v.trigger!=="periodically"||v.condition&&v.condition.type!=="always"||v.rules))ctx.addIssue({code:"custom",path:["spell","aura","persistent"],message:"Intrinsic auras require an unconditional periodically / castSpell owner effect"});
  if(v.condition?.type==="rule") {
-  const live = v.trigger==="periodically" && (["addFlatStat","giveStatsBasedOnStat","castSpell"].includes(v.act) || (v.act==="structured" && ["gainResourceByFormula","grantInvulnerability","maintainStatFormula","modifyEnemyReward"].includes(v.mechanic?.kind??"")));
+  const live = v.trigger==="periodically" && (["addFlatStat","giveStatsBasedOnStat","gainFlatAmountStat","reduceCooldown","castSpell"].includes(v.act) || (v.act==="structured" && ["gainResourceByFormula","grantInvulnerability","maintainStatFormula","modifyEnemyReward"].includes(v.mechanic?.kind??"")));
   const stack = v.act==="giveStatsBasedOnStack" || v.act==="grantStacks" || v.act==="modifyHealingBasedOnStack";
-  const completed = isCompletedBattleTrigger(v.trigger) && ["gainFlatAmountStat","castSpell","structured"].includes(v.act) && (v.act!=="gainFlatAmountStat" || !!resourceGainStat(v.parameters.stat));
+  const completed = isCompletedBattleTrigger(v.trigger) && ["gainFlatAmountStat","reduceCooldown","castSpell","structured"].includes(v.act);
   const legacy = ["onAutoAttack","onDodge","onIncomingHit","onDash"].includes(v.trigger);
   const marked = v.act==="addHitDamageMark" && ["onAutoAttack","onSpellCast"].includes(v.trigger);
   const rescue = v.trigger==="onBeforeDeath" && v.act==="structured" && v.mechanic?.kind==="preventDeath";
@@ -163,8 +175,7 @@ const effect = z.object({ trigger:choice(vocabulary.triggers),act:choice(vocabul
  if(["addFlatStat","gainFlatAmountStat"].includes(v.act) && !v.parameters.stat && !v.parameters.statGiven)ctx.addIssue({code:"custom",path:["parameters","stat"],message:"A stat path is required"});
  if(v.act === "giveStatsBasedOnStat" && v.parameters.statBased==="constant")ctx.addIssue({code:"custom",path:["parameters","statBased"],message:"Fixed values use addFlatStat, not percentage-of-constant math. Use Migrate legacy JSON for old definitions."});
  if(v.act === "giveStatsBasedOnStat" && (!v.parameters.statGiven || !v.parameters.statBased))ctx.addIssue({code:"custom",path:["parameters"],message:"Stat-based bonuses need statGiven and statBased"});
- if(v.act==="gainFlatAmountStat" && isCompletedBattleTrigger(v.trigger) && v.trigger!=="onDodge" && !resourceGainStat(v.parameters.stat))ctx.addIssue({code:"custom",path:["parameters","stat"],message:"Completed-event resource gains require HP, mana, shield or spell-shield pool; persistent stat grants are not supported on this path"});
- if(["onDamageTaken","onHpLost","onManaOffered","onManaGained","onManaRegenerated","onManaGainedNonRegen","onDamageAbsorbed","onDamageReduced"].includes(v.trigger) && !["gainFlatAmountStat","giveStatsBasedOnStack","grantStacks","castSpell","structured"].includes(v.act))ctx.addIssue({code:"custom",path:["act"],message:"This completed mitigation event dispatches resource gains, stack effects/grants, queued spells or structured mechanics, not every ordinary action"});
+ if(["onDamageTaken","onHpLost","onManaOffered","onManaGained","onManaRegenerated","onManaGainedNonRegen","onDamageAbsorbed","onDamageReduced"].includes(v.trigger) && !["addFlatStat","gainFlatAmountStat","reduceCooldown","giveStatsBasedOnStack","grantStacks","castSpell","structured"].includes(v.act))ctx.addIssue({code:"custom",path:["act"],message:"This completed receipt dispatches direct stat/resource changes, cooldown reductions, stack effects/grants, queued spells, or structured mechanics."});
  if(v.mechanic?.kind==="firstHitDodge" && !(v.act==="structured" && v.trigger==="onIncomingHit"))ctx.addIssue({code:"custom",path:["mechanic"],message:"First-hit dodge requires structured/onIncomingHit"});
  if(v.mechanic?.kind==="maintainStatFormula" && !(v.act==="structured" && v.trigger==="periodically"))ctx.addIssue({code:"custom",path:["mechanic"],message:"Maintained stat formulas require structured/periodically"});
  if(v.mechanic?.kind==="modifyEnemyReward" && !(v.act==="structured" && v.trigger==="periodically"))ctx.addIssue({code:"custom",path:["mechanic"],message:"Reward modifiers are passive structured/periodically predicates read at death, not periodic payouts"});
@@ -172,16 +183,46 @@ const effect = z.object({ trigger:choice(vocabulary.triggers),act:choice(vocabul
  if(v.mechanic?.kind==="armAutoChain" && !(v.act==="structured" && v.trigger==="onDodge"))ctx.addIssue({code:"custom",path:["mechanic"],message:"Chain charges currently use completed onDodge"});
  if(v.mechanic && ["grantTimedBuff","applyDamageStatus","castFormulaSpell","gainRoomReward"].includes(v.mechanic.kind) && !(v.act==="structured" && isCompletedBattleTrigger(v.trigger)))ctx.addIssue({code:"custom",path:["mechanic"],message:"This action requires a completed battle event"});
  if(v.mechanic?.kind==="maintainStatFormula" && (v.mechanic.stat.split(".").some((k:string)=>k.startsWith("current")) || JSON.stringify(v.mechanic.amount).includes(`"path":"${v.mechanic.stat}"`)))ctx.addIssue({code:"custom",path:["mechanic"],message:"Maintained bonuses cannot write current resources or directly read their destination"});
- if(v.mechanic?.kind==="grantTimedBuff" && (new Set(v.mechanic.stats.map((s:any)=>s.stat)).size!==v.mechanic.stats.length || v.mechanic.stats.some((s:any)=>s.stat.split(".").some((k:string)=>k.startsWith("current")))))ctx.addIssue({code:"custom",path:["mechanic"],message:"Buff stats must be unique reversible destinations, not current resource pools"});
+ if(["grantTimedBuff","grantAlliesTimedBuff"].includes(v.mechanic?.kind ?? "") && (new Set(v.mechanic.stats.map((s:any)=>s.stat)).size!==v.mechanic.stats.length || v.mechanic.stats.some((s:any)=>s.stat.split(".").some((k:string)=>k.startsWith("current")))))ctx.addIssue({code:"custom",path:["mechanic"],message:"Buff stats must be unique reversible destinations, not current resource pools"});
  if(v.mechanic?.kind==="gainResourceByFormula" && (v.act!=="structured" || !isFormulaResourceTrigger(v.trigger)))ctx.addIssue({code:"custom",path:["mechanic"],message:"Formula resource gains require structured and a completed battle event, performed auto attack or periodic pulse; not lifecycle/interception"});
- if(v.trigger==="onDeath" && !(v.act==="structured" && v.mechanic?.kind==="grantAlliesResource"))ctx.addIssue({code:"custom",path:["act"],message:"Finalized death supports only immediate living-ally resource grants; normal dead-caster casts are not executed"});
+ if(v.trigger==="onDeath" && !(v.act==="structured" && ["grantAlliesResource","grantAlliesTimedBuff","curseKiller","sequence"].includes(v.mechanic?.kind ?? "")))ctx.addIssue({code:"custom",path:["act"],message:"Finalized death supports only immediate ally resource grants, ally buffs, a killer curse, or a sequence made only of those actions; normal dead-caster casts are not executed"});
  if(v.mechanic && ["grantAlliesResource","consumeStacksAndCast"].includes(v.mechanic.kind) && !(v.act==="structured" && isCompletedBattleTrigger(v.trigger)))ctx.addIssue({code:"custom",path:["mechanic"],message:"Recipient grants and stack-consuming spells need a completed event"});
  if(v.mechanic?.kind==="consumeStacksAndCast" && (v.mechanic.spell.type!=="projectile" || v.mechanic.spell.damageClass==="secondary"))ctx.addIssue({code:"custom",path:["mechanic","spell"],message:"Stack-bank release currently executes a primary projectile spell; its base damage is the consumed bank"});
  if(v.trigger==="onBeforeDeath" && !(v.act==="structured" && v.mechanic?.kind==="preventDeath"))ctx.addIssue({code:"custom",path:["act"],message:"Before-death is an exclusive rescue phase; only structured/preventDeath is implemented"});
  if(v.mechanic?.kind==="preventDeath" && !(v.act==="structured" && v.trigger==="onBeforeDeath"))ctx.addIssue({code:"custom",path:["mechanic"],message:"preventDeath requires structured/onBeforeDeath"});
+ if(v.mechanic?.kind==="grantAlliesTimedBuff" && !(v.act==="structured" && v.trigger==="onDeath"))ctx.addIssue({code:"custom",path:["mechanic"],message:"Ally death buffs require structured/onDeath"});
+ if(v.mechanic?.kind==="curseKiller" && !(v.act==="structured" && v.trigger==="onDeath"))ctx.addIssue({code:"custom",path:["mechanic"],message:"Killer curses require structured/onDeath"});
+ if(v.mechanic?.kind==="sequence"){
+  const allowedOnDeath=["grantAlliesResource","grantAlliesTimedBuff","curseKiller"];
+  const inspect=(mechanic:any,depth=1):string|undefined=>{
+   if(depth>4)return "Structured sequences support at most four nested levels";
+   if(mechanic?.kind!=="sequence"){
+    const kind=mechanic?.kind;
+    if(v.trigger==="onDeath" && !allowedOnDeath.includes(kind))return "On-death sequences may contain only immediate ally grants, ally buffs, or killer curses";
+    if(kind==="firstHitDodge")return "firstHitDodge requires the standalone onIncomingHit structured path";
+    if(["maintainStatFormula","modifyEnemyReward"].includes(kind))return `${kind} requires the standalone periodically structured path`;
+    if(kind==="preventDeath")return "preventDeath requires the standalone onBeforeDeath structured path";
+    if(["grantTimedBuff","grantAlliesTimedBuff"].includes(kind) && (new Set(mechanic.stats.map((s:any)=>s.stat)).size!==mechanic.stats.length || mechanic.stats.some((s:any)=>s.stat.split(".").some((key:string)=>key.startsWith("current")))))return "Buff stats must be unique reversible destinations, not current resource pools";
+    if(kind==="maintainStatFormula" && (mechanic.stat.split(".").some((key:string)=>key.startsWith("current")) || JSON.stringify(mechanic.amount).includes(`\"path\":\"${mechanic.stat}\"`)))return "Maintained bonuses cannot write current resources or directly read their destination";
+    if(kind==="spreadDamageStatus" && v.trigger!=="onKill")return "spreadDamageStatus requires onKill";
+    if(kind==="armAutoChain" && v.trigger!=="onDodge")return "armAutoChain requires onDodge";
+    if(["grantTimedBuff","applyDamageStatus","castFormulaSpell","gainRoomReward","grantAlliesResource","consumeStacksAndCast"].includes(kind) && !isCompletedBattleTrigger(v.trigger))return `${kind} requires a completed battle event`;
+    if(kind==="gainResourceByFormula" && !isFormulaResourceTrigger(v.trigger))return "gainResourceByFormula requires a completed battle event, performed auto attack, or periodic pulse";
+    if(kind==="grantInvulnerability" && !(isCompletedBattleTrigger(v.trigger) || v.trigger==="periodically"))return "grantInvulnerability requires a completed event or periodic pulse";
+    if(kind==="refundManaCost" && v.trigger!=="onSuccessfulSpellCast")return "refundManaCost requires onSuccessfulSpellCast";
+    if(kind==="consumeStacksAndCast" && (mechanic.spell.type!=="projectile" || mechanic.spell.damageClass==="secondary"))return "Stack-bank release currently executes a primary projectile spell";
+    if(v.trigger==="onSuccessfulSpellCast" && !["grantTimedBuff","castFormulaSpell","grantInvulnerability","refundManaCost","gainResource","gainResourceByFormula","gainResourceFromEvent","grantTemporaryShield","grantElementalShield","accumulateEvent"].includes(kind))return "This successful-cast sequence step does not have the required projectile volley, hit, or resolved-damage context";
+    return undefined;
+   }
+   for(const step of mechanic.steps??[]){
+    const issue=inspect(step.mechanic,depth+1);if(issue)return issue;
+   }
+  };
+  const issue=inspect(v.mechanic);if(issue)ctx.addIssue({code:"custom",path:["mechanic"],message:issue});
+ }
  if(v.mechanic?.kind==="grantInvulnerability" && !(v.act==="structured" && (isCompletedBattleTrigger(v.trigger) || v.trigger==="periodically")))ctx.addIssue({code:"custom",path:["mechanic"],message:"Invulnerability requires a completed event or simulation periodic pulse"});
  if(v.mechanic?.kind==="refundManaCost" && (v.act!=="structured" || v.trigger!=="onSuccessfulSpellCast"))ctx.addIssue({code:"custom",path:["mechanic"],message:"Mana-cost refunds require structured/onSuccessfulSpellCast; projectile volleys, hits and aura pulses do not own a payment receipt"});
- if(v.trigger==="onSuccessfulSpellCast" && !["gainFlatAmountStat","giveStatsBasedOnStack","grantStacks","castSpell","structured"].includes(v.act))ctx.addIssue({code:"custom",path:["act"],message:"Successful casts dispatch completed resources, stack effects/grants, queued spells or structured mechanics, not every ordinary action"});
+ if(v.trigger==="onSuccessfulSpellCast" && !["gainFlatAmountStat","reduceCooldown","giveStatsBasedOnStack","grantStacks","castSpell","structured"].includes(v.act))ctx.addIssue({code:"custom",path:["act"],message:"Successful casts dispatch direct gains/cooldown reductions, stack effects/grants, queued spells, or structured mechanics."});
  if(v.trigger==="onSuccessfulSpellCast" && v.mechanic && !["grantTimedBuff","castFormulaSpell","grantInvulnerability","refundManaCost","gainResource","gainResourceByFormula","gainResourceFromEvent","grantTemporaryShield","grantElementalShield","accumulateEvent"].includes(v.mechanic.kind))ctx.addIssue({code:"custom",path:["mechanic"],message:"This successful-cast route does not provide a projectile volley, hit or resolved damage"});
  if(v.act==="structured" && v.mechanic?.kind==="gainResourceFromEvent" && !["health","mana","shield","spellShields",...vocabulary.elements.map(e=>`absorbedPower:${e}`)].includes(v.mechanic.resource))ctx.addIssue({code:"custom",path:["mechanic","resource"],message:"Use health, mana, shield, spellShields or absorbedPower:<element>"});
  if(v.act==="grantStacks" && (!v.parameters.stackId || !v.parameters.stackRelicId || !vocabulary.stackBasedResourceTriggers.includes(v.trigger) || v.values.some(n=>n<0 || !Number.isInteger(n))))ctx.addIssue({code:"custom",path:["parameters"],message:"Stack grants require a recipient stackRelicId and stackId, a supported completed-event trigger and nonnegative integer counts"});

@@ -4,7 +4,6 @@
   "description": "Absorb flat Lightning damage after percentage absorption, filling stored Light power.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "stat"
   ],

@@ -1,4 +1,5 @@
 import RelicEditorPage from "./pages/RelicEditorPage";
+import EffectCreatorPage from "./pages/EffectCreatorPage";
 // Ashen Reliquary style note: routing stays quiet and direct so the archive and the game chamber feel like two faces of one local ledger.
 
 import { Toaster } from "@/components/ui/sonner";
@@ -43,6 +44,7 @@ function Router() {
       <Route path="/test-area">{() => <TestArea key="single" />}</Route>
       <Route path="/developer/relics/:relicId" component={RelicEditorPage} />
       <Route path="/developer/relics" component={RelicEditorPage} />
+      <Route path="/developer/effect-creator" component={EffectCreatorPage} />
       <Route path="/developer/room-lab" component={RoomLabPage} />
       <Route path="/developer/room-fight" component={DeveloperRoomFightPage} />
       <Route path="/relics">{() => <RelicsGalleryPage />}</Route>

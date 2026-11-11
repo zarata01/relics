@@ -939,6 +939,125 @@
   background: rgb(181 138 74 / 12%);
   box-shadow: 0 0 12px rgb(181 138 74 / 10%);
 }
+.relic-tag-heading {
+  margin-top: 16px;
+}
+.relic-tag-filter,
+.relic-tags span {
+  --relic-tag-color: var(--bone-dim);
+  color: var(--relic-tag-color);
+  border-color: color-mix(in srgb, var(--relic-tag-color) 44%, transparent);
+  background: color-mix(in srgb, var(--relic-tag-color) 10%, transparent);
+}
+.relic-tag-filter[class*="relic-tag-"]:hover,
+.relic-tag-filter[class*="relic-tag-"].active {
+  color: var(--relic-tag-color);
+  border-color: color-mix(in srgb, var(--relic-tag-color) 80%, transparent);
+  background: color-mix(in srgb, var(--relic-tag-color) 20%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--relic-tag-color) 22%, transparent);
+}
+.relic-tag-physical { --relic-tag-color: #A5A5A5; }
+.relic-tag-fire { --relic-tag-color: #F07832; }
+.relic-tag-cold { --relic-tag-color: #65C9EF; }
+.relic-tag-lightning { --relic-tag-color: #E8D44D; }
+.relic-tag-wind { --relic-tag-color: #80D6B0; }
+.relic-tag-stone { --relic-tag-color: #A58B70; }
+.relic-tag-metal { --relic-tag-color: #8495A8; }
+.relic-tag-dawn { --relic-tag-color: #FFD18A; }
+.relic-tag-chaos { --relic-tag-color: #B66CE0; }
+.relic-tag-offense { --relic-tag-color: #E65C5C; }
+.relic-tag-defense { --relic-tag-color: #4B91C9; }
+.relic-tag-damage { --relic-tag-color: #E05252; }
+.relic-tag-true-damage { --relic-tag-color: #C92F45; }
+.relic-tag-damage-over-time { --relic-tag-color: #D97745; }
+.relic-tag-auto-attack { --relic-tag-color: #D6A04C; }
+.relic-tag-attack-speed { --relic-tag-color: #E6B85C; }
+.relic-tag-spell { --relic-tag-color: #9876DC; }
+.relic-tag-projectiles { --relic-tag-color: #65A6E8; }
+.relic-tag-homing { --relic-tag-color: #5C83C9; }
+.relic-tag-area { --relic-tag-color: #C17AD6; }
+.relic-tag-burst { --relic-tag-color: #E66A9B; }
+.relic-tag-control { --relic-tag-color: #579FAD; }
+.relic-tag-suppression { --relic-tag-color: #547B91; }
+.relic-tag-counter { --relic-tag-color: #B77D56; }
+.relic-tag-avoidance { --relic-tag-color: #6DAE9C; }
+.relic-tag-dodge { --relic-tag-color: #62C7B0; }
+.relic-tag-block { --relic-tag-color: #7892B5; }
+.relic-tag-kill { --relic-tag-color: #B93C45; }
+.relic-tag-health { --relic-tag-color: #7EE6A1; }
+.relic-tag-absorption { --relic-tag-color: #5C9FBA; }
+.relic-tag-allies { --relic-tag-color: #78C9A0; }
+.relic-tag-aura { --relic-tag-color: #A483E0; }
+.relic-tag-bank { --relic-tag-color: #B77D56; }
+.relic-tag-barrier { --relic-tag-color: #4B91C9; }
+.relic-tag-battle { --relic-tag-color: #C87962; }
+.relic-tag-buff { --relic-tag-color: #75A6DB; }
+.relic-tag-cadence { --relic-tag-color: #D5A55D; }
+.relic-tag-cleanse { --relic-tag-color: #78D7CB; }
+.relic-tag-conditional { --relic-tag-color: #B695E6; }
+.relic-tag-conditions { --relic-tag-color: #A68CD4; }
+.relic-tag-echo { --relic-tag-color: #7D91D5; }
+.relic-tag-flat { --relic-tag-color: #C5CBD5; }
+.relic-tag-haste { --relic-tag-color: #E6B85C; }
+.relic-tag-healing { --relic-tag-color: #70D6A2; }
+.relic-tag-hit-time { --relic-tag-color: #DC8A62; }
+.relic-tag-ignite { --relic-tag-color: #F07832; }
+.relic-tag-legendary { --relic-tag-color: #FF9B45; }
+.relic-tag-lifesteal { --relic-tag-color: #D05A66; }
+.relic-tag-mana { --relic-tag-color: #8BAEFF; }
+.relic-tag-monster-only { --relic-tag-color: #8B6D9C; }
+.relic-tag-nova { --relic-tag-color: #E66A9B; }
+.relic-tag-on-auto-attack { --relic-tag-color: #D6A04C; }
+.relic-tag-overflow { --relic-tag-color: #77DED0; }
+.relic-tag-overheal { --relic-tag-color: #70D6A2; }
+.relic-tag-percent { --relic-tag-color: #F3D18B; }
+.relic-tag-periodic { --relic-tag-color: #A483E0; }
+.relic-tag-random { --relic-tag-color: #B66CE0; }
+.relic-tag-reactive { --relic-tag-color: #6DAE9C; }
+.relic-tag-regen { --relic-tag-color: #70D6A2; }
+.relic-tag-resource { --relic-tag-color: #77DED0; }
+.relic-tag-self-damage { --relic-tag-color: #C92F45; }
+.relic-tag-shield { --relic-tag-color: #4B91C9; }
+.relic-tag-shock { --relic-tag-color: #E8D44D; }
+.relic-tag-soul { --relic-tag-color: #B66CE0; }
+.relic-tag-specialization { --relic-tag-color: #9876DC; }
+.relic-tag-speed { --relic-tag-color: #E9E58A; }
+.relic-tag-spell-shield { --relic-tag-color: #7892B5; }
+.relic-tag-stacking { --relic-tag-color: #9ED0A8; }
+.relic-tag-stat { --relic-tag-color: #C5CBD5; }
+.relic-tag-status { --relic-tag-color: #579FAD; }
+.relic-tag-support { --relic-tag-color: #78C9A0; }
+.relic-tag-tradeoff { --relic-tag-color: #C87962; }
+.relic-tag-trigger { --relic-tag-color: #F2BA72; }
+.relic-tag-utility { --relic-tag-color: #D5C28D; }
+.relic-tag-mana { --relic-tag-color: #8baeff; }
+.relic-tag-speed { --relic-tag-color: #e9e58a; }
+.relic-tag-control { --relic-tag-color: #579FAD; }
+.relic-tag-resource { --relic-tag-color: #77ded0; }
+.relic-tag-summon { --relic-tag-color: #d8a1f2; }
+.relic-tag-utility { --relic-tag-color: #d5c28d; }
+.relic-tag-trigger { --relic-tag-color: #f2ba72; }
+.relic-tag-regen { --relic-tag-color: #70d6a2; }
+.relic-tag-flat { --relic-tag-color: #c5cbd5; }
+.relic-tag-percent { --relic-tag-color: #f3d18b; }
+.relic-tag-damage { --relic-tag-color: #E05252; }
+.relic-tag-body { --relic-tag-color: #e9a275; }
+.relic-tag-auto-attack { --relic-tag-color: #D6A04C; }
+.relic-tag-counter { --relic-tag-color: #B77D56; }
+.relic-tag-true-damage { --relic-tag-color: #C92F45; }
+.relic-tag-stacking { --relic-tag-color: #9ed0a8; }
+.relic-rarity-filter {
+  color: var(--relic-tier);
+  border-color: color-mix(in srgb, var(--relic-tier) 45%, transparent);
+  background: color-mix(in srgb, var(--relic-tier) 9%, transparent);
+}
+.relic-rarity-filter:hover,
+.relic-rarity-filter.active {
+  color: var(--relic-tier);
+  border-color: color-mix(in srgb, var(--relic-tier) 80%, transparent);
+  background: color-mix(in srgb, var(--relic-tier) 20%, transparent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--relic-tier) 24%, transparent);
+}
 .relic-clear-filters {
   color: var(--brass-soft);
 }
@@ -1085,6 +1204,9 @@
   margin-top: 9px;
 }
 .relic-tags span {
+  display: inline-flex;
+  padding: 3px 5px;
+  border: 1px solid transparent;
   color: rgb(230 223 207 / 48%);
   font-size: 0.5rem;
   letter-spacing: 0.08em;

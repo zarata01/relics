@@ -4,7 +4,6 @@
   "description": "Landed Lightning hits can inflict Shock. Base Shock lasts 3 seconds and increases hit damage taken by 10%. The applying hit is not retroactively amplified; damage-over-time is not amplified again.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "stat"
   ],
@@ -21,7 +20,7 @@
         "parameters": {}
       },
       "parameters": {
-        "stat": "elements.light.shockChance"
+        "stat": "shockChance"
       },
       "values": [
         15,

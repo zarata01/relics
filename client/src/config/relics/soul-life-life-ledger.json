@@ -4,7 +4,7 @@
   "description": "While ready, bank actual healing up to 20% of your live maximum HP. At that threshold consume the bank and queue one Physical nova. Surplus is discarded, collection pauses on cooldown and death/reset clears the bank.",
   "tags": [
     "soul",
-    "life",
+    "health",
     "offense",
     "utility",
     "healing",

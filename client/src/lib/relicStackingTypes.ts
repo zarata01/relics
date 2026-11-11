@@ -2,7 +2,7 @@ import type { RuleValue, CombatRule } from "@/lib/combatRules";
 import type { RelicCondition } from "@/lib/relicTypes";
 import type { RelicSpellDefinition, SpellAmount } from "@/lib/relicSpellTypes";
 /** Completed events plus an explicit pre-final-healing offer stage. Never speculative incoming-hit guesses. */
-export const STACK_EVENTS = ["onShieldPointsLost", "onReceiveHealing", "onHitLanded", "onAutoAttackHit", "onHitTaken", "onDamageInstance", "onHitDamage", "onHpDamageDealt", "onRoomLeaving", "onAutoAttack", "onSuccessfulSpellCast", "onSpellHit", "onDamageDealt", "onDamageAbsorbed", "onDamageReduced", "onDodge", "onBlock", "onKill", "onEliteKill", "onRoomCompleted", "onShieldDamageTaken", "onShieldBroken", "onHpDamageTaken", "onDamageTaken", "onHpLost", "onManaOffered", "onManaGained", "onManaRegenerated", "onManaGainedNonRegen", "onManaSpent", "onAilmentApplied", "onAilmentReceived", "onHealingAttempt", "onHeal", "onOverheal"] as const;
+export const STACK_EVENTS = ["onShieldPointsLost", "onReceiveHealing", "onHitLanded", "onAutoAttackHit", "onHitTaken", "onDamageInstance", "onHitDamage", "onHpDamageDealt", "onRoomLeaving", "onAutoAttack", "onSuccessfulSpellCast", "onSpellHit", "onDamageDealt", "onDamageAbsorbed", "onDamageReduced", "onDodge", "onDash", "onBlock", "onKill", "onEliteKill", "onRoomCompleted", "onShieldDamageTaken", "onShieldBroken", "onHpDamageTaken", "onDamageTaken", "onHpLost", "onManaOffered", "onManaGained", "onManaRegenerated", "onManaGainedNonRegen", "onManaSpent", "onAilmentApplied", "onAilmentReceived", "onHealingAttempt", "onHeal", "onOverheal"] as const;
 export const STACK_RESETS = ["room_start", "run_start", "timer", "never"] as const;
 export const STACK_REWARD_MODES = ["once", "repeat", "continuous"] as const;
 export const STACK_OVERFLOW_MODES = ["carry", "discard_excess", "discard_remainder"] as const;
@@ -43,7 +43,11 @@ export type RelicStackTrack = {
  completedStack?: CompletedStackDefinition;
 };
 export type OwnedStackGrant = { rewardId: string; stat: string; amount: number };
-export type StackTrackState = { objective?: StackObjectiveState; currentStacks: number; completedStacks: number; rewardCount: number; timerRemainingMs: number; grants: OwnedStackGrant[]; spellCooldowns: Record<string, number> };
+/** `completedStacks` is the visible total. External entries identify the part
+ * granted by another equipped relic, so removing that source cannot subtract
+ * stacks earned by this relic later. */
+export type ExternalStackGrant = { sourceRelicId: string; grantId: string; amount: number };
+export type StackTrackState = { objective?: StackObjectiveState; currentStacks: number; completedStacks: number; externalStackGrants?: Record<string, ExternalStackGrant>; rewardCount: number; timerRemainingMs: number; grants: OwnedStackGrant[]; spellCooldowns: Record<string, number> };
 /** Version1 reads may omit the newly introduced completed bank field. */
 export type LegacyStackTrackState = Omit<StackTrackState,"completedStacks"> & { completedStacks?: number };
 export type StackingSnapshot = {

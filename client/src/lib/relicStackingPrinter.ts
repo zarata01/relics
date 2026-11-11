@@ -9,7 +9,7 @@ const events: Record<StackEventName, string> = {
  onManaOffered:"Each mana offer, including at full mana",onManaGained:"Each actual mana gain",
  onManaRegenerated:"Each normal mana regeneration gain",onManaGainedNonRegen:"Each non-regeneration mana gain",
  onDamageReduced:"Each surviving damage resolution where flat or percentage reduction prevents damage",onDamageAbsorbed:"Each surviving damage resolution with positive damage absorbed",onReceiveHealing:"Each received healing offer after increases, before absorption",onHitLanded:"Each landed hit (including blocked hits)",onAutoAttackHit:"Each landed auto-attack hit",onHitTaken:"Each incoming landed hit",onDamageInstance:"Each instance of damage dealt to enemies, including damage-over-time",onHitDamage:"Each damaging attack or spell hit dealt to enemies (including echoes/returns, excluding DoT)",onHpDamageDealt:"Each instance of damage dealt to enemy HP",onRoomLeaving:"Each room departure",
- onAutoAttack: "Each performed auto attack (including extra attacks)", onSuccessfulSpellCast: "Each successful ordinary or relic spell cast (including echoes, not aura pulses or failed attempts)",
+ onAutoAttack: "Each performed auto attack (including extra attacks)", onDash: "Each successful dash", onSuccessfulSpellCast: "Each successful ordinary or relic spell cast (including echoes, not aura pulses or failed attempts)",
  onSpellHit: "Each resolved offensive spell hit", onDamageDealt: "Each hit that deals actual damage to enemies (including damaging ailment ticks)", onDodge: "Each genuine dodge of a hit (not a spell counter or damage-over-time tick)", onBlock: "Each genuine block of a hit (not a spell counter or damage-over-time tick)",
  onKill: "Each credited enemy kill", onEliteKill: "Each credited elite kill in campaign combat", onRoomCompleted: "Each completed room (including caches)",
  onShieldDamageTaken: "Each surviving hit that removes shield", onShieldBroken: "Each surviving hit that empties universal shield", onHpDamageTaken: "Each surviving hit that removes HP",
@@ -17,6 +17,27 @@ const events: Record<StackEventName, string> = {
 };
 const trackFields: Record<keyof RelicStackTrack, true> = {objective:true,enabled:true,stackNameOrID:true,name:true,stacksNeedForObjectiv:true,maxStacks:true,stacksPerTrigger:true,currentStackScope:true,stackResetCondition:true,timerResetSeconds:true,stackRewardMode:true,stackOverflowMode:true,stackConsumeMode:true,rewardResetCondition:true,maxRewards:true,generators:true,rewardPerObjective:true,completedStack:true};
 const rewardFields: Record<StackReward["kind"], string[]> = {stat:["id","kind","stat","values","maxGranted"],resource:["id","kind","resource","amount"],temporaryShield:["id","kind","amount","durationSeconds"],spell:["id","kind","spell"]};
+function castOrigins(rule: import("@/lib/combatRules").CombatRule | undefined) {
+ if (!rule || !("left" in rule) || !["eq","in"].includes(rule.op)) return undefined;
+ const left = rule.left;
+ if (!(typeof left === "object" && left !== null && "scope" in left && "path" in left
+  && left.scope === "event" && left.path === "castOrigin")) return undefined;
+ if (typeof rule.right === "string") return [rule.right];
+ return typeof rule.right === "object" && rule.right !== null && "list" in rule.right && Array.isArray(rule.right.list)
+  && rule.right.list.every(value => typeof value === "string") ? rule.right.list : undefined;
+}
+function excludesEcho(rule: import("@/lib/combatRules").CombatRule | undefined) {
+ return !!rule && "left" in rule && rule.op === "eq" && rule.right === false
+  && typeof rule.left === "object" && rule.left !== null && "scope" in rule.left && "path" in rule.left
+  && rule.left.scope === "event" && rule.left.path === "echo";
+}
+function hasOnlyOriginalCastOrigins(rule: import("@/lib/combatRules").CombatRule | undefined, expected: readonly string[]) {
+ const clauses = rule && "all" in rule ? rule.all : rule ? [rule] : [];
+ const originRule = clauses.find(clause => castOrigins(clause));
+ const origins = castOrigins(originRule);
+ return clauses.length === 2 && !!origins && origins.length === expected.length && expected.every(origin => origins.includes(origin))
+  && clauses.some(clause => excludesEcho(clause));
+}
 export function describeStackTrack(t: RelicStackTrack, input: DescriptionContext = {}) {
  const options = normalizeDescriptionContext(input); options.rankTokens = [];
  const tokens: RankValueToken[] = options.rankTokens, lines: string[] = [], details: string[] = [], warnings = unknownFields(t,Object.keys(trackFields),"stacking track");
@@ -28,7 +49,7 @@ export function describeStackTrack(t: RelicStackTrack, input: DescriptionContext
  );
  if(t.objective){
   const o=t.objective, bank=t.completedStack;
-  const nouns:Partial<Record<StackEventName,string>>={onAutoAttack:"auto-attacks performed",onAutoAttackHit:"auto-attacks landed",onHitLanded:"hits landed (blocked hits count)",onHitTaken:"hits taken",onSuccessfulSpellCast:"successful casts (including echoes)",onDamageInstance:"instances of damage dealt to enemies (including DoT)",onHitDamage:"damaging hits dealt to enemies (no DoT)",onHpDamageDealt:"instances of damage dealt to enemy HP",onKill:"enemy kills",onEliteKill:"elite kills",onDodge:"dodges",onBlock:"blocks",onHeal:"HP actually restored to you",onOverheal:"overhealing",onReceiveHealing:"healing received (including at full HP)"};
+ const nouns:Partial<Record<StackEventName,string>>={onAutoAttack:"auto-attacks performed",onAutoAttackHit:"auto-attacks landed",onHitLanded:"hits landed (blocked hits count)",onHitTaken:"hits taken",onSuccessfulSpellCast:"successful spell casts",onDamageInstance:"instances of damage dealt to enemies (including DoT)",onHitDamage:"damaging hits dealt to enemies (no DoT)",onHpDamageDealt:"instances of damage dealt to enemy HP",onKill:"enemy kills",onEliteKill:"elite kills",onDodge:"dodges",onBlock:"blocks",onHeal:"HP actually restored to you",onOverheal:"overhealing",onReceiveHealing:"healing received (including at full HP)"};
   const amountLabels:Record<string,string>={shieldPointsLost:"non-decaying shield points lost",absorbedDamage:"incoming damage absorbed",storedAbsorbedPower:"absorbed power actually stored",healing:"HP actually restored to you",overheal:"overhealing",hpLost:"HP lost",manaGained:"mana actually gained",manaOffered:"mana offered",damageTaken:"damage taken by HP or mana (not shields)",effectiveHealing:"effective healing offered",damageAmount:"damage dealt to enemies",hpDamage:"damage dealt to enemy HP"};
   const amountPath=typeof o.amount==="object" && o.amount && "path" in o.amount ? o.amount.path : undefined;
   const amountLabel=amountPath ? amountLabels[amountPath] ?? (amountPath.startsWith("absorbedByElement.") || amountPath.startsWith("storedAbsorbedPowerByElement.") ? eventLabel(amountPath) : amountPath.startsWith("damageByElement.") ? `${amountPath.split(".")[1]} damage dealt to enemies` : amountPath.startsWith("hpDamageByElement.") ? `${amountPath.split(".")[1]} damage dealt to enemy HP` : formatRuleValue(o.amount!,options)) : formatRuleValue(o.amount ?? 0,options);
@@ -56,7 +77,11 @@ export function describeStackTrack(t: RelicStackTrack, input: DescriptionContext
  for (const generator of t.generators) {
    const condition = generator.condition ? describeRelicCondition(generator.condition,options) : undefined;
    if(condition)warnings.push(...condition.warnings);
-   lines.push(`${events[generator.event] ?? `Unsupported stack event ${generator.event}`} adds ${ranks(generator.stacksPerTrigger ?? t.stacksPerTrigger)} ${t.name ?? t.stackNameOrID} objective-progress point(s)${condition?.text ? `; requires ${condition.text}` : ""}${generator.rules ? `; requires ${formatRule(generator.rules,options)}` : ""}.`);
+   const ordinarySpellCast = generator.event === "onSuccessfulSpellCast" && hasOnlyOriginalCastOrigins(generator.rules,["ordinary"]);
+   const autoCast = generator.event === "onSuccessfulSpellCast" && hasOnlyOriginalCastOrigins(generator.rules,["relic"]);
+   const ordinaryOrAutoCast = generator.event === "onSuccessfulSpellCast" && hasOnlyOriginalCastOrigins(generator.rules,["ordinary","relic"]);
+   const event = ordinarySpellCast || ordinaryOrAutoCast ? "Each successful ordinary spell cast" : autoCast ? "Each successful original cast of an auto-cast relic spell" : events[generator.event] ?? `Unsupported stack event ${generator.event}`;
+   lines.push(`${event} adds ${ranks(generator.stacksPerTrigger ?? t.stacksPerTrigger)} ${t.name ?? t.stackNameOrID} objective-progress point(s)${condition?.text ? `; requires ${condition.text}` : ""}${generator.rules && !ordinarySpellCast && !autoCast && !ordinaryOrAutoCast ? `; requires ${formatRule(generator.rules,options)}` : ""}.`);
    warnings.push(...unknownFields(generator,["event","stacksPerTrigger","condition","rules"],"stack generator"));
    if(!events[generator.event])warnings.push("This generator has no completed-event dispatch contract.");
  }

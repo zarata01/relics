@@ -31,7 +31,7 @@
       "trigger": "onEquipe",
       "act": "addFlatStat",
       "parameters": {
-        "stat": "elements.cold.chillChance"
+        "stat": "chillChance"
       },
       "values": [
         20,

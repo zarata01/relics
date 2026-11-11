@@ -20,7 +20,7 @@ test('native definitions retain identity; readable compilation is idempotent',()
 const base=()=>({format:'readable-relic/v1',id:'example',name:'Example',type:'test',tier:'uncommon',maxLevel:2,image:'/relics/example.svg',description:'Example',tags:[]});
 test('constants, exact rank vectors, aliases and field errors',()=>{
  const s={...base(),stats:{'burn.chance':100,'lightning.control':[1,2]}};
- const e=normalizeRelicDefinition(s).effects;assert.deepEqual(e[0].values,[100,100]);assert.equal(e[0].parameters.stat,'elements.fire.igniteChance');
+ const e=normalizeRelicDefinition(s).effects;assert.deepEqual(e[0].values,[100,100]);assert.equal(e[0].parameters.stat,'burnChance');
  assert.throws(()=>normalizeRelicDefinition({...s,stats:{maxMana:[1]}}),/exactly 2/);
  assert.throws(()=>normalizeRelicDefinition({...s,statts:{}}),/statts/);
  assert.throws(()=>normalizeRelicDefinition({...s,format:'readable-relic/v99'}),/version/);

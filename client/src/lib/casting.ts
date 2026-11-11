@@ -154,7 +154,7 @@ export function castSpell(creature: Creature, spellId: SpellId, target: Creature
     returnAfterViewportPadding:returningDefinition.returnAfterViewportPadding === undefined ? undefined : resolveSpellAmount(creature,returningDefinition.returnAfterViewportPadding,level,costFacts),
   } : undefined;
   for(const p of projectiles) {
-    p.castId=castReceipt.id; p.spellRank=level; p.ailmentChanceBonus={...chanceBonus};
+    p.castId=castReceipt.id; p.spellCastOrigin=castReceipt.origin; p.spellRank=level; p.ailmentChanceBonus={...chanceBonus};
     if(burnModifiers)p.burnModifiers={...burnModifiers};
     if(returnBehavior)p.returnBehavior={...returnBehavior};
     if(variantDefinition.ailmentEffectBonus) p.damageStatusEffectBonus=Object.fromEntries(Object.entries(variantDefinition.ailmentEffectBonus).map(([id,value])=>[id,resolveSpellAmount(creature,value as number|number[],level,costFacts)]));

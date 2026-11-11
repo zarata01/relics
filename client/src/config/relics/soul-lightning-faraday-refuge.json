@@ -4,7 +4,6 @@
   "description": "After surviving HP damage below 35% health, spend 40 Light power to cleanse Shock, gain a Lightning barrier and heal. Live HP condition is rechecked; this is not death prevention.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "defense",
     "shock",

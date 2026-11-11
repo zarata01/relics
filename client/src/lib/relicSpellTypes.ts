@@ -16,12 +16,19 @@ export type SpellLaunchPattern = {
   /** Legacy spacing is interpreted as the base circle radius. */
   points?: number; spacing?: number; separationDistance?: number; minGroupIntervalMs?: number;
 };
+/** Rank values always resolve first. A fixed policy only opts this field out of
+ * the creature modifiers that would normally be applied afterward. */
+export type RelicSpellModifierPolicy = {
+  cooldown?: "affected" | "fixed";
+  projectileCount?: "affected" | "fixed";
+};
 export type RelicSpellDefinition = {
   id: string; name: string; description?: string;
   damageClass?: "primary" | "secondary";
   secondaryScaling?: { radius?: SpellAmount; range?: SpellAmount; speed?: SpellAmount; projectileCount?: SpellAmount };
   type: "projectile" | "aoe" | "aura" | "instant";
   cooldown: number[];
+  modifierPolicy?: RelicSpellModifierPolicy;
   targeting: { rules?:CombatRule; mode: "randomEnemy" | "nearestEnemy" | "allEnemies" | "eventTarget" | "self"; range?: number };
   delivery?: { origin?: "caster" | "aboveTarget"; height?: number; speed?: number; speedScaling?: SpellSpeedScaling; visual?: string; flight?: "targeted" | "directional" };
   resourceSelection?: { prefix: string; strategy: "largest"; minimum: number };

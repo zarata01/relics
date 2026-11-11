@@ -6,9 +6,7 @@
   "type": "test",
   "image": "/relics/battle-lab-avoidance-resources.svg",
   "tags": [
-    "battle",
-    "developer",
-    "test"
+    "battle"
   ],
   "maxLevel": 5,
   "effects": [

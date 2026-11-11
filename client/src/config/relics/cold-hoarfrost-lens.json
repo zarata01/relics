@@ -16,7 +16,7 @@
       "trigger": "onEquipe",
       "act": "addFlatStat",
       "parameters": {
-        "stat": "elements.cold.additionalChillEffect"
+        "stat": "additionalChillEffect"
       },
       "values": [
         3,
@@ -30,7 +30,7 @@
       "trigger": "onEquipe",
       "act": "addFlatStat",
       "parameters": {
-        "stat": "elements.cold.increasedChillDuration"
+        "stat": "increasedChillDuration"
       },
       "values": [
         10,

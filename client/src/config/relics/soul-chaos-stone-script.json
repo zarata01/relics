@@ -4,8 +4,7 @@
   "description": "Etched stone adds Physical damage only to spells with a Physical component.",
   "tags": [
     "soul",
-    "chaos",
-    "scroll"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

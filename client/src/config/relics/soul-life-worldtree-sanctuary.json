@@ -4,7 +4,7 @@
   "description": "Spend 35 mana for a self-support aura. Each second restore a percentage of your maximum HP and cleanse Shock. Healing scales live each pulse and can activate other heal relics. It is not an allied-healing area or resurrection.",
   "tags": [
     "soul",
-    "life",
+    "health",
     "defense",
     "utility",
     "healing",

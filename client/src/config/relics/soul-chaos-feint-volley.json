@@ -4,8 +4,7 @@
   "description": "A successful dodge fires free Physical splinters toward the nearest living enemy.",
   "tags": [
     "soul",
-    "chaos",
-    "arrows"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

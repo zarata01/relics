@@ -48,11 +48,10 @@ export type ColdProposal={duration:number;strength:number;power:number};
 export function prepareColdEffect(source:Creature,target:Creature,id:ColdId,powerValue=0):ColdProposal|undefined{
   if(!source.isAlive()||!target.isAlive()||source.team===target.team||avoidsAilment(target,id))return undefined;
   if(id==="freeze"&&getRemainingBurnDamage(target)>1e-9)return undefined;
-  const prefix="elements.cold.";
-  const duration=read(source,prefix+`${id}DurationSeconds`,id==="chill"?3:2)*Math.max(0,1+read(source,prefix+`increased${id==="chill"?"Chill":"Freeze"}Duration`)/100)
+  const duration=read(source,`${id}DurationSeconds`,id==="chill"?3:2)*Math.max(0,1+read(source,`increased${id==="chill"?"Chill":"Freeze"}Duration`)/100)
     *(id==="freeze"?ailmentEffectMultiplier(target,"reducedFreezeEffect"):1);
-  const strength=id==="chill"?Math.min(60,Math.max(0,(read(source,prefix+"chillEffect",15)+read(source,prefix+"additionalChillEffect"))
-    *Math.max(0,1+read(source,prefix+"increasedChillEffectiveness")/100)*ailmentEffectMultiplier(target,"reducedChillEffect"))):0;
+  const strength=id==="chill"?Math.min(60,Math.max(0,(read(source,"chillEffect",15)+read(source,"additionalChillEffect"))
+    *Math.max(0,1+read(source,"increasedChillEffectiveness")/100)*ailmentEffectMultiplier(target,"reducedChillEffect"))):0;
   const power=id==="freeze"?Math.max(0,powerValue):0;
   if(!Number.isFinite(duration)||duration<=0||!Number.isFinite(strength)||!Number.isFinite(power)||id==="chill"&&strength<=0||id==="freeze"&&power<=0)return undefined;
   return {duration,strength,power};

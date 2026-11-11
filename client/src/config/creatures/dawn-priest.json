@@ -90,8 +90,8 @@
     },
     "maxHeld": 4,
     "allowedRelicTags": [
-      "light",
-      "hp",
+      "lightning",
+      "health",
       "mana",
       "offense",
       "defense",

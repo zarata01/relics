@@ -2,7 +2,11 @@
   "id": "sparkglass-talon",
   "name": "Sparkglass Talon",
   "description": "A crackling glass claw that lends a precise bolt of light to every spell.",
-  "tags": ["light", "offense", "damage"],
+  "tags": [
+    "lightning",
+    "offense",
+    "damage"
+  ],
   "tier": "common",
   "type": "normal",
   "image": "/relics/sparkglass-talon.svg",

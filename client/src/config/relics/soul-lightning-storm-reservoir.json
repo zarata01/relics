@@ -4,7 +4,6 @@
   "description": "Consume 20 stored Light power to restore mana and create a short Lightning barrier. Failed costs remain ready without restarting cooldown.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "utility",
     "mana",

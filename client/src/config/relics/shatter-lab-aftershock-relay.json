@@ -11,9 +11,7 @@
     "fire",
     "cold",
     "trigger",
-    "counter",
-    "developer",
-    "test"
+    "counter"
   ],
   "spells": {
     "relayBolt": {

@@ -7,15 +7,18 @@ import { snapshotSourceTemporaryShields, restoreSourceTemporaryShields } from "@
 import { preserveStackingForUpgrade, refreshStackBasedEffects } from "@/lib/relicStacking";
 import { dynamicStatSourcePath, isBonusFlatStatSource } from "@shared/relicStatSources";
 import { registerHitDamageRelic, unregisterHitDamageRelic } from "@/lib/hitDamageMarks";
-import { notifyFormulaResourcePulse, registerStructuredRelic, unregisterStructuredRelic } from "@/lib/structuredRelics";
+import { notifyFormulaResourcePulse, notifyRelicTrigger, registerStructuredRelic, unregisterStructuredRelic } from "@/lib/structuredRelics";
 import type { IncomingHitDetails } from "@/lib/damage/types";
 import { emitRelicProc } from "@/lib/relicProcEvents";
+import { emitRelicActionResult } from "./actionEvents";
 import { conditionIsMet } from "./conditions";
 import type { RelicSpellState } from "@/lib/relicSpellSystem";
 import type { Creature } from "@/lib/creature";
 import { getRelicMaxLevel } from "@/lib/relicTypes";
 import type { Relic, RelicEffect } from "@/lib/relicTypes";
 import { applyPeriodicRelicValue, calculatePeriodicRelicValue, removePeriodicRelicEffect, updatePeriodicRelicEffect } from "./periodic";
+import { resolvePeriodicTriggerInterval } from "@/lib/spellScaling";
+import { getSpellLevelValue } from "@/lib/spellSystem";
 import { runTrigger } from "./triggers";
 import type { AddFlatStatState } from "./addFlatStat/types";
 import type { GainFlatAmountResult } from "./gainFlatAmountStat/types";
@@ -29,6 +32,10 @@ export type ActiveRelicEffectState = {
   relicId: string;
   state?: AddFlatStatState;
   periodicState?: { lastApplied: number };
+  periodicReadyAt?: number;
+  periodicEffectiveIntervalMs?: number;
+  effectReadyAt?: number;
+  effectCooldownMs?: number;
   spellState?: RelicSpellState;
   mechanicReadyAt?: number;
   mechanicCooldownMs?: number;
@@ -53,6 +60,7 @@ export function equipRelic(creature: Creature, relic: Relic, level = 1, options:
       if (applyOnEquipe) {
         const result = runTrigger({ creature, entry, level: active.level });
         if (result && typeof result === "object" && "applied" in result) entry.state = result as AddFlatStatState;
+        if (result && typeof result === "object" && "kind" in result && result.kind === "reduceCooldown") emitRelicActionResult(creature, relic, result);
       } else if (effect.act === "addFlatStat") {
         const stat = effect.parameters.stat ?? effect.parameters.statGiven ?? "";
         const applied = effect.values[Math.max(0, Math.min(effect.values.length - 1, active.level - 1))] ?? 0;
@@ -101,11 +109,12 @@ export function upgradeRelic(creature: Creature, active: ActiveRelicState, level
  const resources={hp:creature.stats.currentHp,mana:creature.stats.currentMana,spellShields:creature.stats.currentSpellShields,shield:creature.stats.currentShield};
  const spells=active.effects.map(entry=>entry.spellState);
  const protectionCooldowns=active.effects.map(entry=>({readyAt:entry.mechanicReadyAt,cooldown:entry.mechanicCooldownMs}));
+ const effectCooldowns=active.effects.map(entry=>({readyAt:entry.effectReadyAt,cooldown:entry.effectCooldownMs}));
  const firstHitStates=active.effects.map(entry=>entry.effect.mechanic?.kind==="firstHitDodge"?entry.mechanicState:undefined);
  let next:ActiveRelicState=active;
  creature.withDeferredAbsorptionRecalculation(()=>{
    deleteRelic(creature,active);restoreStacks();next=equipRelic(creature,active.relic,level);
-   next.effects.forEach((entry,index)=>{if(entry.effect.act==="castSpell" && spells[index])entry.spellState=spells[index];if(["preventDeath","grantInvulnerability"].includes(entry.effect.mechanic?.kind??"")){entry.mechanicReadyAt=protectionCooldowns[index]?.readyAt;entry.mechanicCooldownMs=protectionCooldowns[index]?.cooldown;}if(entry.effect.mechanic?.kind==="firstHitDodge"&&firstHitStates[index])entry.mechanicState={...firstHitStates[index]};});
+   next.effects.forEach((entry,index)=>{if(entry.effect.act==="castSpell" && spells[index])entry.spellState=spells[index];if(["preventDeath","grantInvulnerability"].includes(entry.effect.mechanic?.kind??"")){entry.mechanicReadyAt=protectionCooldowns[index]?.readyAt;entry.mechanicCooldownMs=protectionCooldowns[index]?.cooldown;}entry.effectReadyAt=effectCooldowns[index]?.readyAt;entry.effectCooldownMs=effectCooldowns[index]?.cooldown;if(entry.effect.mechanic?.kind==="firstHitDodge"&&firstHitStates[index])entry.mechanicState={...firstHitStates[index]};});
    creature.stats.currentHp=Math.min(resources.hp,creature.stats.maxHp);
    creature.stats.currentMana=Math.min(resources.mana,creature.stats.maxMana);
    creature.stats.currentSpellShields=Math.min(resources.spellShields,creature.stats.maxSpellShields);
@@ -178,6 +187,28 @@ export function updateConditionalRelicEffects(creature: Creature, activeRelics: 
   return stackChanged || entries.some(({ entry }, index) => Math.abs((entry.periodicState?.lastApplied ?? 0) - previous[index]) > 0.0001);
 }
 
+/** Executes the currently implemented generic periodic action: resource gain.
+ * It runs on the combat's 100 ms update, preserves a changing haste ratio, and
+ * never consults spell cooldown-reduction stats. Other periodic categories keep
+ * their own spell/aura/live-modifier clocks. */
+export function updateTimedPeriodicRelicEffects(creature: Creature, activeRelics: Record<string, ActiveRelicState>, now: number) {
+  let changed = false;
+  for (const active of Object.values(activeRelics)) for (const entry of active.effects) {
+    const effect = entry.effect;
+    if (effect.trigger !== "periodically" || !["gainFlatAmountStat", "reduceCooldown"].includes(effect.act) || !effect.periodicIntervalSeconds?.length) continue;
+    const intervalMs = resolvePeriodicTriggerInterval(creature, getSpellLevelValue(effect.periodicIntervalSeconds, active.level), effect.periodicIntervalPolicy) * 1000;
+    if (entry.periodicReadyAt === undefined) { entry.periodicReadyAt = now + intervalMs; entry.periodicEffectiveIntervalMs = intervalMs; continue; }
+    if (entry.periodicEffectiveIntervalMs && entry.periodicEffectiveIntervalMs !== intervalMs && entry.periodicReadyAt > now) entry.periodicReadyAt = now + (entry.periodicReadyAt - now) * intervalMs / entry.periodicEffectiveIntervalMs;
+    entry.periodicEffectiveIntervalMs = intervalMs;
+    if (now < entry.periodicReadyAt) continue;
+    const result = runTrigger({ creature, entry, level: active.level });
+    entry.periodicReadyAt = now + intervalMs;
+    if (result && typeof result === "object" && "kind" in result && result.kind === "reduceCooldown") { emitRelicActionResult(creature, active.relic, result); emitRelicProc(creature, active.relic); changed = true; }
+    if (result && typeof result === "object" && "applied" in result && result.applied > 0) { emitRelicProc(creature, active.relic); changed = true; }
+  }
+  return changed;
+}
+
 export function triggerRelicEffects(creature: Creature, activeRelics: Record<string, ActiveRelicState>, trigger: "onAutoAttack" | "onDodge" | "onDash", level = 1): RelicTriggerResult[] {
   const results: RelicTriggerResult[] = [];
   for (const active of Object.values(activeRelics)) {
@@ -198,6 +229,10 @@ export function triggerRelicEffects(creature: Creature, activeRelics: Record<str
       }
     }
   }
+  // Dash originally reached only ordinary acts here. Publish the same committed
+  // fact to the shared event dispatcher so registered stack generators and
+  // structured effects can reuse onDash without a dash-specific combination.
+  if (trigger === "onDash") notifyRelicTrigger(creature, trigger);
   return results;
 }
 
@@ -218,6 +253,7 @@ export function triggerIncomingHitRelics(creature: Creature, activeRelics: Recor
       continue;
     }
     const result = runTrigger({ creature, entry, level: active.level, incomingHit });
+    if (result && typeof result === "object" && "kind" in result && result.kind === "reduceCooldown") { emitRelicActionResult(creature, active.relic, result); emitRelicProc(creature, active.relic); continue; }
     if (result && typeof result === "object" && "kind" in result && result.kind === "dodgeHit") {
       emitRelicProc(creature, active.relic);
       return { dodged_hit: true as const, relicId: active.relic.id };

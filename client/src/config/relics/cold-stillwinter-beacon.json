@@ -1,7 +1,7 @@
 {
   "id": "cold-stillwinter-beacon",
   "name": "Stillwinter Beacon",
-  "description": "Every 5 successful ordinary (not echo or relic-triggered) spell casts creates or refreshes a 3-second caster-following Cold aura within 3 m. Each 1-second pulse deals base [2, 3, 4, 5, 6] + 20% Cold Control before normal primary-spell scaling. It uses your existing ailment chances. No Mana cost; refreshing does not stack auras or speed up the pulse clock. Charge progress carries between rooms.",
+  "description": "Every 5 successful ordinary spell casts creates or refreshes a 3-second caster-following Cold aura within 3 m. Each 1-second pulse deals base [2, 3, 4, 5, 6] + 20% Cold Control before normal primary-spell scaling. It uses your existing ailment chances. No Mana cost; refreshing does not stack auras or speed up the pulse clock. Charge progress carries between rooms.",
   "tier": "legendary",
   "type": "normal",
   "image": "/relics/cold-stillwinter-beacon.svg",
@@ -32,12 +32,29 @@
         {
           "event": "onSuccessfulSpellCast",
           "rules": {
-            "left": {
-              "scope": "event",
-              "path": "castOrigin"
-            },
-            "op": "eq",
-            "right": "ordinary"
+            "all": [
+              {
+                "left": {
+                  "scope": "event",
+                  "path": "castOrigin"
+                },
+                "op": "in",
+                "right": {
+                  "list": [
+                    "ordinary",
+                    "relic"
+                  ]
+                }
+              },
+              {
+                "left": {
+                  "scope": "event",
+                  "path": "echo"
+                },
+                "op": "eq",
+                "right": false
+              }
+            ]
           }
         }
       ],

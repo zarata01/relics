@@ -66,6 +66,18 @@ test("onDash trigger is properly exposed in system contracts and handlers", () =
   assert.match(testArea, /triggerRelicEffects\(player,\s*ownedRelics,\s*"onDash"\)/, "TestArea must trigger onDash relic effects");
 });
 
+test("dash is reusable by the independent effect and stack registries", () => {
+  const registry = fs.readFileSync(path.join(root, "client/src/lib/relicEffects/registry.ts"), "utf8");
+  assert.match(registry, /export const triggers = triggerHandlers/, "trigger registry must be public");
+  assert.match(registry, /export const effects = actHandlers/, "effect registry must be public");
+
+  const stackTypes = fs.readFileSync(path.join(root, "client/src/lib/relicStackingTypes.ts"), "utf8");
+  assert.match(stackTypes, /"onDash"/, "onDash must be a stack event");
+
+  const runtime = fs.readFileSync(path.join(root, "client/src/lib/relicEffects/runtime.ts"), "utf8");
+  assert.match(runtime, /notifyRelicTrigger\(creature, trigger\)/, "dash must publish its committed event to reusable handlers");
+});
+
 test("relic editor defaults and contract include onDash and swift-mana-stride", () => {
   const contract = JSON.parse(fs.readFileSync(path.join(root, "shared/relicEditorContract.json"), "utf8"));
   assert.ok(contract.triggers.includes("onDash"), "contract.triggers must include onDash");

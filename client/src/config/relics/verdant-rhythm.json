@@ -3,7 +3,7 @@
   "name": "Verdant Rhythm",
   "description": "A living rhythm that increases health regeneration by percentage.",
   "tags": [
-    "hp",
+    "health",
     "regen",
     "percent"
   ],

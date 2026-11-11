@@ -4,7 +4,7 @@
   "description": "Spend 20 mana for a healing aura on yourself. Pulse once per second; new casts refresh the aura without stacking or accelerating its pulse clock. Healing can activate other heal relics.",
   "tags": [
     "soul",
-    "life",
+    "health",
     "utility",
     "healing",
     "aura",

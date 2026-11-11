@@ -3,7 +3,7 @@
   "name": "Vital Pulse",
   "description": "A warm pulse that steadily improves health regeneration.",
   "tags": [
-    "hp",
+    "health",
     "regen",
     "flat"
   ],

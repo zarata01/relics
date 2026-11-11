@@ -10,9 +10,7 @@
   "tags": [
     "fire",
     "speed",
-    "control",
-    "developer",
-    "test"
+    "control"
   ],
   "stats": {
     "dot.tickSpeedPercent": [10, 20, 30, 40, 50],

@@ -4,7 +4,7 @@
   "description": "Convert a portion of actual healing received into mana. Full mana grants nothing and does not restart the cooldown.",
   "tags": [
     "soul",
-    "life",
+    "health",
     "utility",
     "healing",
     "mana",

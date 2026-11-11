@@ -4,12 +4,9 @@
   "description": "Gain live Lightning Control Power based on currently stored Light power. The tracked bonus is removed and recalculated as power is absorbed, spent or decays; it never accumulates itself.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "utility",
-    "power",
-    "control",
-    "dynamic"
+    "control"
   ],
   "tier": "common",
   "type": "soul",

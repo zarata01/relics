@@ -9,7 +9,7 @@
     "shield",
     "mana",
     "spell",
-    "projectile",
+    "projectiles",
     "tradeoff"
   ],
   "tier": "common",

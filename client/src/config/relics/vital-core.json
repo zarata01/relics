@@ -3,7 +3,7 @@
   "name": "Vital Core",
   "description": "A compact core that reinforces the bearer's maximum vitality.",
   "tags": [
-    "hp"
+    "health"
   ],
   "tier": "uncommon",
   "type": "normal",

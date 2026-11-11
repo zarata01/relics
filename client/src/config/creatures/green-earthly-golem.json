@@ -67,7 +67,7 @@
     "maxHeld": 3,
     "allowedRelicTags": [
       "physical",
-      "hp",
+      "health",
       "mana",
       "defense",
       "regen",

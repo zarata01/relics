@@ -61,7 +61,7 @@
     "allowedRelicTags": [
       "cold",
       "physical",
-      "hp",
+      "health",
       "offense",
       "defense",
       "regen"

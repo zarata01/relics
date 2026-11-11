@@ -16,7 +16,7 @@
       "trigger": "periodically",
       "act": "addFlatStat",
       "parameters": {
-        "stat": "elements.cold.freezeChance"
+        "stat": "freezeChance"
       },
       "values": [
         5,

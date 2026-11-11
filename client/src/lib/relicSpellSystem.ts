@@ -12,7 +12,7 @@ import { childLineage, getTargetStatusFacts, notifySpellCast, notifySuccessfulSp
 import type { CastLineage } from "@/lib/structuredRelicTypes";
 import type { Creature, CreatureElement } from "@/lib/creature";
 import { emitResolvedSpellAnimation, emitSpellAnimation } from "@/lib/spellAnimations";
-import { resolveSpellDistance, resolveCreatureSpellCooldown, resolveSpellProjectileSpeed } from "@/lib/spellScaling";
+import { resolveSpellDistance, resolveRelicSpellCooldown, resolveSpellProjectileSpeed } from "@/lib/spellScaling";
 import { createSpellVolley } from "@/lib/spellVolley";
 import { createSpellProjectile, type AutoAttackProjectile } from "@/lib/autoAttackProjectile";
 import type { ActiveRelicState } from "@/lib/relicEffects/runtime";
@@ -69,6 +69,7 @@ function deliveries(caster: Creature, targets: Creature[], spell: RelicSpellDefi
       const volley = spell.type === "projectile"
         ? createSpellVolley(caster, target, { damageClass:spell.damageClass, spellId: spell.id, spellName: spell.name, spellScalingProfile:profile, element: randomElement,
             damage: 0, damages, speed: spell.damageClass==="secondary" ? Math.max(1,spell.delivery?.speed??720) : resolveSpellProjectileSpeed(caster, spell.delivery?.speed, spell.delivery?.speedScaling, level), projectileCount: spell.projectileCount,
+            fixedProjectileCount: spell.damageClass === "secondary" || spell.modifierPolicy?.projectileCount === "fixed",
             launchPattern: spell.launchPattern,
             scatterAngleDegrees: spell.scatterAngleDegrees, projectileSpread:spell.projectileSpread, level })
         : [createSpellProjectile(caster, target, { damageClass:spell.damageClass, spellId: spell.id, spellName: spell.name, spellScalingProfile:profile, element: randomElement, damage: 0, damages: damages.map(d => ({ ...d })) })];
@@ -150,7 +151,7 @@ export function castRelicSpell(caster: Creature, originalSpell: RelicSpellDefini
   if (spell.type === "instant" && (spell.damage !== undefined || spell.damages?.length)) projectiles.push(...deliveries(caster, selected, spell, level, relicId, combat, damageSnapshot, spellLifetime));
   emitResolvedSpellAnimation(caster, spell, center,
     spell.type === "instant" && !spell.animation && spell.radius === undefined ? 56 : radiusAtCast);
-  for (const p of projectiles) p.lineage = lineage;
+  for (const p of projectiles) { p.lineage = lineage; p.spellCastOrigin = castReceipt.origin; }
   notifySpellCast(caster,projectiles,selected[0],now);
   notifySuccessfulSpellCast(caster,castReceipt,selected[0],lineage);
   playSendSpellSound();
@@ -222,7 +223,7 @@ export function updateRelicSpells(caster: Creature, activeRelics: Record<string,
       const copies=queued.projectiles.filter(p=>!p.spellLifetime?.cancelled && p.target.isAlive() && p.target.team!==caster.team);
       for (const p of copies) { p.castOrigin=combat.position(caster); p.aimPoint=p.spellProgram ? p.aimPoint ?? combat.position(p.target) : combat.position(p.target) ?? p.aimPoint; }
       if (copies.length) {
-        const castReceipt = createSpellCastReceipt(copies[0].spellId ?? "", "echo", snapshotCastMana(caster), {}, now);
+        const castReceipt = createSpellCastReceipt(copies[0].spellId ?? "", copies[0].spellCastOrigin ?? "ordinary", snapshotCastMana(caster), {}, now, true);
         for(const p of copies)if(p.castId)p.castId=castReceipt.id;
         notifySuccessfulSpellCast(caster,castReceipt,copies[0].target,copies[0].lineage);
         notifySpellCast(caster,copies,copies[0].target,now);
@@ -246,7 +247,7 @@ export function updateRelicSpells(caster: Creature, activeRelics: Record<string,
   for (const active of Object.values(activeRelics)) active.effects.forEach((entry, index) => {
     const spell = entry.effect.spell;
     if (entry.effect.act !== "castSpell" || !spell || spell.aura?.persistent) return;
-    const cooldown = Math.max(0.1, spell.damageClass==="secondary"?getSpellLevelValue(spell.cooldown,active.level):resolveCreatureSpellCooldown(caster, getSpellLevelValue(spell.cooldown, active.level),getSpellScalingProfile(spell))) * 1000;
+    const cooldown = Math.max(0.1, resolveRelicSpellCooldown(caster, spell, active.level, getSpellScalingProfile(spell))) * 1000;
     const state:RelicSpellState = entry.spellState ??= { readyAt: entry.effect.trigger === "periodically" ? now + cooldown : now, effectiveCooldownMs: cooldown, auras: [] };
     if (state.effectiveCooldownMs && state.effectiveCooldownMs !== cooldown && state.readyAt > now) {
       state.readyAt = now + (state.readyAt - now) * cooldown / state.effectiveCooldownMs;

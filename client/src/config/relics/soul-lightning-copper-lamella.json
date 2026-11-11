@@ -4,7 +4,6 @@
   "description": "Subtract flat incoming Lightning damage in the common reduction layer.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "stat"
   ],

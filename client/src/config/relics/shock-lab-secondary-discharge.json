@@ -8,10 +8,8 @@
   "maxLevel": 5,
   "image": "/relics/shock-lab-secondary-discharge.svg",
   "tags": [
-    "light",
-    "trigger",
-    "developer",
-    "test"
+    "lightning",
+    "trigger"
   ],
   "spells": {
     "discharge": {

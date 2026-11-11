@@ -4,7 +4,6 @@
   "description": "Consume 40 stored Light power for a caster-following support aura. Each second restore mana and refresh a short Lightning barrier. Recasting refreshes without stacking or accelerating pulses.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "utility",
     "aura",

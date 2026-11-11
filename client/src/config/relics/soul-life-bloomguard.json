@@ -4,7 +4,7 @@
   "description": "Actual HP restored grows a short-lived temporary shield. Overhealing is not counted. Each proc has its own cooldown.",
   "tags": [
     "soul",
-    "life",
+    "health",
     "defense",
     "healing",
     "shield",

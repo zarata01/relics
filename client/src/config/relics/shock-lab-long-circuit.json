@@ -8,11 +8,9 @@
   "maxLevel": 5,
   "image": "/relics/shock-lab-long-circuit.svg",
   "tags": [
-    "light",
+    "lightning",
     "control",
-    "utility",
-    "developer",
-    "test"
+    "utility"
   ],
   "stats": {
     "shock.extraDurationSeconds": [1, 2, 3, 4, 5]

@@ -276,6 +276,9 @@ export default function MainPage() {
         {developerMode && <button className="ritual-action ritual-action-test" onClick={() => navigate("/developer/relics")}>
           <span className="action-glyph"><Gem size={20}/></span><span className="action-copy"><small>Developer</small><strong>Relic Workshop</strong><em>Edit structured data and save server balance overrides</em></span><ChevronRight className="action-arrow" size={20}/>
         </button>}
+        {developerMode && <button className="ritual-action ritual-action-test" onClick={() => navigate("/developer/effect-creator")}>
+          <span className="action-glyph"><Gem size={20}/></span><span className="action-copy"><small>Developer</small><strong>Effect Creator</strong><em>Create reusable relic-effect templates</em></span><ChevronRight className="action-arrow" size={20}/>
+        </button>}
       </section>
       <footer className="game-footer">
         <button className="return-archive" onClick={() => navigate("/")}><ArrowLeft size={15} /> Character archive</button>

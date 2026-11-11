@@ -1,4 +1,4 @@
-import type { RuleValue } from "@shared/relicRuleConditions";
+import type { RuleValue, CombatRule } from "@shared/relicRuleConditions";
 import type { ResourceActionPool } from "@shared/relicBattleCapabilities";
 import type { RelicSpellDefinition, SpellAmount } from "@/lib/relicSpellTypes";
 export type StructuredEventAmount = "damageTaken" | "hpLost" | "manaGained" | "manaOffered" | "manaOverflow" | "hpDamage" | "shieldDamage" | "totalDamage" | "manaSpent" | "ailmentEffectPercent" | "healing" | "overheal" | "incomingDamage" | "targetMaxHp" | "requestedHealing" | "effectiveHealing" | "suppressedHealing" | "potentialOverheal" | "shieldPointsLost" | "universalShieldDamage" | "shieldBeforeHit" | "manaDamage" | "absorbedDamage" | "storedAbsorbedPower";
@@ -19,6 +19,9 @@ export type ReturningBehavior = {
 export type StructuredRelicMechanic =
   | { kind: "grantAlliesResource"; resource: "health" | "mana" | "shield" | "spellShields";
       amount: SpellAmount; rangeMeters: number; includeSelf: boolean; animation?: {id:string;durationMs?:number} }
+  | { kind: "grantAlliesTimedBuff"; id:string; name:string; durationSeconds:number[]; maxLevels:number[]; levelsPerApplication:number[];
+      stats:{stat:string;values:number[]}[]; rangeMeters:number; includeSelf:boolean }
+  | { kind: "curseKiller"; statusId:"shock"; effectPercent?:number[]; durationSeconds?:number[] }
   | { kind: "consumeStacksAndCast"; stackId: string; spell: RelicSpellDefinition }
   | { kind: "firstHitDodge" }
   | { kind: "grantTimedBuff"; id:string; name:string; durationSeconds:number[]; maxLevels:number[]; levelsPerApplication:number[]; stats:{stat:string;values:number[]}[] }
@@ -30,7 +33,8 @@ export type StructuredRelicMechanic =
   | { kind: "gainRoomReward"; currency:"soulShards"|"bloodShards"; amount:RuleValue }
   | { kind: "modifyEnemyReward"; currency:"soulShards"|"bloodShards"; percentages:number[] }
 
-  | { kind: "preventDeath"; group: "deathPrevention"; invulnerabilitySeconds: number[]; cooldown: number[] }
+  | { kind: "preventDeath"; group: "deathPrevention"; invulnerabilitySeconds: number[]; cooldown: number[];
+      healthPercent?: number[]; manaPercent?: number[] }
   | { kind: "grantInvulnerability"; durationSeconds: number[]; cooldown: number[] }
   | { kind: "gainResourceByFormula"; resource: ResourceActionPool; element?: string; amount: RuleValue; cooldown: number[] }
   | { kind: "refundManaCost"; percentages: number[] }
@@ -42,4 +46,8 @@ export type StructuredRelicMechanic =
   | { kind: "grantElementalShield"; element: string; amount: { event: StructuredEventAmount; percentages: number[] }; durationSeconds: number; cooldown: number[] }
   | { kind: "gainResourceFromEvent"; resource:string; amount:{event:StructuredEventAmount;percentages:number[]}; cooldown:number[] }
   | { kind: "accumulateEvent"; event: StructuredEventAmount; threshold: SpellAmount; onThreshold: RelicSpellDefinition; cooldown: number[]; maxDepth?: number }
-  | { kind: "modifyProjectiles"; returning: { percentages: number[]; maxTravelSeconds: number } };
+  | { kind: "modifyProjectiles"; returning: { percentages: number[]; maxTravelSeconds: number } }
+  | { kind: "sequence"; steps: StructuredSequenceStep[] };
+/** A bounded composition of existing typed mechanics. Every step receives the
+ * parent trigger's event context and may add its own rule gate. */
+export type StructuredSequenceStep = { id: string; rules?: CombatRule; mechanic: StructuredRelicMechanic };

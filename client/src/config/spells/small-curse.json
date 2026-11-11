@@ -29,7 +29,7 @@
     }
   ],
   "targeting": {
-    "mode": "otherCreature"
+    "mode": "otherCreature" 
   },
   "spatialProgram": {
     "type": "targetRelic",

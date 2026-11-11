@@ -4,8 +4,7 @@
   "description": "A stone maw absorbs a portion of incoming Physical damage and stores the absorbed power.",
   "tags": [
     "soul",
-    "chaos",
-    "mouth"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

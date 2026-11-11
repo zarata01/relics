@@ -25,7 +25,7 @@
       ],
       "mechanic": {
         "kind": "maintainStatFormula",
-        "stat": "elements.cold.freezeDurationSeconds",
+        "stat": "freezeDurationSeconds",
         "amount": {
           "calc": "multiply",
           "values": [

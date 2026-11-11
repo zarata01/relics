@@ -4,10 +4,9 @@
   "description": "A restless leaf trades regeneration strength for quicker healing pulses.",
   "tags": [
     "soul",
-    "life",
+    "health",
     "utility",
     "regen",
-    "health",
     "cadence"
   ],
   "tier": "common",

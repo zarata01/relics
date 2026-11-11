@@ -4,8 +4,7 @@
   "description": "Periodically expend mana to throw a Physical cleaver. Mana efficiency reduces its payment; shared spell modifiers scale the attack.",
   "tags": [
     "soul",
-    "chaos",
-    "axe"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

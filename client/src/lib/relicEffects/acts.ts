@@ -1,7 +1,8 @@
 import { executeStackBasedEffect } from "@/lib/relicStacking";
-import { evaluateCombatRule } from "@/lib/combatRules";
+import { evaluateCombatRule, readRuleValue } from "@/lib/combatRules";
 import { withHealingContext } from "@/lib/healingEvents";
 import type { IncomingHitDetails } from "@/lib/damage/types";
+import type { CastLineage } from "@/lib/structuredRelicTypes";
 import type { Creature } from "@/lib/creature";
 import type { RelicEffect, RelicAct, RelicTrigger } from "@/lib/relicTypes";
 import { addFlatStatOnEquipe } from "./addFlatStat/onEquipe";
@@ -24,6 +25,9 @@ export type ActContext = {
   level: number;
   relicId: string;
   trigger: RelicTrigger;
+  target?: Creature;
+  event?: Record<string, unknown>;
+  lineage?: CastLineage;
   state?: AddFlatStatState;
   previousDynamicValue?: number;
   incomingHit?: IncomingHitDetails;
@@ -33,15 +37,24 @@ function levelValue(effect: RelicEffect, level: number) {
   return effect.values[Math.max(0, Math.min(effect.values.length - 1, level - 1))] ?? 0;
 }
 
+/** A direct action may either use its ranked value or a bounded rule formula.
+ * Formula values receive only the caster, target, level, and immutable trigger
+ * facts; they never execute script text or mutate event data. */
+export function resolveActAmount(context: ActContext) {
+  if (!context.effect.amount) return levelValue(context.effect, context.level);
+  const value = readRuleValue(context.effect.amount, { caster: context.creature, target: context.target, event: context.event, level: context.level });
+  return typeof value === "number" && Number.isFinite(value) ? value : 0;
+}
+
 function executeAddFlatStat(context: ActContext): AddFlatStatState | number | undefined {
   const stat = context.effect.parameters.stat ?? context.effect.parameters.statGiven ?? "";
-  const amount = levelValue(context.effect, context.level);
+  const amount = resolveActAmount(context);
   if (!stat) return undefined;
   if (context.trigger === "periodically") {
     // A tracked modifier, not a repeated grant. Return its full current value;
     // the periodic owner removes/replaces the prior contribution exactly once.
-    return conditionIsMet(context.creature,context.effect,context.incomingHit,context.level) &&
-      evaluateCombatRule(context.effect.rules,{caster:context.creature,level:context.level}) ? amount : 0;
+    return conditionIsMet(context.creature,context.effect,context.incomingHit,context.level,{target:context.target,event:context.event}) &&
+      evaluateCombatRule(context.effect.rules,{caster:context.creature,target:context.target,event:context.event,level:context.level}) ? amount : 0;
   }
   if (context.trigger === "onDelete" || context.trigger === "onDisactivate" || context.trigger === "onDestroy") {
     if (context.state) addFlatStatOnDelete(context.creature, stat, context.state);
@@ -53,8 +66,10 @@ function executeAddFlatStat(context: ActContext): AddFlatStatState | number | un
 }
 
 function executeGainFlatAmountStat(context: ActContext): ActResult {
-  const amount = levelValue(context.effect, context.level);
-  return withHealingContext(context.creature, { source: context.creature, reason: "relic", sourceId: context.relicId },
+  if (!conditionIsMet(context.creature, context.effect, context.incomingHit, context.level,{target:context.target,event:context.event})
+    || !evaluateCombatRule(context.effect.rules, { caster: context.creature, target:context.target,event:context.event, level: context.level })) return undefined;
+  const amount = resolveActAmount(context);
+  return withHealingContext(context.creature, { source: context.creature, reason: "relic", sourceId: context.relicId, lineage: context.lineage },
     () => ({ kind: "stat" as const, ...gainFlatAmountStatOnAutoAttack(context.creature, { stat: context.effect.parameters.stat ?? "", amount }) }));
 }
 
@@ -110,11 +125,19 @@ export const actHandlers: Record<RelicAct, (context: ActContext) => ActResult | 
     kind: "reduceCooldown",
     spellTarget: context.effect.parameters.spellTarget ?? (context.effect.parameters.spell === "last" ? "lastSpellUsed" : context.effect.parameters.spell && context.effect.parameters.spell !== "all" ? "specificSpell" : "allSpells"),
     spell: context.effect.parameters.spell,
-    amount: Math.max(0, levelValue(context.effect, context.level)),
+    amount: Math.max(0, resolveActAmount(context)),
     amountMode: context.effect.parameters.amountMode ?? "milliseconds",
   }),
 };
 
 export function executeAct(context: ActContext) {
   return actHandlers[context.effect.act](context);
+}
+
+/** Used by receipt dispatchers that already know the trigger's factual context.
+ * Special interception, spell, stack, and structured acts retain their owners. */
+export function executeEventAct(context: ActContext) {
+  if (!conditionIsMet(context.creature, context.effect, context.incomingHit, context.level, { target: context.target, event: context.event })
+    || !evaluateCombatRule(context.effect.rules, { caster: context.creature, target: context.target, event: context.event, level: context.level })) return undefined;
+  return executeAct(context);
 }

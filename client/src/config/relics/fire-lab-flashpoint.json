@@ -10,9 +10,7 @@
   "tags": [
     "fire",
     "control",
-    "trigger",
-    "developer",
-    "test"
+    "trigger"
   ],
   "stats": {
     "burn.instantPercent": [10, 20, 30, 40, 50]

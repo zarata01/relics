@@ -51,7 +51,7 @@ function preferredRelics(
   // mitigation, and the observed element supplies a counter-resistance/absorption relic.
   return pool.filter(
     relic =>
-      relic.tags.includes("hp") ||
+      relic.tags.includes("health") ||
       relic.tags.includes("defense") ||
       (!!element && relic.tags.includes(element))
   );

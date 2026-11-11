@@ -4,8 +4,7 @@
   "description": "Killing an enemy launches a free Physical volley toward the nearest survivor, fueled by maximum mana.",
   "tags": [
     "soul",
-    "chaos",
-    "scythe"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

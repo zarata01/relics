@@ -4,7 +4,6 @@
   "description": "Consume 50 Light power to detonate around the nearest effectively Shocked enemy, hitting only effectively Shocked enemies in range. Damage snapshots your Control before payment. If no eligible target or cost is available, remain ready.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "offense",
     "shock",

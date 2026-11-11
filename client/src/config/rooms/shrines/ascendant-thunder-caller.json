@@ -28,7 +28,7 @@
       ]
     },
     {
-      "stat": "elements.light.shockChance",
+      "stat": "shockChance",
       "amountByLevel": [
         96,
         120,
@@ -38,7 +38,7 @@
       ]
     },
     {
-      "stat": "elements.light.shockEffect",
+      "stat": "shockEffect",
       "amountByLevel": [
         32,
         40,

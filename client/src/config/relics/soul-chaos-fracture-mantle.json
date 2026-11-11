@@ -4,8 +4,7 @@
   "description": "Ordinary blocks create a short-lived shield from a portion of the avoided hit\u2019s original damage.",
   "tags": [
     "soul",
-    "chaos",
-    "mantle"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

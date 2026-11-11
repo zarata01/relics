@@ -15,10 +15,12 @@ import { resolveSupportSpellDuration, resolveSpellEffectPower, getSpellScalingPr
 import { addTemporaryShield } from "@/lib/temporaryShields";
 import { emitCombatTelemetry } from "@/lib/combatTelemetry";
 import { emitRelicProc } from "@/lib/relicProcEvents";
-import { stackRank, type RelicStackTrack, type StackEventName, type StackReward, type StackTrackState, type OwnedStackGrant, type StackingSnapshot, type StackResetRule, type StackLocalProgress } from "@/lib/relicStackingTypes";
+import { reserveEffectInternalCooldown, rollbackEffectInternalCooldown } from "@/lib/relicEffects/internalCooldown";
+import { stackRank, type RelicStackTrack, type StackEventName, type StackReward, type StackTrackState, type OwnedStackGrant, type ExternalStackGrant, type StackingSnapshot, type StackResetRule, type StackLocalProgress } from "@/lib/relicStackingTypes";
 export type StackEvent = { incomingHit?: IncomingHitDetails; target?: Creature; lineage?: CastLineage; facts?: Record<string, unknown>; now?: number };
 type Enqueue = (spell: RelicSpellDefinition, entry: ActiveRelicEffectState, event: StackEvent, lineage: CastLineage) => void;
-type Owner = { active: ActiveRelicState; tracks: Map<string, StackTrackState>; derived: { grants: OwnedStackGrant[] }; spellEntries: Map<string, ActiveRelicEffectState>; enqueue: Enqueue };
+type GrantedStackContribution = { recipientRelicId: string; stackId: string; grantId: string; amount: number };
+type Owner = { active: ActiveRelicState; tracks: Map<string, StackTrackState>; derived: { grants: OwnedStackGrant[] }; outgoingStackGrants: Map<string, GrantedStackContribution>; spellEntries: Map<string, ActiveRelicEffectState>; enqueue: Enqueue };
 type Runtime = { owners: Map<string, Owner>; pending?: StackingSnapshot; roomId?: string; completedRoomId?: string; roomDamage: number; roomHpDamage: number; busy: Set<string> };
 const runtimes = new WeakMap<Creature, Runtime>();
 const LIMIT = 1_000_000;
@@ -29,7 +31,7 @@ function nonnegative(n: unknown): number { return typeof n === "number" && Numbe
 function remainingTime(n: unknown): number { return typeof n === "number" && Number.isFinite(n) ? Math.max(0,Math.min(Number.MAX_SAFE_INTEGER,n)) : 0; }
 function whole(n: number): number { return Math.floor(nonnegative(n)); }
 function cap(t: RelicStackTrack, level: number) { return whole(stackRank(t.maxRewards, level)); }
-function fresh(t: RelicStackTrack, level: number): StackTrackState { return { currentStacks: 0, completedStacks: 0, rewardCount: 0, timerRemainingMs: Math.max(.1, stackRank(t.timerResetSeconds, level, 1)) * 1000, grants: [], spellCooldowns: {} }; }
+function fresh(t: RelicStackTrack, level: number): StackTrackState { return { currentStacks: 0, completedStacks: 0, externalStackGrants: {}, rewardCount: 0, timerRemainingMs: Math.max(.1, stackRank(t.timerResetSeconds, level, 1)) * 1000, grants: [], spellCooldowns: {} }; }
 function safeStat(c: Creature, path: string): boolean {
  if (path.split(".").some(k => ["__proto__", "prototype", "constructor"].includes(k)) || path.split(".").some(k => k.startsWith("current"))) return false;
  const v = path.split(".").reduce<unknown>((node, k) => node && typeof node === "object" ? (node as Record<string, unknown>)[k] : undefined, c.stats);
@@ -57,19 +59,68 @@ export function getCompletedStackCount(c: Creature, stackId: string, relicId?: s
 }
 /** External grants target a recipient contribution, obey its cap, and never reset progress. */
 export function grantCompletedStacks(c: Creature, recipientRelicId: string, stackId: string, amount: number): number {
- if (!Number.isFinite(amount) || amount <= 0) return 0;
- const previous = getCompletedStackCount(c, stackId, recipientRelicId);
- return setCompletedStackCount(c, recipientRelicId, stackId, previous + whole(amount));
+ if (!Number.isFinite(amount) || amount === 0) return 0;
+ const state=completedStackState(c,recipientRelicId,stackId);
+ if(!state)return 0;
+ return setCompletedStackCount(c,recipientRelicId,stackId,intrinsicCompletedStacks(state.state)+Math.trunc(amount));
+}
+/** Record externally granted stacks under the granting relic. This makes the
+ * contribution reversible without touching stacks created by another relic or
+ * by the recipient's own objective. */
+function grantOwnedCompletedStacks(c: Creature, source: Owner, grantId: string, recipientRelicId: string, stackId: string, amount: number) {
+ const target=completedStackState(c,recipientRelicId,stackId);
+ if(!target)return 0;
+ const cap=whole(stackRank(target.track.completedStack?.maxStacks,target.owner.active.level));
+ const applied=Math.max(0,Math.min(Math.max(0,whole(amount)),cap-target.state.completedStacks));
+ if(applied<=0)return 0;
+ const contributionKey=`${source.active.relic.id}:${grantId}`;
+ const previousTarget=target.state.externalStackGrants?.[contributionKey];
+ target.state.externalStackGrants={...target.state.externalStackGrants,[contributionKey]:{sourceRelicId:source.active.relic.id,grantId,amount:(previousTarget?.amount??0)+applied}};
+ target.state.completedStacks+=applied;
+ emitCombatTelemetry({type:"counter",creature:c,key:`completedStacksGenerated:${recipientRelicId}:${stackId}`,amount:applied});
+ refreshStackBasedEffects(c);
+ const previous=source.outgoingStackGrants.get(grantId);
+ source.outgoingStackGrants.set(grantId,{recipientRelicId,stackId,grantId,amount:(previous?.amount??0)+applied});
+ return applied;
+}
+function completedStackState(c:Creature,relicId:string,stackId:string){
+ const owner=runtime(c).owners.get(relicId),track=owner?.active.relic.stacking?.find(t=>t.enabled&&t.completedStack?.id===stackId);
+ const state=track?owner?.tracks.get(track.stackNameOrID):undefined;
+ return owner&&track&&state?{owner,track,state}:undefined;
+}
+function externalCompletedStacks(state:StackTrackState){return Object.values(state.externalStackGrants??{}).reduce((sum,grant)=>sum+whole(grant.amount),0);}
+function intrinsicCompletedStacks(state:StackTrackState){return Math.max(0,state.completedStacks-externalCompletedStacks(state));}
+function removeOwnedCompletedStacks(c:Creature,sourceRelicId:string,grant:GrantedStackContribution){
+ const target=completedStackState(c,grant.recipientRelicId,grant.stackId);if(!target)return 0;
+ const key=`${sourceRelicId}:${grant.grantId}`,owned=target.state.externalStackGrants?.[key];
+ const removed=Math.min(whole(owned?.amount ?? 0),whole(grant.amount),target.state.completedStacks);
+ if(!removed)return 0;
+ const next={...target.state.externalStackGrants};
+ if((owned?.amount??0)<=removed)delete next[key];else next[key]={...owned!,amount:owned!.amount-removed};
+ target.state.externalStackGrants=next;target.state.completedStacks-=removed;
+ emitCombatTelemetry({type:"counter",creature:c,key:`completedStacksRemoved:${grant.recipientRelicId}:${grant.stackId}`,amount:removed});
+ refreshStackBasedEffects(c);return removed;
+}
+/** Rebuild the transient reverse index after runtime registration/restore. The
+ * recipient owns the persisted attribution; the source index is only a fast
+ * cleanup route and is never trusted as the sole record. */
+function rebuildOutgoingStackGrants(c:Creature){
+ const r=runtime(c);for(const owner of r.owners.values())owner.outgoingStackGrants.clear();
+ for(const [recipientRelicId,recipient] of r.owners)for(const track of recipient.active.relic.stacking??[]){
+  const state=recipient.tracks.get(track.stackNameOrID),stackId=track.completedStack?.id;if(!state||!stackId)continue;
+  for(const grant of Object.values(state.externalStackGrants??{})){
+   const source=r.owners.get(grant.sourceRelicId);if(!source)continue;
+   source.outgoingStackGrants.set(grant.grantId,{recipientRelicId,stackId,grantId:grant.grantId,amount:whole(grant.amount)});
+  }
+ }
 }
 /** Central contribution mutation; authored objectives only grant. Removal/run reset
  * own lifetime cleanup. Explicit consumption uses consumeCompletedStackBank. Returns delta. */
 export function setCompletedStackCount(c: Creature, relicId: string, stackId: string, count: number): number {
  if(!Number.isFinite(count))return 0;
- const owner=runtime(c).owners.get(relicId);
- const tracks=owner?.active.relic.stacking?.filter(t=>t.enabled && t.completedStack?.id===stackId) ?? [];
- if(!owner || tracks.length!==1)return 0;
- const t=tracks[0],state=owner.tracks.get(t.stackNameOrID);if(!state || !t.completedStack)return 0;
- const next=Math.min(whole(stackRank(t.completedStack.maxStacks,owner.active.level)),whole(count)),delta=next-state.completedStacks;
+ const target=completedStackState(c,relicId,stackId);if(!target)return 0;
+ const {owner,track,state}=target;
+ const next=Math.min(whole(stackRank(track.completedStack?.maxStacks,owner.active.level)),whole(count)+externalCompletedStacks(state)),delta=next-state.completedStacks;
  if(!delta)return 0;
  state.completedStacks=next;
  emitCombatTelemetry({type:"counter",creature:c,key:`${delta>0?"completedStacksGenerated":"completedStacksRemoved"}:${relicId}:${stackId}`,amount:Math.abs(delta)});
@@ -85,6 +136,7 @@ export function consumeCompletedStackBank(c: Creature, relicId: string, stackId:
  const state=owner.tracks.get(tracks[0].stackNameOrID);if(!state)return 0;
  const count=whole(state.completedStacks);
  resetLocalProgress(state);
+ state.externalStackGrants={};
  setCompletedStackCount(c,relicId,stackId,0);
  return count;
 }
@@ -139,16 +191,23 @@ export function triggerStackResourceEffects(c: Creature, trigger: RelicTrigger, 
    if(entry.effect.act==="grantStacks"){
     const node=effectNodeId(c.id,id,owner.active.effects.indexOf(entry));
     if(!canEnterEffectNode(event.lineage,node))continue;
+    const reservation=reserveEffectInternalCooldown(c,entry,owner.active.level,event.now);
+    if(reservation===null)continue;
     const lineage=enterEffectNode(event.lineage,node,id,"grantStacks")!;
     const e=entry.effect, view=objectiveCreature(c,event);
     if(e.parameters.stackId && e.parameters.stackRelicId && conditionIsMet(view,e,event.incomingHit,owner.active.level,{target:event.target,event:event.facts}) && evaluateCombatRule(e.rules,{caster:view,target:event.target,event:event.facts,level:owner.active.level})) {
-     const applied=withHealingContext(c,{source:c,reason:"relic",sourceId:id,lineage},()=>grantCompletedStacks(c,e.parameters.stackRelicId!,e.parameters.stackId!,stackRank(e.values,owner.active.level)));
+     const applied=withHealingContext(c,{source:c,reason:"relic",sourceId:id,lineage},()=>grantOwnedCompletedStacks(c,owner,`effect:${owner.active.effects.indexOf(entry)}`,e.parameters.stackRelicId!,e.parameters.stackId!,stackRank(e.values,owner.active.level)));
      if(applied>0)emitRelicProc(c,owner.active.relic);
+     else rollbackEffectInternalCooldown(entry,reservation);
     }
+    else rollbackEffectInternalCooldown(entry,reservation);
     continue;
    }
+   const reservation=reserveEffectInternalCooldown(c,entry,owner.active.level,event.now);
+   if(reservation===null)continue;
    const result=executeStackBasedEffect(c,entry.effect,id,owner.active.level,event);
    if(result && typeof result==="object" && result.applied>0)emitRelicProc(c,owner.active.relic);
+   else rollbackEffectInternalCooldown(entry,reservation);
   }}
  }
 }
@@ -167,7 +226,7 @@ export function registerStackingRelic(c: Creature, active: ActiveRelicState, enq
  const r = runtime(c), previous = r.owners.get(active.relic.id);
  if (previous?.active === active) return;
  if (previous) unregisterStackingRelic(c, previous.active);
- const tracks = new Map<string, StackTrackState>(), owner: Owner = { active, tracks, derived: {grants:[]}, spellEntries: new Map(), enqueue };
+ const tracks = new Map<string, StackTrackState>(), owner: Owner = { active, tracks, derived: {grants:[]}, outgoingStackGrants: new Map(), spellEntries: new Map(), enqueue };
  r.owners.set(active.relic.id, owner);
  for (const t of active.relic.stacking ?? []) {
    if (!t.enabled || tracks.has(t.stackNameOrID)) continue;
@@ -182,6 +241,10 @@ export function registerStackingRelic(c: Creature, active: ActiveRelicState, enq
        // Convert recorded activations; do not invent pre-tracking attacks.
        const historical=saved.completedStacks === undefined ? s.rewardCount * Math.max(1,whole(stackRank(t.completedStack.stacksPerObjective,active.level,1))) : saved.completedStacks;
        s.completedStacks=Math.min(whole(stackRank(t.completedStack.maxStacks,active.level)),whole(historical));
+       s.externalStackGrants=Object.fromEntries(Object.entries(saved.externalStackGrants??{}).flatMap(([key,grant])=>{
+        const candidate=grant as Partial<ExternalStackGrant>;
+        return typeof candidate.sourceRelicId==="string"&&typeof candidate.grantId==="string"&&typeof candidate.amount==="number"&&Number.isFinite(candidate.amount)&&candidate.amount>0 ? [[key,{sourceRelicId:candidate.sourceRelicId,grantId:candidate.grantId,amount:Math.min(s.completedStacks,whole(candidate.amount))}]] : [];
+       }));
        if(saved.completedStacks===undefined)s.rewardCount=Math.min(s.rewardCount,cap(t,active.level));
      }
      s.timerRemainingMs = Math.min(s.timerRemainingMs, remainingTime(saved.timerRemainingMs));
@@ -200,11 +263,14 @@ export function registerStackingRelic(c: Creature, active: ActiveRelicState, enq
    if (t.stackRewardMode === "continuous") syncContinuous(c, owner, t, s);
  }
  if (r.pending?.relics) delete r.pending.relics[active.relic.id];
+ rebuildOutgoingStackGrants(c);
  refreshStackBasedEffects(c);
 }
 export function unregisterStackingRelic(c: Creature, active: ActiveRelicState) {
  const r = runtime(c), owner = r.owners.get(active.relic.id);
  if (owner?.active !== active) return;
+ for(const grant of owner.outgoingStackGrants.values())removeOwnedCompletedStacks(c,active.relic.id,grant);
+ owner.outgoingStackGrants.clear();
  for (const s of owner.tracks.values()) clearGrants(c, s);
  clearGrants(c,owner.derived);
  r.owners.delete(active.relic.id);
@@ -265,7 +331,7 @@ export function notifyStackingEvent(c: Creature, name: StackEventName, event: St
            const count = Math.min(available, bankCapacity, Math.floor(pool / needed), Math.max(0, cap(t, owner.active.level) - s.rewardCount));
            s.rewardCount += count; objectiveBudget -= count;
            if(t.completedStack && count){
-             setCompletedStackCount(c,relicId,t.completedStack.id,s.completedStacks+count*Math.max(1,whole(stackRank(t.completedStack.stacksPerObjective,owner.active.level,1))));
+             setCompletedStackCount(c,relicId,t.completedStack.id,intrinsicCompletedStacks(s)+count*Math.max(1,whole(stackRank(t.completedStack.stacksPerObjective,owner.active.level,1))));
            }
            pool -= count * needed;
            if (count && (t.stackConsumeMode === "reset" || t.stackOverflowMode === "discard_remainder")) pool = 0;
@@ -290,7 +356,7 @@ function reset(c: Creature, boundary: "room_start" | "run_start" | "timer") {
    const s = owner.tracks.get(t.stackNameOrID); if (!s) continue;
    const stacksReset = t.stackResetCondition === boundary || (boundary === "room_start" && t.currentStackScope === "room") || (boundary === "run_start" && t.currentStackScope !== "relic");
    if (boundary === "run_start" || t.rewardResetCondition === boundary) { clearGrants(c, s); s.rewardCount = 0; s.spellCooldowns = {}; }
-   if (boundary === "run_start") s.completedStacks = 0;
+   if (boundary === "run_start") { s.completedStacks = 0; s.externalStackGrants={}; }
    if (stacksReset || boundary === "run_start") { s.currentStacks = 0; s.objective = undefined; }
    if (stacksReset || boundary === "run_start") s.timerRemainingMs = Math.max(.1, stackRank(t.timerResetSeconds, owner.active.level, 1)) * 1000;
    if (t.stackRewardMode === "continuous") syncContinuous(c, owner, t, s);

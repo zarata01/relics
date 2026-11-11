@@ -62,7 +62,7 @@
     "allowedRelicTags": [
       "fire",
       "physical",
-      "hp",
+      "health",
       "offense",
       "defense",
       "regen"

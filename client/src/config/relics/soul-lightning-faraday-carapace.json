@@ -4,7 +4,6 @@
   "description": "Periodically raise a sourced 8-second Lightning-only barrier. Recasts refresh their own remaining barrier.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "defense",
     "shield",

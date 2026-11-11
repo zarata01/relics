@@ -2,7 +2,7 @@
 
 ## Definition and catalog
 
-Summon skills are authored as reusable spatial programs (`spatialProgram.type = "summon"`). Their skill definition owns the summoned creature type, per-rank summon count, and independent living-minion cap; the runtime clamps each cast to the remaining slots. Spawn adapters provide the room-specific roster insertion and target point, so the spell layer does not own DOM or room state. `summon-wolves.json` is the initial contract fixture for Wolves’ Lair and future player summon skills.
+Summon skills are authored as reusable spatial programs (`spatialProgram.type = "summon"`). Their skill definition owns the summoned creature type, per-rank summon count, and independent living-minion cap; the runtime clamps each cast to the remaining slots. Spawn adapters provide the room-specific roster insertion and target point, so the spell layer does not own DOM or room state. `summon-wolves.json` is the current Wolves’ Lair contract fixture; it may be reused by a player-summon feature only after that feature is explicitly approved and implemented.
 
 Each spell has a JSON definition in `client/src/config/spells/<id>.json`; `client/src/config/spells/index.ts` maintains stable IDs and display/runtime ordering. The catalog includes player spells and monster/boss skills. Boss profile data identifies which spells are innate or exclusive; it does not automatically make those skills player unlocks.
 
@@ -57,7 +57,7 @@ The Giant Yeti's boss kit is fully rank-authored: Ice Hurl gains shards, Avalanc
 
 ## Statuses and periodic effects
 
-Status systems own their stacking, duration, refresh, target eligibility, and damage semantics. Examples include burn, shock, chill/freeze, shields, and periodic damage/healing. Status tick damage is not interchangeable with a direct hit or a cost. Shared status code should publish accurate receipts so shields, stats, relics, and visual feedback can react consistently.
+Status systems own their stacking, duration, refresh, target eligibility, and damage semantics. Examples include burn, shock, chill/freeze, shields, and periodic damage/healing. Normal ailment stat paths are restricted to their damage element: Physical owns Bleed, Fire owns Burn, Cold owns Chill/Freeze, and Light owns Shock. Creature reconstruction and the editor contract remove invalid cross-element normal-ailment paths; intentional cross-element mechanics such as Fire Spread, Conductivity, and Frozen Conductor remain unchanged. Status tick damage is not interchangeable with a direct hit or a cost. Shared status code should publish accurate receipts so shields, stats, relics, and visual feedback can react consistently.
 
 ### Conductivity
 
@@ -77,7 +77,7 @@ When a primary Fire spell hits an enemy that was already Burning, the hit first 
 
 ### Bleed
 
-Bleed is a source-owned Physical damage-over-time ailment. A landed, non-secondary hit containing actual Physical damage rolls the caster's `elements.physical.bleedChance`, then stores a damage pool derived from the actual Physical hit, `elements.physical.bleedDamagePercent`, duration, and tick interval. Each Bleed tick consumes the stored pool; if the target changed position since the prior tick, that tick consumes and deals double its normal amount. Bleed neither spreads nor interacts with Burn or Freeze. The combat portrait uses a red blood-mote treatment while active.
+Bleed is a source-owned Physical damage-over-time ailment. A landed, non-secondary hit containing actual Physical damage rolls the caster's `elements.physical.bleedChance`, then stores a damage pool derived from the actual Physical hit, `elements.physical.bleedDamagePercent`, duration, and tick interval. Each Bleed tick consumes the stored pool; if the target changed position since the prior tick, that tick consumes and deals double its normal amount. Bleed neither spreads nor interacts with Burn or Freeze. The combat portrait uses one red blood-mote/drop indicator while any Bleed is active; the floating status layer intentionally does not duplicate it per source.
 
 ## Adding or changing a spell
 

@@ -6,10 +6,11 @@
   "scripts": {
     "dev": "node scripts/sync-relic-editor-contract.mjs && vite --host",
     "build": "node scripts/sync-relic-editor-contract.mjs && vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
-    "start": "NODE_ENV=production node dist/index.js",
+    "start": "node dist/index.js",
     "preview": "node scripts/sync-relic-editor-contract.mjs && vite preview --host",
     "check": "tsc --noEmit",
     "test:catalogs": "node --test scripts/tests/content-catalogs.test.mjs",
+    "test:effect-registry": "tsx --test scripts/tests/effect-definition-registry.test.ts",
     "format": "prettier --write .",
     "sync:relic-editor": "node scripts/sync-relic-editor-contract.mjs"
   },

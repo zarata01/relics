@@ -10,9 +10,7 @@
   "tags": [
     "fire",
     "cold",
-    "offense",
-    "developer",
-    "test"
+    "offense"
   ],
   "stats": {
     "thermalShatter.damagePercent": [25, 50, 75, 100, 150]

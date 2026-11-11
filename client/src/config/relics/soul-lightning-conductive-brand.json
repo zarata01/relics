@@ -4,7 +4,6 @@
   "description": "Landed Lightning spell hits on effectively Shocked enemies apply Conductive marks for 6 seconds. At 3 marks consume 3 and trigger a target-centered Lightning explosion. Its own burst cannot add its own marks.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "offense",
     "shock",

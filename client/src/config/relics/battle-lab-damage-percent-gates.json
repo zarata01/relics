@@ -6,9 +6,7 @@
   "type": "test",
   "image": "/relics/battle-lab-damage-percent-gates.svg",
   "tags": [
-    "battle",
-    "developer",
-    "test"
+    "battle"
   ],
   "maxLevel": 5,
   "effects": [

@@ -4,8 +4,7 @@
   "description": "A many-pointed crown periodically refills counterspell charges and rewards ordinary blocks with extra shielding.",
   "tags": [
     "soul",
-    "chaos",
-    "crown"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

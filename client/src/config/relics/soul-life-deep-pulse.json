@@ -4,10 +4,9 @@
   "description": "An ancient heart gathers life slowly, then releases a much stronger pulse.",
   "tags": [
     "soul",
-    "life",
+    "health",
     "utility",
     "regen",
-    "health",
     "cadence"
   ],
   "tier": "common",

@@ -3,7 +3,7 @@
   "name": "Ember Vitality",
   "description": "A warm relic of living flame that strengthens the bearer's life force.",
   "tags": [
-    "hp"
+    "health"
   ],
   "tier": "common",
   "type": "buff",

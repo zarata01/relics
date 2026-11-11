@@ -65,6 +65,10 @@ const creatureUnits: Record<Exclude<keyof CreatureStats, "elements">, string> = 
   chillImmune:"",
 
   increasedDotDuration:"%", increasedDotTickSpeed:"%",
+  burnChance:"%",burnDurationSeconds:" s",burnTickIntervalSeconds:" s",burnDamagePercent:"%",increasedBurnDuration:"%",increasedBurnTickSpeed:"%",increasedBurnDamage:"%",instantBurnDamagePercent:"%",burnSpreadChance:"%",
+  bleedChance:"%",bleedDurationSeconds:" s",bleedTickIntervalSeconds:" s",bleedDamagePercent:"%",
+  chillChance:"%",chillEffect:"%",additionalChillEffect:"%",increasedChillEffectiveness:"%",chillDurationSeconds:" s",increasedChillDuration:"%",freezeChance:"%",freezeDurationSeconds:" s",increasedFreezeDuration:"%",
+  shockChance:"%",shockEffect:"%",increasedShockEffect:"%",shockDurationSeconds:" s",
   increasedProjectileSpellDamage:"%",
   increasedProjectileSpellSpeed:"%",
   projectileSpellHaste:"",
@@ -90,25 +94,18 @@ const creatureUnits: Record<Exclude<keyof CreatureStats, "elements">, string> = 
   increasedMaxHp:"%",increasedMaxMana:"%",increasedHpRegen:"%",increasedManaRegen:"%",increasedAttackSpeed:"%",increasedMoveSpeed:"%",increasedHaste:"%",
 };
 const elementUnits: Record<keyof ElementStats, string> = {
-  chillChance:"%",
-  chillEffect:"%",
-  additionalChillEffect:"%",
-  increasedChillEffectiveness:"%",
-  chillDurationSeconds:" s",
-  increasedChillDuration:"%",
-  freezeChance:"%",
-  freezeDurationSeconds:" s",
-  increasedFreezeDuration:"%",
-
-  increasedBurnDuration:"%", increasedBurnTickSpeed:"%", increasedBurnDamage:"%", instantBurnDamagePercent:"%",burnSpreadChance:"%",bleedChance:"%",bleedDurationSeconds:" s",bleedTickIntervalSeconds:" s",bleedDamagePercent:"%",
-  resistance:"%",control:"%",controlAbsorptionCapacityPerPoint:" / Control point",controlSpellDamagePercentPerPoint:"% / Control point",flatDamage:"",increasedFlatDamage:"%",bonusSpellDamage:"",igniteChance:"%",igniteDurationSeconds:" s",igniteTickIntervalSeconds:" s",igniteDamagePercent:"%",
-  attackSpeedCooldownConversion:"%",shockChance:"%",shockEffect:"%",increasedShockEffect:"%",shockDurationSeconds:" s",conductivity:"",frozenConductorReturn:"",currentElementShield:"",reduceFlatDamage:"",reducePercentDamage:"%",currentAbsorbedPower:"",maxAbsorbedPower:"",bonusMaxAbsorbedPower:"",absorbPercent:"%",absorbFlat:"",increasedResistance:"%",increasedControl:"%",
+  resistance:"%",control:"%",controlAbsorptionCapacityPerPoint:" / Control point",controlSpellDamagePercentPerPoint:"% / Control point",flatDamage:"",increasedFlatDamage:"%",bonusSpellDamage:"",
+  attackSpeedCooldownConversion:"%",conductivity:"",frozenConductorReturn:"",currentElementShield:"",reduceFlatDamage:"",reducePercentDamage:"%",currentAbsorbedPower:"",maxAbsorbedPower:"",bonusMaxAbsorbedPower:"",absorbPercent:"%",absorbFlat:"",increasedResistance:"%",increasedControl:"%",
   absorbedPowerDecayPercent:"%",absorbedPowerDecayFlat:"",absorbedPowerDecayBaseLevel:"",absorbedPowerDecayLevel:"",absorbedPowerDecayLevelIncreasePerSecond:"/s",absorbedPowerDecayIntervalSeconds:" s",absorbedPowerDecayDelaySeconds:" s",absorbedPowerLastAbsorbedAt:" ms",absorbedPowerLastDecayAt:" ms",
 };
 const statLabels: Record<string, string> = {
   avoidAilmentChance:"chance to avoid any ailment", avoidChillChance:"chance to avoid Chill", avoidFreezeChance:"chance to avoid Freeze", avoidShockChance:"chance to avoid Shock", avoidBurnChance:"chance to avoid Burn", reducedAilmentEffect:"reduced ailment effectiveness on you", reducedChillEffect:"reduced Chill effectiveness on you", reducedFreezeEffect:"reduced Freeze duration on you", freezeImmune:"Freeze immunity permission", chillImmune:"Chill immunity permission",
   attackSpeedCooldownConversion:"Attack Speed copied to matching spell cooldown recovery",
   increasedDotDuration:"increased damage-over-time duration", increasedDotTickSpeed:"increased damage-over-time tick speed",
+  burnChance:"Burn chance",burnDurationSeconds:"Burn base duration",burnTickIntervalSeconds:"Burn base tick interval",burnDamagePercent:"Burn damage per tick",increasedBurnDuration:"increased Burn duration",increasedBurnTickSpeed:"increased Burn tick speed",increasedBurnDamage:"increased Burn damage",instantBurnDamagePercent:"new Burn damage dealt instantly",burnSpreadChance:"Burn spread chance",
+  bleedChance:"Bleed chance",bleedDurationSeconds:"Bleed duration",bleedTickIntervalSeconds:"Bleed tick interval",bleedDamagePercent:"Bleed damage per tick",
+  chillChance:"Chill chance",chillEffect:"base Chill slowdown",additionalChillEffect:"additional Chill percentage points",increasedChillEffectiveness:"increased Chill effectiveness",chillDurationSeconds:"Chill base duration",increasedChillDuration:"increased Chill duration",freezeChance:"Freeze chance",freezeDurationSeconds:"Freeze base duration",increasedFreezeDuration:"increased Freeze duration",
+  shockChance:"Shock chance",shockEffect:"Shock effect",increasedShockEffect:"additional Shock damage-taken percentage points",shockDurationSeconds:"Shock duration",
   increasedProjectileSpellDamage:"projectile spell damage",
   increasedProjectileSpellSpeed:"projectile spell speed",
   projectileSpellHaste:"projectile spell haste",
@@ -136,7 +133,7 @@ const statLabels: Record<string, string> = {
 };
 const elementLabels: Record<string, string> = { light:"Lightning",physical:"Physical",fire:"Fire",cold:"Cold",random:"a random element",selectedElement:"the selected resource's element" };
 export function elementLabel(element?: string) { return elementLabels[element ?? "light"] ?? `${humanize(element ?? "light")} (custom element)`; }
-const fieldLabels: Record<string,string> = {chillChance:"Chill chance",chillEffect:"base Chill slowdown",additionalChillEffect:"additional Chill percentage points",increasedChillEffectiveness:"increased Chill effectiveness",chillDurationSeconds:"Chill base duration",increasedChillDuration:"increased Chill duration",freezeChance:"Freeze chance",freezeDurationSeconds:"Freeze base duration",increasedFreezeDuration:"increased Freeze duration", flatDamage:"flat damage",bonusSpellDamage:"spell-only flat damage",control:"Control",controlAbsorptionCapacityPerPoint:"absorption capacity per Control point",controlSpellDamagePercentPerPoint:"spell damage increase per Control point",resistance:"resistance",reduceFlatDamage:"flat damage reduction",reducePercentDamage:"damage reduction",absorbFlat:"flat absorption",absorbPercent:"damage absorption",currentAbsorbedPower:"stored absorbed power",currentElementShield:"elemental barrier",increasedFlatDamage:"increased flat damage",shockEffect:"Shock effect",shockChance:"Shock chance",increasedShockEffect:"additional Shock damage-taken percentage points",shockDurationSeconds:"Shock duration",conductivity:"Conductivity",frozenConductorReturn:"Frozen Conductor return",igniteChance:"Burn chance",igniteDurationSeconds:"Burn base duration",igniteTickIntervalSeconds:"Burn base tick interval",igniteDamagePercent:"applying actual Fire damage per Burn tick",increasedBurnDuration:"increased Burn duration",increasedBurnTickSpeed:"increased Burn tick speed",increasedBurnDamage:"increased Burn damage",instantBurnDamagePercent:"new Burn damage dealt instantly",burnSpreadChance:"Burn spread chance",bleedChance:"Bleed chance",bleedDurationSeconds:"Bleed duration",bleedTickIntervalSeconds:"Bleed tick interval",bleedDamagePercent:"Bleed damage per tick" };
+const fieldLabels: Record<string,string> = { flatDamage:"flat damage",bonusSpellDamage:"spell-only flat damage",control:"Control",controlAbsorptionCapacityPerPoint:"absorption capacity per Control point",controlSpellDamagePercentPerPoint:"spell damage increase per Control point",resistance:"resistance",reduceFlatDamage:"flat damage reduction",reducePercentDamage:"damage reduction",absorbFlat:"flat absorption",absorbPercent:"damage absorption",currentAbsorbedPower:"stored absorbed power",currentElementShield:"elemental barrier",increasedFlatDamage:"increased flat damage",conductivity:"Conductivity",frozenConductorReturn:"Frozen Conductor return" };
 export function formatStatLabel(stat?: string): string {
   if (typeof stat === "string" && stat.startsWith("stacks.")) return `${humanize(stat.slice(7))} stacks`;
   if (!stat) return "unspecified stat";

@@ -6,9 +6,7 @@
   "type": "test",
   "image": "/relics/battle-lab-actual-fire-counter.svg",
   "tags": [
-    "battle",
-    "developer",
-    "test"
+    "battle"
   ],
   "maxLevel": 5,
   "effects": [],

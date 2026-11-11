@@ -6,9 +6,7 @@
   "type": "test",
   "image": "/relics/lightning-lab-shock-primer.svg",
   "tags": [
-    "light",
-    "developer",
-    "test"
+    "lightning"
   ],
   "maxLevel": 5,
   "effects": [
@@ -30,7 +28,7 @@
       "trigger": "onEquipe",
       "act": "addFlatStat",
       "parameters": {
-        "stat": "elements.light.shockChance"
+        "stat": "shockChance"
       },
       "values": [
         100,
@@ -44,7 +42,7 @@
       "trigger": "onEquipe",
       "act": "addFlatStat",
       "parameters": {
-        "stat": "elements.light.increasedShockEffect"
+        "stat": "increasedShockEffect"
       },
       "values": [
         0,

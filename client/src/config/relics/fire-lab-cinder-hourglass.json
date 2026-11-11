@@ -11,9 +11,7 @@
     "fire",
     "control",
     "stacking",
-    "trigger",
-    "developer",
-    "test"
+    "trigger"
   ],
   "stats": {
     "burn.durationPercent": [25, 50, 75, 100, 125]

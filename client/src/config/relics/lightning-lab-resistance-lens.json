@@ -6,9 +6,7 @@
   "type": "test",
   "image": "/relics/lightning-lab-resistance-lens.svg",
   "tags": [
-    "light",
-    "developer",
-    "test"
+    "lightning"
   ],
   "maxLevel": 5,
   "effects": [

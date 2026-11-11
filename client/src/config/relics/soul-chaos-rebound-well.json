@@ -4,8 +4,7 @@
   "description": "Blocked hits spill a small reserve of mana back into the bearer.",
   "tags": [
     "soul",
-    "chaos",
-    "well"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

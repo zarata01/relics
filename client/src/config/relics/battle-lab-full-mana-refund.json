@@ -7,9 +7,7 @@
   "image": "/relics/battle-lab-full-mana-refund.svg",
   "tags": [
     "battle",
-    "mana",
-    "developer",
-    "test"
+    "mana"
   ],
   "maxLevel": 5,
   "effects": [

@@ -3556,6 +3556,69 @@
 .relic-gallery-shell .relic-effect-placeholder {
   padding: 6px 8px;
 }
+.relic-gallery-shell .relic-tags span[class*="relic-tag-"],
+.relic-gallery-shell .relic-tag-filter[class*="relic-tag-"] {
+  color: var(--relic-tag-color) !important;
+  border-color: color-mix(in srgb, var(--relic-tag-color) 72%, transparent) !important;
+  background: color-mix(in srgb, var(--relic-tag-color) 18%, #121310) !important;
+  box-shadow: inset 0 0 10px color-mix(in srgb, var(--relic-tag-color) 11%, transparent);
+}
+.relic-gallery-shell .relic-tag-filter[class*="relic-tag-"]:hover,
+.relic-gallery-shell .relic-tag-filter[class*="relic-tag-"].active {
+  background: color-mix(in srgb, var(--relic-tag-color) 30%, #121310) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--relic-tag-color) 35%, transparent);
+}
+.relic-gallery-shell .relic-rarity-filter {
+  color: var(--relic-tier) !important;
+  border-color: color-mix(in srgb, var(--relic-tier) 78%, transparent) !important;
+  background: color-mix(in srgb, var(--relic-tier) 18%, #121310) !important;
+  box-shadow: inset 0 0 10px color-mix(in srgb, var(--relic-tier) 12%, transparent);
+}
+.relic-gallery-shell .relic-rarity-filter:hover,
+.relic-gallery-shell .relic-rarity-filter.active {
+  background: color-mix(in srgb, var(--relic-tier) 32%, #121310) !important;
+  box-shadow: 0 0 12px color-mix(in srgb, var(--relic-tier) 38%, transparent);
+}
+/* Keep tier chips self-contained: the archive must not depend on older page-level
+   custom-property declarations that may be absent from a cached stylesheet. */
+.relic-gallery-shell .relic-rarity-filter.relic-tier-common { color: #f2f2f2 !important; border-color: #f2f2f2 !important; background: #333330 !important; }
+.relic-gallery-shell .relic-rarity-filter.relic-tier-uncommon { color: #59df77 !important; border-color: #59df77 !important; background: #17351e !important; }
+.relic-gallery-shell .relic-rarity-filter.relic-tier-rare { color: #56a9ff !important; border-color: #56a9ff !important; background: #152b45 !important; }
+.relic-gallery-shell .relic-rarity-filter.relic-tier-epic { color: #c178ff !important; border-color: #c178ff !important; background: #321d4b !important; }
+.relic-gallery-shell .relic-rarity-filter.relic-tier-legendary { color: #ff9b45 !important; border-color: #ff9b45 !important; background: #492913 !important; }
+.relic-gallery-shell .relic-rarity-filter.relic-tier-mythique { color: #ff4545 !important; border-color: #ff4545 !important; background: #4a1717 !important; }
+.relic-gallery-shell .relic-rarity-filter.relic-tier-ultimate { color: #dedede !important; border-color: #717171 !important; background: #080808 !important; }
+.relic-gallery-shell .relic-rarity,
+.relic-gallery-shell .relic-rarity-filter,
+.relic-gallery-shell .relic-tags span,
+.relic-gallery-shell .relic-tag-filter {
+  align-items: center;
+  gap: 4px;
+}
+.relic-gallery-shell .relic-rarity-filter,
+.relic-gallery-shell .relic-tag-filter {
+  display: inline-flex;
+}
+.relic-gallery-shell .relic-rarity {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 3px;
+  padding: 2px 5px;
+  border: 1px solid color-mix(in srgb, var(--relic-tier) 78%, transparent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--relic-tier) 18%, #121310);
+  box-shadow: inset 0 0 8px color-mix(in srgb, var(--relic-tier) 12%, transparent);
+  color: var(--relic-tier) !important;
+  font-size: 0.52rem;
+  line-height: 1;
+  text-shadow: 0 0 8px color-mix(in srgb, var(--relic-tier) 70%, transparent);
+  text-transform: uppercase;
+}
+.relic-gallery-shell .relic-rarity svg,
+.relic-gallery-shell .relic-rarity-filter svg,
+.relic-gallery-shell .relic-tag-icon {
+  flex: 0 0 auto;
+}
 .relic-gallery-shell .relic-page-arrow {
   position: sticky;
   top: 50vh;

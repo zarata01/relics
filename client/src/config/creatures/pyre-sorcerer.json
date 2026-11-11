@@ -77,7 +77,7 @@
     "maxHeld": 4,
     "allowedRelicTags": [
       "fire",
-      "hp",
+      "health",
       "mana",
       "offense",
       "defense",

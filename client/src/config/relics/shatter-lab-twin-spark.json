@@ -10,9 +10,7 @@
   "tags": [
     "fire",
     "cold",
-    "control",
-    "developer",
-    "test"
+    "control"
   ],
   "stats": {
     "fire.flatDamage": [1, 2, 3, 4, 5],

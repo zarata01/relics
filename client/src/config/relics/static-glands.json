@@ -7,7 +7,7 @@
   "maxLevel": 5,
   "image": "/relics/static-glands.svg",
   "tags": [
-    "light",
+    "lightning",
     "offense"
   ],
   "effects": [
@@ -15,7 +15,7 @@
       "trigger": "onEquipe",
       "act": "addFlatStat",
       "parameters": {
-        "stat": "elements.light.shockChance"
+        "stat": "shockChance"
       },
       "values": [5, 8, 11, 14, 18]
     },

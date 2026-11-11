@@ -6,9 +6,7 @@
   "type": "test",
   "image": "/relics/cold-lab-chill-primer.svg",
   "tags": [
-    "cold",
-    "developer",
-    "test"
+    "cold"
   ],
   "maxLevel": 5,
   "effects": [
@@ -30,7 +28,7 @@
       "trigger": "onEquipe",
       "act": "addFlatStat",
       "parameters": {
-        "stat": "elements.cold.chillChance"
+        "stat": "chillChance"
       },
       "values": [
         100,
@@ -44,7 +42,7 @@
       "trigger": "onEquipe",
       "act": "addFlatStat",
       "parameters": {
-        "stat": "elements.cold.additionalChillEffect"
+        "stat": "additionalChillEffect"
       },
       "values": [
         0,

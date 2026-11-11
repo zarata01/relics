@@ -4,8 +4,7 @@
   "description": "Emitted offensive projectile volleys may be replayed by this timed mirror. The echo pays no cost and cannot echo itself.",
   "tags": [
     "soul",
-    "chaos",
-    "prism"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

@@ -3,9 +3,8 @@
   "name": "Combat Momentum",
   "description": "A developer relic that grows stronger every time its bearer launches an auto attack.",
   "tags": [
-    "test",
     "on-auto-attack",
-    "hp",
+    "health",
     "attack-speed",
     "haste"
   ],

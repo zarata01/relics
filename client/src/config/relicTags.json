@@ -3,7 +3,7 @@
     "physical",
     "fire",
     "cold",
-    "light"
+    "lightning"
   ],
   "purpose": [
     "offense",
@@ -21,7 +21,7 @@
     "physical",
     "fire",
     "cold",
-    "light",
+    "lightning",
     "offense",
     "defense",
     "health",

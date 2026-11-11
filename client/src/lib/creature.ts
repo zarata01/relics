@@ -25,6 +25,15 @@ import { DEFAULT_ABSORBED_POWER_SETTINGS, decayElementAbsorbedPower, resetElemen
 export const CREATURE_ELEMENTS = ["physical", "fire", "cold", "light"] as const;
 export type CreatureElement = string;
 export type CreatureTeam = "allies" | "enemies";
+/** Ailments are enabled by matching actual elemental damage, but their chance
+ * and behaviour belong to the creature rather than to an element bucket. */
+const LEGACY_AILMENT_STAT_PATHS: Record<string, keyof CreatureStats> = {
+  "elements.physical.bleedChance": "bleedChance", "elements.physical.bleedDurationSeconds": "bleedDurationSeconds", "elements.physical.bleedTickIntervalSeconds": "bleedTickIntervalSeconds", "elements.physical.bleedDamagePercent": "bleedDamagePercent",
+  "elements.fire.igniteChance": "burnChance", "elements.fire.igniteDurationSeconds": "burnDurationSeconds", "elements.fire.igniteTickIntervalSeconds": "burnTickIntervalSeconds", "elements.fire.igniteDamagePercent": "burnDamagePercent", "elements.fire.increasedBurnDuration": "increasedBurnDuration", "elements.fire.increasedBurnTickSpeed": "increasedBurnTickSpeed", "elements.fire.increasedBurnDamage": "increasedBurnDamage", "elements.fire.instantBurnDamagePercent": "instantBurnDamagePercent", "elements.fire.burnSpreadChance": "burnSpreadChance",
+  "elements.cold.chillChance": "chillChance", "elements.cold.chillEffect": "chillEffect", "elements.cold.additionalChillEffect": "additionalChillEffect", "elements.cold.increasedChillEffectiveness": "increasedChillEffectiveness", "elements.cold.chillDurationSeconds": "chillDurationSeconds", "elements.cold.increasedChillDuration": "increasedChillDuration", "elements.cold.freezeChance": "freezeChance", "elements.cold.freezeDurationSeconds": "freezeDurationSeconds", "elements.cold.increasedFreezeDuration": "increasedFreezeDuration",
+  "elements.light.shockChance": "shockChance", "elements.light.shockEffect": "shockEffect", "elements.light.increasedShockEffect": "increasedShockEffect", "elements.light.shockDurationSeconds": "shockDurationSeconds",
+};
+const LEGACY_AILMENT_STATS = new Set(Object.keys(LEGACY_AILMENT_STAT_PATHS).map(path => path.split(".").at(-1)!));
 
 export type ElementStats = {
   resistance: number;
@@ -34,33 +43,7 @@ export type ElementStats = {
   flatDamage: number;
   increasedFlatDamage: number; // additive percent modifier of elemental flatDamage
   bonusSpellDamage: number; // flat addition to matching elemental SPELL components only
-  igniteChance: number; // 0..100% effective chance; Fire ailment registry uses this
-  igniteDurationSeconds: number;
-  igniteTickIntervalSeconds: number;
-  igniteDamagePercent: number; // applying actual Fire damage -> base damage per tick (%)
-  increasedBurnDuration: number;
-  increasedBurnTickSpeed: number;
-  increasedBurnDamage: number;
-  instantBurnDamagePercent: number;
-  burnSpreadChance: number; // chance for an existing Burn to spread after a Fire spell hit
-  bleedChance: number;
-  bleedDurationSeconds: number;
-  bleedTickIntervalSeconds: number;
-  bleedDamagePercent: number;
   attackSpeedCooldownConversion: number; // percent of Increased Attack Speed copied to matching spell cooldown recovery
-  chillChance: number;
-  chillEffect: number;
-  additionalChillEffect: number;
-  increasedChillEffectiveness: number;
-  chillDurationSeconds: number;
-  increasedChillDuration: number;
-  freezeChance: number;
-  freezeDurationSeconds: number;
-  increasedFreezeDuration: number;
-  shockChance: number;
-  shockEffect: number; // base 10 percentage points of increased normal damage taken
-  increasedShockEffect: number; // additive Shock Effectiveness percentage points
-  shockDurationSeconds: number;
   conductivity: number; // Lightning relay power; normally granted by relics
   frozenConductorReturn: number; // permits a Frozen Conductor chain to return once to its origin
   currentElementShield: number; // transient elemental barrier, not a stat-bonus bucket
@@ -111,6 +94,32 @@ export type CreatureStats = {
   increasedFrozenShatterDamage: number;
   increasedDotDuration: number;
   increasedDotTickSpeed: number;
+  burnChance: number;
+  burnDurationSeconds: number;
+  burnTickIntervalSeconds: number;
+  burnDamagePercent: number;
+  increasedBurnDuration: number;
+  increasedBurnTickSpeed: number;
+  increasedBurnDamage: number;
+  instantBurnDamagePercent: number;
+  burnSpreadChance: number;
+  bleedChance: number;
+  bleedDurationSeconds: number;
+  bleedTickIntervalSeconds: number;
+  bleedDamagePercent: number;
+  chillChance: number;
+  chillEffect: number;
+  additionalChillEffect: number;
+  increasedChillEffectiveness: number;
+  chillDurationSeconds: number;
+  increasedChillDuration: number;
+  freezeChance: number;
+  freezeDurationSeconds: number;
+  increasedFreezeDuration: number;
+  shockChance: number;
+  shockEffect: number;
+  increasedShockEffect: number;
+  shockDurationSeconds: number;
   avoidAilmentChance: number;
   avoidChillChance: number;
   avoidFreezeChance: number;
@@ -177,6 +186,33 @@ export type CreatureInit = Partial<Omit<CreatureStats, "elements">> & {
   elements?: Record<string, Partial<ElementStats>>;
 };
 
+/** Preserve old local saves while removing the obsolete element-owned paths.
+ * A current creature-wide value always wins, so reopening a migrated save is
+ * idempotent. */
+function migrateLegacyAilmentStats(value: unknown) {
+  if (!value || typeof value !== "object") return;
+  const stats = value as Record<string, unknown>;
+  const elements = stats.elements as Record<string, Record<string, unknown>> | undefined;
+  for (const [legacyPath, currentStat] of Object.entries(LEGACY_AILMENT_STAT_PATHS)) {
+    const [, element, legacyStat] = legacyPath.split(".");
+    const bucket = elements?.[element];
+    if (!bucket || !(legacyStat in bucket)) continue;
+    if (stats[currentStat] === undefined) stats[currentStat] = bucket[legacyStat];
+    delete bucket[legacyStat];
+  }
+}
+
+function migrateLegacyAilmentBonusBuckets(buckets: StatBonusBuckets) {
+  for (const bucket of [buckets.flat, buckets.percent]) {
+    for (const [legacyPath, currentStat] of Object.entries(LEGACY_AILMENT_STAT_PATHS)) {
+      const value = bucket[legacyPath];
+      if (value === undefined) continue;
+      bucket[currentStat] = (bucket[currentStat] ?? 0) + value;
+      delete bucket[legacyPath];
+    }
+  }
+}
+
 export class Creature {
   readonly id: string;
   readonly kind: string;
@@ -217,7 +253,7 @@ export class Creature {
     for (const [element, stats] of Object.entries(this.stats.elements)) {
       if (stats.increasedControl !== 0) this.recalculateStat(`elements.${element}.control`);
       if (stats.increasedFlatDamage !== 0) this.recalculateStat(`elements.${element}.flatDamage`);
-      if (element === "light" && stats.increasedShockEffect !== 0) this.recalculateStat(`elements.${element}.shockEffect`);
+      if (element === "light" && this.stats.increasedShockEffect !== 0) this.recalculateStat("shockEffect");
     }
     this.resourceReconstructionDepth = 0;
   }
@@ -411,7 +447,10 @@ export class Creature {
     this.regenState = createCreatureRegenState();
     this.stats = structuredClone(snapshot.stats);
     this.baseStats = structuredClone(snapshot.baseStats ?? snapshot.stats);
+    migrateLegacyAilmentStats(this.stats);
+    migrateLegacyAilmentStats(this.baseStats);
     this.statBonuses = structuredClone(snapshot.statBonuses ?? createStatBonusBuckets(this.stats));
+    migrateLegacyAilmentBonusBuckets(this.statBonuses);
     // Backfill old saves without replaying equipped relic modifiers.
     for (const stat of ["additionalTargetedSpellRange", "increasedTargetedSpellRange", "additionalDashCharges", "increasedDashRecoveryRate", "increasedDashDistance", "increasedDashSpeed", "increasedThermalShatterDamage", "increasedFrozenShatterDamage", "avoidAilmentChance", "avoidChillChance", "avoidFreezeChance", "avoidShockChance", "avoidBurnChance", "reducedAilmentEffect", "reducedChillEffect", "reducedFreezeEffect", "freezeImmune", "chillImmune", "projectiles_auto_aim", "projectiles_auto_aim_rotating_speed", "haste", "increasedHaste", "increasedProjectileSpellDamage", "increasedProjectileSpellSpeed", "projectileSpellHaste", "reducedProjectileSpellScatter", "additionalAoeSpellRadius", "increasedAoeSpellRadius", "increasedAoeSpellDamage", "aoeSpellHaste", "additionalAoeSpellHits", "increasedHealingSpellEffect", "increasedShieldingSpellEffect", "supportSpellHaste", "increasedSupportSpellDuration", "soulShardDropChance", "damage_taken_from_mana_before_life", "manaEfficiency", "reducedManaSpending", "reducedShockEffect", "increasedDotDuration", "increasedDotTickSpeed", "additionalSpellDamage", "increasedSpellDamage", "additionalSpellRange", "increasedSpellRange", "spellCooldownReductionSeconds", "reducedSpellCooldown", "additionalSpellProjectiles", "increasedSpellProjectiles"] as const) {
       this.stats[stat] ??= 0;
@@ -432,7 +471,7 @@ export class Creature {
       this.stats.elements[element] = createElementStats(this.stats, values, true);
     }
     for (const [element, values] of Object.entries(this.baseStats.elements)) {
-      this.baseStats.elements[element] = createElementStats(this.baseStats, values);
+      this.baseStats.elements[element] = createElementStats(this.baseStats, values, false);
     }
     // Cold state is transient, not serialized. Reconstruct rates from clean owned
     // buckets so copying/saving during Chill cannot bake its slowdown into a new room.
@@ -488,7 +527,7 @@ export class Creature {
 
     // Keep the public Increased* modifier field synchronized for UI/debugging.
     if (resolvedMode === "percent" && getPathValue(this.stats as unknown as Record<string, unknown>, stat) !== undefined) {
-      const baseIncrease = (stat.endsWith(".increasedFlatDamage") || stat.endsWith(".increasedControl") || stat === "elements.light.increasedShockEffect" || stat === "increasedHpRegenInterval" || stat === "increasedManaRegenInterval") ? Number(getPathValue(this.baseStats as unknown as Record<string, unknown>, stat)) || 0 : 0;
+      const baseIncrease = (stat.endsWith(".increasedFlatDamage") || stat.endsWith(".increasedControl") || stat === "increasedShockEffect" || stat === "increasedHpRegenInterval" || stat === "increasedManaRegenInterval") ? Number(getPathValue(this.baseStats as unknown as Record<string, unknown>, stat)) || 0 : 0;
       setPathValue(this.stats as unknown as Record<string, unknown>, stat, baseIncrease + (this.statBonuses.percent[targetStat] ?? 0));
     }
     return result;
@@ -507,7 +546,7 @@ export class Creature {
     const elementalControl = stat.match(/^elements\.([^.]+)\.control$/);
     const baseIncrease = elementalControl ? Number(this.baseStats.elements[elementalControl[1]]?.increasedControl) || 0
       : elementalFlat ? Number(this.baseStats.elements[elementalFlat[1]]?.increasedFlatDamage) || 0
-      : stat === "elements.light.shockEffect" ? 0
+      : stat === "shockEffect" ? 0
       : stat === "hpRegenIntervalSeconds" ? Number(this.baseStats.increasedHpRegenInterval) || 0
       : stat === "manaRegenIntervalSeconds" ? Number(this.baseStats.increasedManaRegenInterval) || 0 : 0;
     const unchilledValue = configureFinalStat(Number(baseValue), this.statBonuses, stat, baseIncrease);
@@ -596,8 +635,8 @@ export class Creature {
 
   getElement(element: string): ElementStats {
     if (!this.stats.elements[element]) {
-      this.stats.elements[element] = createElementStats(this.stats);
-      this.baseStats.elements[element] = createElementStats(this.baseStats);
+      this.stats.elements[element] = createElementStats(this.stats, {}, false);
+      this.baseStats.elements[element] = createElementStats(this.baseStats, {}, false);
     }
     return this.stats.elements[element];
   }
@@ -657,7 +696,7 @@ function createElementStats(base: Pick<CreatureStats, "maxHp" | "maxMana"> & Par
     controlIsFinal ? control : control * (1 + (overrides.increasedControl ?? 0) / 100),
     controlAbsorptionCapacityPerPoint,
   );
-  return {
+  const stats: ElementStats = {
     resistance,
     control,
     controlAbsorptionCapacityPerPoint,
@@ -665,33 +704,7 @@ function createElementStats(base: Pick<CreatureStats, "maxHp" | "maxMana"> & Par
     flatDamage: elementPower,
     increasedFlatDamage: overrides.increasedFlatDamage ?? 0,
     bonusSpellDamage: overrides.bonusSpellDamage ?? 0,
-    igniteChance: overrides.igniteChance ?? 0,
-    igniteDurationSeconds: overrides.igniteDurationSeconds ?? 4,
-    igniteTickIntervalSeconds: overrides.igniteTickIntervalSeconds ?? 0.25,
-    igniteDamagePercent: overrides.igniteDamagePercent ?? 25,
-    increasedBurnDuration: overrides.increasedBurnDuration ?? 0,
-    increasedBurnTickSpeed: overrides.increasedBurnTickSpeed ?? 0,
-    increasedBurnDamage: overrides.increasedBurnDamage ?? 0,
-    instantBurnDamagePercent: overrides.instantBurnDamagePercent ?? 0,
-    burnSpreadChance: overrides.burnSpreadChance ?? 0,
-    bleedChance: overrides.bleedChance ?? 0,
-    bleedDurationSeconds: overrides.bleedDurationSeconds ?? 4,
-    bleedTickIntervalSeconds: overrides.bleedTickIntervalSeconds ?? 0.5,
-    bleedDamagePercent: overrides.bleedDamagePercent ?? 25,
     attackSpeedCooldownConversion: overrides.attackSpeedCooldownConversion ?? 0,
-    chillChance: overrides.chillChance ?? 0,
-    chillEffect: overrides.chillEffect ?? 15,
-    additionalChillEffect: overrides.additionalChillEffect ?? 0,
-    increasedChillEffectiveness: overrides.increasedChillEffectiveness ?? 0,
-    chillDurationSeconds: overrides.chillDurationSeconds ?? 3,
-    increasedChillDuration: overrides.increasedChillDuration ?? 0,
-    freezeChance: overrides.freezeChance ?? 0,
-    freezeDurationSeconds: overrides.freezeDurationSeconds ?? 2,
-    increasedFreezeDuration: overrides.increasedFreezeDuration ?? 0,
-    shockChance: overrides.shockChance ?? 0,
-    shockEffect: overrides.shockEffect ?? 10,
-    increasedShockEffect: overrides.increasedShockEffect ?? 0,
-    shockDurationSeconds: overrides.shockDurationSeconds ?? 3,
     conductivity: overrides.conductivity ?? 0,
     frozenConductorReturn: overrides.frozenConductorReturn ?? 0,
     currentElementShield: 0, // live pool is always rebuilt by elementalShields, never persisted
@@ -714,9 +727,12 @@ function createElementStats(base: Pick<CreatureStats, "maxHp" | "maxMana"> & Par
     absorbedPowerLastAbsorbedAt: overrides.absorbedPowerLastAbsorbedAt ?? 0,
     absorbedPowerLastDecayAt: overrides.absorbedPowerLastDecayAt ?? ((overrides.currentAbsorbedPower ?? 0) > 0 ? gameClock.wallNow() : 0),
   };
+  return stats;
 }
 
 export function createCreatureStats(init: CreatureInit = {}, elements: readonly string[] = CREATURE_ELEMENTS): CreatureStats {
+  init = structuredClone(init);
+  migrateLegacyAilmentStats(init);
   const maxHp = init.maxHp ?? 100;
   const maxMana = init.maxMana ?? 80;
   const stats: CreatureStats = {
@@ -745,6 +761,32 @@ export function createCreatureStats(init: CreatureInit = {}, elements: readonly 
     increasedFrozenShatterDamage: init.increasedFrozenShatterDamage ?? 0,
     increasedDotDuration: init.increasedDotDuration ?? 0,
     increasedDotTickSpeed: init.increasedDotTickSpeed ?? 0,
+    burnChance: init.burnChance ?? 0,
+    burnDurationSeconds: init.burnDurationSeconds ?? 4,
+    burnTickIntervalSeconds: init.burnTickIntervalSeconds ?? 0.25,
+    burnDamagePercent: init.burnDamagePercent ?? 25,
+    increasedBurnDuration: init.increasedBurnDuration ?? 0,
+    increasedBurnTickSpeed: init.increasedBurnTickSpeed ?? 0,
+    increasedBurnDamage: init.increasedBurnDamage ?? 0,
+    instantBurnDamagePercent: init.instantBurnDamagePercent ?? 0,
+    burnSpreadChance: init.burnSpreadChance ?? 0,
+    bleedChance: init.bleedChance ?? 0,
+    bleedDurationSeconds: init.bleedDurationSeconds ?? 4,
+    bleedTickIntervalSeconds: init.bleedTickIntervalSeconds ?? 0.5,
+    bleedDamagePercent: init.bleedDamagePercent ?? 25,
+    chillChance: init.chillChance ?? 0,
+    chillEffect: init.chillEffect ?? 15,
+    additionalChillEffect: init.additionalChillEffect ?? 0,
+    increasedChillEffectiveness: init.increasedChillEffectiveness ?? 0,
+    chillDurationSeconds: init.chillDurationSeconds ?? 3,
+    increasedChillDuration: init.increasedChillDuration ?? 0,
+    freezeChance: init.freezeChance ?? 0,
+    freezeDurationSeconds: init.freezeDurationSeconds ?? 2,
+    increasedFreezeDuration: init.increasedFreezeDuration ?? 0,
+    shockChance: init.shockChance ?? 0,
+    shockEffect: init.shockEffect ?? 10,
+    increasedShockEffect: init.increasedShockEffect ?? 0,
+    shockDurationSeconds: init.shockDurationSeconds ?? 3,
     avoidAilmentChance: init.avoidAilmentChance ?? 0,
     avoidChillChance: init.avoidChillChance ?? 0,
     avoidFreezeChance: init.avoidFreezeChance ?? 0,
@@ -809,7 +851,7 @@ export function createCreatureStats(init: CreatureInit = {}, elements: readonly 
 
   const overrides = init.elements ?? {};
   for (const element of elements) {
-    stats.elements[element] = createElementStats(stats, overrides[element]);
+    stats.elements[element] = createElementStats(stats, overrides[element], false);
   }
   return stats;
 }

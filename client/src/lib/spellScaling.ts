@@ -1,6 +1,7 @@
 import { getTotalSpellHaste, type SpellScalingProfile } from "@/lib/spellCategories";
 import type { Creature } from "@/lib/creature";
 import { getEffectiveCooldown, getSpellLevelValue } from "@/lib/spellSystem";
+import type { RelicSpellDefinition } from "@/lib/relicSpellTypes";
 export const DEFAULT_COMBAT_UNITS_PER_METER = 76; // one Room combat collision diameter
 export function resolveSpellDistance(caster: Creature, base: number | number[], level = 1,
   unit: "world" | "meters" = "world", unitsPerMeter = DEFAULT_COMBAT_UNITS_PER_METER, profile?: SpellScalingProfile) {
@@ -15,6 +16,21 @@ export function resolveCreatureSpellCooldown(caster: Creature, baseSeconds: numb
   const flat = Number(caster.stats.spellCooldownReductionSeconds) || 0;
   const reduced = Math.max(0, Math.min(100, Number(caster.stats.reducedSpellCooldown) || 0));
   return Math.max(0, getEffectiveCooldown(Math.max(0, baseSeconds - flat) * (1 - reduced / 100), getTotalSpellHaste(caster, profile)));
+}
+/** Resolve a relic spell's rank value before applying its explicit modifier
+ * policy. Fixed cooldowns still scale with the relic rank. */
+export function resolveRelicSpellCooldown(caster: Creature, spell: RelicSpellDefinition, level: number, profile?: SpellScalingProfile) {
+  const base = Math.max(0, getSpellLevelValue(spell.cooldown, level));
+  return spell.damageClass === "secondary" || spell.modifierPolicy?.cooldown === "fixed"
+    ? base
+    : resolveCreatureSpellCooldown(caster, base, profile);
+}
+/** A periodic trigger is an ability cadence, but deliberately not a spell
+ * cooldown: haste applies, while spell cooldown-reduction stats do not. */
+export function resolvePeriodicTriggerInterval(caster: Creature, baseSeconds: number, policy: "affected" | "fixed" = "affected") {
+  const base = Math.max(0.1, Number.isFinite(baseSeconds) ? baseSeconds : 0.1);
+  if (policy === "fixed") return base;
+  return Math.max(0.1, base / Math.max(0.1, 1 + getTotalSpellHaste(caster) / 100));
 }
 
 /** Data-defined base × (1 + caster stat × level percentage), e.g. attack speed. */

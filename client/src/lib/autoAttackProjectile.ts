@@ -34,6 +34,8 @@ export type AutoAttackProjectile = {
    * never mutating the caster's shared Fire stats or other Fire skills. */
   burnModifiers?: { increasedDamagePercent?: number; increasedDurationPercent?: number; spreadChance?: number; spreadOnApply?: boolean };
   castId?: string;
+  /** The source of the original cast; echo copies preserve it. */
+  spellCastOrigin?: import("@/lib/spellCastReceipt").SpellCastOrigin;
   spellRank?: number;
   spellProgram?: import("@/lib/spellPrograms").SpellProgram;
   spellLifetime?: { cancelled: boolean }; // shared by all hit/phase clones of this spell instance

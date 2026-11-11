@@ -8,10 +8,8 @@
   "maxLevel": 5,
   "image": "/relics/shock-lab-voltage-dial.svg",
   "tags": [
-    "light",
-    "control",
-    "developer",
-    "test"
+    "lightning",
+    "control"
   ],
   "stats": {
     "lightning.flatDamage": [1, 2, 3, 4, 5],

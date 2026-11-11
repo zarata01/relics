@@ -10,13 +10,14 @@ import { getCombatRoster } from "@/lib/combatRoster";
 
 export type AilmentDefinition = { id: string; name: string; element: string; chanceStat: string;
   durationStat: string; intervalStat: string; damagePercentStat: string };
-// Keep the stable ignite ID/stat paths used by existing saves and the Fire tree.
+// IDs stay stable; ailment settings are creature-wide while actual matching
+// elemental damage remains the gate that can apply them.
 export const IGNITE_DEFINITION: AilmentDefinition = { id:"ignite", name:"Burn", element:"fire",
-  chanceStat:"elements.fire.igniteChance", durationStat:"elements.fire.igniteDurationSeconds",
-  intervalStat:"elements.fire.igniteTickIntervalSeconds", damagePercentStat:"elements.fire.igniteDamagePercent" };
+  chanceStat:"burnChance", durationStat:"burnDurationSeconds",
+  intervalStat:"burnTickIntervalSeconds", damagePercentStat:"burnDamagePercent" };
 export const BLEED_DEFINITION: AilmentDefinition = { id:"bleed", name:"Bleed", element:"physical",
-  chanceStat:"elements.physical.bleedChance", durationStat:"elements.physical.bleedDurationSeconds",
-  intervalStat:"elements.physical.bleedTickIntervalSeconds", damagePercentStat:"elements.physical.bleedDamagePercent" };
+  chanceStat:"bleedChance", durationStat:"bleedDurationSeconds",
+  intervalStat:"bleedTickIntervalSeconds", damagePercentStat:"bleedDamagePercent" };
 const definitions = new Map([[IGNITE_DEFINITION.id, IGNITE_DEFINITION],[BLEED_DEFINITION.id,BLEED_DEFINITION]]);
 export function registerAilmentDefinition(definition: AilmentDefinition) { definitions.set(definition.id, definition); }
 type Ailment = { definition: AilmentDefinition; target: Creature; damage: number; remainingDamage: number;
@@ -56,13 +57,13 @@ function applyContribution(source:Creature,target:Creature,definition:AilmentDef
   if(!source.isAlive()||!target.isAlive()||source===target||source.team===target.team)return false;
   const burn=definition.id===IGNITE_DEFINITION.id;
   if(burn&&isFrozen(target))return false;
-  const durationFactor=options.resolved?1:Math.max(0,1+(read(source,"increasedDotDuration")+(burn?read(source,"elements.fire.increasedBurnDuration"):0))/100);
-  const speedFactor=options.resolved?1:1+(read(source,"increasedDotTickSpeed")+(burn?read(source,"elements.fire.increasedBurnTickSpeed"):0))/100;
+  const durationFactor=options.resolved?1:Math.max(0,1+(read(source,"increasedDotDuration")+(burn?read(source,"increasedBurnDuration"):0))/100);
+  const speedFactor=options.resolved?1:1+(read(source,"increasedDotTickSpeed")+(burn?read(source,"increasedBurnTickSpeed"):0))/100;
   const baseDuration=options.durationSeconds ?? read(source,definition.durationStat,burn?4:0);
   const baseInterval=options.intervalSeconds ?? read(source,definition.intervalStat,burn?0.25:0);
   const durationMs=baseDuration*durationFactor*1000;
   const intervalMs=baseInterval/speedFactor*1000;
-  const damage=options.damagePerTick*(options.resolved?1:Math.max(0,1+(burn?read(source,"elements.fire.increasedBurnDamage"):0)/100));
+  const damage=options.damagePerTick*(options.resolved?1:Math.max(0,1+(burn?read(source,"increasedBurnDamage"):0)/100));
   const contribution=damage*durationMs/intervalMs;
   if(![damage,durationMs,intervalMs,contribution].every(v=>Number.isFinite(v)&&v>0)||speedFactor<=0)return false;
   let targets=states.get(source);if(!targets){targets=new Map();states.set(source,targets);}
@@ -73,7 +74,7 @@ function applyContribution(source:Creature,target:Creature,definition:AilmentDef
   const remaining=previous?.remainingDamage ?? 0;
   const fullDuration=Math.max(durationMs,Math.max(0,(previous?.expiresAt ?? now)-now));
   const interval=Math.min(intervalMs,previous?.intervalMs ?? intervalMs);
-  const instantFraction=burn?Math.min(100,Math.max(0,read(source,"elements.fire.instantBurnDamagePercent")))/100:0;
+  const instantFraction=burn?Math.min(100,Math.max(0,read(source,"instantBurnDamagePercent")))/100:0;
   const instant=contribution*instantFraction;
   const total=remaining+contribution-instant;
   const a:Ailment={definition,target,damage:total*interval/fullDuration,remainingDamage:total,fullDamage:total,durationMs:fullDuration,
@@ -94,9 +95,9 @@ export function prepareHitBurn(p:AutoAttackProjectile,target:Creature,result:Hit
  const chance=Math.min(100,Math.max(0,read(source,IGNITE_DEFINITION.chanceStat)+(p.ailmentChanceBonus?.ignite ?? 0)));
  if(actual<=0||chance<=0||(chance<100&&Math.random()*100>=chance)||avoidsAilment(target,"ignite"))return;
  const modifiers=p.burnModifiers;
- const damagePerTick=actual*Math.max(0,read(source,IGNITE_DEFINITION.damagePercentStat,25))/100*ailmentEffectMultiplier(target)*Math.max(0,1+(modifiers?.increasedDamagePercent ?? 0)/100)*Math.max(0,1+read(source,"elements.fire.increasedBurnDamage")/100);
- const duration=read(source,IGNITE_DEFINITION.durationStat,4)*Math.max(0,1+(read(source,"increasedDotDuration")+read(source,"elements.fire.increasedBurnDuration"))/100)*Math.max(0,1+(modifiers?.increasedDurationPercent ?? 0)/100);
- const interval=read(source,IGNITE_DEFINITION.intervalStat,.25)/(1+(read(source,"increasedDotTickSpeed")+read(source,"elements.fire.increasedBurnTickSpeed"))/100);
+ const damagePerTick=actual*Math.max(0,read(source,IGNITE_DEFINITION.damagePercentStat,25))/100*ailmentEffectMultiplier(target)*Math.max(0,1+(modifiers?.increasedDamagePercent ?? 0)/100)*Math.max(0,1+read(source,"increasedBurnDamage")/100);
+ const duration=read(source,IGNITE_DEFINITION.durationStat,4)*Math.max(0,1+(read(source,"increasedDotDuration")+read(source,"increasedBurnDuration"))/100)*Math.max(0,1+(modifiers?.increasedDurationPercent ?? 0)/100);
+ const interval=read(source,IGNITE_DEFINITION.intervalStat,.25)/(1+(read(source,"increasedDotTickSpeed")+read(source,"increasedBurnTickSpeed"))/100);
  const fullDamage=damagePerTick*duration/interval;
  return [damagePerTick,duration,interval,fullDamage].every(v=>Number.isFinite(v)&&v>0)?{damagePerTick,durationSeconds:duration,intervalSeconds:interval,fullDamage}:undefined;
 }
@@ -172,7 +173,7 @@ export function clearOutgoingAilments(caster:Creature) {
 }
 export function getAilmentIndicators(caster:Creature,now=gameClock.wallNow()) {
   return Array.from(states.get(caster)?.entries()??[]).flatMap(([target,ailments])=>Array.from(ailments.values())
-    .filter(a=>target.isAlive()&&a.expiresAt>now&&a.remainingDamage>0).map(a=>({target,name:a.definition.name,element:a.definition.element,stacks:1})));
+    .filter(a=>target.isAlive()&&a.expiresAt>now&&a.remainingDamage>0).map(a=>({id:a.definition.id,target,name:a.definition.name,element:a.definition.element,stacks:1})));
 }
 /** Omit source for any-attacker facts; pass source for explicit own-Burn rules.
  * Multiple sources stay independent; aggregate facts report their summed budget. */

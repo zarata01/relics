@@ -83,7 +83,7 @@
     "maxHeld": 4,
     "allowedRelicTags": [
       "cold",
-      "hp",
+      "health",
       "mana",
       "offense",
       "defense",

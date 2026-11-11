@@ -4,8 +4,7 @@
   "description": "Dodge a hit to recover a fraction of maximum HP; kill an enemy to restore a fraction of maximum mana.",
   "tags": [
     "soul",
-    "chaos",
-    "heart"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

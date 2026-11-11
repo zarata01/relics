@@ -3,7 +3,7 @@
   "name": "Eternal Berserking Hunger",
   "description": "Ravenous hunger grows as life fades. Gain lifesteal while equipped, with separate additional bonuses below 50% and 25% HP. Matching low-health bonuses stack.",
   "tags": [
-    "hp",
+    "health",
     "offense",
     "lifesteal",
     "auto-attack",

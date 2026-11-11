@@ -4,7 +4,7 @@
   "description": "After surviving HP damage, surround yourself with a renewing thorn aura. It heals you and damages nearby enemies once each second. Refreshes without pulse stacking; cannot rescue a lethal hit.",
   "tags": [
     "soul",
-    "life",
+    "health",
     "defense",
     "offense",
     "healing",

@@ -3,7 +3,7 @@
   "name": "Eclipsed Eye",
   "description": "A veiled eye denies protection against light and lightning. Permanent until removed; stacks with other relic modifiers.",
   "tags": [
-    "light",
+    "lightning",
     "defense",
     "flat"
   ],

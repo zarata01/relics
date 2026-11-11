@@ -311,9 +311,7 @@
     "type": "test",
     "image": "/relics/battle-lab-absorption.svg",
     "tags": [
-      "battle",
-      "developer",
-      "test"
+      "battle"
     ],
     "maxLevel": 5,
     "effects": [
@@ -407,9 +405,7 @@
     "type": "test",
     "image": "/relics/battle-lab-actual-fire-counter.svg",
     "tags": [
-      "battle",
-      "developer",
-      "test"
+      "battle"
     ],
     "maxLevel": 5,
     "effects": [],
@@ -471,9 +467,7 @@
     "type": "test",
     "image": "/relics/battle-lab-avoidance-resources.svg",
     "tags": [
-      "battle",
-      "developer",
-      "test"
+      "battle"
     ],
     "maxLevel": 5,
     "effects": [
@@ -516,10 +510,7 @@
     "image": "/relics/battle-lab-cinder-capacitor.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
-      "resource",
-      "formula"
+      "resource"
     ],
     "maxLevel": 5,
     "effects": [
@@ -615,9 +606,7 @@
     "image": "/relics/battle-lab-counter-stack-conditions.svg",
     "tags": [
       "battle",
-      "conditions",
-      "developer",
-      "test"
+      "conditions"
     ],
     "maxLevel": 5,
     "effects": [
@@ -691,10 +680,7 @@
     "image": "/relics/battle-lab-counterward.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
-      "resource",
-      "formula"
+      "resource"
     ],
     "maxLevel": 5,
     "effects": [
@@ -772,9 +758,7 @@
     "type": "test",
     "image": "/relics/battle-lab-damage-percent-gates.svg",
     "tags": [
-      "battle",
-      "developer",
-      "test"
+      "battle"
     ],
     "maxLevel": 5,
     "effects": [
@@ -871,9 +855,7 @@
     "type": "test",
     "image": "/relics/battle-lab-damage-type-gates.svg",
     "tags": [
-      "battle",
-      "developer",
-      "test"
+      "battle"
     ],
     "maxLevel": 5,
     "effects": [
@@ -975,10 +957,7 @@
     "image": "/relics/battle-lab-deep-well.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
-      "resource",
-      "formula"
+      "resource"
     ],
     "maxLevel": 5,
     "effects": [
@@ -1054,10 +1033,7 @@
     "image": "/relics/battle-lab-edge-rations.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
-      "resource",
-      "formula"
+      "resource"
     ],
     "maxLevel": 5,
     "effects": [
@@ -1117,8 +1093,6 @@
     "image": "/relics/battle-lab-first-rescue.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "health"
     ],
     "maxLevel": 5,
@@ -1164,9 +1138,7 @@
     "image": "/relics/battle-lab-full-mana-refund.svg",
     "tags": [
       "battle",
-      "mana",
-      "developer",
-      "test"
+      "mana"
     ],
     "maxLevel": 5,
     "effects": [
@@ -1211,8 +1183,6 @@
     "image": "/relics/battle-lab-living-reservoir.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "health"
     ],
     "maxLevel": 5,
@@ -1256,8 +1226,6 @@
     "image": "/relics/battle-lab-loss-ward.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "health"
     ],
     "maxLevel": 5,
@@ -1305,9 +1273,7 @@
     "type": "test",
     "image": "/relics/battle-lab-low-hp-recovery.svg",
     "tags": [
-      "battle",
-      "developer",
-      "test"
+      "battle"
     ],
     "maxLevel": 5,
     "effects": [
@@ -1352,8 +1318,6 @@
     "image": "/relics/battle-lab-low-tide-guard.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "health"
     ],
     "maxLevel": 5,
@@ -1409,8 +1373,6 @@
     "image": "/relics/battle-lab-mana-overflow-aegis.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "mana",
       "shield",
       "overflow"
@@ -1447,9 +1409,7 @@
     "image": "/relics/battle-lab-mana-refund.svg",
     "tags": [
       "battle",
-      "mana",
-      "developer",
-      "test"
+      "mana"
     ],
     "maxLevel": 5,
     "effects": [
@@ -1486,8 +1446,6 @@
     "image": "/relics/battle-lab-missing-heart.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "health"
     ],
     "maxLevel": 5,
@@ -1521,8 +1479,6 @@
     "image": "/relics/battle-lab-overflow-ward.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "health"
     ],
     "maxLevel": 5,
@@ -1571,8 +1527,6 @@
     "image": "/relics/battle-lab-overflow-well.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "health"
     ],
     "maxLevel": 5,
@@ -1620,9 +1574,7 @@
     "type": "test",
     "image": "/relics/battle-lab-reduction-gates.svg",
     "tags": [
-      "battle",
-      "developer",
-      "test"
+      "battle"
     ],
     "maxLevel": 5,
     "effects": [
@@ -1699,8 +1651,6 @@
     "image": "/relics/battle-lab-reserve-rescue.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "health"
     ],
     "maxLevel": 5,
@@ -1746,9 +1696,7 @@
     "image": "/relics/battle-lab-resource-conditions.svg",
     "tags": [
       "battle",
-      "conditions",
-      "developer",
-      "test"
+      "conditions"
     ],
     "maxLevel": 5,
     "effects": [
@@ -1855,8 +1803,6 @@
     "image": "/relics/battle-lab-safe-room.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "health"
     ],
     "maxLevel": 5,
@@ -1929,8 +1875,6 @@
     "image": "/relics/battle-lab-slow-spell-step.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "conditions",
       "avoidance"
     ],
@@ -1965,8 +1909,6 @@
     "image": "/relics/battle-lab-spellward-ledger.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "resource",
       "spell-shield"
     ],
@@ -2030,9 +1972,7 @@
     "image": "/relics/battle-lab-target-conditions.svg",
     "tags": [
       "battle",
-      "conditions",
-      "developer",
-      "test"
+      "conditions"
     ],
     "maxLevel": 5,
     "effects": [
@@ -2113,8 +2053,6 @@
     "image": "/relics/battle-lab-twin-mana-ward.svg",
     "tags": [
       "battle",
-      "developer",
-      "test",
       "health"
     ],
     "maxLevel": 5,
@@ -2192,7 +2130,7 @@
     "name": "Blood Pulse",
     "description": "Each basic attack feeds a small burst of vitality back into its bearer.",
     "tags": [
-      "hp",
+      "health",
       "regen",
       "on-auto-attack"
     ],
@@ -3123,9 +3061,7 @@
     "type": "test",
     "image": "/relics/cold-lab-chill-primer.svg",
     "tags": [
-      "cold",
-      "developer",
-      "test"
+      "cold"
     ],
     "maxLevel": 5,
     "effects": [
@@ -3181,9 +3117,7 @@
     "type": "test",
     "image": "/relics/cold-lab-freeze-primer.svg",
     "tags": [
-      "cold",
-      "developer",
-      "test"
+      "cold"
     ],
     "maxLevel": 5,
     "effects": [
@@ -3458,7 +3392,7 @@
   {
     "id": "cold-stillwinter-beacon",
     "name": "Stillwinter Beacon",
-    "description": "Every 5 successful ordinary (not echo or relic-triggered) spell casts creates or refreshes a 3-second caster-following Cold aura within 3 m. Each 1-second pulse deals base [2, 3, 4, 5, 6] + 20% Cold Control before normal primary-spell scaling. It uses your existing ailment chances. No Mana cost; refreshing does not stack auras or speed up the pulse clock. Charge progress carries between rooms.",
+    "description": "Every 5 successful ordinary spell casts creates or refreshes a 3-second caster-following Cold aura within 3 m. Each 1-second pulse deals base [2, 3, 4, 5, 6] + 20% Cold Control before normal primary-spell scaling. It uses your existing ailment chances. No Mana cost; refreshing does not stack auras or speed up the pulse clock. Charge progress carries between rooms.",
     "tier": "legendary",
     "type": "normal",
     "image": "/relics/cold-stillwinter-beacon.svg",
@@ -3489,12 +3423,29 @@
           {
             "event": "onSuccessfulSpellCast",
             "rules": {
-              "left": {
-                "scope": "event",
-                "path": "castOrigin"
-              },
-              "op": "eq",
-              "right": "ordinary"
+              "all": [
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "castOrigin"
+                  },
+                  "op": "in",
+                  "right": {
+                    "list": [
+                      "ordinary",
+                      "relic"
+                    ]
+                  }
+                },
+                {
+                  "left": {
+                    "scope": "event",
+                    "path": "echo"
+                  },
+                  "op": "eq",
+                  "right": false
+                }
+              ]
             }
           }
         ],
@@ -4121,7 +4072,7 @@
     "name": "Dawn Conductor",
     "description": "A sunlit conductor focuses its bearer’s command of radiance. While equipped, grants light control power and lets Frozen Conductor chains return to their original target when no other enemy is available.",
     "tags": [
-      "light",
+      "lightning",
       "control",
       "offense",
       "flat"
@@ -4173,7 +4124,7 @@
     "name": "Dawn Prism",
     "description": "A faceted prism gathers incoming radiance within its heart. While equipped, grants light % absorption.",
     "tags": [
-      "light",
+      "lightning",
       "defense",
       "percent"
     ],
@@ -4257,9 +4208,8 @@
     "name": "Combat Momentum",
     "description": "A developer relic that grows stronger every time its bearer launches an auto attack.",
     "tags": [
-      "test",
       "on-auto-attack",
-      "hp",
+      "health",
       "attack-speed",
       "haste"
     ],
@@ -4328,10 +4278,9 @@
     "name": "Overcharged Vitality",
     "description": "A developer relic that floods the creature with an absurd reserve of life and mana.",
     "tags": [
-      "hp",
+      "health",
       "mana",
-      "regen",
-      "test"
+      "regen"
     ],
     "tier": "ultimate",
     "type": "test",
@@ -4416,10 +4365,9 @@
     "name": "Transcendent Growth",
     "description": "A developer relic that violently amplifies the creature’s vitality, regeneration, and arcane reserves.",
     "tags": [
-      "hp",
+      "health",
       "mana",
       "regen",
-      "test",
       "percent"
     ],
     "tier": "ultimate",
@@ -4653,7 +4601,7 @@
     "name": "Eclipsed Eye",
     "description": "A veiled eye denies protection against light and lightning. Permanent until removed; stacks with other relic modifiers.",
     "tags": [
-      "light",
+      "lightning",
       "defense",
       "flat"
     ],
@@ -4752,7 +4700,7 @@
     "name": "Ember Vitality",
     "description": "A warm relic of living flame that strengthens the bearer's life force.",
     "tags": [
-      "hp"
+      "health"
     ],
     "tier": "common",
     "type": "buff",
@@ -4783,7 +4731,7 @@
     "name": "Eternal Berserking Hunger",
     "description": "Ravenous hunger grows as life fades. Gain lifesteal while equipped, with separate additional bonuses below 50% and 25% HP. Matching low-health bonuses stack.",
     "tags": [
-      "hp",
+      "health",
       "offense",
       "lifesteal",
       "auto-attack",
@@ -4862,9 +4810,7 @@
     "tags": [
       "fire",
       "offense",
-      "control",
-      "developer",
-      "test"
+      "control"
     ],
     "effects": [
       {
@@ -4923,9 +4869,7 @@
       "fire",
       "control",
       "stacking",
-      "trigger",
-      "developer",
-      "test"
+      "trigger"
     ],
     "effects": [
       {
@@ -5021,9 +4965,7 @@
     "tags": [
       "fire",
       "speed",
-      "control",
-      "developer",
-      "test"
+      "control"
     ],
     "effects": [
       {
@@ -5067,9 +5009,7 @@
     "tags": [
       "fire",
       "control",
-      "trigger",
-      "developer",
-      "test"
+      "trigger"
     ],
     "effects": [
       {
@@ -5404,7 +5344,7 @@
     "type": "normal",
     "image": "/relics/glass-requiem.svg",
     "tags": [
-      "light",
+      "lightning",
       "defense",
       "speed",
       "trigger"
@@ -5594,7 +5534,7 @@
     "name": "Gleaming Buckler",
     "description": "A polished buckler pares power from each radiant hit. While equipped, grants light flat damage reduction.",
     "tags": [
-      "light",
+      "lightning",
       "defense",
       "flat"
     ],
@@ -5748,7 +5688,7 @@
     "name": "Halo Bastion",
     "description": "A radiant bastion dims the force of blinding strikes. While equipped, grants light % damage reduction.",
     "tags": [
-      "light",
+      "lightning",
       "defense",
       "percent"
     ],
@@ -5813,7 +5753,7 @@
     "name": "Hollow Storm",
     "description": "Gain 10 flat Light control for every full 100 missing mana. The bonus is recalculated from current missing mana, replacing its previous contribution instead of accumulating.",
     "tags": [
-      "light",
+      "lightning",
       "mana",
       "control",
       "offense"
@@ -6188,9 +6128,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-conductor.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6232,9 +6170,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-dodge-chain.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6280,9 +6216,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-first-step.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6311,9 +6245,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-reshock-burst.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6420,9 +6352,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-resistance-lens.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6476,9 +6406,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-shatter-pulse.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6553,9 +6481,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-shield-current.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6602,9 +6528,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-shock-primer.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6660,9 +6584,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-shock-seal.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6707,9 +6629,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-shock-spread.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6741,9 +6661,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-shock-ward.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6825,9 +6743,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-soul-bounty.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6872,9 +6788,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-soul-conductor.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -6932,9 +6846,7 @@
     "type": "test",
     "image": "/relics/lightning-lab-spell-momentum.svg",
     "tags": [
-      "light",
-      "developer",
-      "test"
+      "lightning"
     ],
     "maxLevel": 5,
     "effects": [
@@ -7318,7 +7230,7 @@
     "image": "/relics/mossheart-core.svg",
     "tags": [
       "physical",
-      "hp",
+      "health",
       "regen",
       "defense"
     ],
@@ -7852,7 +7764,7 @@
     "name": "Radiant Edge",
     "description": "A relic that adds a flash of light to every strike.",
     "tags": [
-      "light",
+      "lightning",
       "offense",
       "damage"
     ],
@@ -7885,7 +7797,7 @@
     "name": "Radiant Ward",
     "description": "A luminous ward that reinforces light resistance.",
     "tags": [
-      "light",
+      "lightning",
       "defense"
     ],
     "tier": "common",
@@ -8267,9 +8179,7 @@
       "fire",
       "cold",
       "trigger",
-      "counter",
-      "developer",
-      "test"
+      "counter"
     ],
     "effects": [
       {
@@ -8396,9 +8306,7 @@
     "tags": [
       "fire",
       "cold",
-      "offense",
-      "developer",
-      "test"
+      "offense"
     ],
     "effects": [
       {
@@ -8430,9 +8338,7 @@
       "cold",
       "mana",
       "counter",
-      "stacking",
-      "developer",
-      "test"
+      "stacking"
     ],
     "effects": [
       {
@@ -8539,9 +8445,7 @@
     "tags": [
       "fire",
       "cold",
-      "control",
-      "developer",
-      "test"
+      "control"
     ],
     "effects": [
       {
@@ -8611,11 +8515,9 @@
     "maxLevel": 5,
     "image": "/relics/shock-lab-long-circuit.svg",
     "tags": [
-      "light",
+      "lightning",
       "control",
-      "utility",
-      "developer",
-      "test"
+      "utility"
     ],
     "effects": [
       {
@@ -8643,12 +8545,10 @@
     "maxLevel": 5,
     "image": "/relics/shock-lab-refresh-ledger.svg",
     "tags": [
-      "light",
+      "lightning",
       "mana",
       "stacking",
-      "counter",
-      "developer",
-      "test"
+      "counter"
     ],
     "effects": [
       {
@@ -8789,10 +8689,8 @@
     "maxLevel": 5,
     "image": "/relics/shock-lab-secondary-discharge.svg",
     "tags": [
-      "light",
-      "trigger",
-      "developer",
-      "test"
+      "lightning",
+      "trigger"
     ],
     "effects": [
       {
@@ -8900,10 +8798,8 @@
     "maxLevel": 5,
     "image": "/relics/shock-lab-voltage-dial.svg",
     "tags": [
-      "light",
-      "control",
-      "developer",
-      "test"
+      "lightning",
+      "control"
     ],
     "effects": [
       {
@@ -9025,7 +8921,7 @@
     "maxLevel": 5,
     "image": "/relics/skitter-coil.svg",
     "tags": [
-      "light",
+      "lightning",
       "speed",
       "buff"
     ],
@@ -9087,7 +8983,7 @@
     "name": "Skyfall Spire",
     "description": "A storm-forged spearhead suspended in a broken halo. It calls living lightning from the heavens, fueled by the mana you still hold.",
     "tags": [
-      "light",
+      "lightning",
       "mana",
       "offense",
       "trigger",
@@ -9409,8 +9305,7 @@
     "description": "A successful dodge leaves behind a thread of recovered mana.",
     "tags": [
       "soul",
-      "chaos",
-      "mirror"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -9580,8 +9475,7 @@
     "description": "A chaotic metronome accelerates attacks and strengthens life stolen from all damage.",
     "tags": [
       "soul",
-      "chaos",
-      "hourglass"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -9674,8 +9568,7 @@
     "description": "A restless spiral bends movement beyond its ordinary pace.",
     "tags": [
       "soul",
-      "chaos",
-      "spiral"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -9708,8 +9601,7 @@
     "description": "Emitted offensive projectile volleys may be replayed by this timed mirror. The echo pays no cost and cannot echo itself.",
     "tags": [
       "soul",
-      "chaos",
-      "prism"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -9758,8 +9650,7 @@
     "description": "Each kill calls a free Physical shockwave; movement and universal life-draining reach their strongest branch.",
     "tags": [
       "soul",
-      "chaos",
-      "sun"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -9895,8 +9786,7 @@
     "description": "A many-pointed crown periodically refills counterspell charges and rewards ordinary blocks with extra shielding.",
     "tags": [
       "soul",
-      "chaos",
-      "crown"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10023,8 +9913,7 @@
     "description": "A fractured seed anchors the tangled Chaos web. Strengthens body and mind.",
     "tags": [
       "soul",
-      "chaos",
-      "seed"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10075,8 +9964,7 @@
     "description": "Killing an enemy launches a free Physical volley toward the nearest survivor, fueled by maximum mana.",
     "tags": [
       "soul",
-      "chaos",
-      "scythe"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10230,8 +10118,7 @@
     "description": "A successful dodge fires free Physical splinters toward the nearest living enemy.",
     "tags": [
       "soul",
-      "chaos",
-      "arrows"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10305,8 +10192,7 @@
     "description": "Ordinary blocks create a short-lived shield from a portion of the avoided hit’s original damage.",
     "tags": [
       "soul",
-      "chaos",
-      "mantle"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10392,8 +10278,7 @@
     "description": "The final blow restores life from the slain enemy’s maximum HP.",
     "tags": [
       "soul",
-      "chaos",
-      "chalice"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10445,8 +10330,7 @@
     "description": "A knotted fang drinks life from every kind of damage actually dealt.",
     "tags": [
       "soul",
-      "chaos",
-      "fang"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10479,8 +10363,7 @@
     "description": "A jagged tooth adds raw Physical damage to the bearer’s strikes.",
     "tags": [
       "soul",
-      "chaos",
-      "blade"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10513,8 +10396,7 @@
     "description": "A metallic web reduces Physical damage before it reaches the bearer.",
     "tags": [
       "soul",
-      "chaos",
-      "lattice"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10636,8 +10518,7 @@
     "description": "Periodically expend mana to throw a Physical cleaver. Mana efficiency reduces its payment; shared spell modifiers scale the attack.",
     "tags": [
       "soul",
-      "chaos",
-      "axe"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10803,8 +10684,7 @@
     "description": "A successful ordinary block occasionally knits another counterspell charge. Countered spells do not count as blocks.",
     "tags": [
       "soul",
-      "chaos",
-      "needle"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10853,8 +10733,7 @@
     "description": "A hollow vessel opens extra spell-shield capacity and slowly conjures counterspell charges.",
     "tags": [
       "soul",
-      "chaos",
-      "vessel"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10932,8 +10811,7 @@
     "description": "Blocked hits spill a small reserve of mana back into the bearer.",
     "tags": [
       "soul",
-      "chaos",
-      "well"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -10982,8 +10860,7 @@
     "description": "Deepen the independent extra-shard roll and restore mana after each credited kill. Chaos cannot award the same death twice.",
     "tags": [
       "soul",
-      "chaos",
-      "dice"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -11070,8 +10947,7 @@
     "description": "On each enemy kill, chance to uncover one extra soul shard, even when the ordinary drop yields none.",
     "tags": [
       "soul",
-      "chaos",
-      "gem"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -11104,8 +10980,7 @@
     "description": "A stone maw absorbs a portion of incoming Physical damage and stores the absorbed power.",
     "tags": [
       "soul",
-      "chaos",
-      "mouth"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -11156,8 +11031,7 @@
     "description": "Etched stone adds Physical damage only to spells with a Physical component.",
     "tags": [
       "soul",
-      "chaos",
-      "scroll"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -11190,8 +11064,7 @@
     "description": "Dodge a hit to recover a fraction of maximum HP; kill an enemy to restore a fraction of maximum mana.",
     "tags": [
       "soul",
-      "chaos",
-      "heart"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -11280,8 +11153,7 @@
     "description": "A broken seal stretches each point of mana further.",
     "tags": [
       "soul",
-      "chaos",
-      "seal"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -11314,8 +11186,7 @@
     "description": "Loose chains let the bearer slip between incoming blows.",
     "tags": [
       "soul",
-      "chaos",
-      "boots"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -11348,8 +11219,7 @@
     "description": "After dodging, recover a counterspell charge when the cooldown is ready.",
     "tags": [
       "soul",
-      "chaos",
-      "ward"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -11398,8 +11268,7 @@
     "description": "Swift movement becomes live bonus Physical damage; the conversion recalculates rather than feeding itself.",
     "tags": [
       "soul",
-      "chaos",
-      "wings"
+      "chaos"
     ],
     "tier": "common",
     "type": "soul",
@@ -11927,7 +11796,7 @@
       "cold",
       "offense",
       "spell",
-      "projectile"
+      "projectiles"
     ],
     "tier": "common",
     "type": "soul",
@@ -13134,7 +13003,7 @@
       "shield",
       "mana",
       "spell",
-      "projectile",
+      "projectiles",
       "tradeoff"
     ],
     "tier": "common",
@@ -14613,7 +14482,7 @@
     "description": "Actual HP restored grows a short-lived temporary shield. Overhealing is not counted. Each proc has its own cooldown.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "defense",
       "healing",
       "shield",
@@ -14669,7 +14538,7 @@
     "description": "After surviving HP damage, surround yourself with a renewing thorn aura. It heals you and damages nearby enemies once each second. Refreshes without pulse stacking; cannot rescue a lethal hit.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "defense",
       "offense",
       "healing",
@@ -14765,7 +14634,7 @@
     "description": "A thorn-written leaf adds flat Physical damage to Physical spells only.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "offense",
       "physical",
       "spell"
@@ -14801,10 +14670,9 @@
     "description": "An ancient heart gathers life slowly, then releases a much stronger pulse.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "utility",
       "regen",
-      "health",
       "cadence"
     ],
     "tier": "common",
@@ -14856,7 +14724,7 @@
     "description": "Still water stores a greater tide of mana between slower replenishments.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "utility",
       "regen",
       "mana",
@@ -14911,7 +14779,7 @@
     "description": "While ready, bank actual healing up to 20% of your live maximum HP. At that threshold consume the bank and queue one Physical nova. Surplus is discarded, collection pauses on cooldown and death/reset clears the bank.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "offense",
       "utility",
       "healing",
@@ -15009,7 +14877,7 @@
     "description": "A single heal restoring at least 5% of your maximum HP at the time of healing detonates a Physical bloom around you, restores mana and cleanses Shock. Damage keeps that exact healing receipt. Healing Power affects whether the threshold is reached.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "offense",
       "utility",
       "healing",
@@ -15170,7 +15038,7 @@
     "description": "Convert otherwise wasted healing beyond full HP into temporary bark armor. It does not restore HP or retrigger healing by itself. By default, scheduled regeneration skips full HP; a separate full-health regeneration permission can enable those excess-healing events.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "defense",
       "healing",
       "overheal",
@@ -15227,7 +15095,7 @@
     "description": "Life that cannot fit within the body erupts as a ring of physical thorns.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "offense",
       "physical",
       "healing",
@@ -15310,7 +15178,7 @@
     "description": "A silver-blue stream renews mana more often, at a reduced regeneration rate.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "utility",
       "regen",
       "mana",
@@ -15365,10 +15233,9 @@
     "description": "A restless leaf trades regeneration strength for quicker healing pulses.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "utility",
       "regen",
-      "health",
       "cadence"
     ],
     "tier": "common",
@@ -15420,7 +15287,7 @@
     "description": "When you regain HP, launch one Physical thorn at the nearest enemy. Damage snapshots the actual HP restored by that heal, never its overheal. Waits ready for an enemy while keeping that first heal receipt.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "offense",
       "physical",
       "healing",
@@ -15504,10 +15371,9 @@
     "description": "Renounce outside healing and root your survival in powerful natural regeneration.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "utility",
       "regen",
-      "health",
       "tradeoff",
       "healing"
     ],
@@ -15578,7 +15444,7 @@
     "description": "Convert a portion of actual healing received into mana. Full mana grants nothing and does not restart the cooldown.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "utility",
       "healing",
       "mana",
@@ -15634,12 +15500,11 @@
     "description": "Automatically fire Physical thorns toward the nearest enemy, scaling damage from maximum HP. Projectile count, spread, damage and cooldown use the shared spell modifiers.",
     "tags": [
       "soul",
-      "life",
-      "offense",
       "health",
+      "offense",
       "physical",
       "spell",
-      "projectile"
+      "projectiles"
     ],
     "tier": "common",
     "type": "soul",
@@ -15716,7 +15581,7 @@
     "description": "A living thorn adds physical flat damage to attacks and matching spells. Life-tree offense uses Physical damage, not a new element.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "offense",
       "physical",
       "flat"
@@ -15752,7 +15617,7 @@
     "description": "Spend 20 mana for a healing aura on yourself. Pulse once per second; new casts refresh the aura without stacking or accelerating its pulse clock. Healing can activate other heal relics.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "utility",
       "healing",
       "aura",
@@ -15844,7 +15709,7 @@
     "description": "Spend 35 mana for a self-support aura. Each second restore a percentage of your maximum HP and cleanse Shock. Healing scales live each pulse and can activate other heal relics. It is not an allied-healing area or resurrection.",
     "tags": [
       "soul",
-      "life",
+      "health",
       "defense",
       "utility",
       "healing",
@@ -16026,7 +15891,6 @@
     "description": "Absorb a percentage of Lightning damage before flat absorption.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "stat"
     ],
@@ -16061,7 +15925,6 @@
     "description": "Fresh Shock applications trigger a free Lightning spear from above into that enemy. Damage snapshots current mana before casting; already-Shocked refreshes cannot retrigger it.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "offense",
       "shock",
@@ -16154,7 +16017,6 @@
     "description": "Absorb flat Lightning damage after percentage absorption, filling stored Light power.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "stat"
     ],
@@ -16189,7 +16051,6 @@
     "description": "Landed Lightning spell hits on effectively Shocked enemies apply Conductive marks for 6 seconds. At 3 marks consume 3 and trigger a target-centered Lightning explosion. Its own burst cannot add its own marks.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "offense",
       "shock",
@@ -16298,7 +16159,6 @@
     "description": "Subtract flat incoming Lightning damage in the common reduction layer.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "stat"
     ],
@@ -16333,7 +16193,6 @@
     "description": "The left defense root grants Lightning (Light) resistance.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "stat"
     ],
@@ -16368,11 +16227,9 @@
     "description": "When you inflict Shock on a previously unshocked enemy, gain stored Light power based on its effective Shock percentage. Refreshing an active Shock cannot farm this reward.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "utility",
       "shock",
-      "power",
       "trigger"
     ],
     "tier": "common",
@@ -16445,7 +16302,6 @@
     "description": "Periodically raise a sourced 8-second Lightning-only barrier. Recasts refresh their own remaining barrier.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "defense",
       "shield",
@@ -16517,7 +16373,6 @@
     "description": "After surviving HP damage below 35% health, spend 40 Light power to cleanse Shock, gain a Lightning barrier and heal. Live HP condition is rechecked; this is not death prevention.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "defense",
       "shock",
@@ -16670,7 +16525,6 @@
     "description": "Reduce the effect of incoming Shock on yourself. This reduces the damage amplification, not Lightning damage directly, and does not cleanse the ailment.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "defense",
       "shock",
@@ -16707,7 +16561,6 @@
     "description": "After surviving HP damage from a hit containing Lightning, spend 12 mana for a Lightning nova and short barrier.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "defense",
       "reactive",
@@ -16807,7 +16660,6 @@
     "description": "The right offense root grants Lightning flat damage to attacks and explicitly based formulas.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "stat"
     ],
@@ -16842,7 +16694,6 @@
     "description": "Landed Lightning hits can inflict Shock. Base Shock lasts 3 seconds and increases hit damage taken by 10%. The applying hit is not retroactively amplified; damage-over-time is not amplified again.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "stat"
     ],
@@ -16877,7 +16728,6 @@
     "description": "Consume 50 Light power to detonate around the nearest effectively Shocked enemy, hitting only effectively Shocked enemies in range. Damage snapshots your Control before payment. If no eligible target or cost is available, remain ready.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "offense",
       "shock",
@@ -16997,7 +16847,6 @@
     "description": "The central utility root grants Lightning Control Power for control-based spells.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "stat"
     ],
@@ -17032,7 +16881,6 @@
     "description": "Reduce incoming Lightning damage by a percentage.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "stat"
     ],
@@ -17067,7 +16915,6 @@
     "description": "Consume 20 stored Light power to restore mana and create a short Lightning barrier. Failed costs remain ready without restarting cooldown.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "utility",
       "mana",
@@ -17155,7 +17002,6 @@
     "description": "Consume 40 stored Light power for a caster-following support aura. Each second restore mana and refresh a short Lightning barrier. Recasting refreshes without stacking or accelerating pulses.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "utility",
       "aura",
@@ -17262,7 +17108,6 @@
     "description": "Strengthens Shock effect and Lightning flat damage while equipped, and automatically launches a Lightning spell volley at the nearest enemy.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "offense",
       "shock",
@@ -17370,7 +17215,6 @@
     "description": "Adds flat damage only to Lightning components of creature-owned spells.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "stat"
     ],
@@ -17405,12 +17249,9 @@
     "description": "Gain live Lightning Control Power based on currently stored Light power. The tracked bonus is removed and recalculated as power is absorbed, spent or decays; it never accumulates itself.",
     "tags": [
       "soul",
-      "light",
       "lightning",
       "utility",
-      "power",
-      "control",
-      "dynamic"
+      "control"
     ],
     "tier": "common",
     "type": "soul",
@@ -18014,7 +17855,7 @@
     "name": "Sparkglass Talon",
     "description": "A crackling glass claw that lends a precise bolt of light to every spell.",
     "tags": [
-      "light",
+      "lightning",
       "offense",
       "damage"
     ],
@@ -19769,7 +19610,7 @@
     "maxLevel": 5,
     "image": "/relics/static-glands.svg",
     "tags": [
-      "light",
+      "lightning",
       "offense"
     ],
     "effects": [
@@ -19984,7 +19825,7 @@
     "name": "Stormrail Conductor",
     "description": "A twin-pronged conductor that braids every elemental flat-damage bonus into fast lightning bolts. Its volleys form circular launch rings, expanding for larger projectile counts.",
     "tags": [
-      "light",
+      "lightning",
       "offense",
       "speed",
       "damage",
@@ -20076,7 +19917,7 @@
     "name": "Sunwell Lens",
     "description": "A golden lens traps a measure of incoming light. While equipped, grants light flat absorption.",
     "tags": [
-      "light",
+      "lightning",
       "defense",
       "flat"
     ],
@@ -20174,7 +20015,6 @@
     "name": "The Relentless Storm",
     "description": "For each auto attack performed in the last 4 seconds, add Lightning damage to your auto attacks.",
     "tags": [
-      "light",
       "lightning",
       "auto-attack",
       "periodic",
@@ -20215,7 +20055,7 @@
     "type": "normal",
     "image": "/relics/thunder-clause.svg",
     "tags": [
-      "light",
+      "lightning",
       "counter",
       "trigger",
       "stacking"
@@ -20677,7 +20517,7 @@
     "name": "Verdant Rhythm",
     "description": "A living rhythm that increases health regeneration by percentage.",
     "tags": [
-      "hp",
+      "health",
       "regen",
       "percent"
     ],
@@ -20710,7 +20550,7 @@
     "name": "Vital Core",
     "description": "A compact core that reinforces the bearer's maximum vitality.",
     "tags": [
-      "hp"
+      "health"
     ],
     "tier": "uncommon",
     "type": "normal",
@@ -20741,7 +20581,7 @@
     "name": "Vital Pulse",
     "description": "A warm pulse that steadily improves health regeneration.",
     "tags": [
-      "hp",
+      "health",
       "regen",
       "flat"
     ],

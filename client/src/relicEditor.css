@@ -5,3 +5,5 @@
 
 /* Non-blocking fallback status; explicit dismiss and reload, no gameplay modal. */
 .relic-data-notice{position:fixed;bottom:16px;left:16px;z-index:60;max-width:420px;width:calc(100vw - 32px);padding:12px 16px;border:1px solid #8b7445;border-radius:8px;background:#242019;color:#f0e6d0;box-shadow:0 2px 8px #0004;font:14px/1.5 system-ui,sans-serif;box-sizing:border-box}.relic-data-notice p{margin:4px 0 8px;color:#d3c6ae}.relic-data-notice div{display:flex;gap:8px;flex-wrap:wrap}.relic-data-notice button{min-height:44px;border:1px solid #8b7445;border-radius:4px;padding:8px 12px;background:#342b1d;color:#f0e6d0;cursor:pointer;font:inherit}.relic-data-notice button:focus-visible{outline:2px solid #8bbdeb;outline-offset:2px}
+
+.relic-editor-template.relic-editor-general{max-width:560px;padding:8px;gap:6px;margin-bottom:10px}.relic-editor-template.relic-editor-general .relic-editor-connection{padding:8px;margin-bottom:8px;gap:8px}.relic-editor-template.relic-editor-general textarea{min-height:72px}

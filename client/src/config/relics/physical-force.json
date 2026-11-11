@@ -27,7 +27,7 @@
       "trigger": "onEquipe",
       "act": "addFlatStat",
       "parameters": {
-        "stat": "elements.physical.bleedChance"
+        "stat": "bleedChance"
       },
       "values": [20, 40, 60, 80, 100]
     }

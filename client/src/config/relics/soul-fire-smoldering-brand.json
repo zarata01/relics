@@ -20,7 +20,7 @@
         "parameters": {}
       },
       "parameters": {
-        "stat": "elements.fire.igniteChance"
+        "stat": "burnChance"
       },
       "values": [
         8,

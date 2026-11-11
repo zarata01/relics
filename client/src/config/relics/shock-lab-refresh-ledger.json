@@ -8,12 +8,10 @@
   "maxLevel": 5,
   "image": "/relics/shock-lab-refresh-ledger.svg",
   "tags": [
-    "light",
+    "lightning",
     "mana",
     "stacking",
-    "counter",
-    "developer",
-    "test"
+    "counter"
   ],
   "behaviors": [
     {

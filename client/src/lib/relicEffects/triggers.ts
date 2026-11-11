@@ -2,9 +2,10 @@ import type { IncomingHitDetails } from "@/lib/damage/types";
 import type { Creature } from "@/lib/creature";
 import type { RelicEffect, RelicTrigger } from "@/lib/relicTypes";
 import type { ActiveRelicEffectState } from "./runtime";
-import { executeAct } from "./acts";
+import { executeAct, executeEventAct } from "./acts";
 import { conditionIsMet } from "./conditions";
 import type { AddFlatStatState } from "./addFlatStat/types";
+import { reserveEffectInternalCooldown, rollbackEffectInternalCooldown } from "./internalCooldown";
 
 export type TriggerContext = {
   creature: Creature;
@@ -65,7 +66,7 @@ export function runTrigger(context: TriggerContext) {
   const trigger = entry.effect.trigger;
   const triggerHandler = triggerHandlers[trigger];
   if (!triggerHandler || !triggerHandler(context)) return undefined;
-  return executeAct({
+  const actContext = {
     creature,
     effect: entry.effect,
     level,
@@ -74,5 +75,12 @@ export function runTrigger(context: TriggerContext) {
     state: entry.state as AddFlatStatState | undefined,
     previousDynamicValue: entry.periodicState?.lastApplied ?? 0,
     incomingHit: context.incomingHit,
-  });
+  };
+  const reservation = reserveEffectInternalCooldown(creature, entry, level);
+  if (reservation === null) return undefined;
+  const result = ["gainFlatAmountStat", "reduceCooldown"].includes(entry.effect.act)
+    ? executeEventAct(actContext)
+    : executeAct(actContext);
+  if (result === undefined) rollbackEffectInternalCooldown(entry, reservation);
+  return result;
 }

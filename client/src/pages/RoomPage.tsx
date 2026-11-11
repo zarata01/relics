@@ -267,6 +267,7 @@ import {
   restoreRelic,
   triggerRelicEffects,
   updateConditionalRelicEffects,
+  updateTimedPeriodicRelicEffects,
   updatePeriodicResourceActions,
   updatePeriodicRelicEffects,
   type ActiveRelicState,
@@ -275,6 +276,7 @@ import {
   reduceSkillCooldowns,
   type ReduceCooldownResult,
 } from "@/lib/relicEffects/reduceCooldown";
+import { isReduceCooldownAction, subscribeRelicActionResults } from "@/lib/relicEffects/actionEvents";
 import {
   enqueueSpellProgram,
   advanceSpellPrograms,
@@ -1736,6 +1738,15 @@ function RoomCombat({
     ]
   );
 
+  useEffect(
+    () => subscribeRelicActionResults(({ creature, result }) => {
+      if (!isReduceCooldownAction(result)) return;
+      if (creature !== player && !enemies.includes(creature)) return;
+      applyCooldownAction(creature, result);
+    }),
+    [player, enemies, applyCooldownAction]
+  );
+
   const processDodgeRelics = useCallback(
     (owner: Creature, projectileId: string) => {
       const eventId = `${owner.id}:${projectileId}`;
@@ -2621,11 +2632,13 @@ function RoomCombat({
             player,
             activePlayerRelics
           );
+          if (updateTimedPeriodicRelicEffects(player, activePlayerRelics, now)) changed = true;
           for (const enemy of enemies.filter(
             item => item.isAlive() && !deadCreatureIds.current.has(item.id)
           )) {
             const owned = getOwnedRelics(enemy);
             if (updateConditionalRelicEffects(enemy, owned)) changed = true;
+            if (updateTimedPeriodicRelicEffects(enemy, owned, now)) changed = true;
           }
           if (changed) refreshRoom(n => n + 1);
         }

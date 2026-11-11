@@ -7,10 +7,7 @@
   "image": "/relics/battle-lab-cinder-capacitor.svg",
   "tags": [
     "battle",
-    "developer",
-    "test",
-    "resource",
-    "formula"
+    "resource"
   ],
   "maxLevel": 5,
   "effects": [

@@ -7,9 +7,7 @@
   "image": "/relics/battle-lab-counter-stack-conditions.svg",
   "tags": [
     "battle",
-    "conditions",
-    "developer",
-    "test"
+    "conditions"
   ],
   "maxLevel": 5,
   "effects": [

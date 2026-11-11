@@ -4,8 +4,7 @@
   "description": "Deepen the independent extra-shard roll and restore mana after each credited kill. Chaos cannot award the same death twice.",
   "tags": [
     "soul",
-    "chaos",
-    "dice"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

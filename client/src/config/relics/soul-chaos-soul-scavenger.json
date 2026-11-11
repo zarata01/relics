@@ -4,8 +4,7 @@
   "description": "On each enemy kill, chance to uncover one extra soul shard, even when the ordinary drop yields none.",
   "tags": [
     "soul",
-    "chaos",
-    "gem"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

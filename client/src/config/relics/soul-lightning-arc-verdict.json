@@ -4,7 +4,6 @@
   "description": "Fresh Shock applications trigger a free Lightning spear from above into that enemy. Damage snapshots current mana before casting; already-Shocked refreshes cannot retrigger it.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "offense",
     "shock",

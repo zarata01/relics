@@ -11,9 +11,7 @@
     "tags": [
       "fire",
       "offense",
-      "control",
-      "developer",
-      "test"
+      "control"
     ],
     "stats": {
       "fire.flatDamage": [
@@ -46,9 +44,7 @@
       "fire",
       "control",
       "stacking",
-      "trigger",
-      "developer",
-      "test"
+      "trigger"
     ],
     "stats": {
       "burn.durationPercent": [
@@ -117,9 +113,7 @@
     "tags": [
       "fire",
       "speed",
-      "control",
-      "developer",
-      "test"
+      "control"
     ],
     "stats": {
       "dot.tickSpeedPercent": [
@@ -150,9 +144,7 @@
     "tags": [
       "fire",
       "control",
-      "trigger",
-      "developer",
-      "test"
+      "trigger"
     ],
     "stats": {
       "burn.instantPercent": [
@@ -177,9 +169,7 @@
       "fire",
       "cold",
       "trigger",
-      "counter",
-      "developer",
-      "test"
+      "counter"
     ],
     "spells": {
       "relayBolt": {
@@ -259,9 +249,7 @@
     "tags": [
       "fire",
       "cold",
-      "offense",
-      "developer",
-      "test"
+      "offense"
     ],
     "stats": {
       "thermalShatter.damagePercent": [
@@ -287,9 +275,7 @@
       "cold",
       "mana",
       "counter",
-      "stacking",
-      "developer",
-      "test"
+      "stacking"
     ],
     "objectives": [
       {
@@ -347,9 +333,7 @@
     "tags": [
       "fire",
       "cold",
-      "control",
-      "developer",
-      "test"
+      "control"
     ],
     "stats": {
       "fire.flatDamage": [
@@ -380,11 +364,9 @@
     "maxLevel": 5,
     "image": "/relics/shock-lab-long-circuit.svg",
     "tags": [
-      "light",
+      "lightning",
       "control",
-      "utility",
-      "developer",
-      "test"
+      "utility"
     ],
     "stats": {
       "shock.extraDurationSeconds": [
@@ -406,12 +388,10 @@
     "maxLevel": 5,
     "image": "/relics/shock-lab-refresh-ledger.svg",
     "tags": [
-      "light",
+      "lightning",
       "mana",
       "stacking",
-      "counter",
-      "developer",
-      "test"
+      "counter"
     ],
     "behaviors": [
       {
@@ -481,10 +461,8 @@
     "maxLevel": 5,
     "image": "/relics/shock-lab-secondary-discharge.svg",
     "tags": [
-      "light",
-      "trigger",
-      "developer",
-      "test"
+      "lightning",
+      "trigger"
     ],
     "spells": {
       "discharge": {
@@ -553,10 +531,8 @@
     "maxLevel": 5,
     "image": "/relics/shock-lab-voltage-dial.svg",
     "tags": [
-      "light",
-      "control",
-      "developer",
-      "test"
+      "lightning",
+      "control"
     ],
     "stats": {
       "lightning.flatDamage": [

@@ -4,7 +4,6 @@
   "description": "Reduce the effect of incoming Shock on yourself. This reduces the damage amplification, not Lightning damage directly, and does not cleanse the ailment.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "defense",
     "shock",

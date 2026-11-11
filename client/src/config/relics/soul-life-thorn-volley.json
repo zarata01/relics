@@ -4,12 +4,11 @@
   "description": "Automatically fire Physical thorns toward the nearest enemy, scaling damage from maximum HP. Projectile count, spread, damage and cooldown use the shared spell modifiers.",
   "tags": [
     "soul",
-    "life",
-    "offense",
     "health",
+    "offense",
     "physical",
     "spell",
-    "projectile"
+    "projectiles"
   ],
   "tier": "common",
   "type": "soul",

@@ -7,8 +7,6 @@
   "image": "/relics/battle-lab-missing-heart.svg",
   "tags": [
     "battle",
-    "developer",
-    "test",
     "health"
   ],
   "maxLevel": 5,

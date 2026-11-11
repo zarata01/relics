@@ -1,4 +1,5 @@
 import { createRelicDataRouter } from "./relicEditor";
+import { createDeveloperAuthoringRouter } from "./developerAuthoring";
 import express from "express";
 import { createServer } from "http";
 import path from "path";
@@ -12,6 +13,7 @@ async function startServer() {
   const server = createServer(app);
 
   app.use("/api", createRelicDataRouter({ projectRoot: path.resolve(__dirname, "..") }));
+  app.use("/api", createDeveloperAuthoringRouter({ projectRoot: path.resolve(__dirname, "..") }));
 
   // Serve static files from dist/public in production
   const staticPath =

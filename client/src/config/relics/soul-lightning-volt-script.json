@@ -4,7 +4,6 @@
   "description": "Adds flat damage only to Lightning components of creature-owned spells.",
   "tags": [
     "soul",
-    "light",
     "lightning",
     "stat"
   ],

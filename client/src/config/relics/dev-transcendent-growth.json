@@ -3,10 +3,9 @@
   "name": "Transcendent Growth",
   "description": "A developer relic that violently amplifies the creature\u2019s vitality, regeneration, and arcane reserves.",
   "tags": [
-    "hp",
+    "health",
     "mana",
     "regen",
-    "test",
     "percent"
   ],
   "tier": "ultimate",

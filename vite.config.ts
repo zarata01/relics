@@ -1,4 +1,5 @@
 import { createRelicDataRouter } from "./server/relicEditor";
+import { createDeveloperAuthoringRouter } from "./server/developerAuthoring";
 import { jsxLocPlugin } from "@builder.io/vite-plugin-jsx-loc";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
@@ -235,6 +236,7 @@ function relicDataApi(): Plugin {
     const api = express();
     api.disable("x-powered-by");
     api.use(createRelicDataRouter({ projectRoot: PROJECT_ROOT, enabled: process.env.RELIC_EDITOR_ENABLED !== "0" }));
+    api.use(createDeveloperAuthoringRouter({ projectRoot: PROJECT_ROOT, enabled: process.env.RELIC_EDITOR_ENABLED !== "0" }));
     server.middlewares.use("/api", (req, res, next) => api(req as express.Request, res as express.Response, next));
   };
   return { name: "persistent-relic-data", configureServer: mount, configurePreviewServer: mount };
@@ -269,6 +271,7 @@ export default defineConfig({
       ".manusvm.computer",
       "localhost",
       "127.0.0.1",
+      ".ngrok-free.app"
     ],
     fs: {
       strict: true,

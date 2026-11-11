@@ -41,13 +41,13 @@ export function calculateFinalStat(baseValue: number, flatBonus: number, percent
   const value = Math.max(minimum, rawValue);
   // Combat rates such as attack speed must retain fractional values (1.5, 2.25, ...).
   if (["additionalTargetedSpellRange", "increasedTargetedSpellRange", "additionalDashCharges", "increasedDashRecoveryRate", "increasedDashDistance", "increasedDashSpeed", "projectiles_auto_aim", "projectiles_auto_aim_rotating_speed", "haste", "increasedProjectileSpellDamage", "increasedProjectileSpellSpeed", "projectileSpellHaste", "reducedProjectileSpellScatter", "additionalAoeSpellRadius", "increasedAoeSpellRadius", "increasedAoeSpellDamage", "aoeSpellHaste", "increasedHealingSpellEffect", "increasedShieldingSpellEffect", "supportSpellHaste", "increasedSupportSpellDuration", "hpRegen", "manaRegen", "hpRegenIntervalSeconds", "manaRegenIntervalSeconds", "can_regenerate_health", "can_heal_by_spells", "regen_when_full_health", "regen_mana_at_full_mana", "damage_taken_from_mana_before_life", "manaEfficiency", "reducedManaSpending", "attackSpeed", "moveSpeed", "additionalSpellRange", "increasedSpellRange", "spellCooldownReductionSeconds", "reducedSpellCooldown"].includes(stat ?? "")) return Math.round(value * 100) / 100;
-  if (["increasedDotDuration","increasedDotTickSpeed"].includes(stat ?? "") || /\.(increasedBurnDuration|increasedBurnTickSpeed|increasedBurnDamage|instantBurnDamagePercent)$/.test(stat ?? "")) return Math.round(value * 10000) / 10000;
+  if (["increasedDotDuration","increasedDotTickSpeed","increasedBurnDuration","increasedBurnTickSpeed","increasedBurnDamage","instantBurnDamagePercent"].includes(stat ?? "")) return Math.round(value * 10000) / 10000;
   if (stat && /(?:chill|freeze|Chill|Freeze|Ailment|ThermalShatter)/.test(stat)) return Math.round(value * 10000) / 10000;
   // Burn intervals/durations must survive ordinary stat reconstruction.
-  if (stat?.endsWith(".igniteTickIntervalSeconds") || stat?.endsWith(".igniteDurationSeconds")) return Math.round(value * 10000) / 10000;
+  if (["burnTickIntervalSeconds", "burnDurationSeconds", "bleedTickIntervalSeconds", "bleedDurationSeconds"].includes(stat ?? "")) return Math.round(value * 10000) / 10000;
   // Keep fractional rates: the default spell coefficient is 0.1, not 0.
   if (stat?.endsWith(".controlAbsorptionCapacityPerPoint") || stat?.endsWith(".controlSpellDamagePercentPerPoint")) return Math.round(value * 10000) / 10000;
-  if (stat?.endsWith(".attackSpeedCooldownConversion") || stat?.endsWith(".increasedShockEffect") || stat?.endsWith(".shockEffect") || stat?.endsWith(".shockDurationSeconds") || stat === "reducedShockEffect") return Math.round(value * 100) / 100;
+  if (stat?.endsWith(".attackSpeedCooldownConversion") || ["increasedShockEffect", "shockEffect", "shockDurationSeconds", "reducedShockEffect"].includes(stat ?? "")) return Math.round(value * 100) / 100;
   return Math.round(value);
 }
 

@@ -3,7 +3,7 @@ import { emitSpellAnimation } from "@/lib/spellAnimations";
 import { effectNodeId, enterEffectNode, canEnterEffectNode } from "@/lib/effectLineage";
 import { clearSecondaryDamage } from "@/lib/secondaryDamage";
 import { subscribeShieldEnd, takeDamageShieldEnds } from "@/lib/shieldEvents";
-import { applyTimedRelicBuff, refreshTransientRelicEffects, clearTransientRelicEffects, transientBuffIndicators } from "@/lib/relicTransientEffects";
+import { applyTimedRelicBuff, refreshTransientRelicEffects, clearTransientRelicEffects, clearTransientRelicEffectsFromSource, transientBuffIndicators } from "@/lib/relicTransientEffects";
 import { gainAutoChainCharge, clearAutoChain, autoChainIndicators } from "@/lib/autoChain";
 import { gainRelicRoomReward, relicRoomType } from "@/lib/relicRoomRewards";
 import { cloneSpellProgramForEcho } from "@/lib/spellPrograms";
@@ -32,6 +32,7 @@ import { subscribeManaSpent } from "@/lib/manaSpending";
 import { subscribeHealing, withHealingContext } from "@/lib/healingEvents";
 import type { Creature } from "@/lib/creature";
 import type { ActiveRelicState, ActiveRelicEffectState } from "@/lib/relicEffects/runtime";
+import type { RelicTrigger } from "@/lib/relicTypes";
 import type { AutoAttackProjectile } from "@/lib/autoAttackProjectile";
 import type { HitResolution } from "@/lib/damage/types";
 import type { RelicSpellDefinition } from "@/lib/relicSpellTypes";
@@ -41,6 +42,9 @@ import { evaluateCombatRule } from "@/lib/combatRules";
 import { getSpellLevelValue, resolveSpellAmount } from "@/lib/spellSystem";
 import { resolveCreatureSpellCooldown } from "@/lib/spellScaling";
 import { emitRelicProc } from "@/lib/relicProcEvents";
+import { emitRelicActionResult } from "@/lib/relicEffects/actionEvents";
+import { reserveEffectInternalCooldown, rollbackEffectInternalCooldown } from "@/lib/relicEffects/internalCooldown";
+import { executeEventAct } from "@/lib/relicEffects/acts";
 import { clearPeriodicAuras } from "@/lib/periodicAuras";
 import { addTemporaryShield, expireTemporaryShields } from "@/lib/temporaryShields";
 export type QueuedRelicCast = {kind:"spreadStatus";snapshot:DamageStatusSnapshot;target:Creature;rangeMeters:number;targets:number;source:ActiveRelicState;entry:ActiveRelicEffectState;lineage:CastLineage} |
@@ -51,6 +55,10 @@ type Status = { id: string; name: string; element: string; stacks: number; expir
 type Runtime = { active: Map<string, ActiveRelicState>; queue: QueuedRelicCast[]; statuses: Map<Creature, Map<string, Status>> };
 const runtimes = new WeakMap<Creature, Runtime>();
 function runtime(c: Creature): Runtime { let r = runtimes.get(c); if (!r) { r = {active:new Map(),queue:[],statuses:new Map()}; runtimes.set(c,r); } return r; }
+/** These direct acts can consume any committed receipt. Spell/stack/structured
+ * acts retain their own schedulers and interception actions retain their hit owner. */
+const GENERIC_RECEIPT_ACTS = new Set(["addFlatStat", "gainFlatAmountStat", "reduceCooldown"]);
+const DIRECT_ADAPTER_TRIGGERS = new Set<RelicTrigger>(["onAutoAttack", "onDodge", "onDash"]);
 export function registerStructuredRelic(c: Creature, active: ActiveRelicState) {
   const previous=runtime(c).active.get(active.relic.id);
   if (previous && previous!==active) unregisterStructuredRelic(c,previous);
@@ -63,7 +71,7 @@ export function registerStructuredRelic(c: Creature, active: ActiveRelicState) {
 export function unregisterStructuredRelic(c: Creature, active: ActiveRelicState) {
   const r = runtime(c); if (r.active.get(active.relic.id) !== active) return;
   clearPeriodicAuras(c,active.relic.id);
-  clearTransientRelicEffects(c,active); clearAutoChain(c,active);
+  clearTransientRelicEffectsFromSource(active); clearAutoChain(c,active);
   removeInvulnerabilitySource(c,active);
   unregisterStackingRelic(c,active); r.active.delete(active.relic.id);
   r.queue = r.queue.filter(q => q.source !== active);
@@ -79,6 +87,7 @@ export function childLineage(parent: CastLineage | undefined, source: string, ta
 type Event = { castReceipt?: SpellCastReceipt; caster: Creature; target?: Creature; projectiles?: AutoAttackProjectile[]; projectile?: AutoAttackProjectile; result?: HitResolution; lineage?: CastLineage; values?: Record<string,number|string>; now: number };
 type ActionContext = Event & { active: ActiveRelicState; entry: ActiveRelicEffectState; mechanic: StructuredRelicMechanic };
 export type StructuredActionHandler = (context: ActionContext) => boolean;
+const MAX_STRUCTURED_SEQUENCE_DEPTH = 4;
 function eventAmount(ctx: Event, key: string): number {
   const value = Number(ctx.values?.[key] ?? (ctx.result as unknown as Record<string, unknown> | undefined)?.[key] ?? ctx.result?.context.data[key] ?? 0);
   return Number.isFinite(value) ? Math.max(0, value) : 0;
@@ -99,6 +108,22 @@ const actions: Record<string, StructuredActionHandler> = {
       if(gained>0){applied=true;if(m.animation)emitSpellAnimation({caster:ally,animation:m.animation,center:{...position},radius:roster.unitsPerMeter*.65,element:"physical"});}
     }
     return applied;
+  },
+  grantAlliesTimedBuff: ctx => {
+    const m=ctx.mechanic;if(m.kind!=="grantAlliesTimedBuff")return false;
+    const roster=getCombatRoster(ctx.caster),origin=roster?.position(ctx.caster);
+    if(!roster || !origin || !Number.isFinite(roster.unitsPerMeter) || roster.unitsPerMeter<=0)return false;
+    const range=m.rangeMeters*roster.unitsPerMeter;let applied=false;
+    for(const ally of new Set(roster.creatures())) {
+      if(!ally.isAlive() || ally.team!==ctx.caster.team || (!m.includeSelf && ally===ctx.caster))continue;
+      const position=roster.position(ally);if(!position || Math.hypot(position.x-origin.x,position.y-origin.y)>range)continue;
+      applied=applyTimedRelicBuff(ally,ctx.active,ctx.entry,ctx.now,m)||applied;
+    }
+    return applied;
+  },
+  curseKiller: ctx => {
+    const m=ctx.mechanic,target=ctx.target;
+    return m.kind==="curseKiller" && !!target && applyDamageStatus(ctx.caster,target,m.statusId,{effectPercent:m.effectPercent?getSpellLevelValue(m.effectPercent,ctx.active.level):undefined,durationSeconds:m.durationSeconds?getSpellLevelValue(m.durationSeconds,ctx.active.level):undefined,lineage:childLineage(ctx.lineage,ctx.active.relic.id,"deathCurse"),allowDeadSource:true},ctx.now);
   },
   consumeStacksAndCast: ctx => {
     const m=ctx.mechanic;if(m.kind!=="consumeStacksAndCast" || m.spell.type!=="projectile" || m.spell.damageClass==="secondary")return false;
@@ -225,6 +250,20 @@ const actions: Record<string, StructuredActionHandler> = {
     return applied;
   },
 };
+/** Execute typed composition, never arbitrary nested acts. Steps share the
+ * parent event context, execute in declaration order, and are bounded to
+ * prevent recursive data from creating unbounded synchronous work. */
+function executeStructuredAction(context: ActionContext, depth = 1): boolean {
+  const mechanic = context.mechanic;
+  if (mechanic.kind !== "sequence") return actions[mechanic.kind]?.(context) ?? false;
+  if (depth > MAX_STRUCTURED_SEQUENCE_DEPTH) return false;
+  let applied = false;
+  for (const step of mechanic.steps) {
+    if (!evaluateCombatRule(step.rules, { caster: context.caster, target: context.target, event: eventFacts(context), level: context.active.level })) continue;
+    applied = executeStructuredAction({ ...context, mechanic: step.mechanic }, depth + 1) || applied;
+  }
+  return applied;
+}
 export function registerStructuredRelicAction(kind: string, handler: StructuredActionHandler) { actions[kind]=handler; }
 function eventFacts(event: Event): Record<string,unknown> {
   return {roomType:relicRoomType(event.caster),...event.values,...(event.castReceipt ? spellCastFacts(event.castReceipt) : {}),damage:event.result?.context.data.damageFacts,
@@ -258,7 +297,7 @@ function eventFacts(event: Event): Record<string,unknown> {
       castId:event.castReceipt?.id ?? event.projectile?.castId ?? event.projectiles?.[0]?.castId,
       spellId:event.castReceipt?.spellId ?? event.projectile?.spellId ?? event.projectiles?.[0]?.spellId,phase:event.projectile?.phase ?? "outward",tags:event.lineage?.tags ?? [],depth:event.lineage?.depth ?? 0};
 }
-function dispatch(trigger: CompletedBattleTrigger, event: Event) {
+function dispatch(trigger: RelicTrigger, event: Event) {
   if (!event.caster.isAlive() && trigger!=="onDeath") return;
   const facts=eventFacts(event);
   const incomingHit=event.projectile && (DEFENDER_BATTLE_TRIGGERS as readonly string[]).includes(trigger) ? {
@@ -271,14 +310,27 @@ function dispatch(trigger: CompletedBattleTrigger, event: Event) {
   for (const active of Array.from(runtime(event.caster).active.values())) for (const entry of active.effects) {
     if (!isActive(event.caster,active)) break;
     // A finalized corpse cannot enqueue normal casts, revive itself or earn resources.
-    // Only immediate living-ally grants have a real posthumous executor.
-    if(trigger==="onDeath" && (entry.effect.act!=="structured" || entry.effect.mechanic?.kind!=="grantAlliesResource"))continue;
+    // Only immediate living-recipient effects have a real posthumous executor.
+    // A sequence is schema-limited to those same leaf mechanics.
+    if(trigger==="onDeath" && (entry.effect.act!=="structured" || !["grantAlliesResource","grantAlliesTimedBuff","curseKiller","sequence"].includes(entry.effect.mechanic?.kind??"")))continue;
     if (entry.effect.trigger === trigger && entry.effect.mechanic?.kind === "gainResourceByFormula") {
       executeFormulaResourceGain(active,entry,{creature:event.caster,target:event.target,facts,incomingHit,lineage:event.lineage,now:event.now});
       continue;
     }
     if (entry.effect.trigger === trigger && isCompletedResourceGain(entry.effect)) {
-      executeCompletedResourceGain(active,entry,{creature:event.caster,target:event.target,trigger,facts,incomingHit,lineage:event.lineage});
+      executeCompletedResourceGain(active,entry,{creature:event.caster,target:event.target,trigger:trigger as CompletedBattleTrigger,facts,incomingHit,lineage:event.lineage,now:event.now});
+      continue;
+    }
+    if (entry.effect.trigger === trigger && GENERIC_RECEIPT_ACTS.has(entry.effect.act) && !DIRECT_ADAPTER_TRIGGERS.has(trigger)) {
+      const node = effectNodeId(event.caster.id, active.relic.id, active.effects.indexOf(entry));
+      if (!canEnterEffectNode(event.lineage, node)) continue;
+      const reservation=reserveEffectInternalCooldown(event.caster,entry,active.level,event.now);
+      if(reservation===null)continue;
+      const lineage = enterEffectNode(event.lineage, node, active.relic.id, "genericDirectAction")!;
+      const result = executeEventAct({ creature: event.caster, target: event.target, event: facts, incomingHit, lineage, effect: entry.effect, level: active.level, relicId: active.relic.id, trigger });
+      if (result && typeof result === "object" && "kind" in result && result.kind === "reduceCooldown") emitRelicActionResult(event.caster, active.relic, result);
+      if (result && typeof result === "object" && "applied" in result && result.applied > 0) emitRelicProc(event.caster, active.relic);
+      if (!result || (typeof result === "object" && "applied" in result && result.applied <= 0)) rollbackEffectInternalCooldown(entry,reservation);
       continue;
     }
     if (entry.effect.trigger === trigger && entry.effect.act === "castSpell" && entry.effect.spell &&
@@ -307,13 +359,21 @@ function dispatch(trigger: CompletedBattleTrigger, event: Event) {
       typeof pair[1] === "string" || (typeof pair[1] === "number" && Number.isFinite(pair[1])))) : event.values;
     const applied = withHealingContext(event.caster, { source: event.caster, reason: "relic",
       sourceId: active.relic.id, lineage: actionLineage },
-      () => actions[m.kind]?.({...event,lineage:actionLineage,values:actionValues,active,entry,mechanic:m}));
+      () => executeStructuredAction({...event,lineage:actionLineage,values:actionValues,active,entry,mechanic:m}));
     if (!applied) {
       entry.mechanicReadyAt = previousReadyAt; entry.mechanicCooldownMs = previousCooldown;
       continue;
     }
     if (m.kind === "grantAlliesResource" || m.kind === "grantInvulnerability" || m.kind === "refundManaCost" || m.kind === "grantTemporaryShield" || m.kind === "grantElementalShield" || m.kind === "gainResourceFromEvent" || m.kind === "gainResource" || m.kind === "absorbHitDamage") emitRelicProc(event.caster,active.relic);
   }
+}
+/**
+ * Publishes a committed trigger that has no hit/cast receipt of its own.
+ * Event producers use this for facts such as a successful dash; the regular
+ * effect runtime still owns ordinary action results such as cooldown changes.
+ */
+export function notifyRelicTrigger(caster: Creature, trigger: RelicTrigger, target?: Creature) {
+  dispatch(trigger, { caster, target, now: gameClock.wallNow() });
 }
 /** Only the new formula resource mechanic uses these extra routes. Existing
  * structured kinds and stack event notifications are not replayed here. */
@@ -351,7 +411,9 @@ export function tryPreventCreatureDeath(caster: Creature, target?: Creature, lin
     const seconds=getSpellLevelValue(m.invulnerabilitySeconds,active.level),cooldown=Math.max(0,resolveCreatureSpellCooldown(caster,getSpellLevelValue(m.cooldown,active.level)))*1000;
     if(!Number.isFinite(seconds) || seconds<0 || !Number.isFinite(cooldown))continue;
     entry.mechanicCooldownMs=cooldown;entry.mechanicReadyAt=now+cooldown;
-    caster.stats.currentHp=1;
+    const hpPercent=m.healthPercent ? getSpellLevelValue(m.healthPercent,active.level) : undefined;
+    caster.stats.currentHp=hpPercent === undefined ? 1 : Math.max(1,Math.min(caster.stats.maxHp,caster.stats.maxHp*hpPercent/100));
+    if(m.manaPercent!==undefined){const manaPercent=getSpellLevelValue(m.manaPercent,active.level);if(Number.isFinite(manaPercent))caster.stats.currentMana=Math.max(caster.stats.currentMana,Math.min(caster.stats.maxMana,caster.stats.maxMana*manaPercent/100));}
     if(seconds>0)grantInvulnerability(caster,active,seconds,now);
     emitRelicProc(caster,active.relic);return active.relic.name;
   }
@@ -439,7 +501,7 @@ export function notifyResolvedHit(projectile: AutoAttackProjectile,target: Creat
   if (result.hpDamage>0) dispatch("onHpDamageTaken",{caster:target,target:projectile.attacker,projectile,result,lineage:projectile.lineage,now});
 }
 function tryFireSpread(projectile:AutoAttackProjectile,target:Creature,result:HitResolution,now:number){
- const chance=Math.min(100,Math.max(0,Number(projectile.attacker.stats.elements.fire?.burnSpreadChance??0)+(projectile.burnModifiers?.spreadChance??0)));
+ const chance=Math.min(100,Math.max(0,Number(projectile.attacker.stats.burnSpreadChance??0)+(projectile.burnModifiers?.spreadChance??0)));
  if(result.context.data.fireSpreadEligible!==true||projectile.damageClass==="secondary"||!Number.isFinite(chance)||Math.random()*100>=chance)return;
  const roster=getCombatRoster(projectile.attacker),origin=roster?.position(target);if(!roster||!origin)return;
  const range=FIRE_SPREAD.rangeMeters*roster.unitsPerMeter;
@@ -476,7 +538,8 @@ export function drainStructuredRelicQueue(caster: Creature, now=gameClock.wallNo
 export function announceStructuredProc(caster: Creature, active: ActiveRelicState) { if (isActive(caster,active)) emitRelicProc(caster,active.relic); }
 export function announceProjectileReturn(p: AutoAttackProjectile) { const id=p.returnBehavior?.sourceRelicId; const a=id?runtime(p.attacker).active.get(id):undefined; if (a) emitRelicProc(p.attacker,a.relic); }
 export function getCasterStatusIndicators(caster: Creature,now=gameClock.wallNow()) {
-  return [...autoChainIndicators(caster),...transientBuffIndicators(caster,now), ...getDamageStatusIndicators(caster,now), ...getAilmentIndicators(caster,now), ...Array.from(runtime(caster).statuses.entries()).flatMap(([target,list])=>Array.from(list.values()).filter(s=>s.expiresAt>now && target.isAlive()).map(s=>({target,name:s.name,element:s.element,stacks:s.stacks})))];
+  const ailmentIndicators=getAilmentIndicators(caster,now).filter(status=>status.id!=="bleed");
+  return [...autoChainIndicators(caster),...transientBuffIndicators(caster,now), ...getDamageStatusIndicators(caster,now), ...ailmentIndicators, ...Array.from(runtime(caster).statuses.entries()).flatMap(([target,list])=>Array.from(list.values()).filter(s=>s.expiresAt>now && target.isAlive()).map(s=>({target,name:s.name,element:s.element,stacks:s.stacks})))];
 }
 
 export function notifyDamageShieldEnds(projectile:AutoAttackProjectile,target:Creature,result:HitResolution,now=gameClock.wallNow()){

@@ -5,7 +5,7 @@ import type { AutoAttackProjectile } from "@/lib/autoAttackProjectile";
 import type { HitResolution } from "@/lib/damage/types";
 import type { CastLineage } from "@/lib/structuredRelicTypes";
 export type DamageStatusDefinition={id:string;name:string;element:string;chanceStat:string;effectStat:string;durationStat:string;reducedEffectStat?:string;effectivenessStat?:string};
-export const SHOCK_DEFINITION:DamageStatusDefinition={id:"shock",name:"Shock",element:"light",chanceStat:"elements.light.shockChance",effectStat:"elements.light.shockEffect",effectivenessStat:"elements.light.increasedShockEffect",durationStat:"elements.light.shockDurationSeconds",reducedEffectStat:"reducedShockEffect"};
+export const SHOCK_DEFINITION:DamageStatusDefinition={id:"shock",name:"Shock",element:"light",chanceStat:"shockChance",effectStat:"shockEffect",effectivenessStat:"increasedShockEffect",durationStat:"shockDurationSeconds",reducedEffectStat:"reducedShockEffect"};
 const definitions=new Map([[SHOCK_DEFINITION.id,SHOCK_DEFINITION]]);
 export function registerDamageStatusDefinition(definition:DamageStatusDefinition){definitions.set(definition.id,definition);}
 export type DamageStatusSnapshot={id:string;effectPercent:number;durationSeconds:number};
@@ -36,8 +36,8 @@ export function getDamageStatusFacts(target:Creature,now=gameClock.wallNow()):Re
 export function snapshotDamageStatus(target:Creature,id:string,now=gameClock.wallNow()):DamageStatusSnapshot|undefined{
  pruneDamageStatuses(target,now);const s=incoming.get(target)?.get(id);return s?{id,effectPercent:s.effectPercent,durationSeconds:s.durationSeconds}:undefined;
 }
-export function applyDamageStatus(source:Creature,target:Creature,id:string,options:{effectPercent?:number;durationSeconds?:number;lineage?:CastLineage}={},now=gameClock.wallNow()){
- const definition=definitions.get(id);if(!definition||avoidsAilment(target,id)||!source.isAlive()||!target.isAlive()||source.team===target.team)return false;
+export function applyDamageStatus(source:Creature,target:Creature,id:string,options:{effectPercent?:number;durationSeconds?:number;lineage?:CastLineage;allowDeadSource?:boolean}={},now=gameClock.wallNow()){
+ const definition=definitions.get(id);if(!definition||avoidsAilment(target,id)||(!options.allowDeadSource&&!source.isAlive())||!target.isAlive()||source.team===target.team)return false;
  const amount=options.effectPercent??(read(source,definition.effectStat)+read(source,definition.effectivenessStat));
  const duration=options.durationSeconds??read(source,definition.durationStat);
  if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(duration)||duration<=0)return false;

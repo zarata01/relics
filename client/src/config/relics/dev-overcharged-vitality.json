@@ -3,10 +3,9 @@
   "name": "Overcharged Vitality",
   "description": "A developer relic that floods the creature with an absurd reserve of life and mana.",
   "tags": [
-    "hp",
+    "health",
     "mana",
-    "regen",
-    "test"
+    "regen"
   ],
   "tier": "ultimate",
   "type": "test",

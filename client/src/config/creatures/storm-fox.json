@@ -53,9 +53,9 @@
     },
     "maxHeld": 1,
     "allowedRelicTags": [
-      "light",
+      "lightning",
       "physical",
-      "hp",
+      "health",
       "offense",
       "defense",
       "regen"

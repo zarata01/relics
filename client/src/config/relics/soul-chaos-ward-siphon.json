@@ -4,8 +4,7 @@
   "description": "After dodging, recover a counterspell charge when the cooldown is ready.",
   "tags": [
     "soul",
-    "chaos",
-    "ward"
+    "chaos"
   ],
   "tier": "common",
   "type": "soul",

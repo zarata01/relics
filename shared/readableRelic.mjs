@@ -33,10 +33,12 @@ export function isReadableRelic(value){return !!value && typeof value==='object'
 export function readableStatPath(value){
  let path=text(value,'stat');
  path=path.replace(/^lightning\./,'elements.light.').replace(/^(fire|cold|chaos|physical)\./,'elements.$1.');
- const aliases={ 'burn.chance':'elements.fire.igniteChance', 'burn.durationPercent':'elements.fire.increasedBurnDuration',
-  'burn.tickSpeedPercent':'elements.fire.increasedBurnTickSpeed', 'burn.instantPercent':'elements.fire.instantBurnDamagePercent',
-  'shock.chance':'elements.light.shockChance', 'shock.effectiveness':'elements.light.increasedShockEffect',
-  'shock.extraDurationSeconds':'elements.light.shockDurationSeconds', 'freeze.chance':'elements.cold.freezeChance',
+ const aliases={ 'burn.chance':'burnChance', 'burn.durationSeconds':'burnDurationSeconds', 'burn.tickIntervalSeconds':'burnTickIntervalSeconds', 'burn.damagePercent':'burnDamagePercent', 'burn.durationPercent':'increasedBurnDuration',
+  'burn.tickSpeedPercent':'increasedBurnTickSpeed', 'burn.damageIncreasePercent':'increasedBurnDamage', 'burn.instantPercent':'instantBurnDamagePercent', 'burn.spreadChance':'burnSpreadChance',
+  'bleed.chance':'bleedChance', 'bleed.durationSeconds':'bleedDurationSeconds', 'bleed.tickIntervalSeconds':'bleedTickIntervalSeconds', 'bleed.damagePercent':'bleedDamagePercent',
+  'chill.chance':'chillChance', 'chill.effect':'chillEffect', 'chill.extraEffect':'additionalChillEffect', 'chill.effectiveness':'increasedChillEffectiveness', 'chill.durationSeconds':'chillDurationSeconds', 'chill.durationPercent':'increasedChillDuration',
+  'freeze.chance':'freezeChance', 'freeze.durationSeconds':'freezeDurationSeconds', 'freeze.durationPercent':'increasedFreezeDuration',
+  'shock.chance':'shockChance', 'shock.effect':'shockEffect', 'shock.effectiveness':'increasedShockEffect', 'shock.durationSeconds':'shockDurationSeconds', 'shock.extraDurationSeconds':'shockDurationSeconds',
   'thermalShatter.damagePercent':'increasedThermalShatterDamage', 'dot.tickSpeedPercent':'increasedDotTickSpeed' };
  path=own(aliases,path)?aliases[path]:path;
  if(path.split('.').some(k=>dangerous.has(k)))fail('stat','Unsafe property path');return path;
