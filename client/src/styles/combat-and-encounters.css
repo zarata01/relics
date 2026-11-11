@@ -392,7 +392,7 @@
   display: block;
   width: 92px;
   height: 72px;
-  background: url("/caches/cache-chest-types.png") center / 300% 100% no-repeat;
+  background: url("/images/caches/cache-chest-types.png") center / 300% 100% no-repeat;
   filter: drop-shadow(0 4px 8px rgb(0 0 0 / 55%));
 }
 .cache-chest-free {

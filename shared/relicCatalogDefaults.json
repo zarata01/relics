@@ -2800,7 +2800,7 @@
         "trigger": "periodically",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.cold.freezeChance"
+          "stat": "freezeChance"
         },
         "values": [
           5,
@@ -2840,7 +2840,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.cold.freezeChance"
+          "stat": "freezeChance"
         },
         "values": [
           5,
@@ -3027,7 +3027,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.cold.additionalChillEffect"
+          "stat": "additionalChillEffect"
         },
         "values": [
           3,
@@ -3041,7 +3041,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.cold.increasedChillDuration"
+          "stat": "increasedChillDuration"
         },
         "values": [
           10,
@@ -3083,7 +3083,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.cold.chillChance"
+          "stat": "chillChance"
         },
         "values": [
           100,
@@ -3097,7 +3097,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.cold.additionalChillEffect"
+          "stat": "additionalChillEffect"
         },
         "values": [
           0,
@@ -3139,7 +3139,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.cold.freezeChance"
+          "stat": "freezeChance"
         },
         "values": [
           100,
@@ -3250,7 +3250,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.cold.chillChance"
+          "stat": "chillChance"
         },
         "values": [
           20,
@@ -3360,7 +3360,7 @@
         ],
         "mechanic": {
           "kind": "maintainStatFormula",
-          "stat": "elements.cold.freezeDurationSeconds",
+          "stat": "freezeDurationSeconds",
           "amount": {
             "calc": "multiply",
             "values": [
@@ -4831,7 +4831,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.fire.igniteChance"
+          "stat": "burnChance"
         },
         "values": [
           100,
@@ -4845,7 +4845,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.fire.burnSpreadChance"
+          "stat": "burnSpreadChance"
         },
         "values": [
           20,
@@ -4876,7 +4876,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.fire.increasedBurnDuration"
+          "stat": "increasedBurnDuration"
         },
         "values": [
           25,
@@ -4986,7 +4986,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.fire.increasedBurnTickSpeed"
+          "stat": "increasedBurnTickSpeed"
         },
         "values": [
           15,
@@ -5016,7 +5016,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.fire.instantBurnDamagePercent"
+          "stat": "instantBurnDamagePercent"
         },
         "values": [
           10,
@@ -6550,7 +6550,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.light.shockChance"
+          "stat": "shockChance"
         },
         "values": [
           100,
@@ -6564,7 +6564,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.light.increasedShockEffect"
+          "stat": "increasedShockEffect"
         },
         "values": [
           0,
@@ -7512,7 +7512,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.physical.bleedChance"
+          "stat": "bleedChance"
         },
         "values": [
           20,
@@ -8480,7 +8480,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.fire.igniteChance"
+          "stat": "burnChance"
         },
         "values": [
           100,
@@ -8494,7 +8494,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.cold.freezeChance"
+          "stat": "freezeChance"
         },
         "values": [
           100,
@@ -8524,7 +8524,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.light.shockDurationSeconds"
+          "stat": "shockDurationSeconds"
         },
         "values": [
           1,
@@ -8820,7 +8820,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.light.shockChance"
+          "stat": "shockChance"
         },
         "values": [
           100,
@@ -8834,7 +8834,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.light.increasedShockEffect"
+          "stat": "increasedShockEffect"
         },
         "values": [
           0,
@@ -14315,7 +14315,7 @@
           "parameters": {}
         },
         "parameters": {
-          "stat": "elements.fire.igniteChance"
+          "stat": "burnChance"
         },
         "values": [
           8,
@@ -16710,7 +16710,7 @@
           "parameters": {}
         },
         "parameters": {
-          "stat": "elements.light.shockChance"
+          "stat": "shockChance"
         },
         "values": [
           15,
@@ -17126,7 +17126,7 @@
           "parameters": {}
         },
         "parameters": {
-          "stat": "elements.light.increasedShockEffect"
+          "stat": "increasedShockEffect"
         },
         "values": [
           20,
@@ -19618,7 +19618,7 @@
         "trigger": "onEquipe",
         "act": "addFlatStat",
         "parameters": {
-          "stat": "elements.light.shockChance"
+          "stat": "shockChance"
         },
         "values": [
           5,

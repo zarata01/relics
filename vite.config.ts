@@ -216,14 +216,26 @@ function externalImages(urlPrefix: string, directory: string): Plugin {
   };
 }
 
-function progressionTreeImages(): Plugin {
-  const images = process.env.PROGRESSION_TREE_IMAGES_DIR || path.join(PROJECT_ROOT, "images", "progressiontree");
-  return externalImages("/images/progressiontree", images);
-}
-
-function backgroundImages(): Plugin {
-  const images = path.join(PROJECT_ROOT, "images", "backgrounds");
-  return externalImages("/images/backgrounds", images);
+function projectImages(): Plugin {
+  const images = path.join(PROJECT_ROOT, "images");
+  const serveImages = express.static(images, { fallthrough: false });
+  const treeOverride = process.env.PROGRESSION_TREE_IMAGES_DIR;
+  const serveTreeOverride = treeOverride ? express.static(treeOverride, { fallthrough: false }) : null;
+  return {
+    name: "external-images",
+    configureServer(server) {
+      if (serveTreeOverride) {
+        server.middlewares.use("/images/progressiontree", (req, res, next) => serveTreeOverride(req as express.Request, res as express.Response, next));
+      }
+      server.middlewares.use("/images", (req, res, next) => serveImages(req as express.Request, res as express.Response, next));
+    },
+    configurePreviewServer(server) {
+      if (serveTreeOverride) {
+        server.middlewares.use("/images/progressiontree", (req, res, next) => serveTreeOverride(req as express.Request, res as express.Response, next));
+      }
+      server.middlewares.use("/images", (req, res, next) => serveImages(req as express.Request, res as express.Response, next));
+    },
+  };
 }
 
 /** Persistent balance editor also works with pnpm dev and pnpm preview. */
@@ -242,7 +254,7 @@ function relicDataApi(): Plugin {
   return { name: "persistent-relic-data", configureServer: mount, configurePreviewServer: mount };
 }
 
-const plugins = [relicDataApi(), progressionTreeImages(), backgroundImages(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy()];
+const plugins = [relicDataApi(), projectImages(), react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy()];
 
 export default defineConfig({
   plugins,

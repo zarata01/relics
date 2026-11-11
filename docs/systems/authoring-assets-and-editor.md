@@ -19,7 +19,7 @@ Other focused configuration includes worlds, creatures, room combat, room spawns
 
 ## Assets
 
-Static files bundled with the client live in `client/public/` and are referenced by public URLs such as `/relics/<id>.svg`. The main-menu, sigil, and world-map artwork is served from `images/backgrounds/` at `/images/backgrounds/<filename>` in development, preview, and production. Check that each JSON asset path exists and that labels/alt text identify the asset. Some user-provided progression-tree artwork is served from a separate configurable folder and is not ordinary bundled source content. Keep generated previews and local user assets out of the game source unless they are approved runtime assets.
+Static files bundled with the client live in `client/public/` and are referenced by public URLs such as `/relics/<id>.svg`. Runtime PNG artwork (including backgrounds, progression trees, altars, caches, archive navigation, and main actions) is organized under `images/` and served at `/images/<folder>/<filename>` in development, preview, and production. Check that each JSON asset path exists and that labels/alt text identify the asset. Progression-tree artwork can be overridden via `PROGRESSION_TREE_IMAGES_DIR` when needed. Keep generated previews and local user assets out of the game source unless they are approved runtime assets.
 
 ## Relic editor
 

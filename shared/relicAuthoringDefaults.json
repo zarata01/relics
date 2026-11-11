@@ -22,7 +22,7 @@
         5
       ],
       "burn.chance": 100,
-      "elements.fire.burnSpreadChance": [
+      "burnSpreadChance": [
         20,
         40,
         60,

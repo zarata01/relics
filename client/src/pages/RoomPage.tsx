@@ -5074,7 +5074,7 @@ function RoomCombat({
                 >
                   {cacheChestOpened && (
                     <>
-                      <img src="/caches/cache-chest-open.png" alt="" />
+                      <img src="/images/caches/cache-chest-open.png" alt="" />
                       <span className="cache-open-burst">
                         <i />
                         <i />
@@ -5169,7 +5169,7 @@ function RoomCombat({
                   style={{ left: ALTAR_POSITION.x, top: ALTAR_POSITION.y }}
                 >
                   <img
-                     src="/altars/blood-altar-sacrifice.png"
+                     src="/images/altars/blood-altar-sacrifice.png"
                      alt="Obsidian altar with a glowing blood basin and ritual bones"
                   />
                 </div>

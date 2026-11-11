@@ -21,9 +21,11 @@ async function startServer() {
       ? path.resolve(__dirname, "public")
       : path.resolve(__dirname, "..", "dist", "public");
 
-  // Keep large player-provided tree art outside dist and the source archive.
-  app.use("/images/progressiontree", express.static(process.env.PROGRESSION_TREE_IMAGES_DIR || path.resolve(__dirname, "..", "images", "progressiontree"), { fallthrough: false }));
-  app.use("/images/backgrounds", express.static(path.resolve(__dirname, "..", "images", "backgrounds"), { fallthrough: false }));
+  // Keep external runtime artwork outside dist and the source archive.
+  if (process.env.PROGRESSION_TREE_IMAGES_DIR) {
+    app.use("/images/progressiontree", express.static(process.env.PROGRESSION_TREE_IMAGES_DIR, { fallthrough: false }));
+  }
+  app.use("/images", express.static(path.resolve(__dirname, "..", "images"), { fallthrough: false }));
   app.use(express.static(staticPath));
 
   // Handle client-side routing - serve index.html for all routes
