@@ -34,7 +34,7 @@ Primary owners:
 | Mechanical descriptions | `client/src/lib/relicEffects/printer.ts`, `relicSpellPrinter.ts` |
 | Effect authoring metadata | `shared/effectDefinitionRegistry.ts` |
 | Direct-action result delivery | `client/src/lib/relicEffects/actionEvents.ts` |
-| Current form creator | `client/src/developerAuthoring/EffectTemplateBuilder.tsx` |
+| Current form creator | `client/src/developer/effect-creator/EffectTemplateBuilder.tsx` |
 
 Effects remain serializable JSON. Runtime state such as cooldown deadlines, pending casts, counters, aura instances, and timed-buff expiration is deliberately not authored or saved inside a definition.
 
@@ -100,7 +100,7 @@ The Effect Creator exposes this distinction directly: a periodic resource gain o
 | `giveStatsBasedOnStack` | stack ID, granted stat, multiply operation | source relic ID, condition | Equip grants reversible stat; completed events restore only allowed current pools. |
 | `modifyHealingBasedOnStack` | stack ID, healing mode, rank values | condition/rule | Only `onHealingAttempt`; changes an offer before restoration. |
 | `grantStacks` | destination relic ID, stack ID, integer values | condition/rule | Only stack-event routes; never arbitrary fractional stack grants. |
-| `reduceCooldown` | target mode, amount unit, rank values or `amount` formula | specific spell ID; periodic interval | All active timers, exact last-used slot, or a specific spell; milliseconds or base-cooldown percent. Any supported committed trigger can request the reduction. |
+| `reduceCooldown` | target mode, amount unit, rank values or `amount` formula | specific spell ID or ordinary spell slot 1–5; periodic interval | All active timers, exact last-used slot, a specific spell, or one ordinary skill slot; milliseconds or base-cooldown percent. Any supported committed trigger can request the reduction. |
 | `castSpell` | complete embedded spell definition | condition/rule | Periodic, event, auto, avoidance, and interception paths as validated. |
 | `dodgeHit` | none | incoming-hit condition | Only marks the current eligible incoming hit as dodged; never grants future chance. |
 | `structured` | one mechanic payload | effect condition/rule | See structured-mechanic table. |
@@ -132,7 +132,7 @@ It can also express values such as `event.healing × 2 + 10` without introducing
 
 ### Direct action amounts
 
-Direct numeric actions may omit `amount` and use their ordinary rank `values`, or supply one safe `RuleValue` formula. A formula replaces the direct rank amount and can use rank arrays through `{ "levels": [...] }`, current caster/target values, and only the facts emitted by the selected trigger. For example, restoring 50% of an actual heal as maximum HP is represented as:
+Direct numeric actions may omit `amount` and use their ordinary rank `values`, or supply one safe `RuleValue` formula. A formula replaces the direct rank amount and can use rank arrays through `{ "levels": [...] }`, current caster/target values, and only the facts emitted by the selected trigger. For example, granting maximum HP equal to 50% of an actual heal is represented as:
 
 ```json
 {

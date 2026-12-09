@@ -80,7 +80,7 @@ export function describeShrineChallenge(definition:GameplayShrineDefinition,leve
   return [`+${rules.extraGuardians ?? 0} guardian roster slots (seed cap ${rules.maxGuardians ?? "world default"}; expanded into three waves) · +${rules.extraLevels ?? 0} levels (legacy campaign cap; uncapped in endless worlds) · +${rules.extraRelics ?? 0} equipped relic (eligible pool cap)`,...describeShrineBlessings([...resolveModifiers(rules.fortification ?? [],level),...resolveModifiers(rules.monsterOnlyModifiers ?? [],level)]).map(label=>`Guardians only: ${label}`)];
 }
 export function applyShrineBlessings(creature:Creature,blessings:readonly ShrineBlessing[]) {
-  creature.withDeferredAbsorptionRecalculation(()=>{for(const blessing of blessings)creature.ChangeStat(blessing.stat,blessing.amount);});
+  creature.withDeferredAbsorptionRecalculation(()=>{for(const blessing of blessings)creature.changeStat(blessing.stat,blessing.amount);});
 }
 export function createShrineRoomState(seed:string,layer:number):ShrineRoomState {
   const pool=getShrineCatalog().filter(definition=>Number.isFinite(definition.weight) && definition.weight>0 && layer>=(definition.minLayer ?? 0));

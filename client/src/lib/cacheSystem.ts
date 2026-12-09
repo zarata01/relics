@@ -60,7 +60,7 @@ export function claimCache(run:Run,roomId:string):Run {
   const rewards=state.rewards.map(reward=>reward.kind==="relic" && Number(relicLevels[reward.relicId])>0 ? {kind:"stat" as const,stat:"maxHp",amount:3} : reward);
   const ledger=emptyRoomRewardLedger();
   for(const reward of rewards){
-    if(reward.kind==="stat")player.ChangeStat(reward.stat,reward.amount);
+    if(reward.kind==="stat")player.changeStat(reward.stat,reward.amount);
     else if(reward.kind==="currency" && reward.currency==="bloodShards")ledger.bloodShards+=reward.amount;
     else if(reward.kind==="relic"){
       const relic=ALL_RELICS.find(item=>item.id===reward.relicId);

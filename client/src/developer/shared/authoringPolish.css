@@ -1,0 +1,18 @@
+/* Shared, scoped developer-authoring visual language. Gameplay pages are unaffected. */
+:is(.effect-creator,.spell-creator,.soul-creator) { font-size:16px; line-height:1.5; }
+:is(.effect-creator,.spell-creator,.soul-creator) :is(button,input,select,textarea) { font:inherit; }
+:is(.effect-creator,.spell-creator,.soul-creator) :is(button,input,select,textarea,summary):focus-visible { outline:3px solid #b7d8ff; outline-offset:2px; }
+:is(.effect-creator,.spell-creator,.soul-creator) :is(button,summary) { min-height:44px; }
+:is(.effect-creator,.spell-creator,.soul-creator) :is(button,summary) svg { flex:none; }
+:is(.effect-creator,.spell-creator,.soul-creator) :is(p,small,code) { overflow-wrap:anywhere; }
+:is(.effect-creator,.spell-creator,.soul-creator) .relic-editor-header { border-bottom:1px solid #3b4d57; padding-bottom:1rem; }
+:is(.effect-creator,.spell-creator,.soul-creator) .relic-editor-header h1 { letter-spacing:-.025em; }
+:is(.effect-creator,.spell-creator,.soul-creator) .relic-json-field { margin:0; padding:10px 0; }
+:is(.effect-creator,.spell-creator,.soul-creator) .authoring-number-list { min-width:0; width:100%; }
+:is(.effect-creator,.spell-creator,.soul-creator) .authoring-number-list input { font-family:ui-monospace,Consolas,monospace; letter-spacing:.01em; }
+:is(.effect-creator,.spell-creator,.soul-creator) .authoring-number-list small { color:#ffb9ad; display:block; margin-top:4px; }
+:is(.effect-creator,.spell-creator,.soul-creator) .relic-json-add { border-radius:8px; }
+@media (min-width:1181px) {
+ :is(.effect-creator,.spell-creator) .relic-editor-catalog,
+ :is(.effect-creator,.spell-creator) .relic-editor-preview { position:sticky; top:16px; max-height:calc(100dvh - 32px); overflow-y:auto; overscroll-behavior:contain; }
+}

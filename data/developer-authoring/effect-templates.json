@@ -1,6 +1,64 @@
 {
   "version": 1,
-  "revision": "c4f403ea-f7c6-4371-858a-f2d502cc5ef5",
-  "updatedAt": "2026-11-10T17:13:41.581Z",
-  "templates": {}
+  "revision": "223a2254-623e-4819-9bf4-5ff04245af16",
+  "updatedAt": "2026-11-12T12:15:25.870Z",
+  "templates": {
+    "template-9a2120e7-ccb7-4ce1-9e75-a0f6ec7f5f69": {
+      "id": "template-9a2120e7-ccb7-4ce1-9e75-a0f6ec7f5f69",
+      "name": "High max hp",
+      "description": "Developer-authored effect template",
+      "tags": [
+        "spell"
+      ],
+      "maxLevel": 5,
+      "effects": [
+        {
+          "trigger": "onEquipe",
+          "act": "addFlatStat",
+          "parameters": {
+            "stat": "maxHp"
+          },
+          "values": [
+            80,
+            120,
+            160,
+            220,
+            300
+          ]
+        }
+      ]
+    },
+    "template-3eb013ff-2251-42a7-bab4-a43c1600f69d": {
+      "id": "template-3eb013ff-2251-42a7-bab4-a43c1600f69d",
+      "name": "High % max hp",
+      "description": "Developer-authored effect template.",
+      "tags": [
+        "spell"
+      ],
+      "maxLevel": 5,
+      "effects": [
+        {
+          "trigger": "onEquipe",
+          "act": "addFlatStat",
+          "parameters": {
+            "stat": "increasedMaxHp"
+          },
+          "values": [
+            12,
+            24,
+            36,
+            48,
+            60
+          ]
+        }
+      ]
+    }
+  },
+  "folders": [
+    "Green"
+  ],
+  "templateFolders": {
+    "template-9a2120e7-ccb7-4ce1-9e75-a0f6ec7f5f69": "Green",
+    "template-3eb013ff-2251-42a7-bab4-a43c1600f69d": "Green"
+  }
 }

@@ -17,6 +17,7 @@ The project is a local-first browser game. React and TypeScript run the game cli
 | Run/map/save state | `runStorage.ts`, `runPlayerSnapshot.ts`, `runOutcome.ts`, `runStatistics.ts` | Persist run state, entry/exit transitions, snapshots, and settlement. |
 | World and room generation | `client/src/lib/worlds/`, `roomWaves.ts`, room-system modules | Select world content, construct encounters, and own room-specific rules. |
 | Content | `client/src/config/` | JSON definitions and deterministic catalog indexes consumed by TypeScript. |
+| Developer tools | `client/src/developer/` | Separate Rooms, Test Area, Room Lab, Relic Workshop, and Effect Creator implementations; shared editor code lives under `developer/shared/`. |
 | Relic authoring | `server/relicEditor.ts`, `relicDataBootstrap.ts`, `scripts/sync-relic-editor-contract.mjs` | Validate and serve optional relic overrides and generate editor defaults/contracts. |
 
 ## Data flow
@@ -27,7 +28,9 @@ Relic data has an additional authoring path: source relic JSON and runtime regis
 
 ## Routes
 
-The primary route owners in `App.tsx` are character/profile (`/`), main menu (`/main`), world map (`/world-map/:runId`), room (`/room/:runId/:roomId`), boss rest (`/boss-rest/:runId`), and run results (`/run-results/:runId`). Archive screens expose relics, curses, spells, monsters, rooms, and progression. `/test-area` and `/test-area/multi` are developer sandboxes; `/developer/relics` is the relic workshop.
+The primary route owners in `App.tsx` are character/profile (`/`), main menu (`/main`), world map (`/world-map/:runId`), room (`/room/:runId/:roomId`), boss rest (`/boss-rest/:runId`), and run results (`/run-results/:runId`). Archive screens expose relics, curses, spells, monsters, rooms, and progression. `/rooms` is the developer Rooms archive; `/test-area` and `/test-area/multi` use the same sandbox with one or three dummies; `/developer/relics` is the relic workshop. Effect Creator and Room Lab keep their existing `/developer/` routes. Tool moves do not change navigation, route access, server APIs, or storage keys.
+
+Tool-only components and helpers live in their respective `client/src/developer/` subfolders. Shared combat logic and presentation remain in `lib/` and `components/`; `styles/test-area.css` also serves campaign combat, and `relicEditor.css` is shared by both editors and the application startup notice. Preserve their existing global import order.
 
 ## Invariants for changes
 

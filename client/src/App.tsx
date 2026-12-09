@@ -1,5 +1,7 @@
-import RelicEditorPage from "./pages/RelicEditorPage";
-import EffectCreatorPage from "./pages/EffectCreatorPage";
+import RelicEditorPage from "./developer/relic-workshop/RelicEditorPage";
+import EffectCreatorPage from "./developer/effect-creator/EffectCreatorPage";
+import SpellCreatorPage from "./developer/spell-creator/SpellCreatorPage";
+import SoulTreeCreatorPage from "./developer/soul-tree-creator/SoulTreeCreatorPage";
 // Ashen Reliquary style note: routing stays quiet and direct so the archive and the game chamber feel like two faces of one local ledger.
 
 import { Toaster } from "@/components/ui/sonner";
@@ -15,16 +17,16 @@ import StatisticsPage from "./pages/StatisticsPage";
 import RoomPage from "./pages/RoomPage";
 import BossRestPage from "./pages/BossRestPage";
 import WorldMapPage from "./pages/WorldMapPage";
-import TestArea from "./pages/TestArea";
+import TestArea from "./developer/test-area/TestArea";
 import CursesPage from "./pages/CursesPage";
 import RelicsGalleryPage from "./pages/RelicsGalleryPage";
 import SpellsPage from "./pages/SpellsPage";
 import MonstersPage from "./pages/MonstersPage";
-import RoomsPage from "./pages/RoomsPage";
+import RoomsPage from "./developer/rooms/RoomsPage";
 import ProgressionTreePage from "./pages/ProgressionTreePage";
 import BodyAscensionPage from "./pages/BodyAscensionPage";
-import RoomLabPage from "./pages/RoomLabPage";
-import DeveloperRoomFightPage from "./pages/DeveloperRoomFightPage";
+import RoomLabPage from "./developer/room-lab/RoomLabPage";
+import DeveloperRoomFightPage from "./developer/room-lab/DeveloperRoomFightPage";
 import { ProgressionNoticeQueue } from "./components/ProgressionNoticeQueue";
 import { useLocation } from "wouter";
 
@@ -45,6 +47,8 @@ function Router() {
       <Route path="/developer/relics/:relicId" component={RelicEditorPage} />
       <Route path="/developer/relics" component={RelicEditorPage} />
       <Route path="/developer/effect-creator" component={EffectCreatorPage} />
+      <Route path="/developer/spell-creator" component={SpellCreatorPage} />
+      <Route path="/developer/soul-tree-creator" component={SoulTreeCreatorPage} />
       <Route path="/developer/room-lab" component={RoomLabPage} />
       <Route path="/developer/room-fight" component={DeveloperRoomFightPage} />
       <Route path="/relics">{() => <RelicsGalleryPage />}</Route>

@@ -18,7 +18,7 @@ export function periodicModifierStat(effect:RelicEffect) {
 export function applyPeriodicRelicValue(creature: Creature, entry: ActiveRelicEffectState, next: number) {
   // Publish ownership before a max-HP heal can synchronously refresh effects.
   entry.periodicState = { lastApplied: next };
-  if (next) creature.ChangeStat(periodicModifierStat(entry.effect), next);
+  if (next) creature.changeStat(periodicModifierStat(entry.effect), next);
 }
 
 /** Remove, calculate from the cleaned source, then apply exactly ONE contribution. */
@@ -34,7 +34,7 @@ export function removePeriodicRelicEffect(creature: Creature, entry: ActiveRelic
   const previous = entry.periodicState?.lastApplied ?? 0;
   // Clear tracking immediately, so an interrupted recalculation cannot subtract twice.
   entry.periodicState = { lastApplied: 0 };
-  if (previous) creature.ChangeStat(periodicModifierStat(entry.effect), -previous);
+  if (previous) creature.changeStat(periodicModifierStat(entry.effect), -previous);
 }
 
 export function isPeriodicEffect(effect: RelicEffect) {

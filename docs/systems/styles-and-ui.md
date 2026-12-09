@@ -16,6 +16,7 @@
 | `client/src/styles/progression.css` | Body Ascension, soul/progression trees, progression rewards, and associated responsive rules. |
 | `client/src/styles/combat-and-encounters.css` | Live encounter arena, bosses, shrine/altar interactions, projectiles, actor effects, drops, HUDs, dash, spatial skills, and Room Lab. |
 | `client/src/relicEditor.css` | The separate developer relic editor surface; it remains imported directly by `main.tsx`. |
+| `client/src/developer/shared/authoringPolish.css` | Scoped shared visual and focus treatment for the Effect, Spell, and Soul Tree creators; feature-specific scrolling and controls stay in each creator’s stylesheet. |
 
 ## Safe editing rules
 

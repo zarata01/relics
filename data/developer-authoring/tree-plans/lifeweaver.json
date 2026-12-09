@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "id": "lifeweaver",
+  "name": "Lifeweaver",
+  "seed": "lifeweaver",
+  "revision": "447b987c-0d33-4a85-85e8-bbcaddee03cb",
+  "nodes": {
+    "core1": {
+      "notes": "sd",
+      "desc": "+5% healing power"
+    },
+    "core0": {
+      "meta": "Center · allocated",
+      "desc": "3 nodes:\n+7% maximum health. \n1 bigger:\n+16% maximum hp\n \nMaximum health increases do not automatically heal.",
+      "short": "+% maximum health cluster"
+    },
+    "core2": {
+      "short": "+% max HP regeneration / s",
+      "desc": "3 nodes:\n+2% max HP regeneration / s\n1 bigger:\n+5% max HP regeneration / s"
+    }
+  },
+  "clusters": {}
+}

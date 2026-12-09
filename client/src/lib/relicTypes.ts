@@ -46,7 +46,7 @@ export type RelicEffect = {
   internalCooldownSeconds?: number[];
   internalCooldownPolicy?: "affected" | "fixed";
   condition?: RelicCondition;
-  parameters: { healingMode?: "increase" | "absorb"; stat?: string; statGiven?: string; statBased?: string; stackId?: string; stackRelicId?: string; operation?: string; operationParameter?: number | string; spellTarget?: "allSpells" | "lastSpellUsed" | "specificSpell"; spell?: string; step?: number; amountMode?: "milliseconds" | "baseCooldownPercent" };
+  parameters: { healingMode?: "increase" | "absorb"; stat?: string; statGiven?: string; statBased?: string; stackId?: string; stackRelicId?: string; operation?: string; operationParameter?: number | string; spellTarget?: "allSpells" | "lastSpellUsed" | "specificSpell" | "spellSlot"; spell?: string; spellSlot?: number; step?: number; amountMode?: "milliseconds" | "baseCooldownPercent" };
   values: number[];
   /** Optional safe formula for direct actions. It replaces `values` as the
    * action amount and may read the current trigger's event facts. */

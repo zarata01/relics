@@ -61,7 +61,7 @@ test("onDash trigger is properly exposed in system contracts and handlers", () =
   assert.match(roomPage, /subscribeDashStarted/, "RoomPage must listen for dash events");
   assert.match(roomPage, /triggerRelicEffects\(player,\s*ownedRelics,\s*"onDash"\)/, "RoomPage must trigger onDash relic effects");
 
-  const testArea = fs.readFileSync(path.join(root, "client/src/pages/TestArea.tsx"), "utf8");
+  const testArea = fs.readFileSync(path.join(root, "client/src/developer/test-area/TestArea.tsx"), "utf8");
   assert.match(testArea, /subscribeDashStarted/, "TestArea must listen for dash events");
   assert.match(testArea, /triggerRelicEffects\(player,\s*ownedRelics,\s*"onDash"\)/, "TestArea must trigger onDash relic effects");
 });

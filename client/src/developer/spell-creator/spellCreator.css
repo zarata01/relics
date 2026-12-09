@@ -1,0 +1,34 @@
+.spell-creator .spell-creator-notice{display:flex;gap:12px;align-items:baseline;border:1px solid #546a83;background:#1d2a39;border-radius:8px;padding:12px 16px;margin-bottom:16px;color:#e8edf4}.spell-creator .spell-creator-notice span{color:#c2cfdd}.spell-creator-sidebar{display:grid;gap:8px}.spell-creator-sidebar h2{font-size:15px;margin-top:12px}.spell-creator-sidebar button,.spell-creator-toolbar button{display:inline-flex;align-items:center;gap:8px}.spell-draft-list{display:grid;gap:6px;max-height:35vh;overflow:auto}.spell-draft-list button{display:grid;text-align:left;overflow-wrap:anywhere}.spell-draft-list button.selected{background:#243f5c;border-color:#80b5e5}.spell-creator-sidebar label{margin:8px 0 0}.spell-creator-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.spell-creator-toolbar>div:last-child{display:flex;gap:8px;flex-wrap:wrap}.spell-creator-panel{background:#121923;border:1px solid #344050;border-radius:8px;padding:16px;margin-bottom:16px}.spell-creator-panel h3{margin:0 0 8px;font-size:16px}.spell-creator-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.spell-creator-fields .wide{grid-column:1/-1}.spell-creator-panel label{display:block}.spell-creator-panel textarea{display:block}.spell-creator-panel summary{cursor:pointer;font-weight:600;padding:4px 0}.spell-creator-json{min-height:400px;font:13px/1.6 Consolas,monospace!important;resize:vertical}.spell-creator-preview code{overflow-wrap:anywhere}.spell-creator-good{color:#a7dabb}.spell-creator-warning{color:#f2c78b}.spell-preview-description{border-top:1px solid #40506a;margin-top:16px;padding-top:12px}.spell-creator-preview hr{border:0;border-top:1px solid #40506a;margin:20px 0}.spell-creator-preview h3{font-size:15px}.spell-creator :is(button,input,select,textarea):focus-visible{outline:2px solid #a1cfff;outline-offset:2px}@media(max-width:700px){.spell-creator .spell-creator-notice{display:block}.spell-creator .spell-creator-notice span{display:block;margin-top:4px}.spell-creator-fields{grid-template-columns:1fr}.spell-creator-fields .wide{grid-column:auto}.spell-draft-list{max-height:180px}.spell-creator-json{min-height:280px}}
+
+/* A small set of semantic accents separates work areas without relying on color alone. */
+.spell-creator {font-size:16px;line-height:1.5}
+.spell-creator-sidebar h2,.spell-creator-preview h2,.spell-creator-panel h3,.spell-creator-notice strong{display:flex;align-items:center;gap:8px}
+.spell-creator-sidebar h2,.spell-creator-preview h2{font-size:16px}
+.spell-creator small{font-size:14px}
+.spell-definition-heading{padding:4px 2px 8px}
+.spell-definition-heading h3{margin:0;color:#e9eff7;font-size:18px}
+.spell-section{border-left:3px solid var(--section-color,#8f9db0)}
+.spell-section-target{--section-color:#78b9ef}.spell-section-timing{--section-color:#e6b86c}.spell-section-actions{--section-color:#e58c82}.spell-section-delivery{--section-color:#bf9be8}.spell-section-visual{--section-color:#74d1c2}.spell-section-access{--section-color:#93bf87}.spell-section-other{--section-color:#aab6c6}
+.spell-section>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;list-style:none;color:#edf2f8}
+.spell-section>summary::-webkit-details-marker{display:none}
+.spell-section>summary:after{content:'+';color:var(--section-color);font-size:22px;line-height:1}
+.spell-section[open]>summary:after{content:'−'}
+.spell-section>summary>span{display:flex;gap:10px;align-items:center;flex:1}
+.spell-section>summary svg{color:var(--section-color);flex:none}
+.spell-section>summary small{white-space:nowrap}
+.spell-section>summary:focus-visible,.spell-creator-panel>summary:focus-visible{outline:2px solid #a1cfff;outline-offset:3px}
+.spell-section-body{border-top:1px solid #344050;margin-top:8px;padding-top:12px}
+.spell-section-body>p{max-width:70ch}
+.spell-animation-slot{border:1px solid #374b55;background:#152126;border-radius:8px;margin-top:14px;padding:14px;display:grid;gap:10px;min-width:0}
+.spell-animation-slot h4{margin:0;color:#d6f0ed;font-size:16px}
+.spell-animation-slot p{margin:4px 0}
+.spell-animation-slot code{font-size:13px;color:#a7c6cb;overflow-wrap:anywhere}
+.spell-animation-slot label{display:grid;gap:4px}
+.spell-animation-sample{display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-top:1px solid #3c5258;padding-top:12px}
+.spell-animation-sample button{display:inline-flex;align-items:center;gap:8px}
+.spell-animation-thumb{width:58px;height:58px;border-radius:8px;background:#202e35;display:grid;place-items:center;flex:none}
+.spell-animation-thumb img{width:48px;height:48px;object-fit:contain}
+.spell-animation-stage{width:132px;height:132px;position:relative;overflow:hidden;border:1px solid #3a535b;border-radius:8px;background:#0f1a20;flex:none}
+.spell-creator-json{font-size:14px!important}
+@media(max-width:700px){.spell-animation-stage{width:120px;height:120px}.spell-section>summary small{white-space:normal;text-align:right}}
+@media(prefers-reduced-motion:reduce){.spell-creator .spell-animation-image,.spell-creator .spell-animation-bloom,.spell-creator .spell-animation-rim{animation:none}.spell-creator .spell-animation-stage{display:none}}

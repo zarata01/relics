@@ -28,7 +28,10 @@ export function executeCompletedResourceGain(active: ActiveRelicState, entry: Ac
   // Use the exact shared direct-action amount path: rank values by default,
   // or an authored safe formula that can read this receipt's immutable facts.
   const amount=resolveActAmount({creature,target,event:facts,incomingHit,lineage,effect,level:active.level,relicId:active.relic.id,trigger:context.trigger});
-  if (!Number.isFinite(amount) || amount <= 0) return;
+  if (!Number.isFinite(amount) || amount <= 0) {
+    rollbackEffectInternalCooldown(entry,reservation);
+    return;
+  }
   const stat=resourceGainStat(effect.parameters.stat);
   const child=enterEffectNode(lineage,effectNodeId(creature.id,active.relic.id,active.effects.indexOf(entry)),active.relic.id,"completedResourceGain")!;
   {

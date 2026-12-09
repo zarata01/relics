@@ -1,13 +1,14 @@
 export type SpellCooldownTimer = { readyAt?: number; lastCastAt?: number };
-export type SpellTarget = "allSpells" | "lastSpellUsed" | "specificSpell";
+export type SpellTarget = "allSpells" | "lastSpellUsed" | "specificSpell" | "spellSlot";
 export type ReduceCooldownResult = {
   kind: "reduceCooldown";
   spellTarget: SpellTarget;
   spell?: string;
+  spellSlot?: number;
   amount: number;
   amountMode: "milliseconds" | "baseCooldownPercent";
 };
-export type AvailableSkill = { key: string; spellId: string; baseCooldownSeconds: number };
+export type AvailableSkill = { key: string; spellId: string; baseCooldownSeconds: number; slot?: number };
 
 /** amount is ALWAYS milliseconds. Shifts deadlines / cast timestamps backwards. */
 export function reduceCooldown(spell: SpellCooldownTimer, amount: number): SpellCooldownTimer {
@@ -36,9 +37,10 @@ export function reduceSkillCooldowns(
   const handled = new Set<string>();
   for (const skill of available) {
     if (handled.has(skill.key)) continue;
-    handled.add(skill.key);
+    if (result.spellTarget === "spellSlot" && (!Number.isInteger(result.spellSlot) || result.spellSlot! < 1 || result.spellSlot! > 5 || skill.slot !== result.spellSlot)) continue;
     if (result.spellTarget === "lastSpellUsed" && skill.key !== lastUsedKey) continue;
     if (result.spellTarget === "specificSpell" && result.spell !== skill.spellId) continue;
+    handled.add(skill.key);
     const deadline = next[skill.key];
     if (!Number.isFinite(deadline) || deadline <= now) continue;
     const reduction = cooldownReductionAmount(result, skill.baseCooldownSeconds);

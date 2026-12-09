@@ -27,6 +27,8 @@ Layer 2 records current ownership and invariants. It does not replace inspecting
 
 ## Layer 3 — feature and implementation detail (only when needed)
 
+[Naming conventions](technical/naming-conventions.md) and the [naming audit](technical/naming-audit.md) record the project standard and migration status.
+
 [technical/](technical/README.md) contains code-level pipelines, data relationships, and extension recipes. Load only the matching reference after Layer 2 identifies a complex or cross-cutting change. The technical effect registry is also the source for what is `Implemented`, `Partial`, or `Unavailable`; do not infer support from an editor control or JSON shape.
 
 ## Status vocabulary

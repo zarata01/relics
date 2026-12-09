@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "classId": "green",
+  "name": "Green",
+  "revision": "e4fffbfb-577c-49a2-8912-d52e967b323d",
+  "rootId": "soul-green-root",
+  "nodes": [
+    {
+      "id": "soul-green-root",
+      "x": 0,
+      "y": 0
+    }
+  ],
+  "links": [],
+  "background": null
+}

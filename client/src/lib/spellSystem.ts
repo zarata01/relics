@@ -121,7 +121,7 @@ export function executeSpellEffects(creature: Creature, effects: SpellEffect[], 
     else if (effect.act === "gainSpellShields") applied = creature.gainSpellShields(amount);
     else if (effect.act === "gainMana") applied = creature.gainMana(amount, {reason:"nonRegen",sourceId:context.source,lineage:context.lineage});
     else if (effect.act === "changeStat" && effect.parameters?.stat) {
-      creature.ChangeStat(effect.parameters.stat, amount);
+      creature.changeStat(effect.parameters.stat, amount);
       applied = amount;
     }
     return { effect, applied, conditionMet, healingReceipt };

@@ -1,0 +1,12 @@
+{
+  "id": "soul-green-root",
+  "name": "Start",
+  "description": "",
+  "type": "soul",
+  "tier": "common",
+  "maxLevel": 1,
+  "tags": [],
+  "effects": [],
+  "image": "/relics/soul-heartwood.svg",
+  "dropRestricted": true
+}

@@ -4,7 +4,7 @@ import type { GainFlatAmountStatPayload, GainFlatAmountResult } from "./types";
 /**
  * onAutoAttack handler for gainFlatAmountStat.
  * Resource-like stats use their Creature gain functions; persistent stats use
- * ChangeStat so flat and Increased* modifiers follow the central stat system.
+ * changeStat so flat and Increased* modifiers follow the central stat system.
  */
 export function gainFlatAmountStatOnAutoAttack(
   creature: Creature,
@@ -26,6 +26,6 @@ export function gainFlatAmountStatOnAutoAttack(
     return { stat, amount, applied: creature.gainSpellShields(amount) };
   }
 
-  creature.ChangeStat(stat, amount);
+  creature.changeStat(stat, amount);
   return { stat, amount, applied: amount };
 }

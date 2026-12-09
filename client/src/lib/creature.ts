@@ -17,7 +17,7 @@ import { spendManaDetailed } from "@/lib/manaSpending";
 import { expireTemporaryShields, getTemporaryShieldTotal, trackTemporaryShieldConsumption, clearTemporaryShields } from "@/lib/temporaryShields";
 import { notifyFormulaResourcePulse, resetStructuredCombat } from "@/lib/structuredRelics";
 import { playGainHealthSound, playGainManaSound, playGainResourceSound, playHurtSound } from "@/lib/sounds";
-import { ChangeStat, configureFinalStat, createStatBonusBuckets, getStatBonusMode, getUnderlyingStat, type StatBonusBuckets } from "@/lib/statSystem";
+import { changeStat as changeStatBonus, configureFinalStat, createStatBonusBuckets, getStatBonusMode, getUnderlyingStat, type StatBonusBuckets } from "@/lib/statSystem";
 import { createCounterState, getCounter, setCounter as setNamedCounter, recordAutoAttack as recordCounterAutoAttack, resetRoomCounters, resetRunCounters, type CounterState } from "@/lib/counters";
 
 import { DEFAULT_ABSORBED_POWER_SETTINGS, decayElementAbsorbedPower, resetElementAbsorptionDecay, storeAbsorbedPower } from "@/lib/absorbedPowerSystem";
@@ -224,7 +224,6 @@ export class Creature {
   private regenState = createCreatureRegenState();
   private absorptionRecalculationDepth = 0;
   private absorptionPoolsDirty = false;
-  private resourceReconstructionDepth = 1; // constructor is not a live capacity grant
 
   constructor(
     kind = "creature",
@@ -255,13 +254,11 @@ export class Creature {
       if (stats.increasedFlatDamage !== 0) this.recalculateStat(`elements.${element}.flatDamage`);
       if (element === "light" && this.stats.increasedShockEffect !== 0) this.recalculateStat("shockEffect");
     }
-    this.resourceReconstructionDepth = 0;
   }
 
-  /** Suppress capacity heals while reconstructing existing state; never use for live rewards. */
+  /** Compatibility boundary for reconstruction callers; capacity changes never restore resources. */
   withResourceReconstruction<T>(update: () => T): T {
-    this.resourceReconstructionDepth++;
-    try { return update(); } finally { this.resourceReconstructionDepth--; }
+    return update();
   }
 
   /** Backward-compatible numeric API: actual HP restored. It never short-circuits
@@ -519,9 +516,9 @@ export class Creature {
   }
 
   /** Apply a flat bonus or an Increased* percentage modifier and rebuild immediately. */
-  ChangeStat(stat: string, amount: number) {
+  changeStat(stat: string, amount: number) {
     const resolvedMode = getStatBonusMode(stat);
-    ChangeStat(stat, amount, this.statBonuses);
+    changeStatBonus(stat, amount, this.statBonuses);
     const targetStat = resolvedMode === "percent" ? getUnderlyingStat(stat) : stat;
     const result = this.recalculateStat(targetStat);
 
@@ -533,12 +530,12 @@ export class Creature {
     return result;
   }
 
-  changeStat(stat: string, amount: number) {
-    return this.ChangeStat(stat, amount);
+  /** @deprecated Use changeStat. Retained for callers using the previous name. */
+  ChangeStat(stat: string, amount: number) {
+    return this.changeStat(stat, amount);
   }
 
   recalculateStat(stat: string) {
-    const previousMaximumHp = this.stats.maxHp;
     const baseValue = getPathValue(this.baseStats as unknown as Record<string, unknown>, stat)
       ?? getPathValue(this.stats as unknown as Record<string, unknown>, stat)
       ?? 0;
@@ -556,7 +553,7 @@ export class Creature {
 
     if (stat === "maxHp") {
       this.stats.maxShield = this.stats.maxHp * 5;
-      if (this.absorptionRecalculationDepth === 0) this.settleMaximumHpChange(previousMaximumHp);
+      if (this.absorptionRecalculationDepth === 0) this.settleMaximumHpChange();
       this.stats.currentShield = clamp(this.stats.currentShield, 0, this.stats.maxShield);
       this.recalculateElementAbsorptionPools();
     }
@@ -585,12 +582,11 @@ export class Creature {
    * Do not clamp stored power against a temporary, half-updated capacity.
    */
   withDeferredAbsorptionRecalculation<T>(update: () => T): T {
-    const previousMaximumHp = this.stats.maxHp;
     this.absorptionRecalculationDepth += 1;
     try { return update(); }
     finally {
       this.absorptionRecalculationDepth -= 1;
-      if (this.absorptionRecalculationDepth === 0) this.settleMaximumHpChange(previousMaximumHp);
+      if (this.absorptionRecalculationDepth === 0) this.settleMaximumHpChange();
       if (this.absorptionRecalculationDepth === 0 && this.absorptionPoolsDirty) {
         this.absorptionPoolsDirty = false;
         this.recalculateElementAbsorptionPools();
@@ -598,12 +594,9 @@ export class Creature {
     }
   }
 
-  private settleMaximumHpChange(previous: number) {
-    // Capacity clamps are assignments, never damage or HP-loss events.
+  private settleMaximumHpChange() {
+    // Capacity changes do not heal; clamps are never damage or HP-loss events.
     this.stats.currentHp = clamp(this.stats.currentHp, 0, this.stats.maxHp);
-    const delta = this.stats.maxHp - previous;
-    if (delta > 0 && !this.resourceReconstructionDepth && this.isAlive())
-      this.gainHealth(delta, {reason:"maxHp",source:this,sourceId:"maximum-hp-increase"});
   }
 
   private recalculateElementAbsorptionPools() {

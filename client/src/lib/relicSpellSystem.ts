@@ -297,6 +297,7 @@ export function updateRelicSpells(caster: Creature, activeRelics: Record<string,
   return projectiles;
 }
 export function reduceRelicSpellCooldowns(activeRelics: Record<string, ActiveRelicState>, result: ReduceCooldownResult, lastUsedKey: string | null, now = gameClock.wallNow()) {
+  if (result.spellTarget === "spellSlot") return; // Slot numbers refer to ordinary creature skills, not relic spells.
   for (const active of Object.values(activeRelics)) active.effects.forEach((entry, index) => {
     const spell = entry.effect.spell, state = entry.spellState;
     if (!spell) return;

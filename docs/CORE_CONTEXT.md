@@ -11,6 +11,7 @@ The game is an active local project with implemented, playable systems. The repo
 ## Architecture and non-negotiable boundaries
 
 - **Client-authoritative game:** React + TypeScript + Vite run gameplay in `client/src/`. React pages/components render state and dispatch actions; domain rules live in `client/src/lib/`.
+- **Developer tools:** Tool-specific client code lives under `client/src/developer/` in separate folders. Shared gameplay services and presentation remain in their existing owners.
 - **Local supporting server:** Express in `server/` serves the production bundle and guarded local relic-authoring endpoints. It is not multiplayer, cloud-save, or authoritative combat infrastructure.
 - **Shared contracts:** `shared/` owns schemas, normalization, migrations, rules, and generated relic-editor catalogs used across client, server, and tooling.
 - **Authored content:** JSON lives in `client/src/config/`; deterministic indexes/registries make IDs and order compatibility-sensitive. JSON configures supported behavior—new mechanics also require typed runtime support.

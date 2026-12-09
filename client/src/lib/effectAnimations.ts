@@ -47,3 +47,8 @@ const definitions = new Map(animationDefinitions.map(definition => [definition.i
 export function getEffectAnimation(id: string) {
   return definitions.get(id);
 }
+
+/** A read-only snapshot for developer authoring; gameplay keeps the same registry. */
+export function listEffectAnimations(): ReadonlyArray<EffectAnimationDefinition> {
+  return animationDefinitions.map(definition => ({ ...definition }));
+}

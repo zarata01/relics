@@ -44,9 +44,9 @@ function changeGrant(c: Creature, state: { grants: OwnedStackGrant[] }, id: stri
  if (amount === previous) return;
  if (!grant) { grant = { rewardId: id, stat, amount: 0 }; state.grants.push(grant); }
  grant.amount = amount;
- c.ChangeStat(stat, amount - previous);
+ c.changeStat(stat, amount - previous);
 }
-function clearGrants(c: Creature, state: { grants: OwnedStackGrant[] }) { for (const g of state.grants) if (safeStat(c, g.stat)) c.ChangeStat(g.stat, -g.amount); state.grants = []; }
+function clearGrants(c: Creature, state: { grants: OwnedStackGrant[] }) { for (const g of state.grants) if (safeStat(c, g.stat)) c.changeStat(g.stat, -g.amount); state.grants = []; }
 /** Stable creature-wide ID pool, with optional explicit contributor lookup. */
 export function getCompletedStackCount(c: Creature, stackId: string, relicId?: string): number {
  let total = 0;
@@ -425,7 +425,7 @@ function finalizeStackingRestoreInternal(c: Creature) {
 export function stripStackingGrants(original: Creature, copy: Creature) { return copy.withResourceReconstruction(()=>stripStackingGrantsInternal(original,copy)); }
 function stripStackingGrantsInternal(original: Creature, copy: Creature) {
  for (const owner of runtime(original).owners.values()) {
-  for (const s of [...owner.tracks.values(),owner.derived]) for (const g of s.grants) if (safeStat(copy, g.stat)) copy.ChangeStat(g.stat, -g.amount);
+  for (const s of [...owner.tracks.values(),owner.derived]) for (const g of s.grants) if (safeStat(copy, g.stat)) copy.changeStat(g.stat, -g.amount);
  }
 }
 /** Preserve historical earned amounts across upgrades; continuous rewards rebase. */

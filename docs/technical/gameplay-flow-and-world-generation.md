@@ -102,5 +102,5 @@ sequenceDiagram
 
 ### G. Unique Encounter Rooms ([uniqueRooms.json](file:///client/src/config/uniqueRooms.json))
 - Fixed encounter compositions with authored waves, monster roles, and starting relic ranks.
-- Used by campaign variants and the developer **Room Lab** ([RoomLabPage.tsx](file:///client/src/pages/RoomLabPage.tsx)) to test live encounters in an isolated developer run without touching active campaign saves.
+- Used by campaign variants and the developer **Room Lab** ([RoomLabPage.tsx](file:///client/src/developer/room-lab/RoomLabPage.tsx)) to test live encounters in an isolated developer run without touching active campaign saves.
 

@@ -152,6 +152,7 @@ $$\text{FinalStat} = (\text{BaseValue} + \text{FlatBonus}) \times \left(1 + \fra
 - Rounding rules preserve floating precision for rates (attack speed, cooldown recovery, DoT intervals).
 
 ### Resource Mutation Invariants:
+- Maximum-HP and maximum-mana increases change capacity only; they do not offer healing or mana. Decreases clamp the current pool without emitting HP-loss or mana-spending events.
 - **`loseHealth(amount, context)`**: Never reduces HP below 0. Emits `emitHpLoss` with causal context (`sourceId`, `lineage`).
 - **`heal(amount)`**: Scaled by `stats.healingPower`. Requires `stats.can_heal_by_spells > 0`. Evaluates stack-based healing modifiers (`modifyHealingByStacks`).
 - **`gainMana(amount, context)`**: Dispatches `emitManaGain`. Distinguishes `onManaOffered` (fires even at maximum mana) from `onManaGained` (requires actual positive resource increase).

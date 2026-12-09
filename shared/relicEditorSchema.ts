@@ -144,7 +144,7 @@ const relicCondition = z.discriminatedUnion("type",[
  z.object({type:z.literal("spellProjectileSpeedBelowMoveSpeedFormula"),parameters:z.object({speedScale:positive.optional(),moveSpeedPower:positive.optional(),percentages:positiveRanks}).strict()}).strict(),
 ]);
 const parameters = z.object({
- healingMode:z.enum(["increase","absorb"]).optional(),stat:path.optional(),statGiven:path.optional(),statBased:path.optional(),stackId:path.optional(),stackRelicId:path.optional(),operation:z.enum(["multiply","perMissingStatStep"]).optional(),operationParameter:z.union([number,path]).optional(),spellTarget:z.enum(["allSpells","lastSpellUsed","specificSpell"]).optional(),spell:path.optional(),step:number.positive().optional(),amountMode:z.enum(["milliseconds","baseCooldownPercent"]).optional(),
+ healingMode:z.enum(["increase","absorb"]).optional(),stat:path.optional(),statGiven:path.optional(),statBased:path.optional(),stackId:path.optional(),stackRelicId:path.optional(),operation:z.enum(["multiply","perMissingStatStep"]).optional(),operationParameter:z.union([number,path]).optional(),spellTarget:z.enum(["allSpells","lastSpellUsed","specificSpell","spellSlot"]).optional(),spell:path.optional(),spellSlot:number.int().min(1).max(5).optional(),step:number.positive().optional(),amountMode:z.enum(["milliseconds","baseCooldownPercent"]).optional(),
 }).strict();
 const effect = z.object({ trigger:choice(vocabulary.triggers),act:choice(vocabulary.acts),periodicIntervalSeconds:positiveRanks.optional(),periodicIntervalPolicy:z.enum(["affected","fixed"]).optional(),internalCooldownSeconds:positiveRanks.optional(),internalCooldownPolicy:z.enum(["affected","fixed"]).optional(),condition:relicCondition.optional(),parameters,values:ranks,amount:ruleValue.optional(),
  spell:relicSpellSchema.optional(),rules:rule.optional(),mechanic:mechanic.optional(),
@@ -173,6 +173,7 @@ const effect = z.object({ trigger:choice(vocabulary.triggers),act:choice(vocabul
  const needed = v.act === "castSpell" ? "spell" : v.act === "structured" ? "mechanic" : v.act === "addHitDamageMark" ? "hitDamage" : null;
  if(needed && !v[needed]) ctx.addIssue({code:"custom",path:[needed],message:`${v.act} requires ${needed}`});
  if(["addFlatStat","gainFlatAmountStat"].includes(v.act) && !v.parameters.stat && !v.parameters.statGiven)ctx.addIssue({code:"custom",path:["parameters","stat"],message:"A stat path is required"});
+ if(v.act === "reduceCooldown" && v.parameters.spellTarget === "spellSlot" && v.parameters.spellSlot === undefined)ctx.addIssue({code:"custom",path:["parameters","spellSlot"],message:"Select a spell slot from 1 to 5."});
  if(v.act === "giveStatsBasedOnStat" && v.parameters.statBased==="constant")ctx.addIssue({code:"custom",path:["parameters","statBased"],message:"Fixed values use addFlatStat, not percentage-of-constant math. Use Migrate legacy JSON for old definitions."});
  if(v.act === "giveStatsBasedOnStat" && (!v.parameters.statGiven || !v.parameters.statBased))ctx.addIssue({code:"custom",path:["parameters"],message:"Stat-based bonuses need statGiven and statBased"});
  if(["onDamageTaken","onHpLost","onManaOffered","onManaGained","onManaRegenerated","onManaGainedNonRegen","onDamageAbsorbed","onDamageReduced"].includes(v.trigger) && !["addFlatStat","gainFlatAmountStat","reduceCooldown","giveStatsBasedOnStack","grantStacks","castSpell","structured"].includes(v.act))ctx.addIssue({code:"custom",path:["act"],message:"This completed receipt dispatches direct stat/resource changes, cooldown reductions, stack effects/grants, queued spells, or structured mechanics."});
@@ -233,7 +234,7 @@ const effect = z.object({ trigger:choice(vocabulary.triggers),act:choice(vocabul
  if(v.act==="giveStatsBasedOnStack"){
   const issue=(key:string,message:string)=>ctx.addIssue({code:"custom",path:[key],message});
   if(!v.parameters.stackId || !v.parameters.statGiven || v.parameters.operation!=="multiply")issue("parameters","Stack-based effects require stackId, statGiven and operation:multiply; values are literal units per completed stack");
-  if(v.parameters.stat || v.parameters.statBased || v.parameters.operationParameter!==undefined || v.parameters.step!==undefined || v.parameters.spell || v.parameters.spellTarget || v.parameters.amountMode)issue("parameters","These parameters are not used by the stack-based action");
+  if(v.parameters.stat || v.parameters.statBased || v.parameters.operationParameter!==undefined || v.parameters.step!==undefined || v.parameters.spell || v.parameters.spellTarget || v.parameters.spellSlot !== undefined || v.parameters.amountMode)issue("parameters","These parameters are not used by the stack-based action");
   if(v.conditionalBonuses?.length)issue("conditionalBonuses","Use independent stack-based effects with their own conditions; conditionalBonuses are not supported by this act");
   if(v.trigger==="onEquipe"){
    if(!vocabulary.statPaths.includes(v.parameters.statGiven ?? "") || (v.parameters.statGiven ?? "").split(".").some(k=>k.startsWith("current")))issue("parameters","Equip stack bonuses require a reversible numeric stat, not a current resource pool");

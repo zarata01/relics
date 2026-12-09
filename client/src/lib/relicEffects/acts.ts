@@ -41,7 +41,7 @@ function levelValue(effect: RelicEffect, level: number) {
  * Formula values receive only the caster, target, level, and immutable trigger
  * facts; they never execute script text or mutate event data. */
 export function resolveActAmount(context: ActContext) {
-  if (!context.effect.amount) return levelValue(context.effect, context.level);
+  if (context.effect.amount === undefined) return levelValue(context.effect, context.level);
   const value = readRuleValue(context.effect.amount, { caster: context.creature, target: context.target, event: context.event, level: context.level });
   return typeof value === "number" && Number.isFinite(value) ? value : 0;
 }
@@ -58,10 +58,10 @@ function executeAddFlatStat(context: ActContext): AddFlatStatState | number | un
   }
   if (context.trigger === "onDelete" || context.trigger === "onDisactivate" || context.trigger === "onDestroy") {
     if (context.state) addFlatStatOnDelete(context.creature, stat, context.state);
-    else context.creature.ChangeStat(stat, -amount);
+    else context.creature.changeStat(stat, -amount);
     return context.state;
   }
-  context.creature.ChangeStat(stat, amount);
+  context.creature.changeStat(stat, amount);
   return { applied: amount, stat };
 }
 
@@ -69,6 +69,7 @@ function executeGainFlatAmountStat(context: ActContext): ActResult {
   if (!conditionIsMet(context.creature, context.effect, context.incomingHit, context.level,{target:context.target,event:context.event})
     || !evaluateCombatRule(context.effect.rules, { caster: context.creature, target:context.target,event:context.event, level: context.level })) return undefined;
   const amount = resolveActAmount(context);
+  if (!Number.isFinite(amount) || amount <= 0) return undefined;
   return withHealingContext(context.creature, { source: context.creature, reason: "relic", sourceId: context.relicId, lineage: context.lineage },
     () => ({ kind: "stat" as const, ...gainFlatAmountStatOnAutoAttack(context.creature, { stat: context.effect.parameters.stat ?? "", amount }) }));
 }
@@ -125,6 +126,7 @@ export const actHandlers: Record<RelicAct, (context: ActContext) => ActResult | 
     kind: "reduceCooldown",
     spellTarget: context.effect.parameters.spellTarget ?? (context.effect.parameters.spell === "last" ? "lastSpellUsed" : context.effect.parameters.spell && context.effect.parameters.spell !== "all" ? "specificSpell" : "allSpells"),
     spell: context.effect.parameters.spell,
+    spellSlot: context.effect.parameters.spellSlot,
     amount: Math.max(0, resolveActAmount(context)),
     amountMode: context.effect.parameters.amountMode ?? "milliseconds",
   }),

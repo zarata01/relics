@@ -10,6 +10,8 @@ Summoned creatures carry minion metadata linking them to their summon skill, imm
 
 Stats are changed through the creature/stat and effect systems rather than by directly editing UI state. Effects may have a source, duration, rank, or reversal; those ownership facts allow an effect to be removed, refreshed, or reconstructed safely. Derived values and current resources must be kept coherent when a base stat or modifier changes. New stat paths should be added to their type/validation/editor vocabularies as well as to any runtime calculations.
 
+Increasing maximum HP or maximum mana changes capacity without restoring the current resource or emitting a healing or mana-gain event. When a maximum decreases, the corresponding current resource is clamped to the new maximum without a damage, HP-loss, or mana-spending event. Explicit healing and mana-restoration actions remain separate.
+
 ## Damage and status flow
 
 Combat begins with an action or incoming hit, resolves the relevant targeting and eligibility rules, applies defensive/resource layers, updates creature state, and publishes the result to feedback, statistics, and effect listeners. The implementation is distributed across `client/src/lib/damage/`, `combatRules.ts`, `damageStatusSystem.ts`, `creatureDeath.ts`, and projectile/action modules. Use the returned hit/damage result as the authoritative fact; do not infer a successful hit from a UI animation.

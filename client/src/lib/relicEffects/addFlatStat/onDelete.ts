@@ -3,5 +3,5 @@ import type { AddFlatStatState } from "./types";
 
 /** Reverse exactly the same modifier type used when the effect was equipped. */
 export function addFlatStatOnDelete(creature: Creature, stat: string, state: AddFlatStatState) {
-  creature.ChangeStat(stat, -state.applied);
+  creature.changeStat(stat, -state.applied);
 }

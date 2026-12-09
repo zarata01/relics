@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "lightning",
+  "name": "LIGHTNING",
+  "seed": "generic",
+  "revision": "18a6df34-bf24-4ef9-a4cf-a00465760018",
+  "nodes": {},
+  "clusters": {}
+}

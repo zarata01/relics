@@ -1681,6 +1681,7 @@ function RoomCombat({
             ? [
                 {
                   key: String(index),
+                  slot: index + 1,
                   spellId,
                   baseCooldownSeconds: getBaseSpellCooldown(
                     owner,
@@ -1713,8 +1714,9 @@ function RoomCombat({
         const skills = getMonsterSpellPlan(
           entry?.creatureId ?? "",
           room.type === "boss"
-        ).map(skill => ({
+        ).map((skill, index) => ({
           key: skill.spellId,
+          slot: index + 1,
           spellId: skill.spellId,
           baseCooldownSeconds: getBaseSpellCooldown(owner, skill.spellId),
         }));
@@ -4188,7 +4190,7 @@ function RoomCombat({
       const newDrops: RelicDropObject[] = [];
       for (const reward of offer.rewards) {
         if (reward.kind === "stat")
-          player.ChangeStat(reward.stat, reward.amount);
+          player.changeStat(reward.stat, reward.amount);
         else if (
           reward.kind === "currency" &&
           (reward.currency !== "soulShards" || soulsAllowed)

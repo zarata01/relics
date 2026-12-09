@@ -1,7 +1,7 @@
 import { preservePeriodicAurasForUpgrade } from "@/lib/periodicAuras";
 import { takeTransientRelicChanges } from "@/lib/relicTransientEffects";
 import { evaluateCombatRule } from "@/lib/combatRules";
-import { isCompletedResourceGain } from "@shared/relicBattleCapabilities";
+import { isCompletedResourceGain, resourceGainStat } from "@shared/relicBattleCapabilities";
 import type { StackTrackState } from "@/lib/relicStackingTypes";
 import { snapshotSourceTemporaryShields, restoreSourceTemporaryShields } from "@/lib/temporaryShields";
 import { preserveStackingForUpgrade, refreshStackBasedEffects } from "@/lib/relicStacking";
@@ -92,6 +92,9 @@ export function deleteRelic(creature: Creature, active: ActiveRelicState) {
   for (const entry of active.effects) {
     entry.spellState = undefined;
     if (entry.effect.trigger === "onEquipe" && entry.effect.act !== "giveStatsBasedOnStack") {
+      // Restored resources are already spent history, not an equipped modifier.
+      // Do not replay a one-shot resource gain as an onDelete action.
+      if (entry.effect.act === "gainFlatAmountStat" && resourceGainStat(entry.effect.parameters.stat)) continue;
       runTrigger({ creature, entry: { ...entry, effect: { ...entry.effect, trigger: "onDelete" } }, level: active.level });
     }
     if (entry.effect.trigger === "periodically") removePeriodicRelicEffect(creature, entry);

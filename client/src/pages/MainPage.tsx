@@ -279,6 +279,15 @@ export default function MainPage() {
         {developerMode && <button className="ritual-action ritual-action-test" onClick={() => navigate("/developer/effect-creator")}>
           <span className="action-glyph"><Gem size={20}/></span><span className="action-copy"><small>Developer</small><strong>Effect Creator</strong><em>Create reusable relic-effect templates</em></span><ChevronRight className="action-arrow" size={20}/>
         </button>}
+        {developerMode && <button className="ritual-action ritual-action-test" onClick={() => { window.location.href = "/tree-planner/index.html"; }}>
+          <span className="action-glyph"><Sparkles size={20}/></span><span className="action-copy"><small>Developer · Design</small><strong>Class Tree Planner</strong><em>Plan class clusters and relic ideas</em></span><ChevronRight className="action-arrow" size={20}/>
+        </button>}
+        {developerMode && <button className="ritual-action ritual-action-test" onClick={() => navigate("/developer/soul-tree-creator")}>
+          <span className="action-glyph"><Gem size={20}/></span><span className="action-copy"><small>Developer</small><strong>Soul Tree Creator</strong><em>Create class trees from relic effects</em></span><ChevronRight className="action-arrow" size={20}/>
+        </button>}
+        {developerMode && <button className="ritual-action ritual-action-test" onClick={() => navigate("/developer/spell-creator")}>
+          <span className="action-glyph"><Gem size={20}/></span><span className="action-copy"><small>Developer</small><strong>Spell Creator</strong><em>Draft spells without changing the game catalog</em></span><ChevronRight className="action-arrow" size={20}/>
+        </button>}
       </section>
       <footer className="game-footer">
         <button className="return-archive" onClick={() => navigate("/")}><ArrowLeft size={15} /> Character archive</button>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Healer's life bloom</title>
+  <defs>
+    <radialGradient id="ground" cx="45%" cy="35%" r="70%"><stop stop-color="#315a4a"/><stop offset="1" stop-color="#10251f"/></radialGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f9ecc3"/><stop offset=".5" stop-color="#b8dcb4"/><stop offset="1" stop-color="#5fae8a"/></linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="58" fill="url(#ground)" stroke="#9ac9a8" stroke-width="3"/>
+  <circle cx="64" cy="64" r="50" fill="none" stroke="#b9d8b9" stroke-width="1.5" opacity=".5" stroke-dasharray="2 7"/>
+  <path d="M64 91 40 68C25 52 31 37 43 35c9-2 16 3 21 10 5-7 12-12 21-10 12 2 18 17 3 33Z" fill="url(#heart)" stroke="#e1f2d9" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M39 63h14l5-10 7 20 6-12h18" fill="none" stroke="#285d4c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M64 13v6m0 90v6M13 64h6m90 0h6" stroke="#d2e9c9" stroke-width="2" stroke-linecap="round"/>
+</svg>

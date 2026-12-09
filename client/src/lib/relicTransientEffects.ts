@@ -14,8 +14,8 @@ export function takeTransientRelicChanges(c:Creature){const result=changed.has(c
 const owned=new WeakMap<Creature,Map<ActiveRelicEffectState,Contribution>>();
 function entries(c:Creature){let m=owned.get(c);if(!m){m=new Map();owned.set(c,m);}return m;}
 function setAmounts(c:Creature,state:Contribution,next:Map<string,number>){
- for(const [stat,amount] of state.amounts){const delta=(next.get(stat)??0)-amount;if(delta){c.ChangeStat(stat,delta);changed.add(c);}}
- for(const [stat,amount] of next)if(!state.amounts.has(stat)&&amount){c.ChangeStat(stat,amount);changed.add(c);}
+ for(const [stat,amount] of state.amounts){const delta=(next.get(stat)??0)-amount;if(delta){c.changeStat(stat,delta);changed.add(c);}}
+ for(const [stat,amount] of next)if(!state.amounts.has(stat)&&amount){c.changeStat(stat,amount);changed.add(c);}
  state.amounts=next;
 }
 function safeStat(c:Creature,path:string){if(path.split(".").some(k=>["__proto__","constructor","prototype"].includes(k)||k.startsWith("current")))return false;const v=path.split(".").reduce((n:any,k)=>n?.[k],c.stats);return typeof v==="number"&&Number.isFinite(v);}
@@ -48,6 +48,6 @@ export function transientBuffIndicators(c:Creature,now:number){return [...entrie
 /** Remove only live owned contributions from an isolated serializer copy. */
 export function stripTransientRelicContributions(source:Creature,copy:Creature){
  copy.withResourceReconstruction(()=>copy.withDeferredAbsorptionRecalculation(()=>{
-  for(const state of entries(source).values())for(const [stat,amount] of state.amounts)if(amount)copy.ChangeStat(stat,-amount);
+  for(const state of entries(source).values())for(const [stat,amount] of state.amounts)if(amount)copy.changeStat(stat,-amount);
  }));
 }

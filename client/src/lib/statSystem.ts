@@ -56,7 +56,7 @@ export function configureFinalStat(baseValue: number, bonuses: StatBonusBuckets,
 }
 
 /** Change a modifier. The stat name itself determines whether it is flat or percentage. */
-export function ChangeStat(
+export function changeStat(
   stat: string,
   amount: number,
   bonuses: StatBonusBuckets,
@@ -68,6 +68,9 @@ export function ChangeStat(
   if (Math.abs(bucket[targetStat]) < 1e-9) delete bucket[targetStat];
   return bucket[targetStat] ?? 0;
 }
+
+/** @deprecated Use changeStat. Retained for callers using the previous export. */
+export const ChangeStat = changeStat;
 
 export function getBonus(bonuses: StatBonusBuckets, stat: string, mode: StatBonusMode) {
   return bonuses[mode][stat] ?? 0;

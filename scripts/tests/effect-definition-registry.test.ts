@@ -11,7 +11,9 @@ import {
   TRIGGER_DEFINITIONS,
 } from "../../shared/effectDefinitionRegistry";
 import { validateRelicDefinition } from "../../shared/relicEditorSchema";
-import { resolveActAmount } from "../../client/src/lib/relicEffects/acts";
+import { executeAct, resolveActAmount } from "../../client/src/lib/relicEffects/acts";
+import { executeCompletedResourceGain } from "../../client/src/lib/relicEffects/completedResources";
+import { runTrigger } from "../../client/src/lib/relicEffects/triggers";
 
 test("effect definition registry covers every generated trigger and action identifier", () => {
   for (const trigger of vocabulary.triggers) {
@@ -122,6 +124,32 @@ test("direct action formulas resolve receipt facts for resource restores and per
       level: 1, relicId: "formula-receipt-test", trigger: "onHeal", event: { healing: 80 },
     }), 40);
   }
+});
+
+test("zero direct gain does not restore a resource or consume its event cooldown", () => {
+  let calls = 0;
+  const creature = { id: "owner", gainHealth: () => { calls++; return 1; } } as any;
+  const effect = { trigger: "onAutoAttack", act: "gainFlatAmountStat", parameters: { stat: "currentHp" }, values: [9], amount: 0, internalCooldownSeconds: [5], internalCooldownPolicy: "fixed" } as any;
+  const entry = { effect, relicId: "zero-gain" } as any;
+  assert.equal(resolveActAmount({ creature, effect, level: 1, relicId: "zero-gain", trigger: "onAutoAttack" }), 0);
+  assert.equal(executeAct({ creature, effect, level: 1, relicId: "zero-gain", trigger: "onAutoAttack" }), undefined);
+  assert.equal(runTrigger({ creature, entry, level: 1 }), undefined);
+  assert.equal(calls, 0);
+  assert.equal(entry.effectReadyAt, undefined);
+});
+
+test("zero completed-event resource gain rolls back its cooldown before the next positive event", () => {
+  let granted = 0;
+  const creature = { id: "owner", isAlive: () => true, gainMana: (amount: number) => { granted += amount; return amount; } } as any;
+  const effect = { trigger: "onManaOffered", act: "gainFlatAmountStat", parameters: { stat: "currentMana" }, values: [1], amount: { scope: "event", path: "manaOverflow" }, internalCooldownSeconds: [5], internalCooldownPolicy: "fixed" } as any;
+  const entry = { effect, relicId: "zero-completed-gain" } as any;
+  const active = { relic: { id: "zero-completed-gain" }, level: 1, effects: [entry] } as any;
+  executeCompletedResourceGain(active, entry, { creature, trigger: "onManaOffered", facts: { manaOverflow: 0 }, now: 1000 });
+  assert.equal(granted, 0);
+  assert.equal(entry.effectReadyAt, undefined);
+  executeCompletedResourceGain(active, entry, { creature, trigger: "onManaOffered", facts: { manaOverflow: 3 }, now: 1000 });
+  assert.equal(granted, 3);
+  assert.equal(entry.effectReadyAt, 6000);
 });
 
 test("safe formulas and rule conditions can read registered counters alongside trigger facts", () => {

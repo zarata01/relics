@@ -12,7 +12,7 @@ import type { Run } from "@/lib/runStorage";
 export function cleanCreatureSnapshot(creature:Creature, relics:Record<string,ActiveRelicState>) {
   const copy = new Creature(creature.kind,{},undefined,creature.team);
   copy.restoreSerializedState({ stats:creature.stats,baseStats:creature.baseStats,statBonuses:creature.statBonuses });
-  copy.withResourceReconstruction(()=>copy.withDeferredAbsorptionRecalculation(()=>{for(const active of Object.values(relics)) for(const entry of active.effects){const amount=entry.periodicState?.lastApplied ?? 0,stat=periodicModifierStat(entry.effect);if(amount && stat)copy.ChangeStat(stat,-amount);}}));
+  copy.withResourceReconstruction(()=>copy.withDeferredAbsorptionRecalculation(()=>{for(const active of Object.values(relics)) for(const entry of active.effects){const amount=entry.periodicState?.lastApplied ?? 0,stat=periodicModifierStat(entry.effect);if(amount && stat)copy.changeStat(stat,-amount);}}));
   stripTransientRelicContributions(creature,copy);
   stripSpellStatBuffs(creature,copy);
   stripStackingGrants(creature,copy);
